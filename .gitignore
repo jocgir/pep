@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+dist/
+.DS_Store
+.dev.vars
+public/app.js
+public/chunks/
+# Your deployment configuration: start from wrangler.example.toml
+wrangler.toml
+# Local tools (preview in the Claude app)
+.claude/
+# Real data (bank files made from documents, legacy exports): never in git
+export/
+# Local tests only (a bank file to import in the browser): never in git, never deployed
+public/dev-only/
