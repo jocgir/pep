@@ -1,0 +1,121 @@
+// Pep's rules with no database, shared by the server and the page (tested in test/rules.test.ts): positions, slots,
+// dosage (the program's own values over the exercise's), which exercises a day shows, and merging check-offs.
+
+export const POSITIONS = ['lying', 'sitting', 'standing', 'floor', 'other'] as const;
+export type Position = typeof POSITIONS[number];
+export const isPosition = (x: unknown): x is Position => (POSITIONS as readonly unknown[]).includes(x);
+
+export const SLOTS = ['morning', 'noon', 'evening'] as const;
+export type Slot = typeof SLOTS[number];
+export const isSlot = (x: unknown): x is Slot => (SLOTS as readonly unknown[]).includes(x);
+
+export const DOSAGE_FIELDS = ['reps', 'hold', 'rest', 'sets', 'setRest', 'duration'] as const;
+export type DosageField = typeof DOSAGE_FIELDS[number];
+/** Repetitions, seconds held, seconds of rest between repetitions, sets, seconds of rest between sets, or a duration in
+ *  seconds. null: not given. */
+export type Dosage = Record<DosageField, number | null>;
+/** The largest value of each field. */
+export const DOSAGE_MAX: Record<DosageField, number> = { reps: 200, hold: 600, rest: 600, sets: 20, setRest: 900, duration: 7200 };
+/** When a timer needs a value the exercise does not give. */
+export const DOSAGE_DEFAULT = { rest: 3, setRest: 30 };
+export const emptyDosage = (): Dosage => ({ reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null });
+
+/** A dosage value: a whole number from 1 to the field's maximum, from a number or a text, else null. */
+export function dosageValue(field: DosageField, raw: unknown): number | null {
+  if (raw == null || raw === '') return null;
+  const n = typeof raw === 'number' ? raw : Number(String(raw).trim().replace(',', '.'));
+  if (!isFinite(n) || n < 1) return null;
+  return Math.min(Math.round(n), DOSAGE_MAX[field]);
+}
+/** A dosage from untrusted input: each field checked, the others null. */
+export function readDosage(raw: unknown): Dosage {
+  const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const d = emptyDosage();
+  for (const f of DOSAGE_FIELDS) d[f] = dosageValue(f, o[f]);
+  return d;
+}
+/** What is done: the program's own value for each field, else the exercise's. */
+export function effective(exercise: Dosage, own: Dosage): Dosage {
+  const d = emptyDosage();
+  for (const f of DOSAGE_FIELDS) d[f] = own[f] ?? exercise[f];
+  return d;
+}
+/** The program gives a value of its own. */
+export const hasOwn = (own: Dosage): boolean => DOSAGE_FIELDS.some(f => own[f] != null);
+
+/**
+ * The timer's plan for a dosage:
+ * - 'duration': a countdown of `duration` seconds, `sets` times, with `setRest` between them;
+ * - 'hold': `reps` repetitions of `hold` seconds with `rest` between them, `sets` times, with `setRest` between sets;
+ * - 'count': repetitions counted by hand (no time held), `sets` times, with `setRest` between sets.
+ */
+export interface TimerPlan { mode: 'duration' | 'hold' | 'count'; reps: number; hold: number; rest: number; sets: number; setRest: number; duration: number }
+export function timerPlan(d: Dosage): TimerPlan {
+  const sets = d.sets ?? 1, setRest = d.setRest ?? DOSAGE_DEFAULT.setRest, rest = d.rest ?? DOSAGE_DEFAULT.rest;
+  if (d.duration && !d.hold) return { mode: 'duration', reps: 1, hold: 0, rest, sets, setRest, duration: d.duration };
+  if (d.hold) return { mode: 'hold', reps: d.reps ?? 10, hold: d.hold, rest, sets, setRest, duration: 0 };
+  return { mode: 'count', reps: d.reps ?? 10, hold: 0, rest, sets, setRest, duration: 0 };
+}
+
+/** A local date as YYYY-MM-DD. */
+export function dayKey(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+/** The day of the week of a YYYY-MM-DD date: 0 (Sunday) to 6. */
+export function weekday(day: string): number {
+  const [y, m, d] = day.split('-').map(Number);
+  return new Date(Date.UTC(y!, m! - 1, d!)).getUTCDay();
+}
+/** A YYYY-MM-DD date moved by some days. */
+export function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split('-').map(Number);
+  const t = new Date(Date.UTC(y!, m! - 1, d! + n));
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(t.getUTCDate()).padStart(2, '0')}`;
+}
+export const isDay = (x: unknown): x is string => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) && addDays(x, 0) === x;
+
+/** What a program's item needs for scheduling. */
+export interface Schedulable { active: boolean; slots: Slot[] | null; days: number[] | null }
+export interface ProgramSchedule { slots: Slot[]; days: number[] }
+/** The slots an item is done in: its own (within the program's), else the program's. */
+export function itemSlots(p: ProgramSchedule, it: Schedulable): Slot[] {
+  const own = it.slots?.filter(s => p.slots.includes(s));
+  return SLOTS.filter(s => (own?.length ? own : p.slots).includes(s));
+}
+/** The item is done on that day: chosen, and the day of the week is one of its days (its own, else the program's). */
+export function scheduledOn(p: ProgramSchedule, it: Schedulable, day: string): boolean {
+  return it.active && (it.days ?? p.days).includes(weekday(day));
+}
+
+/** A list of whole numbers 0–6, sorted, without repeats (the days of the week), or null when not a list. */
+export function readDays(raw: unknown): number[] | null {
+  if (!Array.isArray(raw)) return null;
+  return [...new Set(raw.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort();
+}
+/** Slots from untrusted input, in the day's order, or null when not a list. */
+export function readSlots(raw: unknown): Slot[] | null {
+  if (!Array.isArray(raw)) return null;
+  return SLOTS.filter(s => raw.includes(s));
+}
+/** Positions from untrusted input: the ones given (each once), then the missing ones in their usual order. */
+export function readPositionOrder(raw: unknown): Position[] {
+  const given = Array.isArray(raw) ? [...new Set(raw.filter(isPosition))] : [];
+  return [...given, ...POSITIONS.filter(p => !given.includes(p))];
+}
+
+/** A check-off, done or undone, at a time (ISO). */
+export interface CheckLike { item: string; day: string; slot: Slot; done: boolean; at: string }
+const checkKey = (c: CheckLike): string => `${c.item}|${c.day}|${c.slot}`;
+/** Merges check-offs: for each item, day and slot, the latest wins (on a tie, the later in the list). */
+export function mergeChecks<C extends CheckLike>(...lists: C[][]): C[] {
+  const m = new Map<string, C>();
+  for (const list of lists) for (const c of list) {
+    const k = checkKey(c), old = m.get(k);
+    if (!old || old.at <= c.at) m.set(k, c);
+  }
+  return [...m.values()];
+}
+/** The slots done on a day for an item, from merged check-offs. */
+export function doneSlots(checks: CheckLike[], item: string, day: string): Set<Slot> {
+  return new Set(checks.filter(c => c.item === item && c.day === day && c.done).map(c => c.slot));
+}

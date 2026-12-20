@@ -1,0 +1,10 @@
+# Always revalidate the app code, its styles and the service worker, so a deploy is seen right away (a 304 when unchanged).
+/app.js
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+# The language catalogs: their names change with their content, so they never need revalidating.
+/chunks/*
+  Cache-Control: public, max-age=31536000, immutable

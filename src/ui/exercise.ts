@@ -1,0 +1,130 @@
+// Writing an exercise (#exercise=<id>, or #newexercise=<bank>): its name, position, where it comes from, how it is
+// done, its default dosage, a video, and its images. Each image says where it comes from: an image of one's own, or a
+// document or site (its title, publisher and address), shown under it everywhere. Images are sent as soon as they are
+// chosen (POST /api/images); their source is saved with the exercise.
+import type { ExerciseView, ImageSource, ImageView, SessionView } from '../../shared/api.ts';
+import { DOSAGE_FIELDS, POSITIONS, dosageValue, type DosageField } from '../../shared/rules.ts';
+import { $, $$, app, esc, oops, toast } from './dom.ts';
+import { api } from './api.ts';
+import { top, footer, fatal, title } from './layout.ts';
+import { navLinks, isOffline } from './session.ts';
+import { go } from './nav.ts';
+import { h, tx } from './lang.ts';
+import { posName } from './show.ts';
+import { prepareImage } from './images.ts';
+
+const LAST_SOURCE = 'pep:last-source';
+
+export async function viewExercise(s: SessionView, id: string | null, bankId: string | null): Promise<void> {
+  if (isOffline()) { fatal(tx('offline.needed'), navLinks(s, 'banks')); return; }
+  let e: ExerciseView | null = null;
+  if (id) { try { e = await api<ExerciseView>('GET', '/exercises/' + encodeURIComponent(id)); } catch (err) { fatal((err as Error).message, navLinks(s, 'banks')); return; } }
+  const bank = e?.bankId ?? bankId!;
+  const images: ImageView[] = e ? e.images.map(i => ({ ...i, source: { ...i.source } })) : [];
+  const v = (x: string | null | undefined): string => esc(x ?? '');
+  const field = (key: string, label: string, val: string | null | undefined, opts = ''): string =>
+    `<label class="f" for="${key}">${label}</label><input type="text" id="${key}" value="${v(val)}" ${opts}>`;
+  const area = (key: string, label: string, val: string | null | undefined, max: number): string =>
+    `<label class="f" for="${key}">${label}</label><textarea id="${key}" maxlength="${max}">${v(val)}</textarea>`;
+
+  const imageEditor = (img: ImageView, i: number): string => {
+    const sr = img.source, ext = sr.kind === 'external';
+    return `<div class="imged" data-img="${i}"><div class="pic"><img class="${img.fit === 'contain' ? 'fit' : ''}" src="${esc(img.url)}" alt=""></div>
+      <div class="row"><select data-k="fit" aria-label="${h('exercise.fit')}"><option value="cover"${img.fit === 'cover' ? ' selected' : ''}>${h('exercise.fitCover')}</option><option value="contain"${img.fit === 'contain' ? ' selected' : ''}>${h('exercise.fitContain')}</option></select>
+        <button type="button" class="ib" data-imv="-1" ${i === 0 ? 'disabled' : ''} aria-label="${h('config.up', { what: tx('exercise.image') })}">↑</button>
+        <button type="button" class="ib" data-irm aria-label="${h('exercise.removeImage')}">×</button></div>
+      <label class="f">${h('exercise.source')}</label>
+      <select data-k="kind"><option value="own"${ext ? '' : ' selected'}>${h('exercise.sourceOwn')}</option><option value="external"${ext ? ' selected' : ''}>${h('exercise.sourceExternal')}</option></select>
+      <div data-ext${ext ? '' : ' hidden'}>
+        <label class="f">${h('exercise.sourceTitle')}</label><input type="text" data-k="title" maxlength="300" value="${v(sr.title)}">
+        <label class="f">${h('exercise.sourcePublisher')}</label><input type="text" data-k="publisher" maxlength="200" value="${v(sr.publisher)}">
+        <label class="f">${h('exercise.sourceUrl')}</label><input type="url" data-k="url" maxlength="600" value="${v(sr.url)}" placeholder="https://">
+      </div>
+      <label class="f">${h('exercise.sourceNote')}</label><input type="text" data-k="note" maxlength="300" value="${v(sr.note)}" placeholder="${h('exercise.sourceNoteHint')}">
+    </div>`;
+  };
+  const drawImages = (): void => {
+    $('#imgs').innerHTML = images.map(imageEditor).join('') || `<p class="empty">${h('exercise.noImage')}</p>`;
+  };
+
+  app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap narrow"><p><a href="#bank=${esc(bank)}">← ${h('exercise.backToBank')}</a></p>
+    <h1>${e ? esc(e.name) : h('exercise.new')}</h1>
+    <form id="exForm" class="card mt">
+      ${field('name', tx('exercise.name'), e?.name, 'maxlength="160" required')}
+      <div class="cols"><div><label class="f" for="position">${h('exercise.position')}</label><select id="position">${POSITIONS.map(p => `<option value="${p}"${(e?.position ?? 'other') === p ? ' selected' : ''}>${esc(posName(p))}</option>`).join('')}</select></div>
+        <div>${field('source', tx('exercise.sourceLabel'), e?.source, `maxlength="200" placeholder="${tx('exercise.sourceLabelHint')}"`)}</div></div>
+      ${area('description', tx('exercise.description'), e?.description, 4000)}
+      ${field('warning', tx('exercise.warning'), e?.warning, 'maxlength="600"')}
+      ${field('caption', tx('exercise.caption'), e?.caption, 'maxlength="600"')}
+      ${field('note', tx('exercise.note'), e?.note, 'maxlength="600"')}
+      ${field('videoUrl', tx('exercise.video'), e?.videoUrl, 'maxlength="600" placeholder="https://"')}
+      <fieldset><legend>${h('exercise.dosage')}</legend><p class="hint">${h('exercise.dosageHint')}</p>
+        <div class="dz">${DOSAGE_FIELDS.map(f => `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-dose="${f}" value="${e?.dosage[f] ?? ''}"></label>`).join('')}</div>
+        ${field('doseNote', tx('exercise.doseNote'), e?.doseNote, `maxlength="300" placeholder="${tx('exercise.doseNoteHint')}"`)}
+        <label class="row mt" style="gap:8px"><input type="checkbox" id="doseTodo"${e?.doseTodo ? ' checked' : ''} style="width:22px;height:22px">${h('exercise.doseTodo')}</label>
+      </fieldset>
+      <fieldset><legend>${h('exercise.images')}</legend><p class="hint">${h('exercise.imagesHint')}</p>
+        <div class="imgs" id="imgs"></div>
+        <label class="btn ghost mt">${h('exercise.addImage')}<input type="file" id="file" accept="image/*" multiple hidden></label>
+      </fieldset>
+      <p class="err" id="err"></p>
+      <div class="row mt"><button class="btn big">${h('common.save')}</button><a class="btn ghost" href="#bank=${esc(bank)}">${h('common.cancel')}</a></div>
+    </form>
+    ${e ? `<details class="danger"><summary>${h('exercise.delete')}</summary><p class="hint">${h('exercise.deleteHint')}</p><button type="button" class="btn danger" id="del">${h('exercise.deleteNow')}</button></details>` : ''}
+  </main>${footer()}`;
+  title(e?.name ?? tx('exercise.new'));
+  drawImages();
+
+  const lastSource = (): ImageSource => { try { return { kind: 'own', title: null, publisher: null, url: null, note: null, ...JSON.parse(localStorage.getItem(LAST_SOURCE) || '{}') }; } catch { return { kind: 'own', title: null, publisher: null, url: null, note: null }; } };
+  $<HTMLInputElement>('#file').addEventListener('change', async ev => {
+    const input = ev.target as HTMLInputElement;
+    for (const file of [...(input.files || [])]) {
+      try {
+        const data = await prepareImage(file);
+        // A new image takes the source of the last one written: often the same document.
+        const source = { ...lastSource(), note: null };
+        const r = await api<{ id: string }>('POST', '/images', { data, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source });
+        images.push({ id: r.id, url: `/api/images/${r.id}`, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source });
+        drawImages();
+      } catch (err) { oops(err); }
+    }
+    input.value = '';
+  });
+  app.oninput = app.onchange = ev => {
+    const t = ev.target as HTMLInputElement | HTMLSelectElement;
+    const box = t.closest<HTMLElement>('[data-img]'), k = t.dataset.k;
+    if (!box || !k) return;
+    const img = images[Number(box.dataset.img)]!;
+    if (k === 'fit') { img.fit = t.value === 'contain' ? 'contain' : 'cover'; box.querySelector('.pic img')!.className = img.fit === 'contain' ? 'fit' : ''; return; }
+    if (k === 'kind') { img.source.kind = t.value === 'external' ? 'external' : 'own'; box.querySelector<HTMLElement>('[data-ext]')!.hidden = img.source.kind !== 'external'; return; }
+    (img.source as unknown as Record<string, string | null>)[k] = t.value.trim() || null;
+  };
+  app.onclick = async ev => {
+    const t = ev.target as HTMLElement, box = t.closest<HTMLElement>('[data-img]');
+    if (box && t.closest('[data-irm]')) { images.splice(Number(box.dataset.img), 1); drawImages(); return; }
+    if (box && t.closest('[data-imv]')) { const i = Number(box.dataset.img); if (i > 0) { [images[i - 1], images[i]] = [images[i]!, images[i - 1]!]; drawImages(); } return; }
+    if (t.id === 'del' && e) {
+      if (!confirm(tx('exercise.deleteConfirm', { name: e.name }))) return;
+      try { await api('DELETE', '/exercises/' + encodeURIComponent(e.id)); toast(tx('exercise.deleted')); go('bank=' + bank); } catch (err) { oops(err); }
+    }
+  };
+  $('#exForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const val = (k: string): string | null => $<HTMLInputElement>('#' + k).value.trim() || null;
+    const dosage = Object.fromEntries(DOSAGE_FIELDS.map(f => [f, dosageValue(f, $<HTMLInputElement>(`[data-dose="${f}"]`).value)])) as Record<DosageField, number | null>;
+    const body = { name: val('name'), position: $<HTMLSelectElement>('#position').value, source: val('source'), description: val('description'), warning: val('warning'),
+      caption: val('caption'), note: val('note'), videoUrl: val('videoUrl'), doseNote: val('doseNote'), doseTodo: $<HTMLInputElement>('#doseTodo').checked, ...dosage,
+      images: images.map(i => i.id) };
+    try {
+      // The images' sources first: they are shown with the exercise.
+      for (const img of images) await api('PUT', '/images/' + encodeURIComponent(img.id), { fit: img.fit, source: img.source });
+      const ext = images.filter(i => i.source.kind === 'external').pop();
+      if (ext) try { localStorage.setItem(LAST_SOURCE, JSON.stringify({ ...ext.source, note: null })); } catch {}
+      if (e) await api('PUT', '/exercises/' + encodeURIComponent(e.id), body);
+      else await api('POST', `/banks/${encodeURIComponent(bank)}/exercises`, body);
+      toast(tx('common.saved'));
+      go('bank=' + bank);
+    } catch (err) { $('#err').textContent = (err as Error).message; }
+  });
+  void $$;
+}
