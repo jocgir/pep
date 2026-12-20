@@ -14,6 +14,7 @@ import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
 import { posName, exerciseCard, tagChips } from './show.ts';
 import { prepareImage } from './images.ts';
+import { grip, onSort } from './drag.ts';
 
 const LAST_SOURCE = 'pep:last-source';
 
@@ -36,9 +37,9 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
 
   const imageEditor = (img: ImageView, i: number): string => {
     const sr = img.source, ext = sr.kind === 'external';
-    return `<div class="imged" data-img="${i}"><div class="pic"><img class="${img.fit === 'contain' ? 'fit' : ''}" src="${esc(img.url)}" alt=""></div>
+    return `<div class="imged" data-img="${i}" data-key="${i}"><div class="pic"><img class="${img.fit === 'contain' ? 'fit' : ''}" src="${esc(img.url)}" alt=""></div>
       <div class="row"><select data-k="fit" aria-label="${h('exercise.fit')}"><option value="cover"${img.fit === 'cover' ? ' selected' : ''}>${h('exercise.fitCover')}</option><option value="contain"${img.fit === 'contain' ? ' selected' : ''}>${h('exercise.fitContain')}</option></select>
-        <button type="button" class="ib" data-imv="-1" ${i === 0 ? 'disabled' : ''} aria-label="${h('config.up', { what: tx('exercise.image') })}">↑</button>
+        ${grip(tx('config.move', { what: tx('exercise.image') }))}
         <button type="button" class="ib" data-irm aria-label="${h('exercise.removeImage')}">×</button></div>
       <label class="f">${h('exercise.source')}</label>
       <select data-k="kind"><option value="own"${ext ? '' : ' selected'}>${h('exercise.sourceOwn')}</option><option value="external"${ext ? ' selected' : ''}>${h('exercise.sourceExternal')}</option></select>
@@ -54,6 +55,8 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   const drawImages = (): void => {
     $('#imgs').innerHTML = images.map(imageEditor).join('') || `<p class="empty">${h('exercise.noImage')}</p>`;
   };
+  // Dragged into a new order (the keys are the old places); saved with the exercise.
+  onSort('images', keys => { images.splice(0, images.length, ...keys.map(k => images[Number(k)]!)); drawImages(); });
 
   app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap narrow"><p><a href="#bank=${esc(bank)}">← ${h('exercise.backToBank')}</a></p>
     <h1>${e ? esc(e.name) : h('exercise.new')}</h1>${e ? tagChips(e.tags) : ''}
@@ -72,7 +75,7 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
         <label class="row mt" style="gap:8px"><input type="checkbox" id="doseTodo"${e?.doseTodo ? ' checked' : ''} style="width:22px;height:22px">${h('exercise.doseTodo')}</label>
       </fieldset>
       <fieldset><legend>${h('exercise.images')}</legend><p class="hint">${h('exercise.imagesHint')}</p>
-        <div class="imgs" id="imgs"></div>
+        <div class="imgs" id="imgs" data-sort="images"></div>
         <label class="btn ghost mt">${h('exercise.addImage')}<input type="file" id="file" accept="image/*" multiple hidden></label>
       </fieldset>
       <p class="err" id="err"></p>
@@ -111,7 +114,6 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   app.onclick = async ev => {
     const t = ev.target as HTMLElement, box = t.closest<HTMLElement>('[data-img]');
     if (box && t.closest('[data-irm]')) { images.splice(Number(box.dataset.img), 1); drawImages(); return; }
-    if (box && t.closest('[data-imv]')) { const i = Number(box.dataset.img); if (i > 0) { [images[i - 1], images[i]] = [images[i]!, images[i - 1]!]; drawImages(); } return; }
     if (t.id === 'del' && e) {
       if (!confirm(tx('exercise.deleteConfirm', { name: e.name }))) return;
       try { await api('DELETE', '/exercises/' + encodeURIComponent(e.id)); toast(tx('exercise.deleted')); go('bank=' + bank); } catch (err) { oops(err); }
