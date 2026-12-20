@@ -18,7 +18,7 @@ const T = "'2026-12-20T00:00:00Z'";
 test('the tables, with the rights confirmation placeholder on images, shares and copies', () => {
   const db = fresh();
   const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(r => r.name);
-  assert.deepEqual(tables, ['banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs', 'push_subscriptions', 'result_shares', 'shares']);
+  assert.deepEqual(tables, ['banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs', 'push_subscriptions', 'reminder_sends', 'reminders', 'result_shares', 'shares']);
   const prog = db.prepare('PRAGMA table_info(programs)').all().map(r => r.name);
   for (const c of ['parent', 'attribution']) assert.ok(prog.includes(c), c);
   assert.throws(() => db.exec(`INSERT INTO shares (item_kind, item_id, kind, target, group_id, created) VALUES ('bank','b','everyone','x','g',${T})`), /CHECK/);
@@ -51,13 +51,35 @@ test('deleting a bank removes its exercises, their place in programs and their c
   assert.deepEqual([n('exercises'), n('exercise_images'), n('program_items'), n('checks'), n('programs'), n('images')], [0, 0, 0, 0, 1, 1]);
 });
 
-test('a device with reminders: one row per push subscription, times within the day', () => {
+test('reminders: a device per push subscription, the account’s reminders, what each device was sent', () => {
   const db = fresh();
-  const add = (endpoint: string, morning = 480) => db.exec(`INSERT INTO push_subscriptions (endpoint, account, p256dh, auth, tz, morning, created, updated)
-    VALUES ('${endpoint}','a','k','s','America/Toronto',${morning},${T},${T})`);
+  const add = (endpoint: string) => db.exec(`INSERT INTO push_subscriptions (endpoint, account, p256dh, auth, tz, created, updated)
+    VALUES ('${endpoint}','a','k','s','America/Toronto',${T},${T})`);
   add('https://push.example/1');
   assert.throws(() => add('https://push.example/1'), /UNIQUE|PRIMARY/);
-  assert.throws(() => add('https://push.example/2', 1440), /CHECK/);
-  const r = db.prepare('SELECT noon, evening, lang, sent_morning FROM push_subscriptions').get()!;
-  assert.deepEqual({ ...r }, { noon: 720, evening: 1080, lang: 'fr', sent_morning: null });
+  assert.deepEqual(db.prepare('PRAGMA table_info(push_subscriptions)').all().map(r => r.name), ['endpoint', 'account', 'p256dh', 'auth', 'tz', 'lang', 'created', 'updated']);
+  assert.throws(() => db.exec(`INSERT INTO reminders (id, account, time, created) VALUES ('r0','a',1440,${T})`), /CHECK/);
+  db.exec(`INSERT INTO reminders (id, account, time, created) VALUES ('r1','a',480,${T});
+    INSERT INTO reminder_sends (endpoint, reminder_id, day) VALUES ('https://push.example/1','r1','2026-12-21')`);
+  assert.equal(db.prepare("SELECT days FROM reminders WHERE id='r1'").get()!.days, '[0,1,2,3,4,5,6]');
+  // A renewed subscription keeps what was sent; a device turned off forgets it.
+  db.exec("UPDATE push_subscriptions SET endpoint='https://push.example/2'");
+  assert.equal(db.prepare('SELECT endpoint FROM reminder_sends').get()!.endpoint, 'https://push.example/2');
+  db.exec('DELETE FROM push_subscriptions');
+  assert.equal(db.prepare('SELECT COUNT(*) n FROM reminder_sends').get()!.n, 0);
+});
+
+test('the times a device had per slot become the account’s first reminders', () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec('PRAGMA foreign_keys = ON');
+  for (const f of files) {
+    if (f.startsWith('0006')) db.exec(`INSERT INTO push_subscriptions (endpoint, account, p256dh, auth, tz, morning, noon, evening, created, updated) VALUES
+      ('e1','a','k','s','UTC',480,720,1002,${T},${T}), ('e2','a','k','s','UTC',300,700,1100,${T},${T}), ('e3','b','k','s','UTC',1439,720,1080,${T},${T})`);
+    db.exec(readFileSync(new URL(f, DIR), 'utf8'));
+  }
+  // From one device per account, moved to the nearest quarter hour, every day, all programs.
+  assert.deepEqual(db.prepare('SELECT account, time, days, program_id FROM reminders ORDER BY account, time').all().map(r => ({ ...r })), [
+    { account: 'a', time: 480, days: '[0,1,2,3,4,5,6]', program_id: null }, { account: 'a', time: 720, days: '[0,1,2,3,4,5,6]', program_id: null },
+    { account: 'a', time: 1005, days: '[0,1,2,3,4,5,6]', program_id: null }, { account: 'b', time: 720, days: '[0,1,2,3,4,5,6]', program_id: null },
+    { account: 'b', time: 1080, days: '[0,1,2,3,4,5,6]', program_id: null }, { account: 'b', time: 1425, days: '[0,1,2,3,4,5,6]', program_id: null }]);
 });

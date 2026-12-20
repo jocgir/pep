@@ -37,6 +37,11 @@
   "reminder.testFailed": "Der Benachrichtigungsdienst hat die Testerinnerung abgelehnt. Schalten Sie die Erinnerungen aus und wieder ein.",
   "reminder.testTitle": "Erinnerungen eingeschaltet",
   "reminder.testBody": "Pep erinnert Sie auf diesem Gerät an Ihre Übungen.",
-  "reminder.title": "{slot, select, morning {Übungen am Morgen} noon {Übungen am Mittag} other {Übungen am Abend}}",
-  "reminder.body": "{n, plural, one {# Übung noch abzuhaken} other {# Übungen noch abzuhaken}}: {programs}."
+  "reminder.title": "Ihre Übungen für heute",
+  "reminder.body": "{n, plural, one {# Übung heute noch abzuhaken} other {# Übungen heute noch abzuhaken}}: {programs}.",
+  "reminder.badTime": "Wählen Sie eine Uhrzeit.",
+  "reminder.noDay": "Wählen Sie mindestens einen Tag.",
+  "reminder.badProgram": "Dieses Programm existiert nicht oder gehört nicht Ihnen.",
+  "reminder.ruleNotFound": "Diese Erinnerung existiert nicht.",
+  "reminder.tooManyRules": "Sie haben das Maximum von {max, number} Erinnerungen erreicht."
 }

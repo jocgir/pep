@@ -23,7 +23,7 @@ import { createProgram, programView, updateProgram, updateItem, deleteProgram, s
 import { importBank } from '../../server/importer.ts';
 import { copyBank, copyProgram } from '../../server/copies.ts';
 import { shareOptions, groupsView, setResultShare } from '../../server/sharing.ts';
-import { reminderStatus, saveReminders, reminderOff, renewReminders, testReminder } from '../../server/reminders.ts';
+import { reminderStatus, saveReminders, reminderOff, renewReminders, testReminder, createRule, updateRule, deleteRule } from '../../server/reminders.ts';
 import type { Env, Body } from '../../server/types.ts';
 import type { Lang } from 'descaps-common';
 
@@ -72,11 +72,14 @@ on('GET', '/share-options', (env, req, b, p, lang) => shareOptions(env, req, lan
 on('GET', '/groups', (env, req, b, p, lang) => groupsView(env, req, lang));
 on('PUT', '/groups/:id/results', (env, req, b, { id }) => setResultShare(env, req, id!, b));
 // Reminders (server/reminders.ts): the endpoint of this device's push subscription comes in the body, never in the address.
-on('POST', '/reminders/status', (env, req, b) => reminderStatus(env, req, b));
+on('POST', '/reminders/status', (env, req, b, p, lang) => reminderStatus(env, req, b, lang));
 on('PUT', '/reminders', (env, req, b) => saveReminders(env, req, b));
 on('POST', '/reminders/off', (env, req, b) => reminderOff(env, req, b));
 on('POST', '/reminders/renew', (env, req, b) => renewReminders(env, req, b));
 on('POST', '/reminders/test', (env, req, b) => testReminder(env, req, b));
+on('POST', '/reminders/rules', (env, req, b) => createRule(env, req, b));
+on('PUT', '/reminders/rules/:id', (env, req, b, { id }) => updateRule(env, req, id!, b));
+on('DELETE', '/reminders/rules/:id', (env, req, b, { id }) => deleteRule(env, req, id!));
 
 export async function onRequest({ request, env, params }: EventContext<Env, 'path', unknown>): Promise<Response> {
   const path = '/' + ([] as string[]).concat(params.path || []).join('/');

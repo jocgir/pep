@@ -37,6 +37,11 @@
   "reminder.testFailed": "The notification service refused the test reminder. Turn reminders off, then on again.",
   "reminder.testTitle": "Reminders on",
   "reminder.testBody": "Pep will remind you of your exercises on this device.",
-  "reminder.title": "{slot, select, morning {Morning exercises} noon {Noon exercises} other {Evening exercises}}",
-  "reminder.body": "{n, plural, one {# exercise left to check off} other {# exercises left to check off}}: {programs}."
+  "reminder.title": "Your exercises for today",
+  "reminder.body": "{n, plural, one {# exercise left to check off} other {# exercises left to check off}} today: {programs}.",
+  "reminder.badTime": "Choose a time.",
+  "reminder.noDay": "Choose at least one day.",
+  "reminder.badProgram": "This program doesn’t exist, or it isn’t yours.",
+  "reminder.ruleNotFound": "This reminder doesn’t exist.",
+  "reminder.tooManyRules": "You have reached the limit of {max, number} reminders."
 }

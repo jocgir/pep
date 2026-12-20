@@ -1,11 +1,12 @@
-# Pep's reminders Worker (worker/index.ts): sends the Web Push reminders due, every 10 minutes. Copy to worker/wrangler.toml
+# Pep's reminders Worker (worker/index.ts): sends the Web Push reminders due, every quarter hour
+# (:00, :15, :30, :45: the times the page offers, shared/reminders.ts REMINDER_STEP). Copy to worker/wrangler.toml
 # (git-ignored), with the same database as Pep's wrangler.toml. Deploy: npm run deploy:reminders
 name = "pep-reminders"
 main = "index.ts"
 compatibility_date = "2026-11-01"
 
 [triggers]
-crons = ["*/10 * * * *"]
+crons = ["*/15 * * * *"]
 
 [[d1_databases]]
 binding = "DB"
