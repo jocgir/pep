@@ -8,6 +8,7 @@
 // that translation, and the source texts join the other translations, so the copy can be shared on. When the owner
 // changes a text, the translations of that row no longer say the same thing: they are dropped.
 import { LANGS, type Lang } from 'descaps-common';
+import type { Original } from '../shared/api.ts';
 
 /** The texts each kind translates, and their longest length (the same as the editor's). */
 const FIELDS = {
@@ -49,6 +50,13 @@ export function localize<T extends object>(kind: TextKind, row: T & { i18n?: str
   const out: Record<string, unknown> = { ...row };
   for (const f of Object.keys(FIELDS[kind])) if (typeof t[f] === 'string') out[col(f)] = t[f];
   return { row: out as T, machine: t.mt === true };
+}
+
+/** The texts as written, for their owner's forms, when the page shows them translated (null otherwise). */
+export function originalOf(kind: TextKind, row: object, shown: object, source: string | null): Original | null {
+  if (row === shown) return null;
+  const r = row as Record<string, unknown>;
+  return { lang: source ?? 'fr', texts: Object.fromEntries(Object.keys(FIELDS[kind]).map(f => [f, (r[col(f)] as string | null) ?? null])) };
 }
 
 /** A copy's texts in the reader's language: its columns, its translations (the source texts among them) and its

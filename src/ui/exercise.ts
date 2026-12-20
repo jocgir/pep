@@ -12,7 +12,7 @@ import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
-import { posName, exerciseCard, tagChips } from './show.ts';
+import { posName, exerciseCard, tagChips, originalNote } from './show.ts';
 import { prepareImage } from './images.ts';
 import { grip, onSort } from './drag.ts';
 
@@ -23,6 +23,9 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   let e: ExerciseView | null = null;
   if (id) { try { e = await api<ExerciseView>('GET', '/exercises/' + encodeURIComponent(id)); } catch (err) { fatal((err as Error).message, navLinks(s, 'banks')); return; } }
   const bank = e?.bankId ?? bankId!;
+  // Shown translated to its owner: the editor shows, and saves, the texts as written.
+  const orig = e?.mine !== false ? e?.original : undefined;
+  if (e && orig) Object.assign(e, orig.texts);
   if (e && e.mine === false) {
     app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap"><p><a href="#bank=${esc(bank)}">← ${h('exercise.backToBank')}</a></p>${exerciseCard(e)}</main>${footer()}`;
     title(e.name);
@@ -59,7 +62,7 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   onSort('images', keys => { images.splice(0, images.length, ...keys.map(k => images[Number(k)]!)); drawImages(); });
 
   app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap narrow"><p><a href="#bank=${esc(bank)}">← ${h('exercise.backToBank')}</a></p>
-    <h1>${e ? esc(e.name) : h('exercise.new')}</h1>${e ? tagChips(e.tags) : ''}
+    <h1>${e ? esc(e.name) : h('exercise.new')}</h1>${e ? tagChips(e.tags) : ''}${originalNote(orig)}
     <form id="exForm" class="card mt">
       ${field('name', tx('exercise.name'), e?.name, 'maxlength="160" required')}
       <div class="cols"><div><label class="f" for="position">${h('exercise.position')}</label><select id="position">${POSITIONS.map(p => `<option value="${p}"${(e?.position ?? 'other') === p ? ' selected' : ''}>${esc(posName(p))}</option>`).join('')}</select></div>

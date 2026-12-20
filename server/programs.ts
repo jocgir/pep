@@ -13,7 +13,7 @@ import { reach, readProgram, accessOf, chosenShares, shareStmts, unshareStmt } f
 import type { Lang } from 'descaps-common';
 import { exerciseViews, dosageOf } from './library.ts';
 import type { Body, Env, ExerciseRow, ItemRow, ProgramRow } from './types.ts';
-import { localize, textsChanged } from './translations.ts';
+import { localize, originalOf, textsChanged } from './translations.ts';
 
 export const PROGRAM_LIMITS = { programs: 50, items: 200, ops: 500 };
 /** How far back the page gets check-offs (days), and how far a check-off may be from today. */
@@ -139,9 +139,10 @@ export async function programView(env: Env, req: Request, id: string, lang: Lang
   const items = (await env.DB.prepare('SELECT * FROM program_items WHERE program_id=? ORDER BY pos').bind(id).all<ItemRow>()).results;
   const exRows = (await env.DB.prepare('SELECT e.*, b.lang bank_lang FROM exercises e JOIN program_items i ON i.exercise_id=e.id JOIN banks b ON b.id=e.bank_id WHERE i.program_id=?')
     .bind(id).all<ExerciseRow & { bank_lang: string | null }>()).results;
-  // Its owner reads its texts as written; others in their language, when it has it.
-  const mine = p.owner === owner, pt = mine ? { row: p, machine: false } : localize('program', p, lang, p.lang);
-  const exs = mine ? exRows : exRows.map(r => localize('exercise', r, lang, r.bank_lang).row);
+  // Everyone reads it in their language when it has it; its owner also gets the texts as written, for its settings.
+  const mine = p.owner === owner, pt = localize('program', p, lang, p.lang);
+  const exs = exRows.map(r => localize('exercise', r, lang, r.bank_lang).row);
+  const original = mine ? originalOf('program', p, pt.row, p.lang) : null;
   const since = addDays(dayKey(new Date()), -CHECK_DAYS - 1);
   const checks = (await env.DB.prepare(`SELECT c.item_id item, c.day, c.slot, c.done, c.at FROM checks c JOIN program_items i ON i.id=c.item_id
     WHERE c.account=? AND i.program_id=? AND c.day>=?`).bind(owner, id, since).all<{ item: string; day: string; slot: Slot; done: number; at: string }>()).results;
@@ -149,7 +150,7 @@ export async function programView(env: Env, req: Request, id: string, lang: Lang
     id: p.id, ...settingsOf(pt.row), updated: p.updated, items: items.map(itemView),
     exercises: Object.fromEntries((await exerciseViews(env, exs)).map(e => [e.id, e])),
     checks: p.owner === owner ? checks.map(c => ({ ...c, done: !!c.done })) : [],
-    ...await accessOf(env, 'program', p, owner, at, lang), machine: pt.machine
+    ...await accessOf(env, 'program', p, owner, at, lang), machine: pt.machine, ...(original ? { original } : {})
   };
   return json(out);
 }

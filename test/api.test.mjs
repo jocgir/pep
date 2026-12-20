@@ -362,7 +362,7 @@ test('the Banques Pep files import as the page does it: original drawings only',
   assert.deepEqual(sp.items.filter(i => i.active).map(i => sp.exercises[i.exerciseId].extKey).sort(), [...body.program.active].sort());
 });
 
-test("bank texts in the reader's language: readers see a translation, the owner the source; a copy is made in the reader's language", async () => {
+test("bank texts in the reader's language, its owner's too (her forms get the text as written); a copy is made in the reader's language", async () => {
   const EN = { 'accept-language': 'en' };
   const tr = (en, de) => ({ en: { ...en, mt: true }, ...(de ? { de } : {}) });
   const file = { format: 'pep-bank/1', origin: 'test-traduite', lang: 'fr',
@@ -372,9 +372,18 @@ test("bank texts in the reader's language: readers see a translation, the owner 
   const r = await ok('POST', '/import', file, ANA);
   await ok('PUT', `/banks/${r.bank}`, { shares: [{ kind: 'family', id: 'f-a' }] }, ANA);
   await ok('PUT', `/programs/${r.program}`, { shares: [{ kind: 'family', id: 'f-a' }] }, ANA);
-  // The owner always reads what she wrote.
-  const own = await api('GET', `/banks/${r.bank}`, null, ANA, EN);
-  assert.deepEqual([own.body.name, own.body.exercises[0].name, own.body.machine], ['Équilibre', 'Sur une jambe', false]);
+  // The owner reads it in her language too, and gets the text as written for her forms; in French, as written.
+  const own = (await api('GET', `/banks/${r.bank}`, null, ANA, EN)).body;
+  assert.deepEqual([own.name, own.exercises[0].name, own.machine], ['Balance', 'On one leg', true]);
+  assert.deepEqual(own.original, { lang: 'fr', texts: { name: 'Équilibre', description: 'Près du comptoir.' } });
+  const ownFr = await ok('GET', `/banks/${r.bank}`, null, ANA);
+  assert.deepEqual([ownFr.name, ownFr.machine, ownFr.original], ['Équilibre', false, undefined]);
+  const ownEx = (await api('GET', `/exercises/${own.exercises[0].id}`, null, ANA, EN)).body;
+  assert.deepEqual([ownEx.name, ownEx.original.texts.name, ownEx.original.texts.doseNote], ['On one leg', 'Sur une jambe', 'par jambe']);
+  const ownP = (await api('GET', `/programs/${r.program}`, null, ANA, EN)).body;
+  assert.deepEqual([ownP.name, ownP.original.texts.name], ['Daily balance', 'Équilibre au quotidien']);
+  const ownHome = (await api('GET', '/home', null, ANA, EN)).body;
+  assert.ok(ownHome.banks.some(x => x.name === 'Balance') && ownHome.programs.some(x => x.name === 'Daily balance'));
   // Ben reads it in English, marked as a machine translation; in French as written; in German, what exists.
   const b = (await api('GET', `/banks/${r.bank}`, null, BEN, EN)).body;
   assert.deepEqual([b.name, b.description, b.exercises[0].name, b.exercises[0].doseNote, b.machine], ['Balance', 'Near the counter.', 'On one leg', 'each leg', true]);
@@ -389,9 +398,9 @@ test("bank texts in the reader's language: readers see a translation, the owner 
   assert.equal(ex.name, 'On one leg');
   // Ben copies it in English: the copy is his, in English, crediting the English name.
   const c = (await api('POST', `/banks/${r.bank}/copy`, { program: true }, BEN, EN)).body;
-  const cb = (await api('GET', `/banks/${c.bank}`, null, BEN)).body;
-  assert.deepEqual([cb.mine, cb.name, cb.exercises[0].name, cb.attribution.name], [true, 'Balance', 'On one leg', 'Balance']);
-  assert.equal((await ok('GET', `/programs/${c.program}`, null, BEN)).name, 'Daily balance');
+  const cb = (await api('GET', `/banks/${c.bank}`, null, BEN, EN)).body;
+  assert.deepEqual([cb.mine, cb.name, cb.exercises[0].name, cb.attribution.name, cb.original], [true, 'Balance', 'On one leg', 'Balance', undefined]);
+  assert.equal((await api('GET', `/programs/${c.program}`, null, BEN, EN)).body.name, 'Daily balance');
   // Shared on with Dan, the copy shows the French text again for a French reader (the source joined the translations).
   await ok('PUT', `/banks/${c.bank}`, { shares: [{ kind: 'group', id: 'g-fam' }] }, BEN);
   assert.equal((await ok('GET', `/banks/${c.bank}`, null, DAN)).exercises[0].name, 'Sur une jambe');

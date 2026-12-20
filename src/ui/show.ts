@@ -9,6 +9,14 @@ import { NO_PIC } from './layout.ts';
 import { TAG_GROUPS, TAG_KEY, type ExerciseTags } from '../../shared/tags.ts';
 import type { MessageKey } from './lang.ts';
 
+// ---------- Texts shown translated to their owner ----------
+/** Above a form that changes texts shown translated: it shows, and changes, the texts as written. */
+export function originalNote(o: { lang: string } | undefined): string {
+  if (!o) return '';
+  const name = new Intl.DisplayNames([locale(lang())], { type: 'language' }).of(o.lang) ?? o.lang;
+  return `<p class="hint orig">${h('edit.original', { lang: name })}</p>`;
+}
+
 // ---------- Tags: what an exercise works ----------
 type TagGroup = keyof typeof TAG_GROUPS;
 const tagName = (g: TagGroup, v: string): string => tx(`tag.${TAG_KEY[g]}.${v}` as MessageKey);

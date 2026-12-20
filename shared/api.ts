@@ -52,8 +52,10 @@ export interface Access {
   shares: ShareView[];
   /** What it was copied from, if it is a copy. */
   attribution: Attribution | null;
-  /** Shown in the reader's language by a machine translation (only to a reader who is not its owner). */
+  /** Shown in the reader's language by a machine translation. */
   machine?: boolean;
+  /** To its owner, when shown translated: the texts as written, for the forms that change them. */
+  original?: Original;
 }
 
 /** Where an image comes from, shown under it. */
@@ -118,6 +120,8 @@ export interface ExerciseView {
   extKey: string | null;
   /** What it works, if tagged. */
   tags: ExerciseTags | null;
+  /** To its owner, when shown translated (GET /exercises/:id): the texts as written, for the editor. */
+  original?: Original;
   /** GET /api/exercises/:id only: the reader owns it, and may change it. */
   mine?: boolean;
 }
@@ -218,6 +222,8 @@ export interface BankFile {
   exercises: (Omit<ExerciseInput, 'images'> & { images?: (ImageInput | string)[]; i18n?: Translations })[];
   program?: (Partial<ProgramSettings> & { active?: string[]; i18n?: Translations }) | null;
 }
+/** Texts as written (by field: name, description…) and their language. */
+export interface Original { lang: string; texts: Record<string, string | null> }
 /** The same texts in other languages, by language: { en: { name, description, mt: true } }; mt: machine-translated. */
 export type Translations = Record<string, Record<string, string | boolean>>;
 export interface Imported { bank: string | null; program: string | null; existing?: boolean; /** Exercises already there whose tags the file brought. */ tagged?: number }

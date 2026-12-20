@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Affondo",
   "tag.pattern.rotation": "Rotazione",
   "tag.pattern.antiRotation": "Core (anti-rotazione)",
-  "tag.pattern.gait": "Camminare e trasportare"
+  "tag.pattern.gait": "Camminare e trasportare",
+  "edit.original": "Testo originale ({lang}): è il testo che stai modificando. Cambiarlo cancella le sue traduzioni."
 }

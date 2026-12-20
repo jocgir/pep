@@ -9,7 +9,7 @@ import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
-import { posName, thumb, notes, credit, exerciseCard, tagChips, tagFilter, tagValues, applyTagFilter } from './show.ts';
+import { posName, thumb, notes, credit, exerciseCard, tagChips, tagFilter, tagValues, applyTagFilter, originalNote } from './show.ts';
 import { sharePicker } from './share.ts';
 import { grip, onSort } from './drag.ts';
 
@@ -36,8 +36,8 @@ export async function viewBank(s: SessionView, id: string): Promise<void> {
       ${s.editor ? `<details class="mt"${b.official ? ' open' : ''}><summary>${h('pep.publishTitle')}</summary><p class="hint">${h('pep.publishHint')}</p>
         <label class="row" style="gap:8px"><input type="checkbox" id="official"${b.official ? ' checked' : ''} style="width:22px;height:22px">${h('pep.publish')}</label></details>` : ''}
       <details class="mt"><summary>${h('bank.edit')}</summary>
-        <form id="bankForm"><label class="f" for="bname">${h('bank.name')}</label><input type="text" id="bname" maxlength="120" value="${esc(b.name)}" required>
-        <label class="f" for="bdesc">${h('bank.notes')}</label><textarea id="bdesc" maxlength="2000">${esc(b.description ?? '')}</textarea>
+        <form id="bankForm">${originalNote(b.original)}<label class="f" for="bname">${h('bank.name')}</label><input type="text" id="bname" maxlength="120" value="${esc(b.original?.texts.name ?? b.name)}" required>
+        <label class="f" for="bdesc">${h('bank.notes')}</label><textarea id="bdesc" maxlength="2000">${esc((b.original ? b.original.texts.description : b.description) ?? '')}</textarea>
         <button class="btn mt">${h('common.save')}</button></form></details>
       <details class="danger"><summary>${h('bank.delete')}</summary><p class="hint">${h('bank.deleteHint')}</p><button type="button" class="btn danger" id="del">${h('bank.deleteNow')}</button></details>
     </main>${footer()}`;
@@ -46,7 +46,13 @@ export async function viewBank(s: SessionView, id: string): Promise<void> {
     $('#bankForm').addEventListener('submit', async e => {
       e.preventDefault();
       const name = $<HTMLInputElement>('#bname').value.trim(), description = $<HTMLTextAreaElement>('#bdesc').value.trim() || null;
-      try { await api('PUT', path, { name, description }); b.name = name; b.description = description; toast(tx('common.saved')); draw(); } catch (err) { oops(err); }
+      try {
+        // Unchanged: the translation stays shown. Changed: its translations are gone, the text is shown as written.
+        const o = b.original?.texts, same = o ? o.name === name && (o.description ?? null) === description : b.name === name && b.description === description;
+        await api('PUT', path, { name, description });
+        if (!same) { b.name = name; b.description = description; b.original = undefined; b.machine = false; }
+        toast(tx('common.saved')); draw();
+      } catch (err) { oops(err); }
     });
   };
   draw();

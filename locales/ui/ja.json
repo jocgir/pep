@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "ランジ",
   "tag.pattern.rotation": "回旋",
   "tag.pattern.antiRotation": "体幹の安定（回旋に抵抗）",
-  "tag.pattern.gait": "歩行と荷物運び"
+  "tag.pattern.gait": "歩行と荷物運び",
+  "edit.original": "原文（{lang}）：編集しているのはこの文章です。変更すると翻訳は削除されます。"
 }

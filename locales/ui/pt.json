@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Avanço",
   "tag.pattern.rotation": "Rotação",
   "tag.pattern.antiRotation": "Core (antirrotação)",
-  "tag.pattern.gait": "Caminhar e carregar"
+  "tag.pattern.gait": "Caminhar e carregar",
+  "edit.original": "Texto original ({lang}): é este o texto que você está editando. Alterá-lo apaga as traduções."
 }

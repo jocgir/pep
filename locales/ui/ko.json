@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "런지",
   "tag.pattern.rotation": "회전",
   "tag.pattern.antiRotation": "코어 버티기(회전 방지)",
-  "tag.pattern.gait": "걷기와 들고 걷기"
+  "tag.pattern.gait": "걷기와 들고 걷기",
+  "edit.original": "원문({lang}): 지금 수정하는 글은 이 원문입니다. 바꾸면 번역이 지워집니다."
 }

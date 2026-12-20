@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Fente",
   "tag.pattern.rotation": "Rotation",
   "tag.pattern.antiRotation": "Gainage (anti-rotation)",
-  "tag.pattern.gait": "Marche et port de charge"
+  "tag.pattern.gait": "Marche et port de charge",
+  "edit.original": "Texte original ({lang}) : c'est ce texte que vous modifiez. Le modifier efface ses traductions."
 }

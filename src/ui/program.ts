@@ -17,7 +17,7 @@ import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
 import { keepProgram, forgetProgram } from './offline.ts';
-import { posName, slotName, thumb, dayNames, weekOrder, credit, exerciseCard, daysText, notes } from './show.ts';
+import { posName, slotName, thumb, dayNames, weekOrder, credit, exerciseCard, daysText, notes, originalNote } from './show.ts';
 import { sharePicker } from './share.ts';
 import { grip, onSort } from './drag.ts';
 import { copyAndOpen } from './bank.ts';
@@ -31,6 +31,9 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
   try { p = await api<ProgramView>('GET', '/programs/' + encodeURIComponent(id)); }
   catch (e) { fatal((e as Error).message, navLinks(s, 'programs')); return; }
   if (!p.mine) { readOnly(s, p); return; }
+  // Shown translated to its owner: its settings show, and save, the texts as written.
+  const orig = p.original;
+  if (orig) { p.name = orig.texts.name ?? p.name; p.description = orig.texts.description ?? null; }
   let tab: Tab = (['sel', 'ord', 'dos', 'set', 'add'] as Tab[]).includes(tab0 as Tab) ? tab0 as Tab : 'sel';
   let banks: BankSummary[] | null = null, bank: BankView | null = null;
 
@@ -94,7 +97,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
         <div class="mt">${picks('iday', dayOpts(), (it.days ?? p.days).map(String))}</div></details>
     </div></div>`; }).join('') || `<p class="empty">${h('config.noneChosen')}</p>`}`; };
 
-  const set = (): string => `<label class="f" for="pname">${h('config.name')}</label><input type="text" id="pname" maxlength="120" value="${esc(p.name)}">
+  const set = (): string => `${originalNote(orig)}<label class="f" for="pname">${h('config.name')}</label><input type="text" id="pname" maxlength="120" value="${esc(p.name)}">
     <label class="f" for="pdesc">${h('config.notes')}</label><textarea id="pdesc" maxlength="2000" rows="5">${esc(p.description ?? '')}</textarea><p class="hint">${h('config.notesHint')}</p>
     <label class="f">${h('config.slots')}</label>${picks('pslot', SLOTS.map(sl => [sl, slotName(sl)]), p.slots)}
     <label class="f">${h('config.days')}</label>${picks('pday', dayOpts(), p.days.map(String))}
