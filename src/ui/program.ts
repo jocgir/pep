@@ -19,6 +19,7 @@ import { h, tx } from './lang.ts';
 import { keepProgram, forgetProgram } from './offline.ts';
 import { posName, slotName, thumb, dayNames, weekOrder, credit, exerciseCard, daysText, notes } from './show.ts';
 import { sharePicker } from './share.ts';
+import { grip, onSort } from './drag.ts';
 import { copyAndOpen } from './bank.ts';
 
 type Tab = 'sel' | 'ord' | 'dos' | 'set' | 'add';
@@ -61,8 +62,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
   const sw = (attr: string, val: string, on: boolean, label: string): string =>
     `<label class="sw"><input type="checkbox" role="switch" ${attr}="${esc(val)}" ${on ? 'checked' : ''} aria-label="${esc(label)}"></label>`;
   const nm = (e: ExerciseView): string => `<span class="nm"><b>${esc(e.name)}</b>${e.source ? `<small>${esc(e.source)}</small>` : ''}</span>`;
-  const mv = (kind: string, val: string, i: number, n: number, label: string): string =>
-    `<span class="mv"><button type="button" data-mv="${kind}" data-id="${esc(val)}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="${h('config.up', { what: label })}">↑</button><button type="button" data-mv="${kind}" data-id="${esc(val)}" data-d="1" ${i === n - 1 ? 'disabled' : ''} aria-label="${h('config.down', { what: label })}">↓</button></span>`;
+  const mv = (label: string): string => grip(tx('config.move', { what: label }));
   const used = (): Position[] => p.positionOrder.filter(pos => byPos(pos).length);
   const picks = (name: string, opts: [string, string][], on: string[]): string =>
     `<div class="picks">${opts.map(([v, l]) => `<label class="pick"><input type="checkbox" data-${name}="${esc(v)}" ${on.includes(v) ? 'checked' : ''}>${esc(l)}</label>`).join('')}</div>`;
@@ -77,10 +77,10 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
     <div class="foot"><button type="button" class="btn" data-tab="add">${h('config.add')}</button>${p.items.length ? `<button type="button" class="btn ghost" id="allOn">${h('config.all')}</button>` : ''}</div>`;
 
   const ord = (): string => { const ps = used(); return `<p class="intro">${h('config.ordIntro')}</p>
-    ${ps.map((pos, gi) => { const its = byPos(pos).filter(i => i.active); return `<div class="grp${posOn(pos) ? '' : ' off'}">
-      <div class="grpH"><span class="nm">${esc(posName(pos))} <small>${posOn(pos) ? h('config.count', { n: its.length }) : h('config.hidden')}</small></span>${mv('g', pos, gi, ps.length, posName(pos))}</div>
-      ${posOn(pos) ? its.map((it, i) => `<div class="it">${thumb(ex(it))}${nm(ex(it))}${mv('i', it.exerciseId, i, its.length, ex(it).name)}</div>`).join('') : ''}
-    </div>`; }).join('') || `<p class="empty">${h('config.empty')}</p>`}`; };
+    <div data-sort="groups">${ps.map(pos => { const its = byPos(pos).filter(i => i.active); return `<div class="grp${posOn(pos) ? '' : ' off'}" data-key="${pos}" data-sort="items:${pos}">
+      <div class="grpH">${mv(posName(pos))}<span class="nm">${esc(posName(pos))} <small>${posOn(pos) ? h('config.count', { n: its.length }) : h('config.hidden')}</small></span></div>
+      ${posOn(pos) ? its.map(it => `<div class="it" data-key="${esc(it.exerciseId)}">${mv(ex(it).name)}${thumb(ex(it))}${nm(ex(it))}</div>`).join('') : ''}
+    </div>`; }).join('')}</div>${ps.length ? '' : `<p class="empty">${h('config.empty')}</p>`}`; };
 
   const dos = (): string => { const its = used().filter(posOn).flatMap(pos => byPos(pos).filter(i => i.active)); return `<p class="intro">${h('config.dosIntro')}</p>
     ${its.map(it => { const e = ex(it); return `<div class="grp"><div class="dzRow" data-item="${esc(it.exerciseId)}"><div class="it">${thumb(e)}${nm(e)}</div>
@@ -134,7 +134,20 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
   drawBody();
 
   // ---------- Changes ----------
-  const move = <T>(arr: T[], v: T, d: number): T[] => { const i = arr.indexOf(v), j = i + d; if (i < 0 || j < 0 || j >= arr.length) return arr; const a = arr.slice(); [a[i], a[j]] = [a[j]!, a[i]!]; return a; };
+  // Dragged into a new order. Positions: those shown first, the others after. Exercises: the chosen ones of that
+  // position take the new order; the others keep their places (as on the knee page).
+  onSort('groups', keys => {
+    const order = keys as Position[];
+    p.positionOrder = [...order, ...POSITIONS.filter(x => !order.includes(x))];
+    save();
+  });
+  onSort('items', (keys, name) => {
+    const pos = name.split(':')[1] as Position;
+    const moved = keys.map(k => p.items.find(x => x.exerciseId === k)!);
+    let k = 0;
+    p.items = p.items.map(x => p.exercises[x.exerciseId]?.position === pos && x.active ? moved[k++]! : x);
+    save();
+  });
   app.onclick = async e => {
     const t = e.target as HTMLElement;
     const tb = t.closest<HTMLElement>('[data-tab]');
@@ -146,22 +159,6 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
       const have = new Set(p.items.map(it => it.exerciseId));
       for (const e2 of bank.exercises) if (!have.has(e2.id)) { p.exercises[e2.id] = e2; p.items.push(newItem(e2.id)); }
       save(); drawBody(); return;
-    }
-    const m = t.closest<HTMLElement>('[data-mv]');
-    if (m) {
-      const d = Number(m.dataset.d), val = m.dataset.id!;
-      if (m.dataset.mv === 'g') {
-        const order = move(used(), val as Position, d);
-        p.positionOrder = [...order, ...POSITIONS.filter(x => !order.includes(x))];
-      } else {
-        // The chosen ones change places; the others keep theirs (as on the knee page).
-        const it = p.items.find(x => x.exerciseId === val)!, pos = ex(it).position;
-        const chosen = byPos(pos).filter(x => x.active), moved = move(chosen, it, d);
-        let k = 0;
-        const slots = p.items.map(x => p.exercises[x.exerciseId]?.position === pos && x.active ? moved[k++]! : x);
-        p.items = slots;
-      }
-      save(); drawBody(`[data-mv="${m.dataset.mv}"][data-id="${CSS.escape(val)}"][data-d="${d}"]`); return;
     }
     const r = t.closest<HTMLElement>('[data-reset]');
     if (r) { const it = p.items.find(x => x.exerciseId === r.dataset.reset)!; for (const f of DOSAGE_FIELDS) it.dosage[f] = null; save(); drawBody(`.dzRow[data-item="${CSS.escape(it.exerciseId)}"] [data-f="reps"]`); return; }

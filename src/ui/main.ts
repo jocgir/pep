@@ -12,6 +12,7 @@ import { lang, setLang, useLang, tx } from './lang.ts';
 import { api } from './api.ts';
 import { getSession, known, loginUrl } from './session.ts';
 import { fatal } from './layout.ts';
+import { enableDrag } from './drag.ts';
 import { viewHome, viewPrograms, viewBanks } from './home.ts';
 import { viewToday } from './today.ts';
 import { viewProgram } from './program.ts';
@@ -52,6 +53,7 @@ addEventListener('hashchange', () => { void route(); });
 const describe = (): void => { document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description')); };
 // The language menu of the top bar: the page is drawn again in the chosen language (the API answers in it too).
 // Signed in, the choice is kept on the account too, so it follows the person to their other devices and apps.
+enableDrag();
 bindLangPickers(async l => {
   await setLang(l);
   // The account keeps the language (fr for fr-FR); the region stays this domain's cookie.

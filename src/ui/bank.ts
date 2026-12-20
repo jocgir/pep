@@ -11,6 +11,7 @@ import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
 import { posName, thumb, notes, credit, exerciseCard, tagChips, tagFilter, tagValues, applyTagFilter } from './show.ts';
 import { sharePicker } from './share.ts';
+import { grip, onSort } from './drag.ts';
 
 export async function viewBank(s: SessionView, id: string): Promise<void> {
   if (isOffline()) { fatal(tx('offline.needed'), navLinks(s, 'banks')); return; }
@@ -27,8 +28,8 @@ export async function viewBank(s: SessionView, id: string): Promise<void> {
       <h1>${esc(b.name)}</h1>${credit(b)}${b.official ? `<div class="health-box"><p>${h('health.short')}</p></div>` : ''}${b.description ? `<div class="hint">${notes(b.description)}</div>` : ''}
       <div class="row mt"><a class="btn" href="#newexercise=${esc(b.id)}">${h('bank.newExercise')}</a>${n ? `<button type="button" class="btn ghost" id="mkProgram">${h('bank.makeProgram')}</button>` : ''}</div>
       ${tagFilter('tagf', b.exercises)}
-      <div class="grp mt">${b.exercises.map((e, i) => `<div class="it" data-tags="${esc(tagValues(e.tags).join(' '))}"><a class="it" style="flex:1;border:0;padding:0" href="#exercise=${esc(e.id)}">${thumb(e)}<span class="nm"><b>${esc(e.name)}</b><small>${esc(posName(e.position))}${e.source ? ' · ' + esc(e.source) : ''}</small>${tagChips(e.tags, true)}</span></a>
-        <span class="mv"><button type="button" data-mv="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="${h('config.up', { what: e.name })}">↑</button><button type="button" data-mv="${i}" data-d="1" ${i === n - 1 ? 'disabled' : ''} aria-label="${h('config.down', { what: e.name })}">↓</button></span></div>`).join('')
+      <div class="grp mt" data-sort="bank">${b.exercises.map(e => `<div class="it" data-key="${esc(e.id)}" data-tags="${esc(tagValues(e.tags).join(' '))}">${grip(tx('config.move', { what: e.name }))}<a class="it" style="flex:1;border:0;padding:0" href="#exercise=${esc(e.id)}">${thumb(e)}<span class="nm"><b>${esc(e.name)}</b><small>${esc(posName(e.position))}${e.source ? ' · ' + esc(e.source) : ''}</small>${tagChips(e.tags, true)}</span></a>
+</div>`).join('')
         || `<p class="empty" style="padding:10px 14px">${h('config.bankEmpty')}</p>`}</div>
       <details class="mt"${b.shares.length ? ' open' : ''}><summary>${h('share.title')}${b.shares.length ? ` · ${h('share.count', { n: b.shares.length })}` : ''}</summary>
         <p class="hint">${h('share.bankHint')}</p>${sharePicker('bankShare', b.shares, async shares => { await api('PUT', path, { shares }); b.shares = shares.map(x => ({ ...x, name: '', group: '' })); })}</details>
@@ -51,17 +52,13 @@ export async function viewBank(s: SessionView, id: string): Promise<void> {
   draw();
 
   app.onchange = e => { const t = e.target as HTMLSelectElement; if (t.id === 'tagf') applyTagFilter(t.value); };
+  // Dragged into a new order: kept as it is on the page, then saved.
+  onSort('bank', async keys => {
+    b.exercises = keys.map(k => b.exercises.find(x => x.id === k)!);
+    try { await api('PUT', path, { order: keys }); } catch (err) { oops(err); }
+  });
   app.onclick = async e => {
     const t = e.target as HTMLElement;
-    const m = t.closest<HTMLElement>('[data-mv]');
-    if (m) {
-      const i = Number(m.dataset.mv), j = i + Number(m.dataset.d);
-      if (j < 0 || j >= b.exercises.length) return;
-      [b.exercises[i], b.exercises[j]] = [b.exercises[j]!, b.exercises[i]!];
-      draw(`[data-mv="${j}"][data-d="${m.dataset.d}"]`);
-      try { await api('PUT', path, { order: b.exercises.map(x => x.id) }); } catch (err) { oops(err); }
-      return;
-    }
     if (t.id === 'mkProgram') {
       try {
         const r = await api<{ id: string }>('POST', '/programs', { name: b.name, description: b.description, items: b.exercises.map(x => ({ exerciseId: x.id, active: true })) });
