@@ -1,0 +1,52 @@
+// Importing a bank file (#import): a JSON file (format pep-bank/1) with a bank, its exercises, their images (each with
+// its source) and maybe a program. The page shows what it holds, then sends each image (POST /api/images), then the
+// bank with the images' ids (POST /api/import), and opens the program (or the bank). Importing the same file twice
+// opens what the first import made.
+import type { BankFile, ImageInput, Imported, SessionView } from '../../shared/api.ts';
+import { $, app, esc, oops, toast } from './dom.ts';
+import { api } from './api.ts';
+import { top, footer, fatal, title } from './layout.ts';
+import { navLinks, isOffline } from './session.ts';
+import { go } from './nav.ts';
+import { h, tx } from './lang.ts';
+
+export function viewImport(s: SessionView): void {
+  if (isOffline()) { fatal(tx('offline.needed'), navLinks(s, 'banks')); return; }
+  app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap narrow"><h1>${h('import.title')}</h1><p class="hint">${h('import.intro')}</p>
+    <div class="card mt"><label class="btn">${h('import.pick')}<input type="file" id="file" accept="application/json,.json" hidden></label>
+    <div id="what"></div></div></main>${footer()}`;
+  title(tx('import.title'));
+  $<HTMLInputElement>('#file').addEventListener('change', async ev => {
+    const file = (ev.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    let f: BankFile;
+    try { f = JSON.parse(await file.text()); if (f.format !== 'pep-bank/1' || !Array.isArray(f.exercises) || !f.bank?.name) throw new Error(); }
+    catch { $('#what').innerHTML = `<p class="err">${h('import.bad')}</p>`; return; }
+    const imgs = f.exercises.reduce((n, e) => n + (e.images?.length ?? 0), 0);
+    const ext = f.exercises.flatMap(e => e.images ?? []).filter(i => typeof i === 'object' && (i as ImageInput).source?.kind === 'external').length;
+    $('#what').innerHTML = `<h2 class="mt">${esc(f.bank.name)}</h2>${f.bank.description ? `<p class="hint">${esc(f.bank.description)}</p>` : ''}
+      <p>${h('import.holds', { exercises: f.exercises.length, images: imgs, program: f.program ? 'yes' : 'no' })}</p>
+      ${ext ? `<p class="hint">${h('import.sources', { n: ext })}</p>` : ''}
+      <button type="button" class="btn big mt" id="go">${h('import.go')}</button><progress id="bar" value="0" max="${imgs + 1}" hidden></progress>`;
+    $('#go').addEventListener('click', async () => {
+      const btn = $<HTMLButtonElement>('#go'), bar = $<HTMLProgressElement>('#bar');
+      btn.disabled = true; bar.hidden = false;
+      try {
+        const exercises = [];
+        for (const e of f.exercises) {
+          const ids: string[] = [];
+          for (const img of e.images ?? []) {
+            if (typeof img === 'string') continue;
+            ids.push((await api<{ id: string }>('POST', '/images', img)).id);
+            bar.value++;
+          }
+          exercises.push({ ...e, images: ids });
+        }
+        const r = await api<Imported>('POST', '/import', { ...f, exercises });
+        bar.value = bar.max;
+        toast(r.existing ? tx('import.existing') : tx('import.done'));
+        go(r.program ? 'today=' + r.program : 'bank=' + r.bank);
+      } catch (err) { oops(err); btn.disabled = false; }
+    });
+  });
+}

@@ -1,0 +1,72 @@
+// Pep's rules with no database (shared/rules.ts): dosage, the timer's plan, scheduling, merging check-offs.
+// Run: npm test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { addDays, dayKey, doneSlots, dosageValue, effective, emptyDosage, hasOwn, isDay, itemSlots, mergeChecks, readDays, readDosage,
+  readPositionOrder, readSlots, scheduledOn, timerPlan, weekday, type CheckLike } from '../shared/rules.ts';
+
+test('dosage values: whole numbers from 1 to a maximum, from numbers or text', () => {
+  assert.equal(dosageValue('reps', '10'), 10);
+  assert.equal(dosageValue('hold', ' 7,6 '), 8);
+  assert.equal(dosageValue('sets', 0), null);
+  assert.equal(dosageValue('reps', ''), null);
+  assert.equal(dosageValue('reps', 'beaucoup'), null);
+  assert.equal(dosageValue('sets', 999), 20);
+  assert.deepEqual(readDosage({ reps: 10, hold: '5', bogus: 3, rest: -1 }), { ...emptyDosage(), reps: 10, hold: 5 });
+  assert.deepEqual(readDosage(null), emptyDosage());
+});
+
+test("the program's own values win over the exercise's, field by field", () => {
+  const ex = { ...emptyDosage(), reps: 10, hold: 5 }, own = { ...emptyDosage(), hold: 8, sets: 2 };
+  assert.deepEqual(effective(ex, own), { ...emptyDosage(), reps: 10, hold: 8, sets: 2 });
+  assert.equal(hasOwn(own), true);
+  assert.equal(hasOwn(emptyDosage()), false);
+});
+
+test("the timer's plan: held repetitions, a duration, or counted repetitions", () => {
+  assert.deepEqual(timerPlan({ ...emptyDosage(), reps: 10, hold: 5 }), { mode: 'hold', reps: 10, hold: 5, rest: 3, sets: 1, setRest: 30, duration: 0 });
+  assert.deepEqual(timerPlan({ ...emptyDosage(), duration: 45, sets: 3, setRest: 20 }), { mode: 'duration', reps: 1, hold: 0, rest: 3, sets: 3, setRest: 20, duration: 45 });
+  assert.equal(timerPlan({ ...emptyDosage(), reps: 12, sets: 3 }).mode, 'count');
+  assert.equal(timerPlan(emptyDosage()).reps, 10, 'nothing given: 10 counted repetitions');
+  assert.equal(timerPlan({ ...emptyDosage(), hold: 5, duration: 60 }).mode, 'hold', 'a hold wins over a duration');
+});
+
+test('days: local keys, weekdays, moving across months and years', () => {
+  assert.equal(dayKey(new Date(2026, 0, 5)), '2026-01-05');
+  assert.equal(weekday('2026-12-20'), 0, 'a Sunday');
+  assert.equal(weekday('2026-12-21'), 1);
+  assert.equal(addDays('2026-12-31', 1), '2027-01-01');
+  assert.equal(addDays('2026-03-01', -1), '2026-02-28');
+  assert.equal(isDay('2026-02-30'), false);
+  assert.equal(isDay('2026-02-28'), true);
+  assert.equal(isDay('hier'), false);
+});
+
+test('scheduling: the item is done on its days (or the program\'s), in its slots (within the program\'s)', () => {
+  const p = { slots: ['morning', 'evening'] as const, days: [1, 3, 5] };
+  const prog = { slots: [...p.slots], days: p.days };
+  const it = { active: true, slots: null, days: null };
+  assert.deepEqual(itemSlots(prog, it), ['morning', 'evening']);
+  assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon', 'evening'] }), ['evening'], 'noon is not a slot of the program');
+  assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon'] }), ['morning', 'evening'], 'none left: the program\'s');
+  assert.equal(scheduledOn(prog, it, '2026-12-21'), true, 'Monday');
+  assert.equal(scheduledOn(prog, it, '2026-12-20'), false, 'Sunday');
+  assert.equal(scheduledOn(prog, { ...it, days: [0] }, '2026-12-20'), true, 'its own days');
+  assert.equal(scheduledOn(prog, { ...it, active: false }, '2026-12-21'), false, 'not chosen');
+});
+
+test('reading lists from untrusted input', () => {
+  assert.deepEqual(readDays([5, '1', 1, 9, -1, 2.5]), [1, 5]);
+  assert.equal(readDays('lundi'), null);
+  assert.deepEqual(readSlots(['evening', 'morning', 'night']), ['morning', 'evening']);
+  assert.deepEqual(readPositionOrder(['standing', 'standing', 'bogus', 'lying']), ['standing', 'lying', 'sitting', 'floor', 'other']);
+});
+
+test('check-offs merge: for each item, day and slot, the latest wins, wherever it was made', () => {
+  const c = (slot: 'morning' | 'noon', done: boolean, at: string): CheckLike => ({ item: 'i1', day: '2026-12-20', slot, done, at });
+  const phone = [c('morning', true, '2026-12-20T08:00:00Z'), c('noon', true, '2026-12-20T12:00:00Z')];
+  const computer = [c('morning', false, '2026-12-20T09:00:00Z'), c('noon', false, '2026-12-20T11:00:00Z')];
+  const merged = mergeChecks(phone, computer);
+  assert.deepEqual([...doneSlots(merged, 'i1', '2026-12-20')], ['noon'], 'morning undone later; noon done later');
+  assert.deepEqual([...doneSlots(mergeChecks(computer, phone), 'i1', '2026-12-20')], ['noon']);
+});

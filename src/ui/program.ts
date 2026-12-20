@@ -1,0 +1,216 @@
+// Configuring a program (#program=<id>[&tab=…]): the knee page's « Configurer », for any program, in four tabs:
+//   1. Exercises: by position, a switch per position (hiding it keeps its choices) and per exercise; « Add exercises »
+//      picks from the account's banks.
+//   2. Order: the positions, then the exercises of each, with ↑ and ↓.
+//   3. Dosage: each chosen exercise's own repetitions, hold, rest, sets, rest between sets or duration (empty: the
+//      exercise's), a note, and when it is done (its own slots and days, or the program's).
+//   4. Settings: the name, notes shown under the day, the slots of the day and the days of the week; deleting.
+// Every change is saved at once (PUT /api/programs/:id with the settings and all the items, in order).
+import type { BankSummary, BankView, ExerciseView, HomeView, ItemView, ProgramView, SessionView } from '../../shared/api.ts';
+import { DOSAGE_FIELDS, POSITIONS, SLOTS, dosageValue, hasOwn, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
+import { $, $$, app, esc, oops, toast } from './dom.ts';
+import { api } from './api.ts';
+import { top, footer, fatal, title } from './layout.ts';
+import { navLinks, isOffline } from './session.ts';
+import { go } from './nav.ts';
+import { h, tx } from './lang.ts';
+import { keepProgram, forgetProgram } from './offline.ts';
+import { posName, slotName, thumb, dayNames, weekOrder } from './show.ts';
+
+type Tab = 'sel' | 'ord' | 'dos' | 'set' | 'add';
+const TABS = ['sel', 'ord', 'dos', 'set'] as const;
+
+export async function viewProgram(s: SessionView, id: string, tab0: string | null): Promise<void> {
+  if (isOffline()) { fatal(tx('offline.needed'), navLinks(s, 'programs')); return; }
+  let p: ProgramView;
+  try { p = await api<ProgramView>('GET', '/programs/' + encodeURIComponent(id)); }
+  catch (e) { fatal((e as Error).message, navLinks(s, 'programs')); return; }
+  let tab: Tab = (['sel', 'ord', 'dos', 'set', 'add'] as Tab[]).includes(tab0 as Tab) ? tab0 as Tab : 'sel';
+  let banks: BankSummary[] | null = null, bank: BankView | null = null;
+
+  // ---------- Saving ----------
+  let timer: ReturnType<typeof setTimeout> | undefined, saving: Promise<void> = Promise.resolve();
+  const body = () => ({ name: p.name, description: p.description, slots: p.slots, days: p.days, positionOrder: p.positionOrder, positionsOff: p.positionsOff,
+    items: p.items.map(it => ({ id: it.id, exerciseId: it.exerciseId, active: it.active, dosage: it.dosage, note: it.note, slots: it.slots, days: it.days })) });
+  /** Saves now (a switch, a move) or soon (typing). Items added get their id from the server's answer. */
+  const save = (soon = false): void => {
+    clearTimeout(timer);
+    const run = (): void => {
+      saving = saving.then(async () => {
+        try {
+          await api('PUT', '/programs/' + encodeURIComponent(p.id), body());
+          const fresh = await api<ProgramView>('GET', '/programs/' + encodeURIComponent(p.id));
+          // Keep what is on screen; take the ids of new items.
+          p.items = p.items.map(it => ({ ...it, id: fresh.items.find(f => f.exerciseId === it.exerciseId)?.id ?? it.id }));
+          keepProgram(fresh);
+        } catch (e) { oops(e); }
+      });
+    };
+    if (soon) timer = setTimeout(run, 500); else run();
+  };
+
+  // ---------- Helpers ----------
+  const ex = (it: ItemView): ExerciseView => p.exercises[it.exerciseId]!;
+  const byPos = (pos: Position): ItemView[] => p.items.filter(it => p.exercises[it.exerciseId]?.position === pos);
+  const posOn = (pos: Position): boolean => !p.positionsOff.includes(pos);
+  const sw = (attr: string, val: string, on: boolean, label: string): string =>
+    `<label class="sw"><input type="checkbox" role="switch" ${attr}="${esc(val)}" ${on ? 'checked' : ''} aria-label="${esc(label)}"></label>`;
+  const nm = (e: ExerciseView): string => `<span class="nm"><b>${esc(e.name)}</b>${e.source ? `<small>${esc(e.source)}</small>` : ''}</span>`;
+  const mv = (kind: string, val: string, i: number, n: number, label: string): string =>
+    `<span class="mv"><button type="button" data-mv="${kind}" data-id="${esc(val)}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="${h('config.up', { what: label })}">↑</button><button type="button" data-mv="${kind}" data-id="${esc(val)}" data-d="1" ${i === n - 1 ? 'disabled' : ''} aria-label="${h('config.down', { what: label })}">↓</button></span>`;
+  const used = (): Position[] => p.positionOrder.filter(pos => byPos(pos).length);
+  const picks = (name: string, opts: [string, string][], on: string[]): string =>
+    `<div class="picks">${opts.map(([v, l]) => `<label class="pick"><input type="checkbox" data-${name}="${esc(v)}" ${on.includes(v) ? 'checked' : ''}>${esc(l)}</label>`).join('')}</div>`;
+  const dayOpts = (): [string, string][] => { const n = dayNames('short'); return weekOrder().map(d => [String(d), n[d]!]); };
+
+  // ---------- The tabs ----------
+  const sel = (): string => `<p class="intro">${h('config.selIntro')}</p>
+    ${used().map(pos => { const its = byPos(pos); return `<div class="grp${posOn(pos) ? '' : ' off'}">
+      <div class="grpH"><span class="nm">${esc(posName(pos))} <small>${h('config.chosenOf', { n: its.filter(i => i.active).length, total: its.length })}</small></span>${sw('data-pos', pos, posOn(pos), posName(pos))}</div>
+      ${posOn(pos) ? its.map(it => `<div class="it${it.active ? '' : ' off'}">${thumb(ex(it))}${nm(ex(it))}${sw('data-on', it.exerciseId, it.active, ex(it).name)}</div>`).join('') : ''}
+    </div>`; }).join('') || `<p class="empty">${h('config.empty')}</p>`}
+    <div class="foot"><button type="button" class="btn" data-tab="add">${h('config.add')}</button>${p.items.length ? `<button type="button" class="btn ghost" id="allOn">${h('config.all')}</button>` : ''}</div>`;
+
+  const ord = (): string => { const ps = used(); return `<p class="intro">${h('config.ordIntro')}</p>
+    ${ps.map((pos, gi) => { const its = byPos(pos).filter(i => i.active); return `<div class="grp${posOn(pos) ? '' : ' off'}">
+      <div class="grpH"><span class="nm">${esc(posName(pos))} <small>${posOn(pos) ? h('config.count', { n: its.length }) : h('config.hidden')}</small></span>${mv('g', pos, gi, ps.length, posName(pos))}</div>
+      ${posOn(pos) ? its.map((it, i) => `<div class="it">${thumb(ex(it))}${nm(ex(it))}${mv('i', it.exerciseId, i, its.length, ex(it).name)}</div>`).join('') : ''}
+    </div>`; }).join('') || `<p class="empty">${h('config.empty')}</p>`}`; };
+
+  const dos = (): string => { const its = used().filter(posOn).flatMap(pos => byPos(pos).filter(i => i.active)); return `<p class="intro">${h('config.dosIntro')}</p>
+    ${its.map(it => { const e = ex(it); return `<div class="grp"><div class="dzRow" data-item="${esc(it.exerciseId)}"><div class="it">${thumb(e)}${nm(e)}</div>
+      <div class="dz">${DOSAGE_FIELDS.map(f => `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-f="${f}" value="${it.dosage[f] ?? ''}" placeholder="${e.dosage[f] != null ? esc(String(e.dosage[f])) : '–'}"></label>`).join('')}
+        <label class="wide">${h('config.note')}<input type="text" maxlength="200" data-f="note" value="${esc(it.note ?? '')}" placeholder="${h('config.notePlaceholder')}"></label>
+        ${hasOwn(it.dosage) ? `<button type="button" class="link" data-reset="${esc(it.exerciseId)}">${h('config.resetDose')}</button>` : ''}</div>
+      ${e.doseNote || e.doseTodo ? `<p class="hint">${esc(e.doseNote ?? '')}${e.doseTodo ? ' ' + h('dose.todo') : ''}</p>` : ''}
+      <details class="mt"><summary>${h('config.when')} : ${esc(whenText(it))}</summary>
+        <p class="hint">${h('config.whenHint')}</p>
+        ${picks('islot', p.slots.map(sl => [sl, slotName(sl)]), it.slots ?? p.slots)}
+        <div class="mt">${picks('iday', dayOpts(), (it.days ?? p.days).map(String))}</div></details>
+    </div></div>`; }).join('') || `<p class="empty">${h('config.noneChosen')}</p>`}`; };
+
+  const set = (): string => `<label class="f" for="pname">${h('config.name')}</label><input type="text" id="pname" maxlength="120" value="${esc(p.name)}">
+    <label class="f" for="pdesc">${h('config.notes')}</label><textarea id="pdesc" maxlength="2000" rows="5">${esc(p.description ?? '')}</textarea><p class="hint">${h('config.notesHint')}</p>
+    <label class="f">${h('config.slots')}</label>${picks('pslot', SLOTS.map(sl => [sl, slotName(sl)]), p.slots)}
+    <label class="f">${h('config.days')}</label>${picks('pday', dayOpts(), p.days.map(String))}
+    <details class="danger"><summary>${h('config.delete')}</summary><p class="hint">${h('config.deleteHint')}</p><button type="button" class="btn danger" id="del">${h('config.deleteNow')}</button></details>`;
+
+  const add = (): string => {
+    if (!banks) { void api<HomeView>('GET', '/home').then(v => { banks = v.banks; if (banks.length === 1) void openBank(banks[0]!.id); else drawBody(); }, oops); return `<p>…</p>`; }
+    if (!banks.length) return `<p class="empty">${h('config.noBank')}</p><p><a class="btn" href="#banks">${h('nav.banks')}</a> <a class="btn ghost" href="#import">${h('import.title')}</a></p>`;
+    const inProg = new Set(p.items.map(it => it.exerciseId));
+    return `<p class="intro">${h('config.addIntro')}</p><div class="picks">${banks.map(b => `<button type="button" class="pick" data-bank="${esc(b.id)}" aria-pressed="${bank?.id === b.id}">${esc(b.name)} (${b.count})</button>`).join('')}</div>
+      ${bank ? `<div class="grp mt">${bank.exercises.map(e => `<div class="it">${thumb(e)}${nm(e)}<small class="tag">${esc(posName(e.position))}</small>${sw('data-add', e.id, inProg.has(e.id), e.name)}</div>`).join('') || `<p class="empty" style="padding:10px 14px">${h('config.bankEmpty')}</p>`}</div>
+        <div class="foot"><button type="button" class="btn ghost" id="addAll">${h('config.addAll')}</button></div>` : ''}
+      <div class="foot"><button type="button" class="btn" data-tab="sel">${h('config.done')}</button></div>`;
+  };
+  const whenText = (it: ItemView): string => {
+    const sl = (it.slots ?? p.slots).map(slotName).join(', '), d = it.days ?? p.days;
+    return d.length === 7 ? sl : `${sl} · ${dayNames('short').filter((_, i) => d.includes(i)).join(', ')}`;
+  };
+  const openBank = async (bid: string): Promise<void> => {
+    try { bank = await api<BankView>('GET', '/banks/' + encodeURIComponent(bid)); drawBody(); } catch (e) { oops(e); }
+  };
+
+  const BODY: Record<Tab, () => string> = { sel, ord, dos, set, add };
+  const drawBody = (focus?: string): void => {
+    $('#cfgBody').innerHTML = BODY[tab]();
+    for (const b of $$('[role=tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab || (tab === 'add' && b.dataset.tab === 'sel')));
+    if (focus) { const el = $<HTMLElement>(focus); if (el && !(el as HTMLButtonElement).disabled) el.focus(); else $<HTMLElement>(focus.replace(/data-d="(-?1)"/, (_, d) => `data-d="${d === '1' ? '-1' : '1'}"`))?.focus(); }
+  };
+
+  app.innerHTML = top(navLinks(s, 'programs')) + `<main class="wrap narrow"><div class="row between"><h1 id="ptitle">${esc(p.name)}</h1>
+      <a class="btn" href="#today=${esc(p.id)}">${h('config.toDay')}</a></div>
+    <div class="tabs" role="tablist">${TABS.map((t, i) => `<button type="button" role="tab" data-tab="${t}" aria-selected="false">${i + 1}. ${h(`config.tab.${t}` as const)}</button>`).join('')}</div>
+    <div id="cfgBody" role="tabpanel"></div></main>${footer()}`;
+  title(p.name);
+  drawBody();
+
+  // ---------- Changes ----------
+  const move = <T>(arr: T[], v: T, d: number): T[] => { const i = arr.indexOf(v), j = i + d; if (i < 0 || j < 0 || j >= arr.length) return arr; const a = arr.slice(); [a[i], a[j]] = [a[j]!, a[i]!]; return a; };
+  app.onclick = async e => {
+    const t = e.target as HTMLElement;
+    const tb = t.closest<HTMLElement>('[data-tab]');
+    if (tb) { tab = tb.dataset.tab as Tab; drawBody(); history.replaceState(null, '', `#program=${encodeURIComponent(p.id)}&tab=${tab}`); return; }
+    const bk = t.closest<HTMLElement>('[data-bank]');
+    if (bk) { await openBank(bk.dataset.bank!); return; }
+    if (t.id === 'allOn') { p.items.forEach(it => { it.active = true; }); p.positionsOff = []; save(); drawBody(); return; }
+    if (t.id === 'addAll' && bank) {
+      const have = new Set(p.items.map(it => it.exerciseId));
+      for (const e2 of bank.exercises) if (!have.has(e2.id)) { p.exercises[e2.id] = e2; p.items.push(newItem(e2.id)); }
+      save(); drawBody(); return;
+    }
+    const m = t.closest<HTMLElement>('[data-mv]');
+    if (m) {
+      const d = Number(m.dataset.d), val = m.dataset.id!;
+      if (m.dataset.mv === 'g') {
+        const order = move(used(), val as Position, d);
+        p.positionOrder = [...order, ...POSITIONS.filter(x => !order.includes(x))];
+      } else {
+        // The chosen ones change places; the others keep theirs (as on the knee page).
+        const it = p.items.find(x => x.exerciseId === val)!, pos = ex(it).position;
+        const chosen = byPos(pos).filter(x => x.active), moved = move(chosen, it, d);
+        let k = 0;
+        const slots = p.items.map(x => p.exercises[x.exerciseId]?.position === pos && x.active ? moved[k++]! : x);
+        p.items = slots;
+      }
+      save(); drawBody(`[data-mv="${m.dataset.mv}"][data-id="${CSS.escape(val)}"][data-d="${d}"]`); return;
+    }
+    const r = t.closest<HTMLElement>('[data-reset]');
+    if (r) { const it = p.items.find(x => x.exerciseId === r.dataset.reset)!; for (const f of DOSAGE_FIELDS) it.dosage[f] = null; save(); drawBody(`.dzRow[data-item="${CSS.escape(it.exerciseId)}"] [data-f="reps"]`); return; }
+    if (t.id === 'del') {
+      if (!confirm(tx('config.deleteConfirm', { name: p.name }))) return;
+      try { await api('DELETE', '/programs/' + encodeURIComponent(p.id)); forgetProgram(p.id); toast(tx('config.deleted')); go('programs'); } catch (err) { oops(err); }
+    }
+  };
+  const newItem = (exerciseId: string): ItemView => ({ id: '', exerciseId, active: true, dosage: { reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null }, note: null, slots: null, days: null });
+  app.onchange = e => {
+    const i = e.target as HTMLInputElement, d = i.dataset;
+    if (d.pos) { const pos = d.pos as Position; p.positionsOff = i.checked ? p.positionsOff.filter(x => x !== pos) : [...new Set([...p.positionsOff, pos])]; save(); drawBody(`[data-pos="${pos}"]`); return; }
+    if (d.on) { const it = p.items.find(x => x.exerciseId === d.on); if (it) { it.active = i.checked; save(); drawBody(`[data-on="${CSS.escape(it.exerciseId)}"]`); } return; }
+    if (d.add) {
+      const e2 = bank?.exercises.find(x => x.id === d.add);
+      if (!e2) return;
+      if (i.checked) { p.exercises[e2.id] = e2; p.items.push(newItem(e2.id)); } else p.items = p.items.filter(x => x.exerciseId !== e2.id);
+      save(); return;
+    }
+    if (d.islot || d.iday) {
+      const row = i.closest<HTMLElement>('.dzRow')!, it = p.items.find(x => x.exerciseId === row.dataset.item)!;
+      if (d.islot) {
+        const on = $$<HTMLInputElement>('[data-islot]', row).filter(x => x.checked).map(x => x.dataset.islot as Slot);
+        it.slots = !on.length || on.length === p.slots.length ? null : on;
+        if (!on.length) i.checked = true;
+      } else {
+        const on = $$<HTMLInputElement>('[data-iday]', row).filter(x => x.checked).map(x => Number(x.dataset.iday));
+        it.days = !on.length || (on.length === p.days.length && on.every(x => p.days.includes(x))) ? null : on.sort();
+        if (!on.length) i.checked = true;
+      }
+      row.querySelector('summary')!.textContent = `${tx('config.when')} : ${whenText(it)}`;
+      save(); return;
+    }
+    if (d.pslot) {
+      const on = $$<HTMLInputElement>('[data-pslot]').filter(x => x.checked).map(x => x.dataset.pslot as Slot);
+      if (!on.length) { i.checked = true; toast(tx('config.oneSlot')); return; }
+      p.slots = on; save(); return;
+    }
+    if (d.pday) {
+      const on = $$<HTMLInputElement>('[data-pday]').filter(x => x.checked).map(x => Number(x.dataset.pday)).sort();
+      if (!on.length) { i.checked = true; toast(tx('config.oneDay')); return; }
+      p.days = on; save(); return;
+    }
+  };
+  app.oninput = e => {
+    const i = e.target as HTMLInputElement;
+    if (i.id === 'pname') { const v = i.value.trim(); if (v) { p.name = v; $('#ptitle').textContent = v; title(v); save(true); } return; }
+    if (i.id === 'pdesc') { p.description = i.value.trim() || null; save(true); return; }
+    const f = i.dataset.f; if (!f) return;
+    const row = i.closest<HTMLElement>('.dzRow')!, it = p.items.find(x => x.exerciseId === row.dataset.item)!;
+    if (f === 'note') it.note = i.value.trim() || null;
+    else {
+      if (i.value !== '' && dosageValue(f as DosageField, i.value) == null) return;
+      it.dosage[f as DosageField] = dosageValue(f as DosageField, i.value);
+    }
+    if (hasOwn(it.dosage) && !row.querySelector('[data-reset]')) row.querySelector('.dz')!.insertAdjacentHTML('beforeend', `<button type="button" class="link" data-reset="${esc(it.exerciseId)}">${h('config.resetDose')}</button>`);
+    save(true);
+  };
+}

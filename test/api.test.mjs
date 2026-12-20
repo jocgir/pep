@@ -1,0 +1,204 @@
+// API tests: start the app with wrangler on throwaway local databases (Pep's migrations/, and the shared database's
+// real schema from descaps-common for the accounts and sessions), then use it the way the page does.
+// The app runs as a local run (DEV=1) with no mail key: codes are returned as devCode; OFFLINE=1 skips the
+// breached-password check, so the tests need no network. Only made-up people and data.
+// Run: npm test
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+
+const PORT = 9101 + Math.floor(Math.random() * 100);
+const BASE = `http://127.0.0.1:${PORT}`;
+const DIR = mkdtempSync(join(tmpdir(), 'pep-test-'));
+let server;
+const wrangler = (...args) => execFileSync('npx', ['wrangler', ...args, '--local', '--persist-to', DIR], { stdio: 'pipe' });
+const hash = t => createHash('sha256').update(t).digest('hex');
+const C = `'${new Date().toISOString()}'`;
+const ANA = 't-ana', BEN = 't-ben';
+
+before(async () => {
+  wrangler('d1', 'migrations', 'apply', 'DB');
+  wrangler('d1', 'execute', 'PL', '--file', 'node_modules/descaps-common/schema.sql');
+  // Made-up people: Ana and Ben, each with a confirmed address and a session.
+  wrangler('d1', 'execute', 'PL', '--command', `INSERT INTO accounts (id,email,created) VALUES ('acc-ana','ana@exemple.test',${C}), ('acc-ben','ben@exemple.test',${C});
+    INSERT INTO account_emails (email,account_id,confirmed) VALUES ('ana@exemple.test','acc-ana',${C}), ('ben@exemple.test','acc-ben',${C});
+    INSERT INTO sessions (hash,account_id,created,seen,agent) VALUES ('${hash(ANA)}','acc-ana',${C},${C},NULL), ('${hash(BEN)}','acc-ben',${C},${C},NULL);`);
+  server = spawn('npx', ['wrangler', 'pages', 'dev', 'public', '--ip', '127.0.0.1', '--port', String(PORT), '--persist-to', DIR,
+    '--binding', 'DEV=1', '--binding', 'OFFLINE=1', '--binding', 'ACCOUNTS_SECRET=test-secret', '--show-interactive-dev-session=false'], { stdio: 'ignore', detached: true });
+  for (let i = 0; i < 120; i++) {
+    try { if ((await fetch(BASE + '/')).ok) return; } catch {}
+    await new Promise(r => setTimeout(r, 250));
+  }
+  throw new Error('Test server did not start');
+});
+after(() => {
+  try { process.kill(-server.pid); } catch {}
+  rmSync(DIR, { recursive: true, force: true });
+});
+
+async function api(method, path, body, who, extra = {}) {
+  const headers = { 'content-type': 'application/json', 'accept-language': 'fr', ...extra };
+  if (who) headers.cookie = `pl_session=${who}`;
+  const r = await fetch(BASE + '/api' + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  return { status: r.status, body: await r.json().catch(() => null) };
+}
+const ok = async (...args) => { const r = await api(...args); assert.equal(r.status, 200, JSON.stringify(r.body)); return r.body; };
+// A 1×1 PNG and a small SVG.
+const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==';
+const SVG = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg>').toString('base64');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const S = {};
+
+test('the session: nobody, then a signed-in account; everything else needs one', async () => {
+  const none = await ok('GET', '/session');
+  assert.equal(none.signedIn, false);
+  assert.equal(none.enabled, true);
+  const ana = await ok('GET', '/session', null, ANA);
+  assert.equal(ana.email, 'ana@exemple.test');
+  assert.equal(ana.account, 'acc-ana');
+  const r = await api('GET', '/home');
+  assert.equal(r.status, 401);
+  assert.equal(r.body.code, 'account.loginRequired');
+  assert.equal(r.body.error, 'Connectez-vous pour continuer.');
+});
+
+test('signing up by emailed code, with the shared accounts', async () => {
+  const start = await ok('POST', '/auth/start', { email: 'cleo@exemple.test' });
+  assert.ok(start.devCode, 'locally, the code comes back');
+  const r = await fetch(BASE + '/api/auth/code', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'cleo@exemple.test', code: start.devCode }) });
+  assert.equal(r.status, 200);
+  const cookie = r.headers.get('set-cookie').match(/pl_session=([^;]+)/)[1];
+  assert.equal((await ok('GET', '/session', null, cookie)).email, 'cleo@exemple.test');
+});
+
+test('writes must be JSON', async () => {
+  const r = await fetch(BASE + '/api/banks', { method: 'POST', headers: { cookie: `pl_session=${ANA}`, 'content-type': 'application/x-www-form-urlencoded' }, body: 'name=x' });
+  assert.equal(r.status, 415);
+});
+
+test('a bank and its exercises, with images that carry their source', async () => {
+  assert.equal((await api('POST', '/banks', { name: ' ' }, ANA)).body.code, 'bank.nameRequired');
+  S.bank = (await ok('POST', '/banks', { name: 'Mobilité', description: 'Le matin' }, ANA)).id;
+  assert.equal((await api('POST', '/images', { data: 'data:text/plain;base64,aGVsbG8=' }, ANA)).body.code, 'image.badType');
+  S.photo = (await ok('POST', '/images', { data: PNG, source: { title: 'Guide d’exercices', publisher: 'Clinique Exemple', url: 'exemple.test/guide', note: 'recadrée' } }, ANA)).id;
+  S.drawing = (await ok('POST', '/images', { data: SVG, fit: 'contain' }, ANA)).id;
+  S.benImage = (await ok('POST', '/images', { data: PNG }, BEN)).id;
+  S.ex1 = (await ok('POST', `/banks/${S.bank}/exercises`, { name: 'Rotation des épaules', position: 'standing', reps: 10, hold: '5', doseNote: '10 fois', images: [S.photo, S.drawing, S.benImage] }, ANA)).id;
+  S.ex2 = (await ok('POST', `/banks/${S.bank}/exercises`, { name: 'Planche', position: 'floor', duration: 30, sets: 3, doseTodo: true, videoUrl: 'javascript:alert(1)' }, ANA)).id;
+  const b = await ok('GET', `/banks/${S.bank}`, null, ANA);
+  assert.deepEqual(b.exercises.map(e => e.name), ['Rotation des épaules', 'Planche']);
+  const [e1, e2] = b.exercises;
+  assert.deepEqual(e1.dosage, { reps: 10, hold: 5, rest: null, sets: null, setRest: null, duration: null });
+  assert.deepEqual(e1.images.map(i => i.id), [S.photo, S.drawing], "another account's image is not attached");
+  assert.deepEqual(e1.images[0].source, { kind: 'external', title: 'Guide d’exercices', publisher: 'Clinique Exemple', url: 'https://exemple.test/guide', note: 'recadrée' });
+  assert.equal(e1.images[1].source.kind, 'own');
+  assert.equal(e1.images[1].fit, 'contain');
+  assert.equal(e2.videoUrl, null, 'only web addresses');
+  assert.equal(e2.doseTodo, true);
+  // The order of the bank.
+  await ok('PUT', `/banks/${S.bank}`, { order: [S.ex2, S.ex1] }, ANA);
+  assert.deepEqual((await ok('GET', `/banks/${S.bank}`, null, ANA)).exercises.map(e => e.id), [S.ex2, S.ex1]);
+  // An image's source can be changed by its owner only.
+  await ok('PUT', `/images/${S.drawing}`, { fit: 'contain', source: { kind: 'own', note: 'Dessin fait main' } }, ANA);
+  assert.equal((await api('PUT', `/images/${S.drawing}`, { source: {} }, BEN)).status, 404);
+});
+
+test('images are served by id without a session, cached for good; a drawing runs nothing', async () => {
+  const r = await fetch(`${BASE}/api/images/${S.photo}`);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('content-type'), 'image/png');
+  assert.match(r.headers.get('cache-control'), /immutable/);
+  const s = await fetch(`${BASE}/api/images/${S.drawing}`);
+  assert.equal(s.headers.get('content-type'), 'image/svg+xml');
+  assert.match(s.headers.get('content-security-policy'), /default-src 'none'.*sandbox/);
+  assert.equal((await fetch(`${BASE}/api/images/nope`)).status, 404);
+});
+
+test('banks are private: another account neither reads nor changes them', async () => {
+  assert.equal((await api('GET', `/banks/${S.bank}`, null, BEN)).status, 404);
+  assert.equal((await api('PUT', `/exercises/${S.ex1}`, { name: 'x' }, BEN)).status, 404);
+  assert.equal((await api('POST', `/banks/${S.bank}/exercises`, { name: 'x' }, BEN)).status, 404);
+  assert.deepEqual((await ok('GET', '/home', null, BEN)).banks, []);
+});
+
+test('a program: its settings, its items with their own dosage, slots and days', async () => {
+  S.prog = (await ok('POST', '/programs', { name: 'Matin', items: [{ exerciseId: S.ex1 }, { exerciseId: S.ex2, active: false }] }, ANA)).id;
+  let p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  assert.deepEqual(p.slots, ['morning', 'noon', 'evening']);
+  assert.deepEqual(p.days, [0, 1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(p.items.map(i => [i.exerciseId, i.active]), [[S.ex1, true], [S.ex2, false]]);
+  assert.equal(p.exercises[S.ex1].name, 'Rotation des épaules');
+  S.item1 = p.items[0].id;
+  // Saved whole: an exercise already there keeps its item; order, dosage, slots and days.
+  await ok('PUT', `/programs/${S.prog}`, { name: 'Matin et soir', slots: ['evening', 'morning'], days: [1, 3, 5], positionsOff: ['floor'],
+    items: [{ exerciseId: S.ex2, active: true, dosage: { duration: 45 } }, { exerciseId: S.ex1, dosage: { reps: 12, hold: 'x' }, note: 'lentement', slots: ['morning'], days: [1] }] }, ANA);
+  p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  assert.equal(p.name, 'Matin et soir');
+  assert.deepEqual(p.slots, ['morning', 'evening']);
+  assert.deepEqual(p.days, [1, 3, 5]);
+  assert.deepEqual(p.positionsOff, ['floor']);
+  assert.deepEqual(p.items.map(i => i.exerciseId), [S.ex2, S.ex1]);
+  assert.equal(p.items[1].id, S.item1, 'the same item');
+  assert.deepEqual(p.items[1].dosage, { reps: 12, hold: null, rest: null, sets: null, setRest: null, duration: null });
+  assert.deepEqual([p.items[1].note, p.items[1].slots, p.items[1].days], ['lentement', ['morning'], [1]]);
+  assert.equal((await api('PUT', `/programs/${S.prog}`, { slots: [] }, ANA)).body.code, 'program.noSlot');
+  assert.equal((await api('PUT', `/programs/${S.prog}`, { days: [9] }, ANA)).body.code, 'program.noDay');
+  // The timer saves one item's dosage.
+  await ok('PUT', `/programs/${S.prog}/items/${S.item1}`, { dosage: { reps: 8, hold: 6 } }, ANA);
+  p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  assert.deepEqual([p.items[1].dosage.reps, p.items[1].dosage.hold], [8, 6]);
+  // Another account's exercise cannot be put in a program; another account cannot read it.
+  const benBank = (await ok('POST', '/banks', { name: 'Ben' }, BEN)).id;
+  const benEx = (await ok('POST', `/banks/${benBank}/exercises`, { name: 'Squat' }, BEN)).id;
+  await ok('PUT', `/programs/${S.prog}`, { items: [...p.items, { exerciseId: benEx }] }, ANA);
+  assert.equal((await ok('GET', `/programs/${S.prog}`, null, ANA)).items.length, 2);
+  assert.equal((await api('GET', `/programs/${S.prog}`, null, BEN)).status, 404);
+});
+
+test('check-offs: the latest wins for each item, day and slot, so two devices merge; others are ignored', async () => {
+  const day = today(), t = n => new Date(Date.now() - n * 60_000).toISOString();
+  // The phone, offline, checked morning 10 minutes ago; the computer unchecked it 5 minutes ago and checked evening.
+  await ok('POST', '/checks', { ops: [{ item: S.item1, day, slot: 'morning', done: false, at: t(5) }, { item: S.item1, day, slot: 'evening', done: true, at: t(5) }] }, ANA);
+  const r = await ok('POST', '/checks', { ops: [{ item: S.item1, day, slot: 'morning', done: true, at: t(10) }, { item: S.item1, day, slot: 'evening', done: false, at: t(1) }] }, ANA);
+  assert.equal(r.saved, 2);
+  let p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  const state = () => Object.fromEntries(p.checks.filter(c => c.item === S.item1 && c.day === day).map(c => [c.slot, c.done]));
+  assert.deepEqual(state(), { morning: false, evening: false }, 'the older morning check is ignored; the later evening uncheck wins');
+  await ok('POST', '/checks', { ops: [{ item: S.item1, day, slot: 'morning', done: true, at: new Date().toISOString() }] }, ANA);
+  p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  assert.deepEqual(state(), { morning: true, evening: false });
+  // Another account's item, a bad slot or day: ignored.
+  const bad = await ok('POST', '/checks', { ops: [{ item: S.item1, day, slot: 'morning', done: false, at: new Date().toISOString() }] }, BEN);
+  assert.equal(bad.saved, 0);
+  assert.equal((await ok('POST', '/checks', { ops: [{ item: S.item1, day: '2026-02-30', slot: 'morning', done: true, at: t(0) }, { item: S.item1, day, slot: 'night', done: true, at: t(0) }] }, ANA)).saved, 0);
+});
+
+test('importing a bank file: its exercises, images and program; the same file twice opens the first import', async () => {
+  const img = (await ok('POST', '/images', { data: PNG, source: { title: 'Fiche', publisher: 'Physio Exemple' } }, ANA)).id;
+  const file = { format: 'pep-bank/1', origin: 'test-origine', bank: { name: 'Genou' }, program: { name: 'Genou', active: ['k:a'], positionOrder: ['sitting', 'lying'] },
+    exercises: [{ name: 'A', position: 'lying', extKey: 'k:a', images: [img], reps: 10, hold: 5, doseNote: 'Répétitions : 10 · 2×/jour' }, { name: 'B', position: 'sitting', extKey: 'k:b', images: [] }] };
+  const r = await ok('POST', '/import', file, ANA);
+  assert.ok(r.bank && r.program && !r.existing);
+  const p = await ok('GET', `/programs/${r.program}`, null, ANA);
+  assert.deepEqual(p.items.map(i => [p.exercises[i.exerciseId].extKey, i.active]), [['k:a', true], ['k:b', false]]);
+  assert.deepEqual(p.positionOrder.slice(0, 2), ['sitting', 'lying']);
+  assert.equal(p.exercises[p.items[0].exerciseId].images[0].source.publisher, 'Physio Exemple');
+  const again = await ok('POST', '/import', file, ANA);
+  assert.deepEqual(again, { bank: r.bank, program: r.program, existing: true });
+  assert.equal((await api('POST', '/import', { format: 'other' }, ANA)).body.code, 'import.badFile');
+  assert.equal((await api('POST', '/import', { ...file, origin: 'autre', exercises: [{ name: '' }] }, ANA)).body.code, 'import.badFile');
+});
+
+test('deleting: an exercise leaves the programs, a bank takes its exercises, a program its check-offs', async () => {
+  await ok('DELETE', `/exercises/${S.ex2}`, null, ANA);
+  assert.deepEqual((await ok('GET', `/programs/${S.prog}`, null, ANA)).items.map(i => i.exerciseId), [S.ex1]);
+  await ok('DELETE', `/banks/${S.bank}`, null, ANA);
+  const p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  assert.deepEqual([p.items.length, p.checks.length], [0, 0]);
+  await ok('DELETE', `/programs/${S.prog}`, null, ANA);
+  assert.equal((await api('GET', `/programs/${S.prog}`, null, ANA)).status, 404);
+});

@@ -1,0 +1,121 @@
+# Pep: your exercises of the day, with a timer
+
+*[Version française : LISEZMOI.md](LISEZMOI.md)*
+
+Pep keeps the exercises a physiotherapist, a coach or a guide gave you, and shows each day what to do — morning, noon and evening — with a timer that beeps the holds, the rests and the sets. In twelve languages, with no ads, and it keeps working without a network.
+
+> **Pep is not medical advice.** It shows the exercises you enter, as you enter them. Follow the advice of your health professional, and stop an exercise that hurts. The page says so on the welcome page, under the day's exercises and in the footer.
+
+- **Banks** of exercises: each exercise has a name, a description, a warning, a position (lying, sitting, standing, on the floor, other), a video link, pictures, and a dosage (repetitions, hold, rest, sets, rest between sets, or a duration). A dosage still to be confirmed is marked « to confirm ».
+- **Every picture carries its source**: whether it is your own, or the document's title, its publisher and its link, shown under the picture. A bank is **private** (only its owner sees it); in V1 nothing is shared.
+- **Programs**: the exercises chosen from one or more banks, in an order, each with its own dosage if needed, the moments of the day (morning, noon, evening) and the days of the week. « Configure » has four tabs: choose, order (with the positions in the order you do them, or hidden), dosage, settings.
+- **Today**: one box per moment of the day for each exercise, ticked when done, a progress bar, the week, and the timer. The timer starts from the dosage (lead-in, hold, rest, rest between sets; or a duration; or a count), its values can be changed on the spot and kept as « my dosage », the screen stays on, and at the end it ticks the next box.
+- **Offline**: once opened, the page and the pictures are kept by a service worker (`public/sw.js`), the program by the browser (`localStorage`). Ticks and dosages made without a network wait in a queue and are sent when it returns; each tick keeps the time it was made, so two devices agree (the latest wins, per exercise, day and moment).
+- **Import a bank from a file** (format `pep-bank/1`, below), with its pictures and a program. Importing the same file twice opens the first import.
+- **The knee page that came before Pep** (« Exercices – prothèse du genou », physio.descaps.ca): its 20 exercises become a bank file (`scripts/genou-bundle.mjs`), and if that page left its settings in the browser (`ex-genou-*` in `localStorage`), Pep offers once to bring them into the program: the exercises chosen, their order, the positions hidden, the dosages, the notes and the boxes ticked. Nothing is removed from the old page.
+
+The language comes from the `lang` cookie (shared by every app of descaps.ca), then from the account, then from the browser, else English; the menu at the top changes it (descaps-common's).
+
+Pep is free software ([AGPL-3.0](LICENSE)): you may run it yourself or propose improvements. If you put a modified version online, the license asks you to publish its code.
+
+## Accounts: shared with every app of descaps.ca
+
+Pep uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)), like [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon) and [Popote](https://github.com/jocgir/popote): one account and one session for every app. Sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Pep's frame (`mountSignIn`, `mountAccountPage`); the server mounts descaps-common's handlers under `/api/auth` and `/api/account` (`server/auth.ts`), which only email their codes in Pep's look. The account menu lists the other apps (`descapsApps`, where Pep has its own entry since descaps-common 1.6.0).
+
+What it needs:
+
+- `wrangler.toml` binds the shared database (Potluck's, `PL`): accounts, sessions, addresses, codes. Pep never changes its schema.
+- The **`ACCOUNTS_SECRET` secret**, the same in every app of descaps.ca (`npx wrangler pages secret put ACCOUNTS_SECRET`).
+- **`COOKIE_DOMAIN = "descaps.ca"`**: the session cookie is valid in every app, physio.descaps.ca included.
+- On another address (`*.pages.dev`), the page goes to `PEP_URL`.
+
+## Layout
+
+| File | Role |
+|---|---|
+| `public/index.html`, `public/style.css`, `public/sw.js`, `public/manifest.webmanifest` | The page frame, its styles, the service worker (offline) and the installable app's description |
+| `src/ui/*.ts` | The UI, one module per view: the day (`today`, with `timer`), the programs and « Configure » (`program`), the banks (`bank`), an exercise and its pictures (`exercise`, with `images`, which shrinks a picture in the browser), importing a file (`importer`), the old knee page's settings (`legacy`), the welcome and start pages and the lists (`home`), sign-in and the account (`signin`, `account`); and the tools (`offline`: the kept program and the queues; `session`, `show`, `layout`, `dom`, `api`, `lang`, `nav`, `apps`). `main.ts` reads the address (`#today=<program>`, `#program=…&tab=…`, `#programs`, `#banks`, `#bank=…`, `#exercise=…`, `#newexercise=<bank>`, `#import`, `#signin`, `#account`). `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
+| `functions/api/[[path]].ts` | The API router (Cloudflare Pages Functions): writes must be JSON (415 otherwise), each route has a body size limit |
+| `server/*.ts` | The API: the session (`account`), sign-in and account mounts (`auth`), banks, exercises and pictures (`library`), programs, their items and the ticks (`programs`), importing a bank file (`importer`) |
+| `shared/*.ts` | Shared by the server and the page: the API's types (`api.ts`) and the rules (`rules.ts`: positions, moments, dosage limits and defaults, the timer's plan, days and weeks, merging ticks) |
+| `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, ICU MessageFormat; French is the source. The API answers errors as `{ error, code }` |
+| `migrations/*.sql` | Pep's D1 tables, tracked in `pep_migrations` |
+| `scripts/genou-bundle.mjs` | Makes the knee bank file from the exercices-genou folder (below) |
+| `scripts/dev-account.mjs` | Makes a ready-made local account |
+| `wrangler.example.toml` | Template of the Cloudflare configuration; your `wrangler.toml` is not in git |
+
+### How it is stored
+
+`banks` → `exercises` (in order, with their dosage) → `exercise_images` → `images` (the file as a BLOB, its fit, its source: `own` or `external` with title, publisher, link and note, and `public_rights_confirmed_by` / `_at`, empty until someone confirms the rights to make an external picture public, for later). `programs` (moments, days, order of positions, positions hidden) → `program_items` (one per exercise, active or not, with its own dosage, note, moments and days) → `checks` (account, item, day, moment, done, time of the tick).
+
+A picture is served at `/api/images/<id>` without a session and cached for good: its id is random and never reused, and it is attached only to its owner's exercises. A drawing (SVG) is served sandboxed, with nothing to run. Pictures not attached to anything for an hour are removed. Limits: 100 banks, 300 exercises per bank, 2000 pictures (400 KB each) per account.
+
+### The bank file (`pep-bank/1`)
+
+```json
+{ "format": "pep-bank/1", "origin": "a stable id of where it comes from",
+  "bank": { "name": "…", "description": "…" },
+  "exercises": [{ "name": "…", "position": "sitting", "reps": 10, "hold": 5, "extKey": "…",
+                  "images": [{ "data": "data:image/jpeg;base64,…", "fit": "cover",
+                               "source": { "kind": "external", "title": "…", "publisher": "…", "url": "…" } }] }],
+  "program": { "name": "…", "active": ["extKey of an exercise chosen at first"] } }
+```
+
+The page sends the pictures one by one (`POST /api/images`), then the bank with their ids (`POST /api/import`), so no request is too big. An `origin` already imported by the account opens the first import.
+
+## Try it locally
+
+No Cloudflare account needed.
+
+```bash
+npm install
+cp wrangler.example.toml wrangler.toml
+printf 'ACCOUNTS_SECRET=local-secret\nDEV=1\n' > .dev.vars
+npm run db:local
+npm run dev:account
+npm run dev
+```
+
+Then open http://localhost:8791 and sign up with any address: with `DEV=1` the code shows on the page. `npm run dev:account` makes a ready-made account (`move@example.test`) and says which cookie to set.
+
+## Importing the knee program
+
+The knee page's pictures come from documents: the bank file is made on your computer and imported into your account, where it stays private. It never goes into the repository (`export/` is git-ignored), and the documents' PDFs are never published.
+
+```bash
+node scripts/genou-bundle.mjs ../exercices-genou
+```
+
+Then in Pep: **Banks → Import a bank from a file**, and choose `export/genou.json`. The bank (20 exercises, each picture with its source) and the program « Genou » are created, and the day opens. Then open Pep once in the browser where you used the old page (or physio.descaps.ca, once it points to Pep): it offers to bring that page's settings.
+
+## Tests
+
+```bash
+npm test
+npm run typecheck
+```
+
+- `test/rules.test.ts`: dosages and their limits, the timer's plan, days and weeks, which exercises are due, merging ticks from two devices.
+- `test/i18n.test.ts`: `checkCatalogs` finds nothing missing or invalid, every message formats in every language, every language is translated, and the app is Pep everywhere.
+- `test/migrations.test.ts`: the migrations run in order on an empty SQLite database, with their constraints.
+- `test/api.test.mjs` starts the app on throwaway local databases (Pep's migrations and the shared database's real schema, made-up accounts) and uses it the way the page does: the session, signing up by code, JSON-only writes, banks, exercises and pictures with their sources, the drawings' sandbox, privacy between accounts, programs and their items, ticks from two devices (the latest wins), importing a file twice, and deleting.
+
+The tests also run on GitHub for every PR.
+
+## Run it on your own Cloudflare account (free)
+
+1. `npx wrangler login`.
+2. `cp wrangler.example.toml wrangler.toml`, put the shared (Potluck's) database id in the `PL` block, keep `COOKIE_DOMAIN`, and set `ACCOUNTS_SECRET` (the same as the other apps'): `npx wrangler pages secret put ACCOUNTS_SECRET`.
+3. `npx wrangler d1 create pep`, and copy its `database_id` into the `DB` block.
+4. `npm run db:remote`.
+5. `npm run deploy`.
+6. **Workers & Pages → pep → Custom domains**: add `pep.descaps.ca`.
+
+## What comes next
+
+- **V2, sharing**: share a bank or a program with a descaps group (read only); « make a copy » of what is shared with you, which keeps the attribution of its author and source; and, by choice for each group, share your results (the days done) with it.
+- **V3, community**: public banks, reporting and moderation, and new illustrated banks whose pictures' rights are confirmed before they are made public.
+
+## Contributing
+
+Fork, branch, then open a PR; `npm test` and `npm run typecheck` must pass. Never add real data (names, emails, health information) or pictures from documents to the repository: `test/` uses only made-up data. A new text gets a key in every catalog of its side, French first.

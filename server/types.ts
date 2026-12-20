@@ -1,0 +1,45 @@
+// The environment, the table rows and the request bodies.
+
+export interface Env {
+  DB: D1Database;
+  /** The shared database of descaps.ca (Potluck's): the accounts, their sessions and addresses. */
+  PL?: D1Database;
+  /** The secret every app of descaps.ca holds (a Pages secret): it keys the emailed codes and decrypts the mail key. */
+  ACCOUNTS_SECRET?: string;
+  /** The domain the session cookie is set for (descaps.ca), so that one sign-in is valid in every app. */
+  COOKIE_DOMAIN?: string;
+  /** '1' on a local run: without a mail key, the codes are not emailed but shown on the page. */
+  DEV?: string;
+  /** '1' with DEV=1 (the tests): new passwords are not checked against known breaches, so nothing leaves the machine. */
+  OFFLINE?: string;
+  /** Pep's address on the shared domain: elsewhere (pages.dev), people are sent there, to share the session. */
+  PEP_URL?: string;
+}
+
+/** An untrusted JSON body: each handler reads the fields it needs and checks them. */
+export type Body = Record<string, unknown>;
+
+export interface BankRow {
+  id: string; owner: string; name: string; description: string | null; visibility: string;
+  origin: string | null; parent: string | null; attribution: string | null; created: string; updated: string;
+}
+export interface ExerciseRow {
+  id: string; bank_id: string; pos: number; name: string; description: string | null; warning: string | null;
+  caption: string | null; note: string | null; source: string | null; position: string; video_url: string | null;
+  reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
+  duration: number | null; dose_note: string | null; dose_todo: number; ext_key: string | null;
+  created: string; updated: string;
+}
+export interface ImageRow {
+  id: string; owner: string; type: string; fit: string; source_kind: string; source_title: string | null;
+  source_publisher: string | null; source_url: string | null; source_note: string | null;
+}
+export interface ProgramRow {
+  id: string; owner: string; name: string; description: string | null; slots: string; days: string;
+  position_order: string; positions_off: string; origin: string | null; created: string; updated: string;
+}
+export interface ItemRow {
+  id: string; program_id: string; exercise_id: string; pos: number; active: number;
+  reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
+  duration: number | null; note: string | null; slots: string | null; days: string | null;
+}
