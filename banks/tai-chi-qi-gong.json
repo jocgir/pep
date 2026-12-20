@@ -1,9 +1,67 @@
 {
  "format": "pep-bank/1",
  "origin": "pep:tai-chi-qi-gong",
+ "lang": "fr",
  "bank": {
   "name": "Tai-chi et qi gong – courtes séquences",
-  "description": "Des mouvements lents et continus inspirés du tai-chi et du qi gong, à faire en suivant la minuterie : respirez lentement, gardez les genoux souples et laissez le mouvement suivre la respiration.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+  "description": "Des mouvements lents et continus inspirés du tai-chi et du qi gong, à faire en suivant la minuterie : respirez lentement, gardez les genoux souples et laissez le mouvement suivre la respiration.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.",
+  "i18n": {
+   "en": {
+    "name": "Tai chi and qi gong – short sequences",
+    "description": "Slow, continuous movements inspired by tai chi and qi gong, to do while following the timer: breathe slowly, keep your knees soft and let the movement follow your breath.\n\nThese exercises are general suggestions, not medical advice. Before you start, especially if you have a medical condition, pain, an injury or recent surgery, check with a health professional that they are right for you. Stop if you feel pain, dizziness or unusual breathlessness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Tai chi y qigong – secuencias cortas",
+    "description": "Movimientos lentos y continuos inspirados en el tai chi y el qigong, para hacer siguiendo el temporizador: respira despacio, mantén las rodillas flexibles y deja que el movimiento siga a la respiración.\n\nEstos ejercicios son sugerencias generales, no un consejo médico. Antes de empezar, sobre todo si tienes alguna condición médica, dolor, una lesión o una cirugía reciente, consulta con un profesional de la salud para asegurarte de que son adecuados para ti. Detente si sientes dolor, mareo o falta de aire inusual.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Tai chi e qi gong – sequências curtas",
+    "description": "Movimentos lentos e contínuos inspirados no tai chi e no qi gong, para fazer acompanhando o cronômetro: respire devagar, mantenha os joelhos flexíveis e deixe o movimento acompanhar a respiração.\n\nEstes exercícios são sugestões gerais, não um parecer médico. Antes de começar, sobretudo se você tem alguma condição de saúde, dor, lesão ou cirurgia recente, confirme com um profissional de saúde que eles são adequados para você. Pare se sentir dor, tontura ou falta de ar fora do normal.",
+    "mt": true
+   },
+   "de": {
+    "name": "Tai-Chi und Qigong – kurze Sequenzen",
+    "description": "Langsame, fließende Bewegungen, inspiriert von Tai-Chi und Qigong, die du dem Timer folgend machst: Atme langsam, halte die Knie locker und lass die Bewegung dem Atem folgen.\n\nDiese Übungen sind allgemeine Vorschläge und keine ärztliche Beratung. Vor dem Beginn, besonders wenn du eine Vorerkrankung, Schmerzen, eine Verletzung oder eine kürzliche Operation hast, lass dich von einer Fachperson im Gesundheitswesen bestätigen, dass sie für dich geeignet sind. Hör auf, wenn du Schmerzen, Schwindel oder ungewöhnliche Atemnot spürst.",
+    "mt": true
+   },
+   "it": {
+    "name": "Tai chi e qi gong – brevi sequenze",
+    "description": "Movimenti lenti e continui ispirati al tai chi e al qi gong, da fare seguendo il timer: respira lentamente, tieni le ginocchia morbide e lascia che il movimento segua il respiro.\n\nQuesti esercizi sono suggerimenti generali, non un parere medico. Prima di cominciare, soprattutto se hai una condizione medica, un dolore, un infortunio o un intervento chirurgico recente, verifica con un professionista sanitario che siano adatti a te. Fermati in caso di dolore, capogiro o affanno insolito.",
+    "mt": true
+   },
+   "zh": {
+    "name": "太极与气功 – 短套路",
+    "description": "借鉴太极拳和气功的缓慢而连贯的动作，跟随计时器练习：缓慢呼吸，保持膝盖柔软，让动作随着呼吸自然流动。\n\n这些练习只是一般性建议，不是医疗意见。开始之前，尤其是如果您患有某种疾病、有疼痛、受过伤或近期做过手术，请先咨询医疗专业人员，确认这些练习适合您。如出现疼痛、头晕或不同寻常的喘不过气，请立即停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "太極拳と気功 – 短いシーケンス",
+    "description": "太極拳と気功から着想を得た、ゆっくりと途切れない動きです。タイマーに合わせて行ってください。ゆっくり呼吸し、膝はやわらかく保ち、動きを呼吸に任せます。\n\nこれらの運動は一般的な提案であり、医学的な助言ではありません。始める前に、特に持病がある場合、痛みやけが、最近の手術がある場合は、医療の専門家に相談して、ご自身に合っているかどうか確かめてください。痛み、めまい、いつもと違う息切れがあれば、すぐに中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Тай-чи и цигун – короткие последовательности",
+    "description": "Медленные и плавные движения, вдохновленные тай-чи и цигуном. Выполняйте их под таймер: дышите медленно, держите колени мягкими и позвольте движению следовать за дыханием.\n\nЭти упражнения — общие рекомендации, а не медицинская консультация. Прежде чем начать, особенно если у вас есть проблемы со здоровьем, боль, травма или недавняя операция, уточните у медицинского специалиста, подходят ли они вам. Прекратите выполнение при боли, головокружении или необычной одышке.",
+    "mt": true
+   },
+   "ko": {
+    "name": "태극권과 기공 – 짧은 동작 모음",
+    "description": "태극권과 기공에서 영감을 받은 느리고 연속적인 동작입니다. 타이머를 따라 하세요. 천천히 숨 쉬고, 무릎은 부드럽게 유지하며, 동작이 호흡을 따라가게 하세요.\n\n이 운동들은 일반적인 제안이며 의학적 조언이 아닙니다. 시작하기 전에, 특히 지병이나 질환이 있거나, 통증, 부상 또는 최근 수술이 있다면, 이 운동이 자신에게 맞는지 의료 전문가와 확인하세요. 통증, 어지럼증 또는 평소와 다른 숨참이 있으면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "ताई-ची और क्वी गोंग – छोटे क्रम",
+    "description": "ताई-ची और क्वी गोंग से प्रेरित धीमी और लगातार हरकतें, टाइमर के साथ करें: धीरे साँस लें, घुटने ढीले रखें और हरकत को साँस के साथ चलने दें।\n\nये व्यायाम सामान्य सुझाव हैं, चिकित्सीय सलाह नहीं। शुरू करने से पहले, खासकर यदि आपको कोई स्वास्थ्य समस्या, दर्द, चोट या हाल ही में कोई सर्जरी हुई है, तो किसी स्वास्थ्य पेशेवर से जाँच लें कि ये आपके लिए उपयुक्त हैं या नहीं। दर्द, चक्कर या असामान्य सांस फूलने पर रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Tai-chi ak qi gong – ti sekans kout",
+    "description": "Mouvman dousman ak kontinyèl ki enspire pa tai-chi ak qi gong, pou fè swiv minitè a: respire dousman, kenbe jenou yo souple epi kite mouvman an swiv respirasyon an.\n\nEgzèsis sa yo se sijesyon jeneral, se pa yon avi medikal. Anvan ou kòmanse, sitou si ou gen yon kondisyon medikal, yon doulè, yon blesi oswa yon operasyon resan, verifye ak yon pwofesyonèl sante si yo konvni pou ou. Sispann si ou gen doulè, vètij oswa souf kout ki pa nòmal.",
+    "mt": true
+   }
+  }
  },
  "exercises": [
   {
@@ -36,7 +94,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Tree stance",
+     "description": "Standing, feet shoulder-width apart, knees slightly bent. Round your arms in front of your chest as if holding a large ball. Stay still, breathe into your belly and relax your shoulders.",
+     "mt": true
+    },
+    "es": {
+     "name": "Postura del árbol",
+     "description": "De pie, con los pies a la altura de los hombros y las rodillas ligeramente dobladas. Redondea los brazos delante del pecho como si sostuvieras una pelota grande. Quédate quieto, respira hacia el vientre y relaja los hombros.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Postura da árvore",
+     "description": "Em pé, com os pés na largura dos ombros e os joelhos levemente dobrados. Arredonde os braços na frente do peito, como se segurasse uma bola grande. Fique imóvel, respire pela barriga e solte os ombros.",
+     "mt": true
+    },
+    "de": {
+     "name": "Baum-Stellung",
+     "description": "Stell dich mit den Füßen schulterbreit hin, die Knie leicht gebeugt. Rund die Arme vor der Brust, als würdest du einen großen Ball halten. Bleib still stehen, atme in den Bauch und lass die Schultern los.",
+     "mt": true
+    },
+    "it": {
+     "name": "Posizione dell'albero",
+     "description": "In piedi, i piedi alla larghezza delle spalle, le ginocchia leggermente piegate. Arrotonda le braccia davanti al petto come per tenere un grande pallone. Resta fermo, respira con il ventre, rilassa le spalle.",
+     "mt": true
+    },
+    "zh": {
+     "name": "站桩（抱球式）",
+     "description": "站立，双脚与肩同宽，膝盖微曲。双臂在胸前弯曲，如同抱着一个大球。保持静止，用腹部呼吸，放松肩膀。",
+     "mt": true
+    },
+    "ja": {
+     "name": "立禅（抱球の構え）",
+     "description": "足を肩幅に開いて立ち、膝を軽く曲げます。大きなボールを抱えるように、両腕を胸の前で丸めます。動かずに静止し、お腹で呼吸して、肩の力を抜いてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Поза дерева",
+     "description": "Встаньте прямо, ноги на ширине плеч, колени слегка согнуты. Округлите руки перед грудью, как будто обнимаете большой мяч. Стойте неподвижно, дышите животом, расслабьте плечи.",
+     "mt": true
+    },
+    "ko": {
+     "name": "나무 자세",
+     "description": "발을 어깨너비로 벌리고 똑바로 서서, 무릎을 살짝 굽힙니다. 큰 공을 안은 것처럼 두 팔을 가슴 앞에 둥글게 모으세요. 움직이지 말고 배로 숨 쉬며 어깨의 힘을 빼세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "वृक्ष मुद्रा",
+     "description": "पैर कंधों की चौड़ाई पर, घुटने थोड़े मुड़े हुए, सीधे खड़े हों। जैसे कोई बड़ी गेंद पकड़ रहे हों, वैसे बाहें छाती के सामने गोलाई में रखें। स्थिर रहें, पेट से साँस लें, कंधे ढीले छोड़ें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Pozisyon pyebwa a",
+     "description": "Kanpe, pye yo nan laj zépòl yo, jenou yo yon ti kras plye. Kwoke bra yo devan pwitrin ou tankou w ap kenbe yon gwo balon. Rete san bouje, respire ak vant ou, relaks zépòl yo.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Soulever le ciel",
@@ -68,7 +183,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Holding up the sky",
+     "description": "Hands in front of your belly, palms up. Breathe in as you raise them in front of you over your head, palms toward the sky; breathe out as you lower them to the sides.",
+     "mt": true
+    },
+    "es": {
+     "name": "Sostener el cielo",
+     "description": "Con las manos delante del vientre, palmas hacia arriba. Inhala mientras las subes delante de ti hasta por encima de la cabeza, con las palmas hacia el cielo; exhala al bajarlas a los lados.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Levantar o céu",
+     "description": "As mãos na frente da barriga, palmas para cima. Inspire levando-as para a frente e para cima, até acima da cabeça, com as palmas voltadas para o céu; expire ao baixá-las para os lados.",
+     "mt": true
+    },
+    "de": {
+     "name": "Den Himmel heben",
+     "description": "Die Hände vor dem Bauch, Handflächen nach oben. Atme ein, während du sie vor dir nach oben bis über den Kopf führst, die Handflächen zum Himmel; atme aus, während du sie seitlich wieder senkst.",
+     "mt": true
+    },
+    "it": {
+     "name": "Sollevare il cielo",
+     "description": "Le mani davanti all'addome, palmi verso l'alto. Inspira alzandole davanti a te fino sopra la testa, palmi verso il cielo; espira riportandole ai lati.",
+     "mt": true
+    },
+    "zh": {
+     "name": "双手托天",
+     "description": "双手放在腹前，掌心朝上。吸气时，双手在身前向上托起，直到头顶上方，掌心朝天；呼气时，双手沿两侧慢慢放下。",
+     "mt": true
+    },
+    "ja": {
+     "name": "両手托天",
+     "description": "両手をお腹の前に置き、手のひらを上に向けます。息を吸いながら、両手を体の前から頭の上まで持ち上げ、手のひらを空に向けます。息を吐きながら、両脇に沿ってゆっくり下ろします。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Поднять небо",
+     "description": "Руки перед животом, ладони вверх. На вдохе поднимите их перед собой над головой, ладони к небу; на выдохе опустите их по бокам.",
+     "mt": true
+    },
+    "ko": {
+     "name": "하늘 들어 올리기",
+     "description": "두 손을 배 앞에 두고 손바닥을 위로 향하세요. 숨을 들이마시며 두 손을 앞으로 올려 머리 위까지, 손바닥이 하늘을 향하게 하세요. 숨을 내쉬며 옆으로 내리세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "आकाश उठाना",
+     "description": "हथेलियाँ ऊपर की ओर करके हाथ पेट के सामने रखें। साँस लेते हुए उन्हें आगे से सिर के ऊपर उठाएँ, हथेलियाँ आकाश की ओर; साँस छोड़ते हुए उन्हें बगल से नीचे लाएँ।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Leve syèl la",
+     "description": "Men yo devan vant ou, pla men yo ap gade anwo. Rale souf pandan w ap leve yo devan ou jis anwo tèt ou, pla men yo ap gade syèl la; bese souf pandan w ap desann yo sou bò yo.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Ouvrir et fermer",
@@ -100,7 +272,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Open and close",
+     "description": "Hands in front of your chest, palms facing each other. Breathe in as you slowly spread them apart, breathe out as you bring them closer, as if a ball were inflating and deflating between them.",
+     "mt": true
+    },
+    "es": {
+     "name": "Abrir y cerrar",
+     "description": "Con las manos delante del pecho, palmas enfrentadas. Inhala mientras las separas despacio y exhala al acercarlas, como si una pelota se inflara y desinflara entre ellas.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Abrir e fechar",
+     "description": "As mãos na frente do peito, palmas uma diante da outra. Inspire afastando-as devagar e expire aproximando-as, como se uma bola inflasse e desinflasse entre elas.",
+     "mt": true
+    },
+    "de": {
+     "name": "Öffnen und Schließen",
+     "description": "Die Hände vor der Brust, Handflächen einander zugewandt. Atme ein, während du sie langsam auseinanderbewegst, und atme aus, während du sie wieder zusammenführst, als würde zwischen ihnen ein Ball aufgepumpt und wieder entleert.",
+     "mt": true
+    },
+    "it": {
+     "name": "Aprire e chiudere",
+     "description": "Le mani davanti al petto, palmi uno di fronte all'altro. Inspira allargandole lentamente, espira avvicinandole, come se un pallone si gonfiasse e si sgonfiasse tra loro.",
+     "mt": true
+    },
+    "zh": {
+     "name": "开合",
+     "description": "双手放在胸前，掌心相对。吸气时缓慢地向两侧分开，呼气时慢慢靠拢，就像双手之间有一个球在慢慢充气又放气。",
+     "mt": true
+    },
+    "ja": {
+     "name": "開合",
+     "description": "両手を胸の前に置き、手のひらを向かい合わせます。息を吸いながらゆっくり両手を開き、息を吐きながら近づけます。両手の間で風船が膨らんだりしぼんだりするようにイメージしてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Открыть и закрыть",
+     "description": "Руки перед грудью, ладони друг напротив друга. На вдохе медленно разводите их, на выдохе сводите, как будто между ними надувается и сдувается мяч.",
+     "mt": true
+    },
+    "ko": {
+     "name": "열고 닫기",
+     "description": "두 손을 가슴 앞에 두고 손바닥을 서로 마주 보게 하세요. 숨을 들이마시며 천천히 벌리고, 숨을 내쉬며 모읍니다. 두 손 사이에서 공이 부풀었다 줄어드는 느낌으로 하세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "खोलना और बंद करना",
+     "description": "हथेलियाँ एक-दूसरे के सामने रखते हुए हाथ छाती के सामने रखें। साँस लेते हुए धीरे से उन्हें फैलाएँ, साँस छोड़ते हुए पास लाएँ, जैसे उनके बीच एक गुब्बारा फूलता और सिकुड़ता है।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Louvri ak fèmen",
+     "description": "Men yo devan pwitrin ou, pla men yo fas a fas. Rale souf pandan w ap louvri yo dousman, bese souf pandan w ap rapwoche yo, tankou si yon balon ap gonfle ak dezonfle ant yo.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Pousser la montagne",
@@ -132,7 +361,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Pushing the mountain",
+     "description": "One foot forward, weight on the back leg, hands near your shoulders. Breathe out as you shift your weight forward and gently push your hands in front of you; breathe in as you return.",
+     "doseNote": "switch feet halfway",
+     "mt": true
+    },
+    "es": {
+     "name": "Empujar la montaña",
+     "description": "Un pie adelante, el peso sobre la pierna de atrás, las manos cerca de los hombros. Exhala al pasar el peso hacia delante y empujar suavemente las manos frente a ti; inhala al volver.",
+     "doseNote": "cambia de pie a la mitad",
+     "mt": true
+    },
+    "pt": {
+     "name": "Empurrar a montanha",
+     "description": "Um pé à frente, com o peso na perna de trás, as mãos perto dos ombros. Expire transferindo o peso para a frente e empurrando suavemente as mãos à sua frente; inspire ao voltar.",
+     "doseNote": "troque de pé na metade",
+     "mt": true
+    },
+    "de": {
+     "name": "Den Berg schieben",
+     "description": "Ein Fuß vorne, das Gewicht auf dem hinteren Bein, die Hände nahe bei den Schultern. Atme aus, während du das Gewicht nach vorne verlagerst und die Hände sanft vor dir schiebst; atme ein, während du zurückkehrst.",
+     "doseNote": "in der Mitte die Füße wechseln",
+     "mt": true
+    },
+    "it": {
+     "name": "Spingere la montagna",
+     "description": "Un piede avanti, il peso sulla gamba posteriore, le mani vicino alle spalle. Espira trasferendo il peso in avanti e spingendo dolcemente le mani davanti a te; inspira tornando indietro.",
+     "doseNote": "cambia piede a metà",
+     "mt": true
+    },
+    "zh": {
+     "name": "推山",
+     "description": "一只脚在前，重心放在后腿，双手靠近肩膀。呼气时将重心移向前方，双手轻轻向前推出；吸气时收回。",
+     "doseNote": "进行到一半时换脚",
+     "mt": true
+    },
+    "ja": {
+     "name": "山を押す",
+     "description": "片足を前に出し、体重は後ろの脚に乗せ、両手を肩の近くに置きます。息を吐きながら体重を前に移し、両手をゆっくり前に押し出します。息を吸いながら戻ります。",
+     "doseNote": "途中で足を替える",
+     "mt": true
+    },
+    "ru": {
+     "name": "Толкать гору",
+     "description": "Одна нога впереди, вес на задней ноге, ладони у плеч. На выдохе перенесите вес вперед и мягко толкните ладони перед собой; на вдохе вернитесь.",
+     "doseNote": "смените ногу на середине",
+     "mt": true
+    },
+    "ko": {
+     "name": "산 밀기",
+     "description": "한 발을 앞에 두고 체중은 뒷다리에, 두 손은 어깨 가까이에 둡니다. 숨을 내쉬며 체중을 앞으로 옮기고 두 손을 앞으로 부드럽게 밀어내세요. 숨을 들이마시며 되돌아오세요.",
+     "doseNote": "중간에 발을 바꾸세요",
+     "mt": true
+    },
+    "hi": {
+     "name": "पहाड़ को धक्का",
+     "description": "एक पैर आगे, वज़न पीछे वाले पैर पर, हाथ कंधों के पास। साँस छोड़ते हुए वज़न आगे ले जाएँ और हाथों को आगे की ओर धीरे से धकेलें; साँस लेते हुए वापस आएँ।",
+     "doseNote": "बीच में पैर बदलें",
+     "mt": true
+    },
+    "ht": {
+     "name": "Pouse mòn nan",
+     "description": "Yon pye devan, pwa a sou janm dèyè a, men yo toupre zépòl yo. Bese souf pandan w ap transfere pwa a devan epi pouse men yo dousman devan ou; rale souf pandan w ap retounen.",
+     "doseNote": "chanje pye a nan mitan an",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Balancer les bras",
@@ -164,7 +461,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Swinging the arms",
+     "description": "Standing, knees soft. Let your arms swing freely forward and back, carried by a slight movement of the knees. Keep your upper body relaxed.",
+     "mt": true
+    },
+    "es": {
+     "name": "Balancear los brazos",
+     "description": "De pie, con las rodillas flexibles. Deja que los brazos se balanceen libremente hacia delante y hacia atrás, llevados por un ligero movimiento de las rodillas. La parte superior del cuerpo se mantiene relajada.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Balançar os braços",
+     "description": "Em pé, com os joelhos flexíveis. Deixe os braços balançarem livremente para a frente e para trás, levados por um leve movimento dos joelhos. A parte de cima do corpo fica relaxada.",
+     "mt": true
+    },
+    "de": {
+     "name": "Arme schwingen",
+     "description": "Stell dich hin, die Knie locker. Lass die Arme frei vor und zurück schwingen, getragen von einer leichten Bewegung der Knie. Der Oberkörper bleibt entspannt.",
+     "mt": true
+    },
+    "it": {
+     "name": "Oscillare le braccia",
+     "description": "In piedi, con le ginocchia morbide. Lascia che le braccia oscillino liberamente avanti e indietro, portate da un leggero movimento delle ginocchia. La parte superiore del corpo resta rilassata.",
+     "mt": true
+    },
+    "zh": {
+     "name": "摆臂",
+     "description": "站立，膝盖柔软。让双臂随膝盖的轻微起伏自然地前后摆动。上半身保持放松。",
+     "mt": true
+    },
+    "ja": {
+     "name": "腕を振る",
+     "description": "立って、膝をやわらかく保ちます。膝の軽い動きに合わせて、両腕を前後に自然に振らせます。上半身はリラックスしたままにしてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Раскачивание рук",
+     "description": "Встаньте прямо, колени мягкие. Позвольте рукам свободно раскачиваться вперед и назад, приводимым в движение легким сгибанием колен. Верхняя часть тела остается расслабленной.",
+     "mt": true
+    },
+    "ko": {
+     "name": "팔 흔들기",
+     "description": "똑바로 서서 무릎을 부드럽게 하세요. 무릎을 살짝 굽혀 움직임을 실어, 팔이 앞뒤로 자유롭게 흔들리게 하세요. 상체는 힘을 뺀 상태로 두세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "बाहें झुलाना",
+     "description": "सीधे खड़े हों, घुटने ढीले रखें। घुटनों की हल्की हरकत से बाहों को आगे-पीछे आज़ादी से झूलने दें। ऊपरी शरीर ढीला रहे।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Balanse bra yo",
+     "description": "Kanpe, ak jenou yo souple. Kite bra yo balanse lib devan ak dèyè, pote pa yon ti mouvman jenou. Pati anwo kò a rete relaks.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Transfert du poids",
@@ -196,7 +550,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Weight shift",
+     "description": "Feet wider than your hips, knees bent. Slowly shift your weight from one leg to the other without moving your feet, gaze on the horizon.",
+     "mt": true
+    },
+    "es": {
+     "name": "Cambio de peso",
+     "description": "Con los pies más separados que las caderas y las rodillas dobladas. Pasa despacio el peso de una pierna a la otra sin mover los pies, con la mirada en el horizonte.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Transferência de peso",
+     "description": "Com os pés mais afastados que os quadris e os joelhos dobrados. Transfira devagar o peso de uma perna para a outra, sem mover os pés, com o olhar no horizonte.",
+     "mt": true
+    },
+    "de": {
+     "name": "Gewichtsverlagerung",
+     "description": "Die Füße breiter als die Hüfte, die Knie gebeugt. Verlagere das Gewicht langsam von einem Bein auf das andere, ohne die Füße zu bewegen, den Blick am Horizont.",
+     "mt": true
+    },
+    "it": {
+     "name": "Trasferimento del peso",
+     "description": "I piedi più larghi dei fianchi, le ginocchia piegate. Trasferisci lentamente il peso da una gamba all'altra senza muovere i piedi, lo sguardo all'orizzonte.",
+     "mt": true
+    },
+    "zh": {
+     "name": "重心转移",
+     "description": "双脚比髋部更宽，膝盖弯曲。双脚不动，目视远方，缓慢地将重心从一条腿转移到另一条腿。",
+     "mt": true
+    },
+    "ja": {
+     "name": "体重移動",
+     "description": "足を腰より広く開き、膝を曲げます。足は動かさず、視線は遠くの地平線に向けたまま、片脚からもう片方の脚へゆっくり体重を移します。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Перенос веса",
+     "description": "Ноги шире таза, колени согнуты. Медленно переносите вес с одной ноги на другую, не двигая стопами, взгляд на горизонт.",
+     "mt": true
+    },
+    "ko": {
+     "name": "체중 옮기기",
+     "description": "발을 엉덩이보다 넓게 벌리고 무릎을 굽힙니다. 발은 움직이지 말고, 시선은 수평선에 둔 채 한 다리에서 다른 다리로 천천히 체중을 옮기세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "वज़न स्थानांतरण",
+     "description": "पैर कूल्हों से चौड़े, घुटने मुड़े हुए। पैरों को बिना हिलाए, वज़न धीरे-धीरे एक पैर से दूसरे पैर पर ले जाएँ, नज़र क्षितिज पर रखें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Transfè pwa a",
+     "description": "Pye yo pi laj pase ranch yo, jenou yo plye. Transfere pwa a dousman soti yon janm sou lòt la, san bouje pye yo, gade lwen devan.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Fermeture",
@@ -228,7 +639,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Closing",
+     "description": "Standing, one hand resting on the other on your lower belly. Close your eyes if you feel steady, breathe slowly and let the calm settle in.",
+     "mt": true
+    },
+    "es": {
+     "name": "Cierre",
+     "description": "De pie, con una mano sobre la otra en la parte baja del vientre. Cierra los ojos si te sientes estable, respira despacio y deja que la calma se instale.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Encerramento",
+     "description": "Em pé, com uma mão sobre a outra na parte de baixo da barriga. Feche os olhos se estiver firme, respire devagar e deixe a calma se instalar.",
+     "mt": true
+    },
+    "de": {
+     "name": "Abschluss",
+     "description": "Stell dich hin, die Hände übereinandergelegt am unteren Bauch. Schließ die Augen, wenn du sicher stehst, atme langsam und lass die Ruhe einkehren.",
+     "mt": true
+    },
+    "it": {
+     "name": "Chiusura",
+     "description": "In piedi, le mani appoggiate una sull'altra sul basso ventre. Chiudi gli occhi se sei stabile, respira lentamente e lascia che la calma si instauri.",
+     "mt": true
+    },
+    "zh": {
+     "name": "收势",
+     "description": "站立，双手一上一下交叠放在小腹前。如果站稳，可以闭上眼睛；慢慢呼吸，让平静感逐渐出现。",
+     "mt": true
+    },
+    "ja": {
+     "name": "収勢",
+     "description": "立ち、両手を重ねておへその下に置きます。体が安定していれば目を閉じ、ゆっくり呼吸して、穏やかな静けさを感じてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Завершение",
+     "description": "Встаньте прямо, руки сложены одна на другую внизу живота. Закройте глаза, если вы устойчивы, дышите медленно и дайте спокойствию наступить.",
+     "mt": true
+    },
+    "ko": {
+     "name": "마무리",
+     "description": "똑바로 서서, 배꼽 아래에 두 손을 포개어 얹으세요. 자세가 안정되면 눈을 감고, 천천히 숨 쉬며 고요함이 찾아오게 하세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "समापन",
+     "description": "सीधे खड़े हों, दोनों हाथ पेट के निचले हिस्से पर एक-दूसरे पर रखें। अगर संतुलन ठीक हो तो आँखें बंद करें, धीरे साँस लें और शांति को आने दें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Fèmen",
+     "description": "Kanpe, men yo poze youn sou lòt nan pati ba vant lan. Fèmen je ou si ou stab, respire dousman epi kite kalm lan vini.",
+     "mt": true
+    }
+   }
   }
  ],
  "program": {
@@ -249,6 +717,63 @@
   ],
   "positionOrder": [
    "standing"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "name": "Qi gong – 10 minutes",
+    "description": "- Keep your knees soft, never locked.\n- Let the movement follow your breath: slow and continuous.\n- Do it in the morning, in the evening, or both.",
+    "mt": true
+   },
+   "es": {
+    "name": "Qigong – 10 minutos",
+    "description": "- Las rodillas se mantienen flexibles, nunca bloqueadas.\n- El movimiento sigue a la respiración: lento y continuo.\n- Hazlo por la mañana, por la noche o en ambos momentos.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Qi gong – 10 minutos",
+    "description": "- Os joelhos ficam flexíveis, nunca travados.\n- O movimento acompanha a respiração: lento e contínuo.\n- Faça de manhã, à noite ou nos dois períodos.",
+    "mt": true
+   },
+   "de": {
+    "name": "Qigong – 10 Minuten",
+    "description": "- Die Knie bleiben weich, nie durchgedrückt.\n- Die Bewegung folgt dem Atem: langsam und fließend.\n- Mach es morgens, abends oder beides.",
+    "mt": true
+   },
+   "it": {
+    "name": "Qi gong – 10 minuti",
+    "description": "- Le ginocchia restano morbide, mai bloccate.\n- Il movimento segue il respiro: lento e continuo.\n- Fallo al mattino, la sera, o entrambe.",
+    "mt": true
+   },
+   "zh": {
+    "name": "气功 – 10分钟",
+    "description": "- 膝盖始终保持柔软，不要锁死。\n- 动作随呼吸而动：缓慢而连贯。\n- 早上、晚上或两者都可以练习。",
+    "mt": true
+   },
+   "ja": {
+    "name": "気功 – 10分",
+    "description": "- 膝はいつもやわらかく保ち、伸びきらせないでください。\n- 動きは呼吸に合わせ、ゆっくりと途切れないように行います。\n- 朝でも夜でも、両方でもかまいません。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Цигун – 10 минут",
+    "description": "- Колени остаются мягкими, никогда не блокируются.\n- Движение следует за дыханием: медленно и непрерывно.\n- Делайте утром, вечером или оба раза.",
+    "mt": true
+   },
+   "ko": {
+    "name": "기공 – 10분",
+    "description": "- 무릎은 항상 부드럽게, 굳히지 않은 채로 유지하세요.\n- 동작은 호흡을 따릅니다. 느리고 끊김 없이 하세요.\n- 아침, 저녁, 또는 둘 다 하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "क्वी गोंग – 10 मिनट",
+    "description": "- घुटने हमेशा ढीले रहें, कभी लॉक न करें।\n- हरकत साँस का अनुसरण करे: धीमी और लगातार।\n- सुबह, शाम, या दोनों समय करें।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Qi gong – 10 minit",
+    "description": "- Jenou yo rete souple, pa janm bloke.\n- Mouvman an swiv respirasyon an: dousman ak kontinyèlman.\n- Fè l maten, swa, oswa toude.",
+    "mt": true
+   }
+  }
  }
 }

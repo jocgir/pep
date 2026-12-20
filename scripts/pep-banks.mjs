@@ -3,7 +3,11 @@
 // Banque Pep from its page (« Publier comme banque Pep »): every signed-in account then reads it and may copy it.
 //   node scripts/pep-banks.mjs            → banks/*.json
 //   node scripts/pep-banks.mjs --sheet F  → also an SVG sheet of every drawing, to look at them at once
-import { mkdirSync, writeFileSync } from 'node:fs';
+//   node scripts/pep-banks.mjs --check    → fails if a translation is missing or does not match its French text
+// The texts are written in French here. banks/i18n/fr.json lists them (written by this script), and banks/i18n/<lang>.json
+// holds their machine translations, made from it with a small model (see the README); each bank file carries them
+// (i18n, marked mt), so the app shows a Banque Pep in its reader's language.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { figure, pose } from './figures.mjs';
@@ -193,6 +197,40 @@ const BANKS = [
   }
 ];
 
+// ---------- Texts and their translations ----------
+const LANGS = ['en', 'es', 'pt', 'de', 'it', 'zh', 'ja', 'ru', 'ko', 'hi', 'ht'];
+const texts = { health: HEALTH };
+for (const b of BANKS) {
+  Object.assign(texts, { [`${b.file}.name`]: b.name, [`${b.file}.about`]: b.about, [`${b.file}.program.name`]: b.program.name, [`${b.file}.program.description`]: b.program.description });
+  for (const e of b.exercises) {
+    texts[`${b.file}.${e.key}.name`] = e.name;
+    texts[`${b.file}.${e.key}.text`] = e.text;
+    if (e.doseNote) texts[`${b.file}.${e.key}.doseNote`] = e.doseNote;
+  }
+}
+mkdirSync(join(root, 'banks', 'i18n'), { recursive: true });
+writeFileSync(join(root, 'banks', 'i18n', 'fr.json'), JSON.stringify(texts, null, 2) + '\n');
+// A translation must have every text, and keep its numbers and its lines (the « - » lists).
+const numbers = t => (t.match(/\d+/g) || []).sort().join(' ');
+const lines = t => t.split('\n').map(l => l.startsWith('- ')).join();
+const problems = [], tr = {};
+for (const lang of LANGS) {
+  const f = join(root, 'banks', 'i18n', lang + '.json');
+  if (!existsSync(f)) { problems.push(`${lang}: no translation`); continue; }
+  const d = JSON.parse(readFileSync(f, 'utf8'));
+  for (const [k, v] of Object.entries(texts)) {
+    const x = d[k];
+    if (typeof x !== 'string' || !x.trim()) problems.push(`${lang}: ${k} missing`);
+    else if (numbers(x) !== numbers(v)) problems.push(`${lang}: ${k} numbers ${numbers(v)} → ${numbers(x)}`);
+    else if (lines(x) !== lines(v)) problems.push(`${lang}: ${k} lines differ`);
+  }
+  for (const k of Object.keys(d)) if (!(k in texts)) problems.push(`${lang}: ${k} unknown`);
+  tr[lang] = d;
+}
+/** The translations of some texts, by language: { en: { name: …, mt: true } }. */
+const i18n = fields => Object.fromEntries(Object.entries(tr).map(([lang, d]) => [lang, {
+  ...Object.fromEntries(Object.entries(fields).map(([f, k]) => [f, Array.isArray(k) ? k.map(x => d[x]).join('\n\n') : d[k]]).filter(([, v]) => typeof v === 'string' && !v.includes('undefined'))), mt: true }]));
+
 // ---------- Files ----------
 const svgData = f => 'data:image/svg+xml;base64,' + Buffer.from(figure(f)).toString('base64');
 const sheet = [];
@@ -202,12 +240,15 @@ for (const b of BANKS) {
     sheet.push([`${b.file}/${e.key}`, figure(e.fig)]);
     return { name: e.name, description: e.text, warning: null, caption: null, note: null, source: null, position: e.position, videoUrl: null,
       ...DOSE, ...e.dose, doseNote: e.doseNote ?? null, doseTodo: false, extKey: `pep:${b.file}:${e.key}`,
-      images: [{ data: svgData(e.fig), fit: 'contain', source: SOURCE }] };
+      images: [{ data: svgData(e.fig), fit: 'contain', source: SOURCE }],
+      i18n: i18n({ name: `${b.file}.${e.key}.name`, description: `${b.file}.${e.key}.text`, ...(e.doseNote ? { doseNote: `${b.file}.${e.key}.doseNote` } : {}) }) };
   });
   const positionOrder = [...new Set(b.exercises.map(e => e.position))];
   const program = { name: b.program.name, description: b.program.description, slots: b.program.slots, days: b.program.days, positionOrder,
-    ...(b.program.active ? { active: b.program.active.map(k => `pep:${b.file}:${k}`) } : {}) };
-  const file = { format: 'pep-bank/1', origin: `pep:${b.file}`, bank: { name: b.name, description: `${b.about}\n\n${HEALTH}` }, exercises, program };
+    ...(b.program.active ? { active: b.program.active.map(k => `pep:${b.file}:${k}`) } : {}),
+    i18n: i18n({ name: `${b.file}.program.name`, description: `${b.file}.program.description` }) };
+  const file = { format: 'pep-bank/1', origin: `pep:${b.file}`, lang: 'fr',
+    bank: { name: b.name, description: `${b.about}\n\n${HEALTH}`, i18n: i18n({ name: `${b.file}.name`, description: [`${b.file}.about`, 'health'] }) }, exercises, program };
   writeFileSync(join(root, 'banks', b.file + '.json'), JSON.stringify(file, null, 1) + '\n');
 }
 
@@ -218,4 +259,8 @@ if (at > 0) {
     + `<text x="${(i % cols) * W + 8}" y="${Math.floor(i / cols) * H + H - 10}" font-size="11" font-family="sans-serif">${name}</text>`);
   writeFileSync(process.argv[at + 1], `<svg xmlns="http://www.w3.org/2000/svg" width="${cols * W}" height="${Math.ceil(sheet.length / cols) * H}"><rect width="100%" height="100%" fill="#fff"/>${cells.join('')}</svg>`);
 }
-console.log(BANKS.map(b => `${b.file}: ${b.exercises.length}`).join(', '));
+console.log(BANKS.map(b => `${b.file}: ${b.exercises.length}`).join(', '), `· ${Object.keys(texts).length} texts, translated in ${Object.keys(tr).length} languages`);
+if (problems.length) {
+  console.log(problems.slice(0, 40).join('\n') + (problems.length > 40 ? `\n… ${problems.length - 40} more` : ''));
+  if (process.argv.includes('--check')) process.exit(1);
+}

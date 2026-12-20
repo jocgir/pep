@@ -13,6 +13,7 @@ import { json, fail, clip, rid, now, safeUrl, placeholders } from './util.ts';
 import { needAccount, isEditor } from './account.ts';
 import { reach, readBank as readableBank, accessOf, chosenShares, shareStmts, unshareStmt, sharedLists } from './sharing.ts';
 import type { BankRow, Body, Env, ExerciseRow, ImageRow } from './types.ts';
+import { localize, readI18n, textsChanged } from './translations.ts';
 
 /** Limits: enough for any real use, small enough to keep one account from filling the database. */
 export const LIMITS = { banks: 100, exercisesPerBank: 300, images: 2000, imageBytes: 400_000 };
@@ -102,13 +103,13 @@ export async function ownBank(env: Env, owner: string, id: string): Promise<Bank
   return await env.DB.prepare('SELECT * FROM banks WHERE id=? AND owner=?').bind(id, owner).first<BankRow>() || fail(404, 'bank.notFound');
 }
 /** GET /api/home: the account's banks and programs, the Banques Pep, and what its groups share with it. */
-export async function homeView(env: Env, req: Request): Promise<Response> {
+export async function homeView(env: Env, req: Request, lang: Lang): Promise<Response> {
   const owner = await needAccount(env, req);
   const banks = (await env.DB.prepare(`SELECT b.id, b.name, b.description, b.updated, b.visibility='public' official, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
     FROM banks b WHERE owner=? ORDER BY name COLLATE NOCASE`).bind(owner).all<BankSummary>()).results.map(b => ({ ...b, official: !!b.official }));
   const programs = (await env.DB.prepare(`SELECT p.id, p.name, p.description, p.updated, (SELECT COUNT(*) FROM program_items i WHERE i.program_id=p.id AND i.active=1) count
     FROM programs p WHERE owner=? ORDER BY updated DESC`).bind(owner).all<HomeView['programs'][number]>()).results;
-  const { pepBanks, banks: sharedBanks, programs: sharedPrograms } = await sharedLists(env, owner, await reach(env, owner));
+  const { pepBanks, banks: sharedBanks, programs: sharedPrograms } = await sharedLists(env, owner, await reach(env, owner), lang);
   return json({ banks, programs, pepBanks: pepBanks.filter(b => !banks.some(x => x.id === b.id)), shared: { banks: sharedBanks, programs: sharedPrograms } } satisfies HomeView);
 }
 function readBank(b: Body): { name: string; description: string | null } {
@@ -119,13 +120,13 @@ export async function createBank(env: Env, req: Request, b: Body): Promise<Respo
   const owner = await needAccount(env, req);
   return json({ id: await insertBank(env, owner, readBank(b), null) });
 }
-export async function insertBank(env: Env, owner: string, bank: { name: string; description: string | null }, origin: string | null,
+export async function insertBank(env: Env, owner: string, bank: { name: string; description: string | null; lang?: string | null; i18n?: string | null }, origin: string | null,
   copy?: { parent: string | null; attribution: string }): Promise<string> {
   const n = await env.DB.prepare('SELECT COUNT(*) n FROM banks WHERE owner=?').bind(owner).first<number>('n');
   if ((n ?? 0) >= LIMITS.banks) fail(403, 'bank.tooMany', { max: LIMITS.banks });
   const id = rid(), t = now();
-  await env.DB.prepare('INSERT INTO banks (id, owner, name, description, origin, parent, attribution, created, updated) VALUES (?,?,?,?,?,?,?,?,?)')
-    .bind(id, owner, bank.name, bank.description, origin, copy?.parent ?? null, copy?.attribution ?? null, t, t).run();
+  await env.DB.prepare('INSERT INTO banks (id, owner, name, description, origin, parent, attribution, lang, i18n, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
+    .bind(id, owner, bank.name, bank.description, origin, copy?.parent ?? null, copy?.attribution ?? null, bank.lang ?? null, bank.i18n ?? null, t, t).run();
   return id;
 }
 /** PUT /api/banks/:id: its name and description; with `order` (exercise ids), its exercises' order; with `shares`, whom
@@ -133,7 +134,7 @@ export async function insertBank(env: Env, owner: string, bank: { name: string; 
  *  editor's own or has its rights confirmed). */
 export async function updateBank(env: Env, req: Request, id: string, b: Body): Promise<Response> {
   const owner = await needAccount(env, req);
-  await ownBank(env, owner, id);
+  const cur = await ownBank(env, owner, id);
   const stmts = [];
   if (b.shares !== undefined) stmts.push(...shareStmts(env, 'bank', id, await chosenShares(env, owner, b.shares)));
   if (b.official !== undefined) {
@@ -145,7 +146,11 @@ export async function updateBank(env: Env, req: Request, id: string, b: Body): P
     }
     stmts.push(env.DB.prepare('UPDATE banks SET visibility=? WHERE id=?').bind(b.official === true ? 'public' : 'private', id));
   }
-  if (b.name !== undefined) { const v = readBank(b); stmts.push(env.DB.prepare('UPDATE banks SET name=?, description=? WHERE id=?').bind(v.name, v.description, id)); }
+  if (b.name !== undefined) {
+    const v = readBank(b);
+    // A changed text: its translations no longer say the same.
+    stmts.push(env.DB.prepare('UPDATE banks SET name=?, description=?, i18n=? WHERE id=?').bind(v.name, v.description, textsChanged('bank', cur, v) ? null : cur.i18n, id));
+  }
   if (Array.isArray(b.order)) b.order.forEach((x, i) => stmts.push(env.DB.prepare('UPDATE exercises SET pos=? WHERE id=? AND bank_id=?').bind(i, String(x), id)));
   stmts.push(env.DB.prepare('UPDATE banks SET updated=? WHERE id=?').bind(now(), id));
   await env.DB.batch(stmts);
@@ -165,8 +170,11 @@ export async function bankView(env: Env, req: Request, id: string, lang: Lang): 
   const at = await reach(env, account);
   const bank = await readableBank(env, account, at, id);
   const rows = (await env.DB.prepare('SELECT * FROM exercises WHERE bank_id=? ORDER BY pos, created').bind(id).all<ExerciseRow>()).results;
-  return json({ id: bank.id, name: bank.name, description: bank.description, origin: bank.origin, exercises: await exerciseViews(env, rows),
-    ...await accessOf(env, 'bank', bank, account, at, lang) } satisfies BankView);
+  // Its owner reads its texts as written; others in their language, when it has it.
+  const mine = bank.owner === account, b = mine ? { row: bank, machine: false } : localize('bank', bank, lang, bank.lang);
+  const exercises = mine ? rows : rows.map(r => localize('exercise', r, lang, bank.lang).row);
+  return json({ id: bank.id, name: b.row.name, description: b.row.description, origin: bank.origin, exercises: await exerciseViews(env, exercises),
+    ...await accessOf(env, 'bank', bank, account, at, lang), machine: b.machine } satisfies BankView);
 }
 
 // ---------- Exercises ----------
@@ -213,14 +221,16 @@ async function ownImages(env: Env, owner: string, raw: unknown): Promise<string[
   return ids.filter(id => mine.has(id));
 }
 /** The statements that write an exercise and its images (a new one when `pos` is given). */
-export async function exerciseStmts(env: Env, owner: string, id: string, bankId: string, b: Body, pos: number | null): Promise<D1PreparedStatement[]> {
+export async function exerciseStmts(env: Env, owner: string, id: string, bankId: string, b: Body, pos: number | null, cur?: ExerciseRow): Promise<D1PreparedStatement[]> {
   const e = readExercise(b), t = now(), d = e.dosage;
+  // A new exercise may come with translations (a bank file); a changed text drops them.
+  const i18n = pos != null ? readI18n('exercise', b.i18n, null) : cur && !textsChanged('exercise', cur, e) ? cur.i18n : null;
   const vals = [e.name, e.description, e.warning, e.caption, e.note, e.source, e.position, e.videoUrl, d.reps, d.hold, d.rest, d.sets, d.setRest, d.duration, e.doseNote, e.doseTodo ? 1 : 0];
   const stmts: D1PreparedStatement[] = [pos != null
-    ? env.DB.prepare(`INSERT INTO exercises (id, bank_id, pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, created, updated)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, bankId, pos, ...vals, e.extKey, t, t)
-    : env.DB.prepare(`UPDATE exercises SET name=?, description=?, warning=?, caption=?, note=?, source=?, position=?, video_url=?, reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=?, dose_note=?, dose_todo=?, updated=? WHERE id=?`)
-        .bind(...vals, t, id)];
+    ? env.DB.prepare(`INSERT INTO exercises (id, bank_id, pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, created, updated)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, bankId, pos, ...vals, e.extKey, i18n, t, t)
+    : env.DB.prepare(`UPDATE exercises SET name=?, description=?, warning=?, caption=?, note=?, source=?, position=?, video_url=?, reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=?, dose_note=?, dose_todo=?, i18n=?, updated=? WHERE id=?`)
+        .bind(...vals, i18n, t, id)];
   if (b.images !== undefined) {
     const imgs = await ownImages(env, owner, b.images);
     stmts.push(env.DB.prepare('DELETE FROM exercise_images WHERE exercise_id=?').bind(id));
@@ -240,17 +250,18 @@ export async function createExercise(env: Env, req: Request, bankId: string, b: 
   return json({ id });
 }
 /** GET /api/exercises/:id: an exercise of a bank the account may read; `mine` says whether it may change it. */
-export async function exerciseView(env: Env, req: Request, id: string): Promise<Response> {
+export async function exerciseView(env: Env, req: Request, id: string, lang: Lang): Promise<Response> {
   const account = await needAccount(env, req);
   const e = await env.DB.prepare('SELECT * FROM exercises WHERE id=?').bind(id).first<ExerciseRow>() || fail(404, 'exercise.notFound');
   const bank = await readableBank(env, account, await reach(env, account), e.bank_id).catch(() => fail(404, 'exercise.notFound'));
-  return json({ ...(await exerciseViews(env, [e]))[0], mine: bank.owner === account });
+  const mine = bank.owner === account;
+  return json({ ...(await exerciseViews(env, [mine ? e : localize('exercise', e, lang, bank.lang).row]))[0], mine });
 }
 /** PUT /api/exercises/:id */
 export async function updateExercise(env: Env, req: Request, id: string, b: Body): Promise<Response> {
   const owner = await needAccount(env, req);
   const e = await ownExercise(env, owner, id);
-  await env.DB.batch(await exerciseStmts(env, owner, id, e.bank_id, b, null));
+  await env.DB.batch(await exerciseStmts(env, owner, id, e.bank_id, b, null, e));
   await dropUnusedImages(env, owner);
   return json({ ok: true });
 }

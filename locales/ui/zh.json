@@ -250,6 +250,7 @@
   "share.in": "已共享到 {groups}",
   "share.withMe": "与我共享",
   "copy.of": "“{name}”的副本",
+  "credit.machine": "机器翻译",
   "copy.ofBy": "“{name}”的副本，作者：{author}",
   "copy.ofPep": "Pep 动作库“{name}”的副本",
   "copy.start": "开始此计划",

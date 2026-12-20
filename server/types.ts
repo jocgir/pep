@@ -24,13 +24,14 @@ export type Body = Record<string, unknown>;
 export interface BankRow {
   id: string; owner: string; name: string; description: string | null; visibility: string;
   origin: string | null; parent: string | null; attribution: string | null; created: string; updated: string;
+  lang: string | null; i18n: string | null;
 }
 export interface ExerciseRow {
   id: string; bank_id: string; pos: number; name: string; description: string | null; warning: string | null;
   caption: string | null; note: string | null; source: string | null; position: string; video_url: string | null;
   reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
   duration: number | null; dose_note: string | null; dose_todo: number; ext_key: string | null;
-  created: string; updated: string;
+  created: string; updated: string; i18n: string | null;
 }
 export interface ImageRow {
   id: string; owner: string; type: string; fit: string; source_kind: string; source_title: string | null;
@@ -40,7 +41,7 @@ export interface ImageRow {
 export interface ProgramRow {
   id: string; owner: string; name: string; description: string | null; slots: string; days: string;
   position_order: string; positions_off: string; origin: string | null; parent: string | null; attribution: string | null;
-  created: string; updated: string;
+  created: string; updated: string; lang: string | null; i18n: string | null;
 }
 export interface ItemRow {
   id: string; program_id: string; exercise_id: string; pos: number; active: number;

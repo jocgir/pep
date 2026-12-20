@@ -250,6 +250,7 @@
   "share.in": "Shared in {groups}",
   "share.withMe": "Shared with me",
   "copy.of": "Copy of “{name}”",
+  "credit.machine": "Machine-translated",
   "copy.ofBy": "Copy of “{name}”, by {author}",
   "copy.ofPep": "Copy of the Pep bank “{name}”",
   "copy.start": "Start this program",
