@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HEALTH = 'Ces exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une '
   + 'condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils '
   + 'vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.';
-const SOURCE = { kind: 'own', title: null, publisher: 'Pep', url: null, note: 'Dessin original fait pour Pep.' };
+const SOURCE = { kind: 'own', title: null, publisher: null, url: null, note: 'Dessin original fait pour Pep.' };
 const DOSE = { reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null };
 
 // ---------- Poses ----------

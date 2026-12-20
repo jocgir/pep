@@ -342,5 +342,17 @@ test('the Banques Pep files import as the page does it: original drawings only',
   const r = await ok('POST', '/import', { ...file, exercises }, DAN);
   const p = await ok('GET', `/programs/${r.program}`, null, DAN);
   assert.equal(p.items.length, file.exercises.length);
+  assert.ok(Object.values(p.exercises).every(e => e.images.every(i => i.source.kind === 'own')), 'saved as own drawings: publishable as is');
   assert.ok(p.items.every(i => i.active));
+  // Started by someone else once published: the suggested program comes along (its slots, its exercises chosen at first).
+  const body = JSON.parse(readFileSync('banks/poids-du-corps.json', 'utf8'));
+  const ex2 = [];
+  for (const e of body.exercises) ex2.push({ ...e, images: await Promise.all(e.images.map(async i => (await ok('POST', '/images', i, ANA)).id)) });
+  const pb = await ok('POST', '/import', { ...body, exercises: ex2 }, ANA);
+  await ok('PUT', `/banks/${pb.bank}`, { official: true }, ANA);
+  const started = await ok('POST', `/banks/${pb.bank}/copy`, { program: true }, EVE);
+  const sp = await ok('GET', `/programs/${started.program}`, null, EVE);
+  assert.equal(sp.name, body.program.name);
+  assert.deepEqual(sp.slots, ['morning']);
+  assert.deepEqual(sp.items.filter(i => i.active).map(i => sp.exercises[i.exerciseId].extKey).sort(), [...body.program.active].sort());
 });

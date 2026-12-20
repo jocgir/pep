@@ -70,9 +70,23 @@ export async function copyBank(env: Env, req: Request, id: string, b: Body): Pro
   const { stmts, ids } = await copyExercises(env, account, bank, rows);
   await commit(env, account, bank, stmts);
   let program: string | null = null;
-  if (b.program === true && rows.length) program = await insertProgram(env, account,
-    { name: src.name, description: src.description, items: rows.slice(0, PROGRAM_LIMITS.items).map(r => ({ exerciseId: ids.get(r.id), active: true })) }, null,
-    { parent: src.id, attribution: credit });
+  if (b.program === true && rows.length) {
+    // The program imported with the bank (same origin, same owner), if there is one, gives its settings: its name, notes,
+    // slots, days, the exercises chosen at first and their dosage (a Banque Pep's suggested program). Else all of them.
+    const model = src.origin ? await env.DB.prepare('SELECT * FROM programs WHERE owner=? AND origin=? ORDER BY created LIMIT 1').bind(src.owner, src.origin).first<ProgramRow>() : null;
+    const its = model ? new Map((await env.DB.prepare('SELECT * FROM program_items WHERE program_id=?').bind(model.id).all<ItemRow>()).results.map(it => [it.exercise_id, it])) : null;
+    const j = (s: string | null) => s == null ? null : parseJson<unknown>(s, null);
+    program = await insertProgram(env, account, {
+      name: model?.name ?? src.name, description: model ? model.description : src.description,
+      ...(model ? { slots: j(model.slots), days: j(model.days), positionOrder: j(model.position_order), positionsOff: j(model.positions_off) } : {}),
+      items: rows.slice(0, PROGRAM_LIMITS.items).map(r => {
+        const it = its?.get(r.id);
+        return it ? { exerciseId: ids.get(r.id), active: !!it.active, note: it.note, slots: j(it.slots), days: j(it.days),
+          dosage: { reps: it.reps, hold: it.hold, rest: it.rest, sets: it.sets, setRest: it.set_rest, duration: it.duration } }
+          : { exerciseId: ids.get(r.id), active: !its };
+      })
+    }, null, { parent: src.id, attribution: credit });
+  }
   return json({ bank, program } satisfies Copied);
 }
 
