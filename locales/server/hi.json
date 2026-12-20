@@ -37,6 +37,11 @@
   "reminder.testFailed": "सूचना सेवा ने परीक्षण रिमाइंडर अस्वीकार कर दिया। रिमाइंडर बंद करें, फिर दोबारा चालू करें।",
   "reminder.testTitle": "रिमाइंडर चालू हैं",
   "reminder.testBody": "Pep इस डिवाइस पर आपको आपके व्यायाम याद दिलाएगा।",
-  "reminder.title": "{slot, select, morning {सुबह के व्यायाम} noon {दोपहर के व्यायाम} other {शाम के व्यायाम}}",
-  "reminder.body": "{n, plural, one {# व्यायाम पर निशान लगाना बाकी है} other {# व्यायामों पर निशान लगाना बाकी है}}: {programs}।"
+  "reminder.title": "आज के आपके व्यायाम",
+  "reminder.body": "{n, plural, one {आज # व्यायाम पर निशान लगाना बाकी है} other {आज # व्यायामों पर निशान लगाना बाकी है}}: {programs}।",
+  "reminder.badTime": "समय चुनें।",
+  "reminder.noDay": "कम से कम एक दिन चुनें।",
+  "reminder.badProgram": "यह कार्यक्रम मौजूद नहीं है, या आपका नहीं है।",
+  "reminder.ruleNotFound": "यह रिमाइंडर मौजूद नहीं है।",
+  "reminder.tooManyRules": "आप {max, number} रिमाइंडर की सीमा तक पहुँच गए हैं।"
 }

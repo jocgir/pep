@@ -443,31 +443,66 @@ test('exercise tags: from a file, kept by edits and copies; importing the file a
   assert.deepEqual([b.exercises[1].name, b.exercises[1].tags.patterns], ['Pont', ['hinge']]);
 });
 
-test('reminders: a device turns them on with its subscription, sees its settings, renews and turns them off; nobody else sees them', async () => {
+test('reminders: a device turns them on with its subscription, renews and turns them off; nobody else sees them', async () => {
   // A browser's subscription to a push service (made-up endpoint, real keys).
   const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
   const keys = { p256dh: Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url'), auth: Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('base64url') };
   const subscription = { endpoint: 'https://fcm.googleapis.com/fcm/send/test-ana-1', keys };
   assert.equal((await api('POST', '/reminders/status', {})).status, 401);
-  assert.deepEqual(await ok('POST', '/reminders/status', {}, ANA), { available: true, publicKey: vapid.publicKey, device: null });
+  const before = await ok('POST', '/reminders/status', {}, ANA);
+  assert.deepEqual([before.available, before.publicKey, before.device, before.reminders], [true, vapid.publicKey, null, []]);
   // Refused: a server that is not a push service, an unknown timezone.
   assert.equal((await api('PUT', '/reminders', { subscription: { ...subscription, endpoint: 'https://example.test/x' }, tz: 'America/Toronto' }, ANA)).body.code, 'reminder.badSubscription');
   assert.equal((await api('PUT', '/reminders', { subscription, tz: 'Mars/Olympus' }, ANA)).body.code, 'reminder.badTimezone');
-  await ok('PUT', '/reminders', { subscription, tz: 'America/Toronto', lang: 'fr', times: { morning: '07:30', noon: 'nope' } }, ANA);
-  assert.deepEqual((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, ANA)).device,
-    { tz: 'America/Toronto', times: { morning: '07:30', noon: '12:00', evening: '18:00' } });
+  await ok('PUT', '/reminders', { subscription, tz: 'America/Toronto', lang: 'fr' }, ANA);
+  // The first device of an account without reminders gets one: every day at 18:00, all programs.
+  const on = await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, ANA);
+  assert.deepEqual(on.device, { tz: 'America/Toronto' });
+  assert.deepEqual(on.reminders.map(r => [r.time, r.days, r.program]), [['18:00', [0, 1, 2, 3, 4, 5, 6], null]]);
   // Another account does not see this device's settings, nor turns them off.
   assert.equal((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, BEN)).device, null);
   await ok('POST', '/reminders/off', { endpoint: subscription.endpoint }, BEN);
   assert.ok((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, ANA)).device);
-  // The browser renews its subscription: the settings follow.
+  // The browser renews its subscription: the device follows.
   const renewed = { ...subscription, endpoint: 'https://fcm.googleapis.com/fcm/send/test-ana-2' };
   await ok('POST', '/reminders/renew', { oldEndpoint: subscription.endpoint, subscription: renewed }, ANA);
   assert.equal((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, ANA)).device, null);
-  assert.equal((await ok('POST', '/reminders/status', { endpoint: renewed.endpoint }, ANA)).device.times.morning, '07:30');
+  assert.ok((await ok('POST', '/reminders/status', { endpoint: renewed.endpoint }, ANA)).device);
   assert.equal((await api('POST', '/reminders/renew', { oldEndpoint: 'https://fcm.googleapis.com/fcm/send/none', subscription: renewed }, ANA)).status, 404);
   // A test reminder to a device without reminders is refused (none is sent: no network in the tests).
   assert.equal((await api('POST', '/reminders/test', { endpoint: subscription.endpoint }, ANA)).body.code, 'reminder.notFound');
+  // Turned on again: no second first reminder.
+  await ok('PUT', '/reminders', { subscription: renewed, tz: 'America/Toronto', lang: 'fr' }, ANA);
+  assert.equal((await ok('POST', '/reminders/status', {}, ANA)).reminders.length, 1);
   await ok('POST', '/reminders/off', { endpoint: renewed.endpoint }, ANA);
   assert.equal((await ok('POST', '/reminders/status', { endpoint: renewed.endpoint }, ANA)).device, null);
+});
+
+test('reminders: the account’s list, each with a quarter-hour time, days and its own program; nobody else changes them', async () => {
+  const mine = await ok('POST', '/programs', { name: 'Rappels test' }, EVE);
+  const others = await ok('POST', '/programs', { name: 'Pas à Eve' }, DAN);
+  const a = await ok('POST', '/reminders/rules', {}, EVE);
+  assert.deepEqual([a.time, a.days, a.program], ['18:00', [0, 1, 2, 3, 4, 5, 6], null]);
+  // 7:05 becomes 7:00; weekdays; one program.
+  const b = await ok('POST', '/reminders/rules', { time: '07:05', days: [1, 2, 3, 4, 5], program: mine.id }, EVE);
+  assert.deepEqual([b.time, b.days, b.program], ['07:00', [1, 2, 3, 4, 5], mine.id]);
+  const st = await ok('POST', '/reminders/status', {}, EVE);
+  assert.deepEqual(st.reminders.map(r => r.time), ['07:00', '18:00'], 'by time');
+  assert.ok(st.programs.some(p => p.id === mine.id && p.name === 'Rappels test'));
+  assert.ok(!st.programs.some(p => p.id === others.id), 'only her own programs');
+  // Refused: no day, a bad time, someone else's program.
+  for (const [body, code] of [[{ days: [] }, 'reminder.noDay'], [{ time: '25:00' }, 'reminder.badTime'], [{ program: others.id }, 'reminder.badProgram']])
+    assert.equal((await api('PUT', `/reminders/rules/${a.id}`, body, EVE)).body.code, code);
+  const c = await ok('PUT', `/reminders/rules/${a.id}`, { time: '16:42', days: [0, 6] }, EVE);
+  assert.deepEqual([c.time, c.days, c.program], ['16:45', [0, 6], null]);
+  assert.equal((await ok('PUT', `/reminders/rules/${b.id}`, { program: null }, EVE)).program, null);
+  // Someone else: not found.
+  assert.equal((await api('PUT', `/reminders/rules/${a.id}`, { time: '09:00' }, DAN)).status, 404);
+  assert.equal((await api('DELETE', `/reminders/rules/${a.id}`, null, DAN)).status, 404);
+  assert.deepEqual((await ok('POST', '/reminders/status', {}, DAN)).reminders, []);
+  await ok('DELETE', `/reminders/rules/${a.id}`, null, EVE);
+  // Deleting a program deletes the reminders about it.
+  await ok('PUT', `/reminders/rules/${b.id}`, { program: mine.id }, EVE);
+  await ok('DELETE', `/programs/${mine.id}`, null, EVE);
+  assert.deepEqual((await ok('POST', '/reminders/status', {}, EVE)).reminders, []);
 });

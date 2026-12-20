@@ -37,6 +37,11 @@
   "reminder.testFailed": "Le service de notifications a refusé le rappel d’essai. Désactivez les rappels, puis réactivez-les.",
   "reminder.testTitle": "Rappels activés",
   "reminder.testBody": "Pep vous rappellera vos exercices sur cet appareil.",
-  "reminder.title": "{slot, select, morning {Exercices du matin} noon {Exercices du midi} other {Exercices du soir}}",
-  "reminder.body": "{n, plural, one {# exercice reste à cocher} other {# exercices restent à cocher}} : {programs}."
+  "reminder.title": "Vos exercices du jour",
+  "reminder.body": "{n, plural, one {# exercice reste à cocher} other {# exercices restent à cocher}} aujourd’hui : {programs}.",
+  "reminder.badTime": "Choisissez une heure.",
+  "reminder.noDay": "Choisissez au moins un jour.",
+  "reminder.badProgram": "Ce programme n’existe pas, ou il n’est pas à vous.",
+  "reminder.ruleNotFound": "Ce rappel n’existe pas.",
+  "reminder.tooManyRules": "Vous avez atteint la limite de {max, number} rappels."
 }

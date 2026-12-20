@@ -229,10 +229,14 @@ export type Translations = Record<string, Record<string, string | boolean>>;
 export interface Imported { bank: string | null; program: string | null; existing?: boolean; /** Exercises already there whose tags the file brought. */ tagged?: number }
 export interface Created { id: string }
 
+/** A reminder of the account: its time (HH:MM, a quarter hour), its days (0 = Sunday … 6), its program (null: all). */
+export interface ReminderView { id: string; time: string; days: number[]; program: string | null }
 /** POST /api/reminders/status: whether the server sends reminders (its VAPID keys are set), the key a browser subscribes
- *  with, and this device's settings when it has reminders on (times as HH:MM). */
+ *  with, this device's settings when it has reminders on, the account's reminders and its programs (to pick from). */
 export interface ReminderStatus {
   available: boolean;
   publicKey: string | null;
-  device: { tz: string; times: Record<Slot, string> } | null;
+  device: { tz: string } | null;
+  reminders: ReminderView[];
+  programs: { id: string; name: string }[];
 }

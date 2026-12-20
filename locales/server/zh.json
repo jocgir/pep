@@ -37,6 +37,11 @@
   "reminder.testFailed": "通知服务拒绝了测试提醒。请关闭提醒后再重新开启。",
   "reminder.testTitle": "提醒已开启",
   "reminder.testBody": "Pep 将在此设备上提醒您做练习。",
-  "reminder.title": "{slot, select, morning {早上的练习} noon {中午的练习} other {晚上的练习}}",
-  "reminder.body": "{n, plural, other {还有 # 个练习未勾选}}：{programs}。"
+  "reminder.title": "今天的练习",
+  "reminder.body": "{n, plural, other {今天还有 # 个练习未勾选}}：{programs}。",
+  "reminder.badTime": "请选择时间。",
+  "reminder.noDay": "请至少选择一天。",
+  "reminder.badProgram": "此计划不存在，或不属于您。",
+  "reminder.ruleNotFound": "此提醒不存在。",
+  "reminder.tooManyRules": "您已达到 {max, number} 个提醒的上限。"
 }

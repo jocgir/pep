@@ -1,23 +1,21 @@
-// Reminders, with no database (tested in test/reminders.test.ts): which reminders are due. A device that turned them on
-// has a time per slot of the day (morning, noon, evening) and a timezone. The reminder of a slot is due once its time has
-// come on the device's clock, for an hour (in case a run of the scheduled Worker is missed), once a day, and only when a
-// program of the account still has exercises of that slot not checked off that day. The Worker runs every quarter hour
-// (:00, :15, :30, :45) and the times are quarter hours too, so a reminder goes at the time the page shows.
-import { SLOTS, itemSlots, scheduledOn, doneSlots, type CheckLike, type ProgramSchedule, type Schedulable, type Slot } from './rules.ts';
+// Reminders, with no database (tested in test/reminders.test.ts): which reminders are due. An account has a list of
+// reminders, each with a time, the days of the week it goes on, and the program it is about (or all its programs). Every
+// device of the account with reminders on gets them, at that time on its own clock (its timezone). A reminder is due
+// once its time has come on a day it goes on, for an hour (in case a run of the scheduled Worker is missed), once a day
+// per device, and only when what it is about still has exercises to check off that day. The Worker runs every quarter
+// hour (:00, :15, :30, :45) and the times are quarter hours too, so a reminder goes at the time the page shows.
+import { itemSlots, scheduledOn, doneSlots, type CheckLike, type ProgramSchedule, type Schedulable } from './rules.ts';
 
-/** Minutes after midnight, per slot. */
-export type ReminderTimes = Record<Slot, number>;
-export const DEFAULT_TIMES: ReminderTimes = { morning: 8 * 60, noon: 12 * 60, evening: 18 * 60 };
 /** How long after its time a reminder may still go (minutes). */
 export const REMINDER_WINDOW = 60;
 /** The step of the times, in minutes: the Worker's cron runs at each one (worker/wrangler.toml: every 15 minutes). */
 export const REMINDER_STEP = 15;
-/** A time moved to the nearest step (16:42 → 16:45), within the day. */
-export const snapTime = (n: number): number => Math.min(Math.round(n / REMINDER_STEP) * REMINDER_STEP, 1440 - REMINDER_STEP);
-/** The times a reminder can be set to: every step of the day. */
-export const TIME_CHOICES: number[] = Array.from({ length: 1440 / REMINDER_STEP }, (_, i) => i * REMINDER_STEP);
+/** The time of a new reminder (18:00). */
+export const DEFAULT_REMINDER_TIME = 18 * 60;
+/** The reminders one account may have. */
+export const MAX_REMINDERS = 20;
 
-/** 'HH:MM' (an <input type="time">) as minutes after midnight, or null. */
+/** 'HH:MM' as minutes after midnight, or null. */
 export function readTime(raw: unknown): number | null {
   if (typeof raw === 'number') return Number.isInteger(raw) && raw >= 0 && raw < 1440 ? raw : null;
   const m = typeof raw === 'string' ? raw.match(/^(\d{1,2}):(\d{2})$/) : null;
@@ -27,33 +25,37 @@ export function readTime(raw: unknown): number | null {
 }
 /** Minutes after midnight as 'HH:MM'. */
 export const timeText = (n: number): string => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
-/** Times from untrusted input, each slot's checked and moved to the nearest step, the defaults for the others. */
-export function readTimes(raw: unknown): ReminderTimes {
-  const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  return Object.fromEntries(SLOTS.map(s => { const t = readTime(o[s]); return [s, t == null ? DEFAULT_TIMES[s] : snapTime(t)]; })) as ReminderTimes;
-}
+/** A time moved to the nearest step (16:42 → 16:45), within the day. */
+export const snapTime = (n: number): number => Math.min(Math.round(n / REMINDER_STEP) * REMINDER_STEP, 1440 - REMINDER_STEP);
+/** A reminder's time from untrusted input, on a step, or null. */
+export const readReminderTime = (raw: unknown): number | null => { const t = readTime(raw); return t == null ? null : snapTime(t); };
+/** The times a reminder can be set to: every step of the day. */
+export const TIME_CHOICES: number[] = Array.from({ length: 1440 / REMINDER_STEP }, (_, i) => i * REMINDER_STEP);
 
-/** The date (YYYY-MM-DD) and the minutes after midnight in a timezone at an instant, or null for an unknown timezone. */
-export function localClock(at: Date, tz: string): { day: string; minutes: number } | null {
+/** The date (YYYY-MM-DD), the day of the week (0 = Sunday) and the minutes after midnight in a timezone at an instant,
+ *  or null for an unknown timezone. */
+export function localClock(at: Date, tz: string): { day: string; weekday: number; minutes: number } | null {
   let parts: Intl.DateTimeFormatPart[];
   try {
     parts = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(at);
   } catch { return null; }
   const p = (t: string) => parts.find(x => x.type === t)?.value ?? '';
-  return { day: `${p('year')}-${p('month')}-${p('day')}`, minutes: Number(p('hour')) % 24 * 60 + Number(p('minute')) };
+  const day = `${p('year')}-${p('month')}-${p('day')}`;
+  return { day, weekday: new Date(day + 'T12:00:00Z').getUTCDay(), minutes: Number(p('hour')) % 24 * 60 + Number(p('minute')) };
 }
 /** A timezone the server knows (IANA name, as the browser gives it), or null. */
 export const readTimezone = (raw: unknown): string | null =>
   typeof raw === 'string' && raw.length <= 64 && localClock(new Date(), raw) ? raw : null;
 
-/** A device's reminders: its times, its timezone, and the day each slot's reminder was last considered. */
-export interface ReminderDevice { tz: string; times: ReminderTimes; sent: Partial<Record<Slot, string | null>> }
-/** The slots whose time has come on the device's clock, within the window, and not yet considered that day. */
-export function slotsDue(d: ReminderDevice, at: Date): { day: string; slots: Slot[] } | null {
-  const c = localClock(at, d.tz);
+/** A reminder: its time (minutes after midnight), the days it goes on (0 = Sunday … 6), and its program (null: all). */
+export interface ReminderRule { id: string; time: number; days: number[]; program: string | null }
+/** The reminders due for a device at an instant on its clock, not yet considered that day for it (`sent`: the day each
+ *  reminder was last considered for this device, by id). */
+export function rulesDue(rules: ReminderRule[], tz: string, sent: Record<string, string>, at: Date): { day: string; rules: ReminderRule[] } | null {
+  const c = localClock(at, tz);
   if (!c) return null;
-  const slots = SLOTS.filter(s => c.minutes >= d.times[s] && c.minutes < d.times[s] + REMINDER_WINDOW && d.sent[s] !== c.day);
-  return slots.length ? { day: c.day, slots } : null;
+  const due = rules.filter(r => r.days.includes(c.weekday) && c.minutes >= r.time && c.minutes < r.time + REMINDER_WINDOW && sent[r.id] !== c.day);
+  return due.length ? { day: c.day, rules: due } : null;
 }
 
 /** A program, as reminders read it: its schedule, the positions it hides, and its items with their exercise's position. */
@@ -61,18 +63,26 @@ export interface ReminderProgram extends ProgramSchedule {
   id: string; name: string; positionsOff: string[];
   items: (Schedulable & { id: string; position: string })[];
 }
-/** How many exercises of a program, in a slot of a day, are not checked off (the boxes the day page shows empty). */
-export function leftIn(p: ReminderProgram, checks: CheckLike[], day: string, slot: Slot): number {
-  return p.items.filter(it => !p.positionsOff.includes(it.position) && scheduledOn(p, it, day) && itemSlots(p, it).includes(slot)
-    && !doneSlots(checks, it.id, day).has(slot)).length;
+/** The boxes of a program's day not checked off: each exercise shown that day, in each of its slots (what the day page
+ *  shows empty). */
+export function leftToday(p: ReminderProgram, checks: CheckLike[], day: string): number {
+  let n = 0;
+  for (const it of p.items) {
+    if (p.positionsOff.includes(it.position) || !scheduledOn(p, it, day)) continue;
+    const done = doneSlots(checks, it.id, day);
+    n += itemSlots(p, it).filter(s => !done.has(s)).length;
+  }
+  return n;
 }
 
-/** A reminder to send: its slot and day, and the programs with exercises left, each with how many. */
-export interface Reminder { day: string; slot: Slot; programs: { id: string; name: string; left: number }[] }
-/** The reminder of a slot of a day, or null when every program is done (or has nothing) for it. */
-export function reminderFor(programs: ReminderProgram[], checks: CheckLike[], day: string, slot: Slot): Reminder | null {
-  const left = programs.map(p => ({ id: p.id, name: p.name, left: leftIn(p, checks, day, slot) })).filter(p => p.left > 0);
-  return left.length ? { day, slot, programs: left } : null;
+/** A reminder to send: its day, and the programs it is about with boxes left, each with how many. */
+export interface Reminder { day: string; programs: { id: string; name: string; left: number }[] }
+/** One notification for the reminders due together: the programs they are about (all of them when one is about all)
+ *  that have boxes left that day; null when there are none. */
+export function reminderFor(programs: ReminderProgram[], checks: CheckLike[], day: string, rules: ReminderRule[]): Reminder | null {
+  const all = rules.some(r => r.program == null), ids = new Set(rules.map(r => r.program));
+  const left = programs.filter(p => all || ids.has(p.id)).map(p => ({ id: p.id, name: p.name, left: leftToday(p, checks, day) })).filter(p => p.left > 0);
+  return left.length ? { day, programs: left } : null;
 }
 /** Where the notification leads: the day of the one program with exercises left, else the home page (the last program's day). */
 export const reminderUrl = (r: Reminder): string => r.programs.length === 1 ? '/#today=' + encodeURIComponent(r.programs[0]!.id) : '/';

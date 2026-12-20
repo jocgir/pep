@@ -37,6 +37,11 @@
   "reminder.testFailed": "알림 서비스가 테스트 알림을 거부했습니다. 알림을 껐다가 다시 켜 주세요.",
   "reminder.testTitle": "알림이 켜졌습니다",
   "reminder.testBody": "Pep이 이 기기에서 운동을 알려 드립니다.",
-  "reminder.title": "{slot, select, morning {아침 운동} noon {점심 운동} other {저녁 운동}}",
-  "reminder.body": "{n, plural, other {체크하지 않은 운동 #개}}: {programs}."
+  "reminder.title": "오늘의 운동",
+  "reminder.body": "{n, plural, other {오늘 체크하지 않은 운동 #개}}: {programs}.",
+  "reminder.badTime": "시간을 선택하세요.",
+  "reminder.noDay": "하루 이상 선택하세요.",
+  "reminder.badProgram": "이 프로그램이 없거나 본인의 것이 아닙니다.",
+  "reminder.ruleNotFound": "이 알림이 없습니다.",
+  "reminder.tooManyRules": "알림은 최대 {max, number}개까지입니다."
 }

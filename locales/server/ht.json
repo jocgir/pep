@@ -37,6 +37,11 @@
   "reminder.testFailed": "Sèvis notifikasyon an refize rapèl esè a. Dezaktive rapèl yo, epi reaktive yo.",
   "reminder.testTitle": "Rapèl aktive",
   "reminder.testBody": "Pep ap fè w sonje egzèsis ou yo sou aparèy sa a.",
-  "reminder.title": "{slot, select, morning {Egzèsis maten} noon {Egzèsis midi} other {Egzèsis aswè}}",
-  "reminder.body": "{n, plural, one {# egzèsis rete pou make} other {# egzèsis rete pou make}}: {programs}."
+  "reminder.title": "Egzèsis ou yo jodi a",
+  "reminder.body": "{n, plural, one {# egzèsis rete pou make} other {# egzèsis rete pou make}} jodi a: {programs}.",
+  "reminder.badTime": "Chwazi yon lè.",
+  "reminder.noDay": "Chwazi omwen yon jou.",
+  "reminder.badProgram": "Pwogram sa a pa egziste, oswa li pa pou ou.",
+  "reminder.ruleNotFound": "Rapèl sa a pa egziste.",
+  "reminder.tooManyRules": "Ou rive nan limit {max, number} rapèl yo."
 }

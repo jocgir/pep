@@ -37,6 +37,11 @@
   "reminder.testFailed": "O serviço de notificações recusou o lembrete de teste. Desative os lembretes e ative-os novamente.",
   "reminder.testTitle": "Lembretes ativados",
   "reminder.testBody": "O Pep vai lembrar os seus exercícios neste dispositivo.",
-  "reminder.title": "{slot, select, morning {Exercícios da manhã} noon {Exercícios do meio-dia} other {Exercícios da noite}}",
-  "reminder.body": "{n, plural, one {Falta marcar # exercício} other {Faltam marcar # exercícios}}: {programs}."
+  "reminder.title": "Os seus exercícios de hoje",
+  "reminder.body": "{n, plural, one {Falta marcar # exercício} other {Faltam marcar # exercícios}} hoje: {programs}.",
+  "reminder.badTime": "Escolha uma hora.",
+  "reminder.noDay": "Escolha pelo menos um dia.",
+  "reminder.badProgram": "Este programa não existe ou não é seu.",
+  "reminder.ruleNotFound": "Este lembrete não existe.",
+  "reminder.tooManyRules": "Atingiu o limite de {max, number} lembretes."
 }

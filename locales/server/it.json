@@ -37,6 +37,11 @@
   "reminder.testFailed": "Il servizio di notifiche ha rifiutato il promemoria di prova. Disattiva i promemoria, poi riattivali.",
   "reminder.testTitle": "Promemoria attivati",
   "reminder.testBody": "Pep ti ricorderà i tuoi esercizi su questo dispositivo.",
-  "reminder.title": "{slot, select, morning {Esercizi del mattino} noon {Esercizi di mezzogiorno} other {Esercizi della sera}}",
-  "reminder.body": "{n, plural, one {# esercizio ancora da spuntare} other {# esercizi ancora da spuntare}}: {programs}."
+  "reminder.title": "I tuoi esercizi di oggi",
+  "reminder.body": "{n, plural, one {# esercizio ancora da spuntare} other {# esercizi ancora da spuntare}} oggi: {programs}.",
+  "reminder.badTime": "Scegli un orario.",
+  "reminder.noDay": "Scegli almeno un giorno.",
+  "reminder.badProgram": "Questo programma non esiste o non è tuo.",
+  "reminder.ruleNotFound": "Questo promemoria non esiste.",
+  "reminder.tooManyRules": "Hai raggiunto il limite di {max, number} promemoria."
 }

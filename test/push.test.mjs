@@ -96,8 +96,9 @@ function d1() {
   return { raw: db, prepare: sql => stmt(sql), batch: async list => { db.exec('BEGIN'); try { for (const s of list) s.runSync(); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; } return []; } };
 }
 const T = "'2026-12-01T00:00:00Z'";
-/** Ana (Montréal, French) has a knee program, mornings and evenings on weekdays; Ben (Paris, English) a shoulder one,
- *  every day at noon, and an old device the push service no longer knows. */
+/** Ana (Montréal, French) has a knee program, mornings and evenings on weekdays, and two reminders: 8:00 on weekdays for
+ *  all her programs, 18:00 every day for the knee. Ben (Paris, English) has a shoulder program every day at noon, a
+ *  reminder at 12:00 for all, and an old device the push service no longer knows. */
 async function world() {
   const DB = d1(), v = await vapidKeys();
   const ana = await browser('https://fcm.googleapis.com/fcm/send/ana'), ben = await browser('https://web.push.apple.com/ben'), old = await browser('https://web.push.apple.com/old');
@@ -106,7 +107,9 @@ async function world() {
     INSERT INTO programs (id, owner, name, slots, days, created, updated, lang, i18n) VALUES
       ('p-knee','acc-ana','Genou','["morning","evening"]','[1,2,3,4,5]',${T},${T},'fr',NULL),
       ('p-sh','acc-ben','Épaule','["noon"]','[0,1,2,3,4,5,6]',${T},${T},'fr','{"en":{"name":"Shoulder"}}');
-    INSERT INTO program_items (id, program_id, exercise_id) VALUES ('i1','p-knee','e1'), ('i2','p-knee','e2'), ('i3','p-sh','e3');`);
+    INSERT INTO program_items (id, program_id, exercise_id) VALUES ('i1','p-knee','e1'), ('i2','p-knee','e2'), ('i3','p-sh','e3');
+    INSERT INTO reminders (id, account, time, days, program_id, created) VALUES ('r-ana-am','acc-ana',480,'[1,2,3,4,5]',NULL,${T}),
+      ('r-ana-pm','acc-ana',1080,'[0,1,2,3,4,5,6]','p-knee',${T}), ('r-ben','acc-ben',720,'[0,1,2,3,4,5,6]',NULL,${T});`);
   const sub = (account, b, tz, lang) => DB.raw.prepare(`INSERT INTO push_subscriptions (endpoint, account, p256dh, auth, tz, lang, created, updated) VALUES (?,?,?,?,?,?,${T},${T})`)
     .run(b.target.endpoint, account, b.target.p256dh, b.target.auth, tz, lang);
   sub('acc-ana', ana, 'America/Toronto', 'fr');
@@ -118,44 +121,51 @@ async function world() {
   return { DB, env, sent, send };
 }
 
-test('the cron sends the reminders due, once, and only with exercises left', async () => {
+test('the cron sends the reminders due, once per device and day, and only with exercises left', async () => {
   const { DB, env, sent, send } = await world();
-  // Monday 21 December 2026, 8:05 in Montréal (14:05 in Paris).
-  const r = await runReminders(env, new Date('2026-12-21T13:05:00Z'), send);
-  assert.deepEqual(r, { sent: 1, removed: 0 });
-  assert.deepEqual(sent, [{ endpoint: 'https://fcm.googleapis.com/fcm/send/ana', title: 'Exercices du matin', body: '2 exercices restent à cocher : Genou.', url: '/#today=p-knee', tag: 'pep-2026-12-21' }]);
-  // Ten minutes later: already sent today.
+  // Monday 21 December 2026, 8:00 in Montréal (14:00 in Paris).
+  assert.deepEqual(await runReminders(env, new Date('2026-12-21T13:00:00Z'), send), { sent: 1, removed: 0 });
+  assert.deepEqual(sent, [{ endpoint: 'https://fcm.googleapis.com/fcm/send/ana', title: 'Vos exercices du jour', body: '4 exercices restent à cocher aujourd’hui : Genou.', url: '/#today=p-knee', tag: 'pep-2026-12-21' }]);
+  // A quarter hour later: already sent today.
   assert.deepEqual(await runReminders(env, new Date('2026-12-21T13:15:00Z'), send), { sent: 0, removed: 0 });
-  assert.equal(DB.raw.prepare('SELECT sent_morning FROM push_subscriptions WHERE account=?').get('acc-ana').sent_morning, '2026-12-21');
+  assert.deepEqual(DB.raw.prepare('SELECT reminder_id, day FROM reminder_sends').all().map(x => ({ ...x })), [{ reminder_id: 'r-ana-am', day: '2026-12-21' }]);
 
-  // Noon in Paris (6:00 in Montréal): Ben's shoulder, in English (its translated name); his old device is removed.
+  // Noon in Paris (6:00 in Montréal): Ben's shoulder, in English (its translated name); his old device is removed, with what was sent to it.
   sent.length = 0;
   assert.deepEqual(await runReminders(env, new Date('2026-12-21T11:00:00Z'), send), { sent: 1, removed: 1 });
-  assert.deepEqual(sent.map(s => [s.endpoint, s.title, s.body]), [['https://web.push.apple.com/ben', 'Noon exercises', '1 exercise left to check off: Shoulder.'],
-    ['https://web.push.apple.com/old', 'Noon exercises', '1 exercise left to check off: Shoulder.']]);
+  assert.deepEqual(sent.map(s => [s.endpoint, s.title, s.body]), [['https://web.push.apple.com/ben', 'Your exercises for today', '1 exercise left to check off today: Shoulder.'],
+    ['https://web.push.apple.com/old', 'Your exercises for today', '1 exercise left to check off today: Shoulder.']]);
   assert.deepEqual(DB.raw.prepare('SELECT endpoint FROM push_subscriptions ORDER BY endpoint').all().map(x => x.endpoint),
     ['https://fcm.googleapis.com/fcm/send/ana', 'https://web.push.apple.com/ben']);
+  assert.equal(DB.raw.prepare("SELECT COUNT(*) n FROM reminder_sends WHERE endpoint LIKE '%/old'").get().n, 0);
 });
 
-test('no reminder once everything of the slot is checked off, nor on a day off', async () => {
+test('a reminder goes only on its days, about its program, and not once its program is done', async () => {
   const { DB, env, sent, send } = await world();
-  DB.raw.exec(`INSERT INTO checks (account, item_id, day, slot, done, at) VALUES ('acc-ana','i1','2026-12-21','evening',1,${T}), ('acc-ana','i2','2026-12-21','evening',1,${T}),
-    ('acc-ana','i1','2026-12-21','morning',0,${T})`);
-  // Monday 18:10 in Montréal: the evening is done.
-  assert.deepEqual(await runReminders(env, new Date('2026-12-21T23:10:00Z'), send), { sent: 0, removed: 0 });
-  // The morning: i1 was unchecked, i2 never checked.
-  await runReminders(env, new Date('2026-12-21T13:30:00Z'), send);
-  assert.equal(sent.at(-1).body, '2 exercices restent à cocher : Genou.');
-  // Saturday 26 December, 8:05: the knee program rests.
-  sent.length = 0;
-  await runReminders(env, new Date('2026-12-26T13:05:00Z'), send);
+  // Saturday 26 December, 8:00: the weekday reminder does not go.
+  await runReminders(env, new Date('2026-12-26T13:00:00Z'), send);
   assert.deepEqual(sent, []);
+  // Saturday 18:00: the knee reminder goes every day, but the knee program rests on Saturday.
+  await runReminders(env, new Date('2026-12-26T23:00:00Z'), send);
+  assert.deepEqual(sent, []);
+  // Monday 18:00, the knee's morning done: the evening's two boxes are left.
+  DB.raw.exec(`INSERT INTO checks (account, item_id, day, slot, done, at) VALUES ('acc-ana','i1','2026-12-21','morning',1,${T}), ('acc-ana','i2','2026-12-21','morning',1,${T})`);
+  await runReminders(env, new Date('2026-12-21T23:00:00Z'), send);
+  assert.equal(sent.at(-1).body, '2 exercices restent à cocher aujourd’hui : Genou.');
+  // Tuesday, everything checked off by 18:00: no reminder.
+  sent.length = 0;
+  DB.raw.exec(`INSERT INTO checks (account, item_id, day, slot, done, at) VALUES ('acc-ana','i1','2026-12-22','morning',1,${T}), ('acc-ana','i2','2026-12-22','morning',1,${T}),
+    ('acc-ana','i1','2026-12-22','evening',1,${T}), ('acc-ana','i2','2026-12-22','evening',1,${T})`);
+  assert.deepEqual(await runReminders(env, new Date('2026-12-22T23:00:00Z'), send), { sent: 0, removed: 0 });
+  // Deleting the program deletes the reminders about it.
+  DB.raw.exec("DELETE FROM programs WHERE id='p-knee'");
+  assert.deepEqual(DB.raw.prepare("SELECT id FROM reminders WHERE account='acc-ana'").all().map(x => x.id), ['r-ana-am']);
   // Without the VAPID keys, nothing is sent.
-  assert.deepEqual(await runReminders({ DB }, new Date('2026-12-22T13:05:00Z'), send), { sent: 0, removed: 0 });
+  assert.deepEqual(await runReminders({ DB }, new Date('2026-12-23T13:00:00Z'), send), { sent: 0, removed: 0 });
 });
 
 test('the notification text in every case', () => {
-  const r = { day: '2026-12-21', slot: 'evening', programs: [{ id: 'a', name: 'Genou', left: 1 }, { id: 'b', name: 'Dos', left: 2 }] };
-  assert.deepEqual(reminderMessage(r, 'fr'), { title: 'Exercices du soir', body: '3 exercices restent à cocher : Genou, Dos.', url: '/', tag: 'pep-2026-12-21' });
-  assert.equal(reminderMessage({ ...r, programs: [r.programs[0]] }, 'en').body, '1 exercise left to check off: Genou.');
+  const r = { day: '2026-12-21', programs: [{ id: 'a', name: 'Genou', left: 1 }, { id: 'b', name: 'Dos', left: 2 }] };
+  assert.deepEqual(reminderMessage(r, 'fr'), { title: 'Vos exercices du jour', body: '3 exercices restent à cocher aujourd’hui : Genou, Dos.', url: '/', tag: 'pep-2026-12-21' });
+  assert.equal(reminderMessage({ ...r, programs: [r.programs[0]] }, 'en').body, '1 exercise left to check off today: Genou.');
 });

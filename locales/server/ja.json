@@ -37,6 +37,11 @@
   "reminder.testFailed": "通知サービスがテスト用リマインダーを拒否しました。リマインダーをオフにしてから、もう一度オンにしてください。",
   "reminder.testTitle": "リマインダーがオンになりました",
   "reminder.testBody": "Pep がこの端末でエクササイズをお知らせします。",
-  "reminder.title": "{slot, select, morning {朝のエクササイズ} noon {昼のエクササイズ} other {夜のエクササイズ}}",
-  "reminder.body": "{n, plural, other {未チェックのエクササイズが # 件あります}}：{programs}。"
+  "reminder.title": "今日のエクササイズ",
+  "reminder.body": "{n, plural, other {今日はまだ未チェックのエクササイズが # 件あります}}：{programs}。",
+  "reminder.badTime": "時刻を選んでください。",
+  "reminder.noDay": "少なくとも1日を選んでください。",
+  "reminder.badProgram": "このプログラムは存在しないか、あなたのものではありません。",
+  "reminder.ruleNotFound": "このリマインダーは存在しません。",
+  "reminder.tooManyRules": "リマインダーは {max, number} 件までです。"
 }
