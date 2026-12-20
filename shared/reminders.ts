@@ -1,7 +1,8 @@
 // Reminders, with no database (tested in test/reminders.test.ts): which reminders are due. A device that turned them on
 // has a time per slot of the day (morning, noon, evening) and a timezone. The reminder of a slot is due once its time has
-// come on the device's clock, for an hour (the scheduled Worker runs every few minutes, maybe late), once a day, and only
-// when a program of the account still has exercises of that slot not checked off that day.
+// come on the device's clock, for an hour (in case a run of the scheduled Worker is missed), once a day, and only when a
+// program of the account still has exercises of that slot not checked off that day. The Worker runs every quarter hour
+// (:00, :15, :30, :45) and the times are quarter hours too, so a reminder goes at the time the page shows.
 import { SLOTS, itemSlots, scheduledOn, doneSlots, type CheckLike, type ProgramSchedule, type Schedulable, type Slot } from './rules.ts';
 
 /** Minutes after midnight, per slot. */
@@ -9,6 +10,12 @@ export type ReminderTimes = Record<Slot, number>;
 export const DEFAULT_TIMES: ReminderTimes = { morning: 8 * 60, noon: 12 * 60, evening: 18 * 60 };
 /** How long after its time a reminder may still go (minutes). */
 export const REMINDER_WINDOW = 60;
+/** The step of the times, in minutes: the Worker's cron runs at each one (worker/wrangler.toml: every 15 minutes). */
+export const REMINDER_STEP = 15;
+/** A time moved to the nearest step (16:42 → 16:45), within the day. */
+export const snapTime = (n: number): number => Math.min(Math.round(n / REMINDER_STEP) * REMINDER_STEP, 1440 - REMINDER_STEP);
+/** The times a reminder can be set to: every step of the day. */
+export const TIME_CHOICES: number[] = Array.from({ length: 1440 / REMINDER_STEP }, (_, i) => i * REMINDER_STEP);
 
 /** 'HH:MM' (an <input type="time">) as minutes after midnight, or null. */
 export function readTime(raw: unknown): number | null {
@@ -20,10 +27,10 @@ export function readTime(raw: unknown): number | null {
 }
 /** Minutes after midnight as 'HH:MM'. */
 export const timeText = (n: number): string => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
-/** Times from untrusted input, each slot's checked, the defaults for the others. */
+/** Times from untrusted input, each slot's checked and moved to the nearest step, the defaults for the others. */
 export function readTimes(raw: unknown): ReminderTimes {
   const o = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  return Object.fromEntries(SLOTS.map(s => [s, readTime(o[s]) ?? DEFAULT_TIMES[s]])) as ReminderTimes;
+  return Object.fromEntries(SLOTS.map(s => { const t = readTime(o[s]); return [s, t == null ? DEFAULT_TIMES[s] : snapTime(t)]; })) as ReminderTimes;
 }
 
 /** The date (YYYY-MM-DD) and the minutes after midnight in a timezone at an instant, or null for an unknown timezone. */

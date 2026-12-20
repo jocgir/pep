@@ -2,7 +2,7 @@
 // of a slot of a day still to check off. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_TIMES, REMINDER_WINDOW, leftIn, localClock, readTime, readTimes, readTimezone, reminderFor, reminderUrl, slotsDue, timeText,
+import { DEFAULT_TIMES, REMINDER_STEP, REMINDER_WINDOW, TIME_CHOICES, leftIn, localClock, readTime, readTimes, readTimezone, reminderFor, reminderUrl, slotsDue, timeText,
   type ReminderDevice, type ReminderProgram } from '../shared/reminders.ts';
 import type { CheckLike } from '../shared/rules.ts';
 
@@ -15,6 +15,22 @@ test('times: HH:MM read and written, defaults for what is missing or wrong', () 
   assert.equal(timeText(425), '07:05');
   assert.deepEqual(readTimes({ morning: '06:30', noon: 'nope' }), { morning: 390, noon: DEFAULT_TIMES.noon, evening: DEFAULT_TIMES.evening });
   assert.deepEqual(readTimes(null), DEFAULT_TIMES);
+});
+
+test('times are quarter hours, the times the Worker runs at', () => {
+  assert.equal(REMINDER_STEP, 15);
+  assert.equal(TIME_CHOICES.length, 96);
+  assert.deepEqual([TIME_CHOICES[0], TIME_CHOICES[1], TIME_CHOICES.at(-1)], [0, 15, 1425]);
+  // 16:42 becomes 16:45, 7:05 becomes 7:00; late in the night stays in the day.
+  assert.deepEqual(readTimes({ morning: '07:05', noon: '12:07', evening: '16:42' }), { morning: 420, noon: 720, evening: 1005 });
+  assert.equal(readTimes({ evening: '23:58' }).evening, 1425);
+  for (const t of Object.values(DEFAULT_TIMES)) assert.ok(TIME_CHOICES.includes(t));
+});
+
+test('a time set on a quarter hour is due at the Worker’s run of that quarter hour', () => {
+  const d = device({ times: { ...DEFAULT_TIMES, evening: 16 * 60 + 45 } });
+  assert.equal(slotsDue(d, mtl('2026-12-21', '16:30')), null);
+  assert.deepEqual(slotsDue(d, mtl('2026-12-21', '16:45'))?.slots, ['evening']);
 });
 
 test('the local clock follows the timezone, across midnight and daylight saving time', () => {

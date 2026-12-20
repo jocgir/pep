@@ -1,12 +1,13 @@
 // The « Reminders » page (#reminders, from the account menu and the day page): turns reminders on or off for this
 // device, and sets the time of each slot's reminder. Reminders are Web Push notifications, sent by the server at those
-// times on the device's clock, only on days and slots where a program still has exercises to check off
+// times on the device's clock, only on days and slots where a program still has exercises to check off. The times are
+// quarter hours, the times the server's scheduled Worker runs at, so a reminder comes at the time picked
 // (server/reminders.ts). Notification permission is asked only when the person turns them on. On iPhone and iPad they
 // work only once Pep is on the home screen (iOS 16.4+): the page says so, with how to add it.
 import type { ReminderStatus, SessionView } from '../../shared/api.ts';
-import { DEFAULT_TIMES, readTime, readTimes, timeText, type ReminderTimes } from '../../shared/reminders.ts';
+import { DEFAULT_TIMES, TIME_CHOICES, readTime, readTimes, timeText, type ReminderTimes } from '../../shared/reminders.ts';
 import { SLOTS } from '../../shared/rules.ts';
-import { langOf } from 'descaps-common/i18n';
+import { langOf, locale } from 'descaps-common/i18n';
 import { app, esc, toast } from './dom.ts';
 import { api } from './api.ts';
 import { top, footer, fatal, title, offlineBanner } from './layout.ts';
@@ -19,6 +20,9 @@ import { currentSubscription, isIos, pushOff, pushSupported, standalone, worker 
 const TIMES = 'pep:reminder-times';
 const keptTimes = (): ReminderTimes => { try { return readTimes(JSON.parse(localStorage.getItem(TIMES) || 'null')); } catch { return { ...DEFAULT_TIMES }; } };
 const keepTimes = (t: ReminderTimes): void => { try { localStorage.setItem(TIMES, JSON.stringify(t)); } catch {} };
+/** A time of day as the page's language writes it (« 16 h 45 », « 4:45 PM »). */
+const timeLabel = (n: number): string =>
+  new Intl.DateTimeFormat(locale(lang()), { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, 0, 1, 0, n)));
 const timezone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const keyBytes = (b64: string): Uint8Array<ArrayBuffer> => {
   const s = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4));
@@ -51,7 +55,8 @@ export async function viewReminders(s: SessionView): Promise<void> {
       <p class="hint">${h('reminders.device')}</p>
       <h2 class="mt">${h('reminders.times')}</h2>
       <p class="hint">${h('reminders.timesHint')}</p>
-      <div class="times">${SLOTS.map(sl => `<label class="f">${esc(slotName(sl))}<input type="time" id="t-${sl}" data-slot="${sl}" value="${timeText(times[sl])}" required></label>`).join('')}</div>
+      <div class="times">${SLOTS.map(sl => `<label class="f">${esc(slotName(sl))}<select id="t-${sl}" data-slot="${sl}">${TIME_CHOICES.map(n =>
+        `<option value="${timeText(n)}"${n === times[sl] ? ' selected' : ''}>${esc(timeLabel(n))}</option>`).join('')}</select></label>`).join('')}</div>
       <p class="hint">${h('reminders.timezone', { tz: status.device?.tz ?? timezone() })}</p>
       ${on ? `<p class="mt"><button type="button" class="btn ghost" id="remTest">${h('reminders.test')}</button></p>` : ''}
     </div>`);
