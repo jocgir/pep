@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Lunge",
   "tag.pattern.rotation": "Rotation",
   "tag.pattern.antiRotation": "Core bracing (anti-rotation)",
-  "tag.pattern.gait": "Walking and carrying"
+  "tag.pattern.gait": "Walking and carrying",
+  "edit.original": "Original text ({lang}): this is the text you are editing. Changing it removes its translations."
 }

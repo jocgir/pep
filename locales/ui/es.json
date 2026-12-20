@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Zancada",
   "tag.pattern.rotation": "Rotación",
   "tag.pattern.antiRotation": "Core (antirrotación)",
-  "tag.pattern.gait": "Caminar y cargar"
+  "tag.pattern.gait": "Caminar y cargar",
+  "edit.original": "Texto original ({lang}): es el texto que estás editando. Cambiarlo borra sus traducciones."
 }

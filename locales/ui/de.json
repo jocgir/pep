@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Ausfallschritt",
   "tag.pattern.rotation": "Rotation",
   "tag.pattern.antiRotation": "Rumpfstabilität (Anti-Rotation)",
-  "tag.pattern.gait": "Gehen und Tragen"
+  "tag.pattern.gait": "Gehen und Tragen",
+  "edit.original": "Originaltext ({lang}): Diesen Text bearbeitest du. Wenn du ihn änderst, werden seine Übersetzungen gelöscht."
 }

@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "लंज",
   "tag.pattern.rotation": "घुमाव",
   "tag.pattern.antiRotation": "कोर स्थिरता (घुमाव-रोधी)",
-  "tag.pattern.gait": "चलना और भार उठाना"
+  "tag.pattern.gait": "चलना और भार उठाना",
+  "edit.original": "मूल पाठ ({lang}): आप यही पाठ बदल रहे हैं। इसे बदलने से इसके अनुवाद हट जाते हैं।"
 }

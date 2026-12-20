@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Fant",
   "tag.pattern.rotation": "Rotasyon",
   "tag.pattern.antiRotation": "Kore (anti-rotasyon)",
-  "tag.pattern.gait": "Mache ak pote"
+  "tag.pattern.gait": "Mache ak pote",
+  "edit.original": "Tèks orijinal ({lang}): se tèks sa a w ap modifye. Si w chanje l, tradiksyon li yo efase."
 }

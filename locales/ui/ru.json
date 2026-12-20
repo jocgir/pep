@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "Выпад",
   "tag.pattern.rotation": "Ротация",
   "tag.pattern.antiRotation": "Стабилизация корпуса (антиротация)",
-  "tag.pattern.gait": "Ходьба и перенос груза"
+  "tag.pattern.gait": "Ходьба и перенос груза",
+  "edit.original": "Исходный текст ({lang}): вы редактируете именно его. Если его изменить, переводы будут удалены."
 }

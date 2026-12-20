@@ -8,12 +8,13 @@
 // is never reused, so its address is cached for good. SVG drawings are served with a policy that runs nothing.
 import type { BankSummary, BankView, ExerciseView, HomeView, ImageSource, ImageView } from '../shared/api.ts';
 import type { Lang } from 'descaps-common';
+import { locale } from 'descaps-common/i18n';
 import { POSITIONS, isPosition, readDosage, type Dosage } from '../shared/rules.ts';
 import { json, fail, clip, rid, now, safeUrl, placeholders, parseJson } from './util.ts';
 import { needAccount, isEditor } from './account.ts';
 import { reach, readBank as readableBank, accessOf, chosenShares, shareStmts, unshareStmt, sharedLists } from './sharing.ts';
 import type { BankRow, Body, Env, ExerciseRow, ImageRow } from './types.ts';
-import { localize, readI18n, textsChanged } from './translations.ts';
+import { localize, originalOf, readI18n, textsChanged } from './translations.ts';
 import { readTags } from '../shared/tags.ts';
 
 /** Limits: enough for any real use, small enough to keep one account from filling the database. */
@@ -106,10 +107,14 @@ export async function ownBank(env: Env, owner: string, id: string): Promise<Bank
 /** GET /api/home: the account's banks and programs, the Banques Pep, and what its groups share with it. */
 export async function homeView(env: Env, req: Request, lang: Lang): Promise<Response> {
   const owner = await needAccount(env, req);
-  const banks = (await env.DB.prepare(`SELECT b.id, b.name, b.description, b.updated, b.visibility='public' official, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
-    FROM banks b WHERE owner=? ORDER BY name COLLATE NOCASE`).bind(owner).all<BankSummary>()).results.map(b => ({ ...b, official: !!b.official }));
-  const programs = (await env.DB.prepare(`SELECT p.id, p.name, p.description, p.updated, (SELECT COUNT(*) FROM program_items i WHERE i.program_id=p.id AND i.active=1) count
-    FROM programs p WHERE owner=? ORDER BY updated DESC`).bind(owner).all<HomeView['programs'][number]>()).results;
+  // Named in the account's language when they have it.
+  type Texts = { name: string; description: string | null; lang: string | null; i18n: string | null };
+  const local = <T extends Texts>(kind: 'bank' | 'program', x: T): Omit<T, 'lang' | 'i18n'> => { const { lang: src, i18n, ...rest } = localize(kind, x, lang, x.lang).row; return rest; };
+  const cmp = new Intl.Collator(locale(lang)).compare;
+  const banks = (await env.DB.prepare(`SELECT b.id, b.name, b.description, b.updated, b.lang, b.i18n, b.visibility='public' official, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
+    FROM banks b WHERE owner=?`).bind(owner).all<BankSummary & Texts>()).results.map(b => ({ ...local('bank', b), official: !!b.official })).sort((a, b) => cmp(a.name, b.name));
+  const programs = (await env.DB.prepare(`SELECT p.id, p.name, p.description, p.updated, p.lang, p.i18n, (SELECT COUNT(*) FROM program_items i WHERE i.program_id=p.id AND i.active=1) count
+    FROM programs p WHERE owner=? ORDER BY updated DESC`).bind(owner).all<HomeView['programs'][number] & Texts>()).results.map(p => local('program', p));
   const { pepBanks, banks: sharedBanks, programs: sharedPrograms } = await sharedLists(env, owner, await reach(env, owner), lang);
   return json({ banks, programs, pepBanks: pepBanks.filter(b => !banks.some(x => x.id === b.id)), shared: { banks: sharedBanks, programs: sharedPrograms } } satisfies HomeView);
 }
@@ -171,11 +176,12 @@ export async function bankView(env: Env, req: Request, id: string, lang: Lang): 
   const at = await reach(env, account);
   const bank = await readableBank(env, account, at, id);
   const rows = (await env.DB.prepare('SELECT * FROM exercises WHERE bank_id=? ORDER BY pos, created').bind(id).all<ExerciseRow>()).results;
-  // Its owner reads its texts as written; others in their language, when it has it.
-  const mine = bank.owner === account, b = mine ? { row: bank, machine: false } : localize('bank', bank, lang, bank.lang);
-  const exercises = mine ? rows : rows.map(r => localize('exercise', r, lang, bank.lang).row);
+  // Everyone reads it in their language when it has it; its owner also gets the texts as written, for its form.
+  const mine = bank.owner === account, b = localize('bank', bank, lang, bank.lang);
+  const exercises = rows.map(r => localize('exercise', r, lang, bank.lang).row);
+  const original = mine ? originalOf('bank', bank, b.row, bank.lang) : null;
   return json({ id: bank.id, name: b.row.name, description: b.row.description, origin: bank.origin, exercises: await exerciseViews(env, exercises),
-    ...await accessOf(env, 'bank', bank, account, at, lang), machine: b.machine } satisfies BankView);
+    ...await accessOf(env, 'bank', bank, account, at, lang), machine: b.machine, ...(original ? { original } : {}) } satisfies BankView);
 }
 
 // ---------- Exercises ----------
@@ -258,8 +264,9 @@ export async function exerciseView(env: Env, req: Request, id: string, lang: Lan
   const account = await needAccount(env, req);
   const e = await env.DB.prepare('SELECT * FROM exercises WHERE id=?').bind(id).first<ExerciseRow>() || fail(404, 'exercise.notFound');
   const bank = await readableBank(env, account, await reach(env, account), e.bank_id).catch(() => fail(404, 'exercise.notFound'));
-  const mine = bank.owner === account;
-  return json({ ...(await exerciseViews(env, [mine ? e : localize('exercise', e, lang, bank.lang).row]))[0], mine });
+  const mine = bank.owner === account, shown = localize('exercise', e, lang, bank.lang).row;
+  const original = mine ? originalOf('exercise', e, shown, bank.lang) : null;
+  return json({ ...(await exerciseViews(env, [shown]))[0], mine, ...(original ? { original } : {}) });
 }
 /** PUT /api/exercises/:id */
 export async function updateExercise(env: Env, req: Request, id: string, b: Body): Promise<Response> {

@@ -338,5 +338,6 @@
   "tag.pattern.lunge": "弓步",
   "tag.pattern.rotation": "旋转",
   "tag.pattern.antiRotation": "核心抗旋转",
-  "tag.pattern.gait": "行走与负重"
+  "tag.pattern.gait": "行走与负重",
+  "edit.original": "原文（{lang}）：您正在编辑的是这段文字。修改后，它的翻译会被删除。"
 }
