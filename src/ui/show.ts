@@ -12,12 +12,13 @@ import type { MessageKey } from './lang.ts';
 // ---------- Tags: what an exercise works ----------
 type TagGroup = keyof typeof TAG_GROUPS;
 const tagName = (g: TagGroup, v: string): string => tx(`tag.${TAG_KEY[g]}.${v}` as MessageKey);
-/** An exercise's tags as chips: its type and region, its muscles (the main ones in bold), its joints, its movement. */
-export function tagChips(t: ExerciseTags | null): string {
+/** An exercise's tags as chips: its type and region, its muscles (the main ones in bold), its joints, its movement.
+ *  Short (a list row): its type and main muscles only. */
+export function tagChips(t: ExerciseTags | null, short = false): string {
   if (!t) return '';
-  const order: TagGroup[] = ['types', 'regions', 'primary', 'secondary', 'joints', 'patterns'];
+  const order: TagGroup[] = short ? ['types', 'primary'] : ['types', 'regions', 'primary', 'secondary', 'joints', 'patterns'];
   const chips = order.flatMap(g => t[g].map(v => `<span class="tg tg-${g}" title="${esc(tx(`tag.group.${g}` as MessageKey))}">${esc(tagName(g, v))}</span>`));
-  return chips.length ? `<div class="tags" aria-label="${esc(tx('tag.title'))}">${chips.join('')}</div>` : '';
+  return chips.length ? `<div class="tags${short ? ' sm' : ''}" aria-label="${esc(tx('tag.title'))}">${chips.join('')}</div>` : '';
 }
 /** The values an exercise may be filtered by: « type:strength », « muscle:quads » (main or helping), « joint:knee »… */
 export const tagValues = (t: ExerciseTags | null): string[] => !t ? [] : [...new Set([

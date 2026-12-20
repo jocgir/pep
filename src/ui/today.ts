@@ -11,7 +11,7 @@ import { top, footer, fatal, title, offlineBanner } from './layout.ts';
 import { navLinks } from './session.ts';
 import { h, tx, lang } from './lang.ts';
 import { loadProgram, queueCheck, queueDosage, setLastProgram, onSync, pendingCount } from './offline.ts';
-import { doseChips, isTodo, pictures, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
+import { doseChips, tagChips, isTodo, pictures, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
 import { openTimer } from './timer.ts';
 import { legacyBanner } from './legacy.ts';
 
@@ -46,6 +46,7 @@ function card(p: ProgramView, ex: ExerciseView, it: ItemView, day: string): stri
       ${ex.caption ? `<p class="cap">${esc(ex.caption)}</p>` : ''}
       ${ex.note ? `<p class="cap note">${esc(ex.note)}</p>` : ''}
       ${doseChips(ex, it)}
+      ${tagChips(ex.tags ?? null)}
       <button type="button" class="btn go" data-go="${esc(it.id)}">${h('today.timer')}</button>
       ${ex.videoUrl ? `<p><a href="${esc(ex.videoUrl)}" target="_blank" rel="noopener">${h('today.video')}</a></p>` : ''}
     </div>
