@@ -95,6 +95,30 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "quads",
+     "glutes"
+    ],
+    "secondary": [
+     "hamstrings",
+     "abs"
+    ],
+    "joints": [
+     "hip",
+     "knee"
+    ],
+    "types": [
+     "strength",
+     "balance"
+    ],
+    "patterns": [
+     "squat"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Sit-to-stand",
@@ -184,6 +208,27 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "glutes",
+     "abductors"
+    ],
+    "secondary": [
+     "calves",
+     "abs"
+    ],
+    "joints": [
+     "hip",
+     "ankle"
+    ],
+    "types": [
+     "balance"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Standing on one leg",
@@ -284,6 +329,27 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "calves"
+    ],
+    "secondary": [
+     "abductors",
+     "adductors",
+     "abs"
+    ],
+    "joints": [
+     "ankle",
+     "hip"
+    ],
+    "types": [
+     "balance"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Tandem stance",
@@ -373,6 +439,23 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "calves"
+    ],
+    "secondary": [],
+    "joints": [
+     "ankle"
+    ],
+    "types": [
+     "strength",
+     "balance"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Tiptoes",
@@ -462,6 +545,23 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "tibialis"
+    ],
+    "secondary": [],
+    "joints": [
+     "ankle"
+    ],
+    "types": [
+     "strength",
+     "balance"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "On your heels",
@@ -551,6 +651,26 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "abductors",
+     "glutes"
+    ],
+    "secondary": [
+     "obliques"
+    ],
+    "joints": [
+     "hip"
+    ],
+    "types": [
+     "strength",
+     "balance"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Leg to the side",
@@ -651,6 +771,31 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "hipFlexors",
+     "quads"
+    ],
+    "secondary": [
+     "calves",
+     "abs"
+    ],
+    "joints": [
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "cardio",
+     "balance"
+    ],
+    "patterns": [
+     "gait"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Marching in place",

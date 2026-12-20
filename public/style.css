@@ -169,6 +169,15 @@ h2.pos{margin-top:24px}
 .person{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .week.res span{color:var(--ink)}
 .week.res i{border-color:var(--edge)}
+/* Tags: what an exercise works */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tg{font-size:13px;line-height:1.3;padding:3px 9px;border-radius:99px;background:var(--tint);color:var(--ink)}
+.tg-types{background:var(--edge);color:var(--bg);font-weight:700}
+.tg-primary{font-weight:700}
+.tg-secondary{color:var(--soft)}
+.tg-joints,.tg-patterns{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.tagf{margin:14px 0 4px}
+.tagf select{width:auto;max-width:100%}
 @media(max-width:640px){.ex,.ex.ro{grid-template-columns:120px minmax(0,1fr)}.checks{grid-column:1/-1}}
 /* Configure: tabs, positions, switches, order, dosage (as on the knee page) */
 .tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin:18px 0 12px;overflow-x:auto;overflow-y:hidden}

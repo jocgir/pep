@@ -95,6 +95,29 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "full"
+    ],
+    "primary": [
+     "quads"
+    ],
+    "secondary": [
+     "glutes",
+     "shoulders",
+     "abs"
+    ],
+    "joints": [
+     "knee",
+     "hip"
+    ],
+    "types": [
+     "balance",
+     "breathing",
+     "strength"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Tree stance",
@@ -184,6 +207,28 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "shoulders"
+    ],
+    "secondary": [
+     "upperBack",
+     "traps",
+     "abs"
+    ],
+    "joints": [
+     "shoulder",
+     "spine"
+    ],
+    "types": [
+     "mobility",
+     "breathing"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Holding up the sky",
@@ -273,6 +318,26 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "shoulders",
+     "chest"
+    ],
+    "secondary": [
+     "upperBack"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "mobility",
+     "breathing"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Open and close",
@@ -362,6 +427,32 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "full"
+    ],
+    "primary": [
+     "quads",
+     "shoulders"
+    ],
+    "secondary": [
+     "glutes",
+     "triceps"
+    ],
+    "joints": [
+     "knee",
+     "hip",
+     "shoulder",
+     "elbow"
+    ],
+    "types": [
+     "balance",
+     "breathing"
+    ],
+    "patterns": [
+     "push"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Pushing the mountain",
@@ -462,6 +553,29 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "full"
+    ],
+    "primary": [
+     "shoulders"
+    ],
+    "secondary": [
+     "obliques",
+     "calves"
+    ],
+    "joints": [
+     "shoulder",
+     "knee"
+    ],
+    "types": [
+     "mobility",
+     "cardio"
+    ],
+    "patterns": [
+     "rotation"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Swinging the arms",
@@ -551,6 +665,28 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "quads",
+     "glutes"
+    ],
+    "secondary": [
+     "adductors",
+     "abductors"
+    ],
+    "joints": [
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "balance"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Weight shift",
@@ -640,6 +776,18 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [],
+    "secondary": [],
+    "joints": [],
+    "types": [
+     "breathing"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Closing",

@@ -1,5 +1,7 @@
 // The API's response and request types, shared by the server (which produces them) and the page (which reads them).
 import type { Dosage, Position, Slot } from './rules.ts';
+import type { ExerciseTags } from './tags.ts';
+export type { ExerciseTags } from './tags.ts';
 export type { Dosage, Position, Slot } from './rules.ts';
 
 export interface Ok { ok: true }
@@ -82,6 +84,8 @@ export interface ImageInput {
 
 /** An exercise as the editor sends it. Each dosage field may be empty. */
 export interface ExerciseInput extends Partial<Dosage> {
+  /** What it works (a bank file's exercises; no screen sets them yet). */
+  tags?: ExerciseTags | null;
   name: string;
   description?: string | null;
   warning?: string | null;
@@ -112,6 +116,8 @@ export interface ExerciseView {
   doseTodo: boolean;
   images: ImageView[];
   extKey: string | null;
+  /** What it works, if tagged. */
+  tags: ExerciseTags | null;
   /** GET /api/exercises/:id only: the reader owns it, and may change it. */
   mine?: boolean;
 }
@@ -214,5 +220,5 @@ export interface BankFile {
 }
 /** The same texts in other languages, by language: { en: { name, description, mt: true } }; mt: machine-translated. */
 export type Translations = Record<string, Record<string, string | boolean>>;
-export interface Imported { bank: string; program: string | null; existing?: boolean }
+export interface Imported { bank: string | null; program: string | null; existing?: boolean; /** Exercises already there whose tags the file brought. */ tagged?: number }
 export interface Created { id: string }

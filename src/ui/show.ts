@@ -6,6 +6,37 @@ import { formatList, formatNumber, locale } from 'descaps-common/i18n';
 import { esc } from './dom.ts';
 import { h, tx, lang } from './lang.ts';
 import { NO_PIC } from './layout.ts';
+import { TAG_GROUPS, TAG_KEY, type ExerciseTags } from '../../shared/tags.ts';
+import type { MessageKey } from './lang.ts';
+
+// ---------- Tags: what an exercise works ----------
+type TagGroup = keyof typeof TAG_GROUPS;
+const tagName = (g: TagGroup, v: string): string => tx(`tag.${TAG_KEY[g]}.${v}` as MessageKey);
+/** An exercise's tags as chips: its type and region, its muscles (the main ones in bold), its joints, its movement. */
+export function tagChips(t: ExerciseTags | null): string {
+  if (!t) return '';
+  const order: TagGroup[] = ['types', 'regions', 'primary', 'secondary', 'joints', 'patterns'];
+  const chips = order.flatMap(g => t[g].map(v => `<span class="tg tg-${g}" title="${esc(tx(`tag.group.${g}` as MessageKey))}">${esc(tagName(g, v))}</span>`));
+  return chips.length ? `<div class="tags" aria-label="${esc(tx('tag.title'))}">${chips.join('')}</div>` : '';
+}
+/** The values an exercise may be filtered by: « type:strength », « muscle:quads » (main or helping), « joint:knee »… */
+export const tagValues = (t: ExerciseTags | null): string[] => !t ? [] : [...new Set([
+  ...t.types.map(v => 'type:' + v), ...t.regions.map(v => 'region:' + v), ...[...t.primary, ...t.secondary].map(v => 'muscle:' + v), ...t.joints.map(v => 'joint:' + v)])];
+/** A menu to show only the exercises that work something, from the values the exercises have; empty without tags. */
+export function tagFilter(id: string, exs: { tags: ExerciseTags | null }[]): string {
+  const have = new Set(exs.flatMap(e => tagValues(e.tags)));
+  if (!have.size) return '';
+  const groups: [string, TagGroup][] = [['type', 'types'], ['region', 'regions'], ['muscle', 'primary'], ['joint', 'joints']];
+  const opts = groups.map(([k, g]) => {
+    const vs = TAG_GROUPS[g].filter(v => have.has(`${k}:${v}`));
+    return vs.length ? `<optgroup label="${esc(tx(`tag.filter.${k}` as MessageKey))}">${vs.map(v => `<option value="${k}:${v}">${esc(tagName(g, v))}</option>`).join('')}</optgroup>` : '';
+  }).join('');
+  return `<label class="row tagf" style="gap:8px"><span>${h('tag.filter')}</span><select id="${id}"><option value="">${h('tag.all')}</option>${opts}</select></label>`;
+}
+/** Shows only the elements whose data-tags hold the value chosen (all when none). */
+export function applyTagFilter(value: string, root: ParentNode = document): void {
+  for (const el of root.querySelectorAll<HTMLElement>('[data-tags]')) el.hidden = !!value && !el.dataset.tags!.split(' ').includes(value);
+}
 
 export const posName = (p: Position): string => tx(`pos.${p}` as const);
 export const posHint = (p: Position): string => tx(`pos.${p}.hint` as const);
@@ -85,7 +116,7 @@ export function notes(text: string): string {
 
 /** An exercise as a card, read only: its pictures with their source, what to do, its dosage (a program's own when given). */
 export function exerciseCard(ex: ExerciseView, it: ItemView | null = null): string {
-  return `<section class="ex ro">
+  return `<section class="ex ro" data-tags="${esc(tagValues(ex.tags).join(' '))}">
     ${pictures(ex)}
     <div>${ex.source ? `<div class="src">${esc(ex.source)}</div>` : ''}
       <h3>${esc(ex.name)}</h3>
@@ -93,6 +124,7 @@ export function exerciseCard(ex: ExerciseView, it: ItemView | null = null): stri
       ${ex.warning ? `<p class="warn">${esc(ex.warning)}</p>` : ''}
       ${ex.caption ? `<p class="cap">${esc(ex.caption)}</p>` : ''}
       ${doseChips(ex, it)}
+      ${tagChips(ex.tags)}
       ${ex.videoUrl ? `<p><a href="${esc(ex.videoUrl)}" target="_blank" rel="noopener">${h('today.video')}</a></p>` : ''}
     </div>
   </section>`;

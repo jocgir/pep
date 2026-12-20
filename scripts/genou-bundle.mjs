@@ -44,12 +44,39 @@ function image(x) {
     source: { kind: 'own', title: null, publisher: null, url: null, note: 'Dessin simplifié : la jambe opérée en orange.' } };
 }
 
+// What each exercise works (shared/tags.ts): T(regions, main muscles, helping muscles, joints, types, movements).
+// Importing the file again in Pep brings these tags to a knee bank imported before they existed.
+const T = (regions, primary, secondary, joints, types, patterns) => Object.fromEntries(Object.entries({ regions, primary, secondary, joints, types, patterns })
+  .map(([k, v]) => [k, v ? v.split(' ') : []]));
+const TAGS = {
+  abd: T('lower', 'abductors', 'glutes', 'hip', 'strength mobility', ''),
+  cou: T('lower', 'adductors', 'quads', 'hip knee', 'strength', ''),
+  g2: T('lower', 'hamstrings hipFlexors', '', 'knee hip', 'mobility', ''),
+  g3: T('lower', 'quads', 'tibialis', 'knee', 'strength', ''),
+  g3r: T('lower', 'quads', 'hamstrings calves', 'knee', 'strength stretch', ''),
+  g4a: T('lower', 'quads', 'tibialis', 'knee', 'strength', ''),
+  g1: T('lower', 'hamstrings', '', 'knee', 'mobility', ''),
+  f6: T('lower', 'hamstrings', '', 'knee', 'mobility stretch', ''),
+  g4b: T('lower', 'quads', 'tibialis hipFlexors', 'knee', 'strength', ''),
+  f10: T('lower', 'hamstrings calves', 'lowerBack', 'knee hip ankle', 'stretch', 'hinge'),
+  f11: T('lower', 'hamstrings', 'calves', 'knee', 'stretch', ''),
+  g5: T('upper', 'triceps shoulders', 'chest upperBack', 'shoulder elbow wrist', 'strength', 'push'),
+  f1: T('lower', 'glutes abductors', 'quads adductors', 'hip knee ankle', 'balance', ''),
+  f2: T('lower', 'quads', 'glutes calves', 'knee hip ankle', 'mobility strength', 'lunge'),
+  f3: T('lower', 'quads glutes', 'hamstrings', 'hip knee ankle', 'strength', 'squat'),
+  f4: T('lower', 'glutes abductors', 'calves abs', 'hip knee ankle', 'balance', ''),
+  f5: T('lower', 'quads', 'glutes', 'knee', 'strength', ''),
+  f7: T('lower', 'quads', 'glutes', 'knee', 'strength', ''),
+  f8: T('lower', 'quads glutes', 'calves hamstrings', 'hip knee ankle', 'strength balance', 'gait'),
+  f9: T('lower', 'quads', 'glutes calves', 'hip knee ankle', 'strength balance', 'gait'),
+};
+
 const exercises = page.groups.flatMap(g => g.items.map(x => ({
   name: x.n, description: x.d, warning: x.warn || null, caption: x.cap && x.id !== 'g3r' ? x.cap : null, note: x.note || null,
   source: x.src, position: POS[g.k], videoUrl: x.v || null,
   reps: x.reps, hold: x.hold, rest: null, sets: null, setRest: null, duration: null,
   doseNote: x.dose.length ? x.dose.map(([l, v]) => (l ? `${l} : ${v}` : v)).join(' · ') : null,
-  doseTodo: !!x.q, extKey: 'genou:' + x.id, images: [image(x)]
+  doseTodo: !!x.q, extKey: 'genou:' + x.id, images: [image(x)], tags: TAGS[x.id] ?? null
 })));
 
 const bank = {
