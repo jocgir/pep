@@ -44,14 +44,14 @@ on('POST', '/auth(?:/.*)?', auth);
 const myAccount: Handler = (env, req, b, p, lang) => accountRoute(env, req, new URL(req.url).pathname.replace(/^\/api\/account/, ''), b, lang);
 for (const m of ['GET', 'POST', 'PUT']) on(m, '/account(?:/.*)?', myAccount);
 
-on('GET', '/home', (env, req) => homeView(env, req));
+on('GET', '/home', (env, req, b, p, lang) => homeView(env, req, lang));
 on('POST', '/banks', (env, req, b) => createBank(env, req, b));
 on('GET', '/banks/:id', (env, req, b, { id }, lang) => bankView(env, req, id!, lang));
-on('POST', '/banks/:id/copy', (env, req, b, { id }) => copyBank(env, req, id!, b));
+on('POST', '/banks/:id/copy', (env, req, b, { id }, lang) => copyBank(env, req, id!, b, lang));
 on('PUT', '/banks/:id', (env, req, b, { id }) => updateBank(env, req, id!, b));
 on('DELETE', '/banks/:id', (env, req, b, { id }) => deleteBank(env, req, id!));
 on('POST', '/banks/:id/exercises', (env, req, b, { id }) => createExercise(env, req, id!, b));
-on('GET', '/exercises/:id', (env, req, b, { id }) => exerciseView(env, req, id!));
+on('GET', '/exercises/:id', (env, req, b, { id }, lang) => exerciseView(env, req, id!, lang));
 on('PUT', '/exercises/:id', (env, req, b, { id }) => updateExercise(env, req, id!, b));
 on('DELETE', '/exercises/:id', (env, req, b, { id }) => deleteExercise(env, req, id!));
 // An image as a data URL: 400 KB of bytes is about 540,000 characters.

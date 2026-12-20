@@ -250,6 +250,7 @@
   "share.in": "{groups} で共有中",
   "share.withMe": "自分に共有されたもの",
   "copy.of": "「{name}」のコピー",
+  "credit.machine": "機械翻訳",
   "copy.ofBy": "「{name}」のコピー（作成者：{author}）",
   "copy.ofPep": "Pep バンク「{name}」のコピー",
   "copy.start": "このプログラムを始める",

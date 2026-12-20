@@ -14,6 +14,7 @@ import { POSITIONS, addDays, dayKey, isDay, itemSlots, readDays, readSlots, sche
 import { MINE, accountMembers, locale, type Lang } from 'descaps-common';
 import { json, fail, now, parseJson } from './util.ts';
 import { needAccount } from './account.ts';
+import { localize } from './translations.ts';
 import type { BankRow, Body, Env, ProgramRow } from './types.ts';
 
 export type ItemKind = 'bank' | 'program';
@@ -163,17 +164,21 @@ export async function shareOptions(env: Env, req: Request, lang: Lang): Promise<
 }
 
 /** What the account's groups share with it (not its own), and the Banques Pep, for the home page's lists. */
-export async function sharedLists(env: Env, account: string, at: Reach): Promise<{ pepBanks: BankSummary[]; banks: BankSummary[]; programs: ProgramSummary[] }> {
-  const pepBanks = (await env.DB.prepare(`SELECT b.id, b.name, b.description, b.updated, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
-    FROM banks b WHERE b.visibility='public' ORDER BY b.name COLLATE NOCASE`).all<BankSummary>()).results.map(b => ({ ...b, official: true }));
+export async function sharedLists(env: Env, account: string, at: Reach, lang: Lang): Promise<{ pepBanks: BankSummary[]; banks: BankSummary[]; programs: ProgramSummary[] }> {
+  // Others' banks and programs are named in the reader's language when they have it.
+  type Texts = { name: string; description: string | null; lang?: string | null; i18n?: string | null };
+  const local = <T extends Texts>(kind: 'bank' | 'program', x: T): Omit<T, 'lang' | 'i18n'> => { const { lang: src, i18n, ...rest } = localize(kind, x, lang, x.lang ?? null).row; return rest; };
+  const cmp = new Intl.Collator(locale(lang)).compare;
+  const pepBanks = (await env.DB.prepare(`SELECT b.id, b.name, b.description, b.updated, b.lang, b.i18n, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
+    FROM banks b WHERE b.visibility='public'`).all<BankSummary & Texts>()).results.map(b => ({ ...local('bank', b), official: true })).sort((a, b) => cmp(a.name, b.name));
   if (!at.targets.length) return { pepBanks, banks: [], programs: [] };
   const t = JSON.stringify(at.targets);
-  const banks = (await env.DB.prepare(`SELECT b.id, b.owner, b.name, b.description, b.updated, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
+  const banks = (await env.DB.prepare(`SELECT b.id, b.owner, b.name, b.description, b.updated, b.lang, b.i18n, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
     FROM banks b WHERE b.owner<>? AND b.visibility<>'public' AND b.id IN (SELECT item_id FROM shares WHERE item_kind='bank' AND target ${inJson}) ORDER BY b.name COLLATE NOCASE`)
-    .bind(account, t).all<BankSummary & { owner: string }>()).results;
-  const programs = (await env.DB.prepare(`SELECT p.id, p.owner, p.name, p.description, p.updated, (SELECT COUNT(*) FROM program_items i WHERE i.program_id=p.id AND i.active=1) count
+    .bind(account, t).all<BankSummary & Texts & { owner: string }>()).results.map(b => local('bank', b));
+  const programs = (await env.DB.prepare(`SELECT p.id, p.owner, p.name, p.description, p.updated, p.lang, p.i18n, (SELECT COUNT(*) FROM program_items i WHERE i.program_id=p.id AND i.active=1) count
     FROM programs p WHERE p.owner<>? AND p.id IN (SELECT item_id FROM shares WHERE item_kind='program' AND target ${inJson}) ORDER BY p.name COLLATE NOCASE`)
-    .bind(account, t).all<ProgramSummary & { owner: string }>()).results;
+    .bind(account, t).all<ProgramSummary & Texts & { owner: string }>()).results.map(p => local('program', p));
   // The owners' names, and the groups each one is shared in, for the reader.
   const owners = uniq([...banks, ...programs].map(x => x.owner));
   const names = Object.fromEntries(await Promise.all(owners.map(async o => [o, await authorName(env, o, at.groups)] as const)));

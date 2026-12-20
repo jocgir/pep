@@ -335,6 +335,10 @@ test('the Banques Pep files import as the page does it: original drawings only',
     assert.equal(file.format, 'pep-bank/1');
     assert.match(file.bank.description, /pas un avis médical/, `${f}: the health notice`);
     for (const e of file.exercises) for (const i of e.images) assert.equal(i.source.kind, 'own', `${f}: ${e.name}`);
+    // Machine-translated in the 11 other languages.
+    assert.equal(file.lang, 'fr');
+    for (const x of [file.bank, file.program, ...file.exercises]) assert.equal(Object.keys(x.i18n).length, 11, `${f}: ${x.name}`);
+    assert.ok(file.exercises.every(e => e.i18n.en.mt === true && e.i18n.en.name));
   }
   const file = JSON.parse(readFileSync('banks/equilibre.json', 'utf8'));
   const exercises = [];
@@ -355,4 +359,45 @@ test('the Banques Pep files import as the page does it: original drawings only',
   assert.equal(sp.name, body.program.name);
   assert.deepEqual(sp.slots, ['morning']);
   assert.deepEqual(sp.items.filter(i => i.active).map(i => sp.exercises[i.exerciseId].extKey).sort(), [...body.program.active].sort());
+});
+
+test("bank texts in the reader's language: readers see a translation, the owner the source; a copy is made in the reader's language", async () => {
+  const EN = { 'accept-language': 'en' };
+  const tr = (en, de) => ({ en: { ...en, mt: true }, ...(de ? { de } : {}) });
+  const file = { format: 'pep-bank/1', origin: 'test-traduite', lang: 'fr',
+    bank: { name: 'Équilibre', description: 'Près du comptoir.', i18n: tr({ name: 'Balance', description: 'Near the counter.' }) },
+    exercises: [{ name: 'Sur une jambe', description: 'Tenez.', doseNote: 'par jambe', extKey: 't:1', images: [], i18n: tr({ name: 'On one leg', description: 'Hold.', doseNote: 'each leg' }, { name: 'Auf einem Bein' }) }],
+    program: { name: 'Équilibre au quotidien', description: 'Chaque jour.', i18n: tr({ name: 'Daily balance', description: 'Every day.' }) } };
+  const r = await ok('POST', '/import', file, ANA);
+  await ok('PUT', `/banks/${r.bank}`, { shares: [{ kind: 'family', id: 'f-a' }] }, ANA);
+  await ok('PUT', `/programs/${r.program}`, { shares: [{ kind: 'family', id: 'f-a' }] }, ANA);
+  // The owner always reads what she wrote.
+  const own = await api('GET', `/banks/${r.bank}`, null, ANA, EN);
+  assert.deepEqual([own.body.name, own.body.exercises[0].name, own.body.machine], ['Équilibre', 'Sur une jambe', false]);
+  // Ben reads it in English, marked as a machine translation; in French as written; in German, what exists.
+  const b = (await api('GET', `/banks/${r.bank}`, null, BEN, EN)).body;
+  assert.deepEqual([b.name, b.description, b.exercises[0].name, b.exercises[0].doseNote, b.machine], ['Balance', 'Near the counter.', 'On one leg', 'each leg', true]);
+  assert.equal((await ok('GET', `/banks/${r.bank}`, null, BEN)).name, 'Équilibre');
+  const de = (await api('GET', `/banks/${r.bank}`, null, BEN, { 'accept-language': 'de' })).body;
+  assert.deepEqual([de.name, de.exercises[0].name], ['Équilibre', 'Auf einem Bein']);
+  const p = (await api('GET', `/programs/${r.program}`, null, BEN, EN)).body;
+  assert.deepEqual([p.name, Object.values(p.exercises)[0].name, p.machine], ['Daily balance', 'On one leg', true]);
+  const home = (await api('GET', '/home', null, BEN, EN)).body;
+  assert.ok(home.shared.banks.some(x => x.name === 'Balance') && home.shared.programs.some(x => x.name === 'Daily balance'));
+  const ex = (await api('GET', `/exercises/${b.exercises[0].id}`, null, BEN, EN)).body;
+  assert.equal(ex.name, 'On one leg');
+  // Ben copies it in English: the copy is his, in English, crediting the English name.
+  const c = (await api('POST', `/banks/${r.bank}/copy`, { program: true }, BEN, EN)).body;
+  const cb = (await api('GET', `/banks/${c.bank}`, null, BEN)).body;
+  assert.deepEqual([cb.mine, cb.name, cb.exercises[0].name, cb.attribution.name], [true, 'Balance', 'On one leg', 'Balance']);
+  assert.equal((await ok('GET', `/programs/${c.program}`, null, BEN)).name, 'Daily balance');
+  // Shared on with Dan, the copy shows the French text again for a French reader (the source joined the translations).
+  await ok('PUT', `/banks/${c.bank}`, { shares: [{ kind: 'group', id: 'g-fam' }] }, BEN);
+  assert.equal((await ok('GET', `/banks/${c.bank}`, null, DAN)).exercises[0].name, 'Sur une jambe');
+  // Ben changes the exercise's text: its translations go, Dan now reads Ben's text.
+  await ok('PUT', `/exercises/${cb.exercises[0].id}`, { name: 'On one leg, eyes closed', position: 'standing' }, BEN);
+  assert.equal((await ok('GET', `/banks/${c.bank}`, null, DAN)).exercises[0].name, 'On one leg, eyes closed');
+  // Changing only the bank's order keeps its translated name.
+  await ok('PUT', `/banks/${c.bank}`, { order: [cb.exercises[0].id] }, BEN);
+  assert.equal((await ok('GET', `/banks/${c.bank}`, null, DAN)).name, 'Équilibre');
 });

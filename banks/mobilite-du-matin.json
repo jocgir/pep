@@ -1,9 +1,67 @@
 {
  "format": "pep-bank/1",
  "origin": "pep:mobilite-du-matin",
+ "lang": "fr",
  "bank": {
   "name": "Mobilité du matin",
-  "description": "Une routine douce pour réveiller le corps : des mouvements lents, sans forcer, dans une amplitude confortable. Environ 8 minutes.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+  "description": "Une routine douce pour réveiller le corps : des mouvements lents, sans forcer, dans une amplitude confortable. Environ 8 minutes.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.",
+  "i18n": {
+   "en": {
+    "name": "Morning mobility",
+    "description": "A gentle routine to wake up the body: slow movements, no forcing, within a comfortable range. About 8 minutes.\n\nThese exercises are general suggestions, not medical advice. Before you start, especially if you have a medical condition, pain, an injury or recent surgery, check with a health professional that they are right for you. Stop if you feel pain, dizziness or unusual breathlessness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Movilidad de la mañana",
+    "description": "Una rutina suave para despertar el cuerpo: movimientos lentos, sin forzar, dentro de un rango cómodo. Unos 8 minutos.\n\nEstos ejercicios son sugerencias generales, no un consejo médico. Antes de empezar, sobre todo si tienes alguna condición médica, dolor, una lesión o una cirugía reciente, consulta con un profesional de la salud para asegurarte de que son adecuados para ti. Detente si sientes dolor, mareo o falta de aire inusual.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Mobilidade da manhã",
+    "description": "Uma rotina suave para acordar o corpo: movimentos lentos, sem forçar, dentro de uma amplitude confortável. Cerca de 8 minutos.\n\nEstes exercícios são sugestões gerais, não um parecer médico. Antes de começar, sobretudo se você tem alguma condição de saúde, dor, lesão ou cirurgia recente, confirme com um profissional de saúde que eles são adequados para você. Pare se sentir dor, tontura ou falta de ar fora do normal.",
+    "mt": true
+   },
+   "de": {
+    "name": "Beweglichkeit am Morgen",
+    "description": "Eine sanfte Routine, um den Körper zu wecken: langsame Bewegungen, ohne zu erzwingen, in einem bequemen Bewegungsradius. Etwa 8 Minuten.\n\nDiese Übungen sind allgemeine Vorschläge und keine ärztliche Beratung. Vor dem Beginn, besonders wenn du eine Vorerkrankung, Schmerzen, eine Verletzung oder eine kürzliche Operation hast, lass dich von einer Fachperson im Gesundheitswesen bestätigen, dass sie für dich geeignet sind. Hör auf, wenn du Schmerzen, Schwindel oder ungewöhnliche Atemnot spürst.",
+    "mt": true
+   },
+   "it": {
+    "name": "Mobilità del mattino",
+    "description": "Una routine dolce per svegliare il corpo: movimenti lenti, senza forzare, in un'ampiezza confortevole. Circa 8 minuti.\n\nQuesti esercizi sono suggerimenti generali, non un parere medico. Prima di cominciare, soprattutto se hai una condizione medica, un dolore, un infortunio o un intervento chirurgico recente, verifica con un professionista sanitario che siano adatti a te. Fermati in caso di dolore, capogiro o affanno insolito.",
+    "mt": true
+   },
+   "zh": {
+    "name": "晨间活动度训练",
+    "description": "一套温和的训练，帮助身体慢慢苏醒：动作缓慢，不要用力，在舒适的范围内进行。大约需要8分钟。\n\n这些练习只是一般性建议，不是医疗意见。开始之前，尤其是如果您患有某种疾病、有疼痛、受过伤或近期做过手术，请先咨询医疗专业人员，确认这些练习适合您。如出现疼痛、头晕或不同寻常的喘不过气，请立即停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "朝のモビリティ",
+    "description": "体を優しく目覚めさせる、ゆったりとした体操です。ゆっくりした動きで、無理をせず、心地よい可動域で行ってください。約8分です。\n\nこれらの運動は一般的な提案であり、医学的な助言ではありません。始める前に、特に持病がある場合、痛みやけが、最近の手術がある場合は、医療の専門家に相談して、ご自身に合っているかどうか確かめてください。痛み、めまい、いつもと違う息切れがあれば、すぐに中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Утренняя мобильность",
+    "description": "Мягкая разминка, чтобы разбудить тело: медленные движения без усилия, в комфортной амплитуде. Около 8 минут.\n\nЭти упражнения — общие рекомендации, а не медицинская консультация. Прежде чем начать, особенно если у вас есть проблемы со здоровьем, боль, травма или недавняя операция, уточните у медицинского специалиста, подходят ли они вам. Прекратите выполнение при боли, головокружении или необычной одышке.",
+    "mt": true
+   },
+   "ko": {
+    "name": "아침 가동성 운동",
+    "description": "몸을 깨우는 부드러운 루틴입니다. 힘주지 않고 편안한 범위에서 천천히 움직이세요. 약 8분 정도 걸립니다.\n\n이 운동들은 일반적인 제안이며 의학적 조언이 아닙니다. 시작하기 전에, 특히 지병이나 질환이 있거나, 통증, 부상 또는 최근 수술이 있다면, 이 운동이 자신에게 맞는지 의료 전문가와 확인하세요. 통증, 어지럼증 또는 평소와 다른 숨참이 있으면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "सुबह की गतिशीलता",
+    "description": "शरीर को जगाने के लिए एक कोमल दिनचर्या: धीमी हरकतें, बिना ज़ोर लगाए, आरामदायक दायरे में। लगभग 8 मिनट।\n\nये व्यायाम सामान्य सुझाव हैं, चिकित्सीय सलाह नहीं। शुरू करने से पहले, खासकर यदि आपको कोई स्वास्थ्य समस्या, दर्द, चोट या हाल ही में कोई सर्जरी हुई है, तो किसी स्वास्थ्य पेशेवर से जाँच लें कि ये आपके लिए उपयुक्त हैं या नहीं। दर्द, चक्कर या असामान्य सांस फूलने पर रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Mobilite maten",
+    "description": "Yon woutin dou pou reveye kò a: mouvman dousman, san fòse, nan yon amplitid konfòtab. Anviwon 8 minit.\n\nEgzèsis sa yo se sijesyon jeneral, se pa yon avi medikal. Anvan ou kòmanse, sitou si ou gen yon kondisyon medikal, yon doulè, yon blesi oswa yon operasyon resan, verifye ak yon pwofesyonèl sante si yo konvni pou ou. Sispann si ou gen doulè, vètij oswa souf kout ki pa nòmal.",
+    "mt": true
+   }
+  }
  },
  "exercises": [
   {
@@ -36,7 +94,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Arms to the sky",
+     "description": "Standing, breathe in as you raise your arms out to the sides and over your head, then breathe out as you lower them.",
+     "mt": true
+    },
+    "es": {
+     "name": "Brazos al cielo",
+     "description": "De pie, inhala mientras subes los brazos a los lados hasta por encima de la cabeza, y exhala al bajarlos.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Braços para o céu",
+     "description": "Em pé, inspire levantando os braços para os lados até acima da cabeça e expire ao baixá-los.",
+     "mt": true
+    },
+    "de": {
+     "name": "Arme zum Himmel",
+     "description": "Stell dich hin, atme ein, während du die Arme seitlich bis über den Kopf hebst, und atme aus, während du sie wieder senkst.",
+     "mt": true
+    },
+    "it": {
+     "name": "Braccia al cielo",
+     "description": "In piedi, inspira alzando le braccia di lato fino sopra la testa, espira riabbassandole.",
+     "mt": true
+    },
+    "zh": {
+     "name": "双臂向天空伸展",
+     "description": "站立，吸气时将手臂从身体两侧抬起，直到头顶上方；呼气时慢慢放下。",
+     "mt": true
+    },
+    "ja": {
+     "name": "両腕を空へ伸ばす",
+     "description": "立った状態で、息を吸いながら両腕を横から頭上まで上げ、息を吐きながらゆっくり下ろします。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Руки к небу",
+     "description": "Встаньте прямо, на вдохе поднимите руки в стороны над головой, на выдохе опустите их.",
+     "mt": true
+    },
+    "ko": {
+     "name": "하늘로 팔 올리기",
+     "description": "똑바로 서서, 숨을 들이마시며 팔을 옆으로 올려 머리 위까지 올리고, 숨을 내쉬며 천천히 내리세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "बाहें आसमान की ओर",
+     "description": "सीधे खड़े हों, साँस लेते हुए बाहों को बगल से सिर के ऊपर उठाएँ, साँस छोड़ते हुए नीचे लाएँ।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Bra yo nan syèl la",
+     "description": "Kanpe. Rale souf pandan w ap leve bra yo sou bò yo jis anwo tèt ou, epi bese souf pandan w ap desann yo.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Cercles des épaules",
@@ -68,7 +183,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Shoulder circles",
+     "description": "Arms extended to the sides, make small circles forward, then backward. Keep your shoulders low.",
+     "doseNote": "in each direction",
+     "mt": true
+    },
+    "es": {
+     "name": "Círculos de hombros",
+     "description": "Con los brazos extendidos a los lados, haz pequeños círculos hacia delante y luego hacia atrás. Los hombros se mantienen bajos.",
+     "doseNote": "en cada sentido",
+     "mt": true
+    },
+    "pt": {
+     "name": "Círculos com os ombros",
+     "description": "Com os braços estendidos para os lados, faça pequenos círculos para a frente e depois para trás. Os ombros permanecem baixos.",
+     "doseNote": "em cada sentido",
+     "mt": true
+    },
+    "de": {
+     "name": "Schulterkreisen",
+     "description": "Die Arme seitlich ausgestreckt, mach kleine Kreise nach vorne und dann nach hinten. Die Schultern bleiben unten.",
+     "doseNote": "in jede Richtung",
+     "mt": true
+    },
+    "it": {
+     "name": "Cerchi con le spalle",
+     "description": "Con le braccia tese di lato, fai piccoli cerchi in avanti, poi all'indietro. Le spalle restano basse.",
+     "doseNote": "in ciascun senso",
+     "mt": true
+    },
+    "zh": {
+     "name": "肩部绕环",
+     "description": "双臂侧平举，向前、向后做小幅绕环。肩膀始终保持放松下沉。",
+     "doseNote": "每个方向",
+     "mt": true
+    },
+    "ja": {
+     "name": "肩の回旋",
+     "description": "両腕を横に伸ばし、前方へ、次に後方へ小さく回します。肩は下げたままにしてください。",
+     "doseNote": "各方向",
+     "mt": true
+    },
+    "ru": {
+     "name": "Круги плечами",
+     "description": "Руки разведены в стороны, делайте небольшие круги вперед, затем назад. Плечи остаются опущенными.",
+     "doseNote": "в каждую сторону",
+     "mt": true
+    },
+    "ko": {
+     "name": "어깨 돌리기",
+     "description": "팔을 옆으로 쭉 펴고 작은 원을 그리며 앞으로, 그다음 뒤로 돌리세요. 어깨는 낮게 유지합니다.",
+     "doseNote": "각 방향으로",
+     "mt": true
+    },
+    "hi": {
+     "name": "कंधों के गोले",
+     "description": "बाहें बगल में फैलाकर छोटे-छोटे गोले बनाएँ, पहले आगे, फिर पीछे की ओर। कंधे नीचे रहें।",
+     "doseNote": "हर दिशा में",
+     "mt": true
+    },
+    "ht": {
+     "name": "Sèk zépòl yo",
+     "description": "Ak bra yo lonje sou bò yo, fè ti sèk vè devan, epi vè dèyè. Zépòl yo rete ba.",
+     "doseNote": "nan chak sans",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Flexion latérale",
@@ -100,7 +283,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Side bend",
+     "description": "Standing, feet hip-width apart. Raise one arm over your head and gently lean toward the opposite side. Come back up, then switch sides.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Flexión lateral",
+     "description": "De pie, con los pies a la altura de las caderas. Sube un brazo por encima de la cabeza e inclínate suavemente hacia el lado opuesto. Vuelve a la posición inicial y luego cambia de lado.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Flexão lateral do tronco",
+     "description": "Em pé, com os pés na largura dos quadris. Levante um braço acima da cabeça e incline-se suavemente para o lado oposto. Volte e troque de lado.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Seitbeuge",
+     "description": "Stell dich mit den Füßen hüftbreit hin. Hebe einen Arm über den Kopf und beuge dich sanft zur gegenüberliegenden Seite. Richte dich auf und wechsle die Seite.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Flessione laterale",
+     "description": "In piedi, i piedi alla larghezza dei fianchi. Alza un braccio sopra la testa e piegati dolcemente dal lato opposto. Torna su, poi cambia lato.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "侧屈",
+     "description": "站立，双脚与髋同宽。一只手臂举过头顶，然后向对侧轻轻弯身。回到直立，再换另一侧。",
+     "doseNote": "每一侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "体側のストレッチ",
+     "description": "立って、足を腰幅に開きます。片腕を頭上に上げ、反対側へゆっくり体を倒します。戻ってから、反対側も同じように行ってください。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Боковые наклоны",
+     "description": "Встаньте прямо, ноги на ширине таза. Поднимите одну руку над головой и мягко наклонитесь в противоположную сторону. Вернитесь, затем смените сторону.",
+     "doseNote": "в каждую сторону",
+     "mt": true
+    },
+    "ko": {
+     "name": "옆구리 굽히기",
+     "description": "똑바로 서서, 발을 엉덩이너비로 벌립니다. 한쪽 팔을 머리 위로 올리고, 반대쪽으로 부드럽게 몸을 기울이세요. 되돌아온 뒤 반대쪽도 하세요.",
+     "doseNote": "양쪽으로",
+     "mt": true
+    },
+    "hi": {
+     "name": "बगल में झुकना",
+     "description": "सीधे खड़े हों, पैर कूल्हों की चौड़ाई पर। एक बाँह सिर के ऊपर उठाएँ और विपरीत दिशा में धीरे से झुकें। वापस आएँ, फिर दूसरी ओर करें।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Fleksyon lateral",
+     "description": "Kanpe, pye yo nan laj ranch yo. Leve yon bra anwo tèt ou epi panche ou dousman sou bò opoze a. Retounen, epi chanje bò.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Cercles des hanches",
@@ -132,7 +383,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Hip circles",
+     "description": "Hands on your hips, make large, slow circles with your pelvis, one way then the other.",
+     "doseNote": "in each direction",
+     "mt": true
+    },
+    "es": {
+     "name": "Círculos de cadera",
+     "description": "Con las manos en las caderas, haz círculos grandes y lentos con la pelvis, en un sentido y luego en el otro.",
+     "doseNote": "en cada sentido",
+     "mt": true
+    },
+    "pt": {
+     "name": "Círculos com o quadril",
+     "description": "Com as mãos nos quadris, faça círculos amplos e lentos com a pelve, primeiro num sentido e depois no outro.",
+     "doseNote": "em cada sentido",
+     "mt": true
+    },
+    "de": {
+     "name": "Hüftkreisen",
+     "description": "Die Hände auf den Hüften, mach große, langsame Kreise mit dem Becken, erst in die eine und dann in die andere Richtung.",
+     "doseNote": "in jede Richtung",
+     "mt": true
+    },
+    "it": {
+     "name": "Cerchi con i fianchi",
+     "description": "Con le mani sui fianchi, fai grandi cerchi lenti con il bacino, prima in un senso poi nell'altro.",
+     "doseNote": "in ciascun senso",
+     "mt": true
+    },
+    "zh": {
+     "name": "髋部绕环",
+     "description": "双手放在髋部，用骨盆做大幅度的慢速绕环，先朝一个方向，再朝另一个方向。",
+     "doseNote": "每个方向",
+     "mt": true
+    },
+    "ja": {
+     "name": "腰の回旋",
+     "description": "両手を腰に当て、骨盤で大きくゆっくり円を描きます。片方向に行ってから、反対方向にも行ってください。",
+     "doseNote": "各方向",
+     "mt": true
+    },
+    "ru": {
+     "name": "Круги тазом",
+     "description": "Руки на бедрах, делайте большие медленные круги тазом, сначала в одну сторону, затем в другую.",
+     "doseNote": "в каждую сторону",
+     "mt": true
+    },
+    "ko": {
+     "name": "골반 돌리기",
+     "description": "두 손을 엉덩이에 얹고, 골반으로 크고 천천히 원을 그리세요. 한 방향으로 한 다음 반대 방향으로 하세요.",
+     "doseNote": "각 방향으로",
+     "mt": true
+    },
+    "hi": {
+     "name": "कूल्हों के गोले",
+     "description": "हाथ कूल्हों पर रखें, कूल्हों से बड़े और धीमे गोले बनाएँ, पहले एक दिशा में, फिर दूसरी दिशा में।",
+     "doseNote": "हर दिशा में",
+     "mt": true
+    },
+    "ht": {
+     "name": "Sèk ranch yo",
+     "description": "Ak men yo sou ranch yo, fè gwo sèk dousman ak bassin an, yon sans epi yon lòt sans.",
+     "doseNote": "nan chak sans",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Flexion avant douce",
@@ -164,7 +483,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Gentle forward bend",
+     "description": "Knees slightly bent, round your back forward, head relaxed, as far as is comfortable. Come back up slowly, one vertebra at a time.",
+     "mt": true
+    },
+    "es": {
+     "name": "Flexión hacia delante suave",
+     "description": "Con las rodillas ligeramente dobladas, redondea la espalda hacia delante, con la cabeza relajada, hasta donde sea cómodo. Sube despacio, vértebra por vértebra.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Flexão suave para a frente",
+     "description": "Com os joelhos levemente dobrados, arredonde as costas para a frente, com a cabeça solta, até onde for confortável. Suba devagar, vértebra por vértebra.",
+     "mt": true
+    },
+    "de": {
+     "name": "Sanftes Vorbeugen",
+     "description": "Die Knie leicht gebeugt, rolle den Rücken nach vorne ab, den Kopf locker, so weit, wie es bequem ist. Richte dich langsam wieder auf, Wirbel für Wirbel.",
+     "mt": true
+    },
+    "it": {
+     "name": "Flessione in avanti dolce",
+     "description": "Con le ginocchia leggermente piegate, arrotonda la schiena in avanti, la testa rilassata, fino a dove è confortevole. Risali lentamente, vertebra dopo vertebra.",
+     "mt": true
+    },
+    "zh": {
+     "name": "轻柔前屈",
+     "description": "膝盖微曲，背部向前弯曲，头部放松下垂，在舒适的范围内尽量向下。然后慢慢地逐节直起脊椎。",
+     "mt": true
+    },
+    "ja": {
+     "name": "やさしい前屈",
+     "description": "膝を軽く曲げ、頭の力を抜いて背中を前に丸め、無理のない範囲まで下がります。背骨を一つずつ、ゆっくり起こしてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Мягкий наклон вперед",
+     "description": "Колени слегка согнуты, сверните спину вперед, голова расслаблена, насколько это комфортно. Медленно выпрямитесь, позвонок за позвонком.",
+     "mt": true
+    },
+    "ko": {
+     "name": "부드러운 앞으로 숙이기",
+     "description": "무릎을 살짝 굽히고, 머리와 목에 힘을 빼고 등을 앞으로 말아 편한 만큼 숙이세요. 척추뼈를 하나씩 쌓듯이 천천히 일어나세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "कोमल आगे झुकाव",
+     "description": "घुटने थोड़े मुड़े हों, पीठ आगे की ओर गोल करें, सिर ढीला रहे, जितना आरामदायक हो उतना झुकें। धीरे-धीरे, एक-एक कशेरुका करके सीधे हों।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Fleksyon devan dou",
+     "description": "Ak jenou yo yon ti kras plye, plye do a vè devan, tèt la relaks, jis kote ki konfòtab. Leve dousman, vètèb pa vètèb.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Chat et vache",
@@ -196,7 +572,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Cat and cow",
+     "description": "On all fours, hands under your shoulders and knees under your hips. Round your back, tucking in your chin (the cat), then gently arch while lifting your gaze (the cow).",
+     "mt": true
+    },
+    "es": {
+     "name": "Gato y vaca",
+     "description": "A cuatro patas, con las manos bajo los hombros y las rodillas bajo las caderas. Redondea la espalda metiendo la barbilla (el gato) y luego arquéala suavemente mientras miras hacia arriba (la vaca).",
+     "mt": true
+    },
+    "pt": {
+     "name": "Gato e vaca",
+     "description": "De quatro, com as mãos sob os ombros e os joelhos sob os quadris. Arredonde as costas recolhendo o queixo (o gato), depois afunde suavemente o tronco, erguendo o olhar (a vaca).",
+     "mt": true
+    },
+    "de": {
+     "name": "Katze und Kuh",
+     "description": "Im Vierfüßlerstand, die Hände unter den Schultern und die Knie unter der Hüfte. Rund den Rücken, indem du das Kinn einziehst (die Katze), dann senk den Rücken sanft ab und hebe den Blick (die Kuh).",
+     "mt": true
+    },
+    "it": {
+     "name": "Gatto e mucca",
+     "description": "A quattro zampe, le mani sotto le spalle e le ginocchia sotto i fianchi. Arrotonda la schiena rientrando il mento (il gatto), poi incurvala dolcemente alzando lo sguardo (la mucca).",
+     "mt": true
+    },
+    "zh": {
+     "name": "猫式与牛式",
+     "description": "四肢着地，双手在肩膀正下方，双膝在髋部正下方。收下巴，拱起背部（猫式）；然后轻轻塌下腰，抬头向上看（牛式）。",
+     "mt": true
+    },
+    "ja": {
+     "name": "猫のポーズと牛のポーズ",
+     "description": "四つ這いになり、手は肩の真下、膝は腰の真下に置きます。あごを引いて背中を丸め（猫）、次に背中をそっと反らせて視線を上げます（牛）。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Кошка и корова",
+     "description": "Стоя на четвереньках, ладони под плечами, колени под бедрами. Округлите спину, опустив подбородок (кошка), затем мягко прогнитесь, подняв взгляд (корова).",
+     "mt": true
+    },
+    "ko": {
+     "name": "고양이와 소 자세",
+     "description": "네 발 자세로, 손은 어깨 아래, 무릎은 엉덩이 아래에 둡니다. 턱을 당기며 등을 둥글게 말고(고양이), 그다음 시선을 들어 등을 부드럽게 젖히세요(소).",
+     "mt": true
+    },
+    "hi": {
+     "name": "बिल्ली और गाय",
+     "description": "चारों पैरों पर, हथेलियाँ कंधों के नीचे और घुटने कूल्हों के नीचे। ठोड़ी अंदर खींचते हुए पीठ गोल करें (बिल्ली), फिर धीरे से नज़र ऊपर उठाकर पीठ को नीचे झुकाएँ (गाय)।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Chat ak vach",
+     "description": "Mete ou sou kat pat, men yo anba zépòl yo ak jenou yo anba ranch yo. Plye do a pandan w ap rantre menton an (chat la), epi kanbre l dousman pandan w ap leve je ou (vach la).",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Étirement du mollet",
@@ -228,7 +661,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Calf stretch",
+     "description": "Facing a wall, hands on it, one leg forward with the knee bent and the other straight behind you, heel on the floor. Lean toward the wall until you feel the stretch in the back calf.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Estiramiento de pantorrilla",
+     "description": "De cara a la pared, con las manos apoyadas en ella, una pierna adelante doblada y la otra atrás, estirada, con el talón en el suelo. Inclínate hacia la pared hasta sentir el estiramiento en la pantorrilla de atrás.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Alongamento da panturrilha",
+     "description": "De frente para a parede, com as mãos apoiadas, uma perna à frente dobrada e a outra atrás, esticada, com o calcanhar no chão. Incline-se em direção à parede até sentir o alongamento da panturrilha de trás.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Wadendehnung",
+     "description": "Stell dich vor die Wand, die Hände abgestützt, ein Bein vorne angewinkelt und das andere hinten gestreckt, die Ferse auf dem Boden. Beuge dich zur Wand, bis du die dehnende Spannung in der hinteren Wade spürst.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Stretching del polpaccio",
+     "description": "Di fronte al muro, mani appoggiate, una gamba avanti piegata e l'altra indietro tesa, con il tallone a terra. Piegati verso il muro finché senti lo stretching del polpaccio posteriore.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "小腿拉伸",
+     "description": "面对墙壁，双手撑墙，一条腿在前弯曲，另一条腿在后伸直，脚跟贴地。身体向墙壁倾斜，直到感觉到后侧小腿被拉伸。",
+     "doseNote": "每一侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "ふくらはぎのストレッチ",
+     "description": "壁に向かって両手をつき、片脚は前で膝を曲げ、もう片方の脚は後ろでまっすぐ伸ばし、かかとを床につけます。後ろ側のふくらはぎが伸びるのを感じるまで、壁のほうへ体を倒します。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Растяжка икр",
+     "description": "Лицом к стене, ладони на стене, одна нога впереди согнута, другая сзади прямая, пятка на полу. Наклоняйтесь к стене, пока не почувствуете растяжение задней икры.",
+     "doseNote": "на каждую ногу",
+     "mt": true
+    },
+    "ko": {
+     "name": "종아리 스트레칭",
+     "description": "벽을 마주 보고 두 손을 벽에 대세요. 한 다리는 앞에 두고 무릎을 굽히며, 다른 다리는 뒤에서 쭉 펴고 뒤꿈치를 바닥에 붙입니다. 뒤쪽 종아리가 당길 때까지 벽 쪽으로 몸을 기울이세요.",
+     "doseNote": "양쪽으로",
+     "mt": true
+    },
+    "hi": {
+     "name": "पिंडली का स्ट्रेच",
+     "description": "दीवार के सामने, हाथ दीवार पर टिके हुए, एक पैर आगे मुड़ा हुआ और दूसरा पीछे सीधा, एड़ी ज़मीन पर। दीवार की ओर झुकें जब तक पीछे की पिंडली में खिंचाव महसूस न हो।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Etiraj mollet",
+     "description": "Fas ak mi an, men yo sou mi an, yon janm devan plye ak lòt la dèyè, lonje, talon an atè. Panche vè mi an jis ou santi etiraj mollet dèyè a.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
   }
  ],
  "program": {
@@ -249,6 +750,63 @@
   "positionOrder": [
    "standing",
    "floor"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "name": "Morning mobility",
+    "description": "- Move slowly, without jerking.\n- Stay within a pain-free range.\n- Breathe calmly throughout.",
+    "mt": true
+   },
+   "es": {
+    "name": "Movilidad de la mañana",
+    "description": "- Muévete despacio, sin tirones.\n- Mantente en un rango sin dolor.\n- Respira con calma durante todo el ejercicio.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Mobilidade da manhã",
+    "description": "- Mexa-se devagar, sem movimentos bruscos.\n- Fique numa amplitude sem dor.\n- Respire com calma o tempo todo.",
+    "mt": true
+   },
+   "de": {
+    "name": "Beweglichkeit am Morgen",
+    "description": "- Bewege dich langsam, ohne ruckartige Bewegungen.\n- Bleib in einem schmerzfreien Bewegungsradius.\n- Atme die ganze Zeit ruhig weiter.",
+    "mt": true
+   },
+   "it": {
+    "name": "Mobilità del mattino",
+    "description": "- Muoviti lentamente, senza scatti.\n- Resta in un'ampiezza senza dolore.\n- Respira con calma per tutto il tempo.",
+    "mt": true
+   },
+   "zh": {
+    "name": "晨间活动度训练",
+    "description": "- 动作放慢，不要突然发力。\n- 保持在无痛的范围内活动。\n- 全程保持平稳呼吸。",
+    "mt": true
+   },
+   "ja": {
+    "name": "朝のモビリティ",
+    "description": "- ゆっくり動き、急な動きは避けてください。\n- 痛みのない範囲で動いてください。\n- 最初から最後まで、落ち着いて呼吸してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Утренняя мобильность",
+    "description": "- Двигайтесь медленно, без рывков.\n- Оставайтесь в амплитуде без боли.\n- Дышите спокойно на протяжении всего занятия.",
+    "mt": true
+   },
+   "ko": {
+    "name": "아침 가동성 운동",
+    "description": "- 천천히, 급격한 동작 없이 움직이세요.\n- 통증 없는 범위 안에서 움직이세요.\n- 전체 과정 동안 차분하게 숨 쉬세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "सुबह की गतिशीलता",
+    "description": "- धीरे हिलें, झटके के बिना।\n- दर्द-रहित दायरे में रहें।\n- पूरे समय शांति से साँस लें।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Mobilite maten",
+    "description": "- Bouje dousman, san kou.\n- Rete nan yon amplitid ki pa fè mal.\n- Respire trankil tout lè.",
+    "mt": true
+   }
+  }
  }
 }

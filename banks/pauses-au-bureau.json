@@ -1,9 +1,67 @@
 {
  "format": "pep-bank/1",
  "origin": "pep:pauses-au-bureau",
+ "lang": "fr",
  "bank": {
   "name": "Pauses au bureau",
-  "description": "De courtes pauses actives pour la journée devant l’écran : chacune prend une ou deux minutes, sur votre chaise ou debout à côté. Une pause toutes les heures vaut mieux qu’une longue pause en fin de journée.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+  "description": "De courtes pauses actives pour la journée devant l’écran : chacune prend une ou deux minutes, sur votre chaise ou debout à côté. Une pause toutes les heures vaut mieux qu’une longue pause en fin de journée.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.",
+  "i18n": {
+   "en": {
+    "name": "Desk breaks",
+    "description": "Short active breaks during the day at the screen: each takes one or two minutes, seated in your chair or standing beside it. One break every hour is better than one long break at the end of the day.\n\nThese exercises are general suggestions, not medical advice. Before you start, especially if you have a medical condition, pain, an injury or recent surgery, check with a health professional that they are right for you. Stop if you feel pain, dizziness or unusual breathlessness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Pausas en el escritorio",
+    "description": "Pausas activas breves durante el día frente a la pantalla: cada una dura uno o dos minutos, sentado en tu silla o de pie junto a ella. Una pausa cada hora vale más que una pausa larga al final del día.\n\nEstos ejercicios son sugerencias generales, no un consejo médico. Antes de empezar, sobre todo si tienes alguna condición médica, dolor, una lesión o una cirugía reciente, consulta con un profesional de la salud para asegurarte de que son adecuados para ti. Detente si sientes dolor, mareo o falta de aire inusual.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Pausas no trabalho",
+    "description": "Pausas ativas curtas durante o dia de frente para a tela: cada uma leva um ou dois minutos, sentado na cadeira ou em pé ao lado dela. Uma pausa a cada hora vale mais que uma pausa longa no fim do dia.\n\nEstes exercícios são sugestões gerais, não um parecer médico. Antes de começar, sobretudo se você tem alguma condição de saúde, dor, lesão ou cirurgia recente, confirme com um profissional de saúde que eles são adequados para você. Pare se sentir dor, tontura ou falta de ar fora do normal.",
+    "mt": true
+   },
+   "de": {
+    "name": "Pausen am Schreibtisch",
+    "description": "Kurze aktive Pausen für den Tag vor dem Bildschirm: Jede dauert ein bis zwei Minuten, im Sitzen auf dem Stuhl oder im Stehen daneben. Eine Pause pro Stunde ist besser als eine lange Pause am Ende des Tages.\n\nDiese Übungen sind allgemeine Vorschläge und keine ärztliche Beratung. Vor dem Beginn, besonders wenn du eine Vorerkrankung, Schmerzen, eine Verletzung oder eine kürzliche Operation hast, lass dich von einer Fachperson im Gesundheitswesen bestätigen, dass sie für dich geeignet sind. Hör auf, wenn du Schmerzen, Schwindel oder ungewöhnliche Atemnot spürst.",
+    "mt": true
+   },
+   "it": {
+    "name": "Pause alla scrivania",
+    "description": "Brevi pause attive per la giornata davanti allo schermo: ognuna dura uno o due minuti, seduto sulla sedia o in piedi accanto. Una pausa ogni ora vale più di una lunga pausa a fine giornata.\n\nQuesti esercizi sono suggerimenti generali, non un parere medico. Prima di cominciare, soprattutto se hai una condizione medica, un dolore, un infortunio o un intervento chirurgico recente, verifica con un professionista sanitario che siano adatti a te. Fermati in caso di dolore, capogiro o affanno insolito.",
+    "mt": true
+   },
+   "zh": {
+    "name": "办公室休息活动",
+    "description": "在屏幕前工作的一天里，可以穿插简短的主动休息：每次几分钟，坐在椅子上或站在旁边都行。每小时活动一次，比一天结束时长时间休息更有效。\n\n这些练习只是一般性建议，不是医疗意见。开始之前，尤其是如果您患有某种疾病、有疼痛、受过伤或近期做过手术，请先咨询医疗专业人员，确认这些练习适合您。如出现疼痛、头晕或不同寻常的喘不过气，请立即停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "デスクワーク中の休憩体操",
+    "description": "画面の前で過ごす一日のための、短い体の動きです。それぞれ数分ずつで、椅子に座ったままでも、横に立ってでもかまいません。毎時間ごとに休むほうが、一日の終わりにまとめて長く休むより効果的です。\n\nこれらの運動は一般的な提案であり、医学的な助言ではありません。始める前に、特に持病がある場合、痛みやけが、最近の手術がある場合は、医療の専門家に相談して、ご自身に合っているかどうか確かめてください。痛み、めまい、いつもと違う息切れがあれば、すぐに中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Перерывы в офисе",
+    "description": "Короткие активные перерывы в течение рабочего дня за экраном: каждый занимает одну-две минуты, сидя на стуле или стоя рядом. Перерыв каждый час полезнее одного долгого перерыва в конце дня.\n\nЭти упражнения — общие рекомендации, а не медицинская консультация. Прежде чем начать, особенно если у вас есть проблемы со здоровьем, боль, травма или недавняя операция, уточните у медицинского специалиста, подходят ли они вам. Прекратите выполнение при боли, головокружении или необычной одышке.",
+    "mt": true
+   },
+   "ko": {
+    "name": "사무실 휴식 운동",
+    "description": "화면 앞에서 보내는 하루 동안 하는 짧은 활동 휴식입니다. 각각 한두 분 정도이며, 의자에 앉아서 하거나 옆에 서서 하세요. 하루 끝에 한 번 길게 쉬는 것보다 매시간 쉬는 것이 낫습니다.\n\n이 운동들은 일반적인 제안이며 의학적 조언이 아닙니다. 시작하기 전에, 특히 지병이나 질환이 있거나, 통증, 부상 또는 최근 수술이 있다면, 이 운동이 자신에게 맞는지 의료 전문가와 확인하세요. 통증, 어지럼증 또는 평소와 다른 숨참이 있으면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "दफ़्तर में विराम",
+    "description": "स्क्रीन के सामने दिन भर के लिए छोटे सक्रिय विराम: हर एक एक-दो मिनट का, कुर्सी पर बैठे या बगल में खड़े होकर। दिन के अंत में एक लंबे विराम से हर घंटे एक विराम बेहतर है।\n\nये व्यायाम सामान्य सुझाव हैं, चिकित्सीय सलाह नहीं। शुरू करने से पहले, खासकर यदि आपको कोई स्वास्थ्य समस्या, दर्द, चोट या हाल ही में कोई सर्जरी हुई है, तो किसी स्वास्थ्य पेशेवर से जाँच लें कि ये आपके लिए उपयुक्त हैं या नहीं। दर्द, चक्कर या असामान्य सांस फूलने पर रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Repo nan biwo a",
+    "description": "Kout repo aktif pou jounen an devan ekran an: chak fè yon oswa de minit, sou chèz ou oswa kanpe akote. Yon repo chak èdtan vo pi plis pase yon long repo nan fen jounen an.\n\nEgzèsis sa yo se sijesyon jeneral, se pa yon avi medikal. Anvan ou kòmanse, sitou si ou gen yon kondisyon medikal, yon doulè, yon blesi oswa yon operasyon resan, verifye ak yon pwofesyonèl sante si yo konvni pou ou. Sispann si ou gen doulè, vètij oswa souf kout ki pa nòmal.",
+    "mt": true
+   }
+  }
  },
  "exercises": [
   {
@@ -36,7 +94,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Neck tilt",
+     "description": "Sitting up straight, gently tilt your ear toward your shoulder without raising the shoulder. Hold, then switch sides.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Inclinación del cuello",
+     "description": "Sentado bien derecho, inclina suavemente la oreja hacia el hombro sin levantar el hombro. Mantén la posición y luego cambia de lado.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Inclinação do pescoço",
+     "description": "Sentado bem ereto, incline suavemente a orelha em direção ao ombro, sem levantar o ombro. Segure e depois troque de lado.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Halsneigung",
+     "description": "Sitz gerade und neige das Ohr sanft zur Schulter, ohne die Schulter hochzuziehen. Halte die Position und wechsle dann die Seite.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Inclinazione del collo",
+     "description": "Seduto ben dritto, inclina dolcemente l'orecchio verso la spalla, senza alzare la spalla. Tieni, poi cambia lato.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "颈部侧屈",
+     "description": "坐直，将耳朵轻轻靠向肩膀，肩膀不要抬起。保持片刻，然后换另一侧。",
+     "doseNote": "每一侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "首の横倒し",
+     "description": "背筋を伸ばして座り、肩を上げないように、耳を肩のほうへそっと傾けます。少し保ってから、反対側も同じように行ってください。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Наклон головы",
+     "description": "Сидя прямо, мягко наклоните ухо к плечу, не поднимая плечо. Задержитесь, затем смените сторону.",
+     "doseNote": "в каждую сторону",
+     "mt": true
+    },
+    "ko": {
+     "name": "목 기울이기",
+     "description": "등을 곧게 펴고 앉아서, 어깨를 들지 않은 채 귀를 어깨 쪽으로 부드럽게 기울이세요. 잠시 버틴 뒤 반대쪽도 하세요.",
+     "doseNote": "양쪽으로",
+     "mt": true
+    },
+    "hi": {
+     "name": "गर्दन झुकाना",
+     "description": "सीधे बैठे हुए, कंधा ऊपर उठाए बिना कान को धीरे से कंधे की ओर झुकाएँ। कुछ पल रुकें, फिर दूसरी ओर करें।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Enklinasyon kou a",
+     "description": "Chita dwat, enkline zòrèy ou dousman vè zépòl la, san leve zépòl la. Kenbe, epi chanje bò.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Haussements d’épaules",
@@ -68,7 +194,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Shoulder shrugs",
+     "description": "Lift your shoulders toward your ears while breathing in, then drop them all at once while breathing out.",
+     "mt": true
+    },
+    "es": {
+     "name": "Encogimientos de hombros",
+     "description": "Sube los hombros hacia las orejas mientras inhalas y suéltalos de golpe al exhalar.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Elevação dos ombros",
+     "description": "Suba os ombros em direção às orelhas ao inspirar e depois solte-os de uma vez ao expirar.",
+     "mt": true
+    },
+    "de": {
+     "name": "Schulterheben",
+     "description": "Zieh die Schultern beim Einatmen zu den Ohren hoch und lass sie beim Ausatmen mit einem Mal wieder fallen.",
+     "mt": true
+    },
+    "it": {
+     "name": "Alzate di spalle",
+     "description": "Porta le spalle verso le orecchie inspirando, poi rilasciale di colpo espirando.",
+     "mt": true
+    },
+    "zh": {
+     "name": "耸肩",
+     "description": "吸气时将肩膀向耳朵方向耸起，然后呼气时突然放松落下。",
+     "mt": true
+    },
+    "ja": {
+     "name": "肩をすくめる",
+     "description": "息を吸いながら肩を耳のほうへ持ち上げ、息を吐きながら一気に力を抜いて下ろします。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Подъемы плеч",
+     "description": "Поднимите плечи к ушам на вдохе, затем резко расслабьте их на выдохе.",
+     "mt": true
+    },
+    "ko": {
+     "name": "어깨 으쓱하기",
+     "description": "숨을 들이마시며 어깨를 귀 쪽으로 올리고, 숨을 내쉬며 한 번에 툭 떨어뜨리세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "कंधे उचकाना",
+     "description": "साँस लेते हुए कंधों को कानों की ओर उठाएँ, फिर साँस छोड़ते हुए एक झटके में ढीला छोड़ दें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Leve zépòl yo",
+     "description": "Leve zépòl yo vè zòrèy yo pandan w ap rale souf, epi lage yo sibitman pandan w ap bese souf.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Grandir le dos",
@@ -100,7 +283,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Stretching your back tall",
+     "description": "Sitting on the edge of your chair, interlace your fingers and raise your arms over your head, palms toward the ceiling. Grow tall, breathe, then release.",
+     "mt": true
+    },
+    "es": {
+     "name": "Estirar la espalda",
+     "description": "Sentado al borde de la silla, entrelaza los dedos y sube los brazos por encima de la cabeza, con las palmas hacia el techo. Estírate, respira y luego suelta.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Alongar as costas",
+     "description": "Sentado na beirada da cadeira, entrelace os dedos e levante os braços acima da cabeça, com as palmas voltadas para o teto. Alongue-se, respire e depois solte.",
+     "mt": true
+    },
+    "de": {
+     "name": "Den Rücken strecken",
+     "description": "Sitz vorne auf der Stuhlkante, verschränke die Finger und führe die Arme über den Kopf, die Handflächen zur Decke. Streck dich, atme und lass dann los.",
+     "mt": true
+    },
+    "it": {
+     "name": "Allungare la schiena",
+     "description": "Seduto sul bordo della sedia, intreccia le dita e alza le braccia sopra la testa, palmi verso il soffitto. Allungati, respira, poi rilassa.",
+     "mt": true
+    },
+    "zh": {
+     "name": "伸展背部",
+     "description": "坐在椅子边缘，十指交叉，双臂举过头顶，掌心朝上。尽量向上伸展身体，保持呼吸，然后放松。",
+     "mt": true
+    },
+    "ja": {
+     "name": "背中を伸ばす",
+     "description": "椅子の端に座り、指を組んで両腕を頭上に上げ、手のひらを天井に向けます。体を上へ伸ばし、呼吸をしてから、力を抜いてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Вытянуть спину",
+     "description": "Сидя на краю стула, сцепите пальцы и поднимите руки над головой, ладони к потолку. Потянитесь вверх, дышите, затем расслабьтесь.",
+     "mt": true
+    },
+    "ko": {
+     "name": "등 펴기",
+     "description": "의자 끝에 앉아 손가락을 깍지 끼고, 두 팔을 머리 위로 올려 손바닥이 천장을 향하게 하세요. 키를 늘이듯 위로 뻗으며 숨 쉬고, 그다음 힘을 빼세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "पीठ लंबी करना",
+     "description": "कुर्सी के किनारे पर बैठे, उँगलियाँ आपस में फँसाएँ और बाहें सिर के ऊपर ले जाएँ, हथेलियाँ छत की ओर। अपने आप को ऊपर खींचें, साँस लें, फिर ढीला छोड़ें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Grandi do a",
+     "description": "Chita sou bò chèz la, kwaze dwèt ou epi leve bra yo anwo tèt ou, pla men yo ap gade plafon an. Grandi, respire, epi relaks.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Étirer les bras devant",
@@ -132,7 +372,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Arm stretch forward",
+     "description": "Fingers interlaced, push your hands far out in front of you while rounding your upper back and tucking in your chin.",
+     "mt": true
+    },
+    "es": {
+     "name": "Estirar los brazos al frente",
+     "description": "Con los dedos entrelazados, empuja las manos lejos delante de ti redondeando la parte alta de la espalda y metiendo la barbilla.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Alongar os braços à frente",
+     "description": "Com os dedos entrelaçados, empurre as mãos bem à frente, arredondando a parte de cima das costas e recolhendo o queixo.",
+     "mt": true
+    },
+    "de": {
+     "name": "Arme nach vorne strecken",
+     "description": "Die Finger verschränkt, schieb die Hände weit nach vorne, während du den oberen Rücken rundest und das Kinn einziehst.",
+     "mt": true
+    },
+    "it": {
+     "name": "Allungare le braccia in avanti",
+     "description": "Con le dita intrecciate, spingi le mani lontano davanti a te arrotondando la parte alta della schiena e rientrando il mento.",
+     "mt": true
+    },
+    "zh": {
+     "name": "向前伸展手臂",
+     "description": "十指交叉，双手向前用力推出，同时弓起上背部，收下巴。",
+     "mt": true
+    },
+    "ja": {
+     "name": "腕を前に伸ばす",
+     "description": "指を組んで、手を遠くまで前に押し出し、背中の上部を丸め、あごを引きます。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Растянуть руки вперед",
+     "description": "Пальцы сцеплены, отведите руки далеко вперед, округляя верх спины и опуская подбородок.",
+     "mt": true
+    },
+    "ko": {
+     "name": "팔 앞으로 뻗기",
+     "description": "손가락을 깍지 끼고 두 손을 멀리 앞으로 밀어내며, 윗등을 둥글게 말고 턱을 당기세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "बाहें आगे फैलाना",
+     "description": "उँगलियाँ फँसाकर हाथों को दूर आगे की ओर धकेलें, पीठ का ऊपरी हिस्सा गोल करें और ठोड़ी अंदर खींचें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Lonje bra yo devan",
+     "description": "Ak dwèt yo kwaze, pouse men yo lwen devan ou pandan w ap plye pati anwo do a epi rantre menton an.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Marche assise",
@@ -164,7 +461,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Seated march",
+     "description": "Sitting up straight, lift one knee then the other, as if walking, at a steady pace.",
+     "mt": true
+    },
+    "es": {
+     "name": "Marcha sentado",
+     "description": "Sentado bien derecho, levanta una rodilla y luego la otra, como si caminaras, a un ritmo regular.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Marcha sentada",
+     "description": "Sentado bem ereto, levante um joelho e depois o outro, como se estivesse caminhando, num ritmo regular.",
+     "mt": true
+    },
+    "de": {
+     "name": "Sitzmarsch",
+     "description": "Sitz gerade und hebe ein Knie und dann das andere, als würdest du gehen, in gleichmäßigem Rhythmus.",
+     "mt": true
+    },
+    "it": {
+     "name": "Marcia da seduto",
+     "description": "Seduto ben dritto, alza un ginocchio poi l'altro, come per camminare, a un ritmo regolare.",
+     "mt": true
+    },
+    "zh": {
+     "name": "坐姿踏步",
+     "description": "坐直，像走路一样，先抬起一侧膝盖，再换另一侧，节奏保持平稳。",
+     "mt": true
+    },
+    "ja": {
+     "name": "座ったままの足踏み",
+     "description": "背筋を伸ばして座り、歩くように片膝を上げ、次にもう片方の膝を上げます。一定のリズムで行ってください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Сидячая ходьба",
+     "description": "Сидя прямо, поднимайте по очереди колени, как при ходьбе, в ровном ритме.",
+     "mt": true
+    },
+    "ko": {
+     "name": "앉아서 걷기",
+     "description": "등을 곧게 펴고 앉아서, 걷는 것처럼 한쪽 무릎을 들었다가 다른 쪽 무릎을 드세요. 일정한 리듬으로 하세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "बैठे-बैठे चलना",
+     "description": "सीधे बैठे हुए, एक घुटना उठाएँ फिर दूसरा, जैसे चल रहे हों, एक नियमित लय में।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Mache chita",
+     "description": "Chita dwat, leve yon jenou epi lòt la, tankou pou w ap mache, nan yon ritm regilye.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Ouvrir la poitrine",
@@ -196,7 +550,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Open the chest",
+     "description": "Standing, hands clasped behind your back. Open your chest by bringing your shoulder blades together and gently moving your hands away from your back.",
+     "mt": true
+    },
+    "es": {
+     "name": "Abrir el pecho",
+     "description": "De pie, con las manos entrelazadas detrás de la espalda. Abre el pecho juntando los omoplatos y alejando suavemente las manos de la espalda.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Abrir o peito",
+     "description": "Em pé, com as mãos juntas atrás das costas. Abra o peito aproximando as omoplatas e afastando suavemente as mãos das costas.",
+     "mt": true
+    },
+    "de": {
+     "name": "Brust öffnen",
+     "description": "Stell dich hin, die Hände hinter dem Rücken verschränkt. Öffne die Brust, indem du die Schulterblätter zusammenführst und die Hände sanft vom Rücken wegschiebst.",
+     "mt": true
+    },
+    "it": {
+     "name": "Aprire il petto",
+     "description": "In piedi, le mani unite dietro la schiena. Apri il petto avvicinando le scapole e allontanando dolcemente le mani dalla schiena.",
+     "mt": true
+    },
+    "zh": {
+     "name": "打开胸部",
+     "description": "站立，双手在背后十指相扣。将肩胛骨向中间靠拢，同时双手慢慢远离背部，打开胸部。",
+     "mt": true
+    },
+    "ja": {
+     "name": "胸を開く",
+     "description": "立って、両手を背中で組みます。肩甲骨を寄せながら、手を背中からそっと離して胸を開いてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Раскрыть грудь",
+     "description": "Встаньте прямо, сцепите руки за спиной. Раскройте грудь, сводя лопатки и мягко отводя руки от спины.",
+     "mt": true
+    },
+    "ko": {
+     "name": "가슴 열기",
+     "description": "똑바로 서서 두 손을 등 뒤에서 깍지 끼세요. 날개뼈를 모으고 두 손을 등에서 부드럽게 떼어내며 가슴을 여세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "छाती खोलना",
+     "description": "सीधे खड़े हों, हाथ पीठ के पीछे जोड़ें। कंधे की हड्डियों को पास लाते हुए और हाथों को धीरे से पीठ से दूर ले जाते हुए छाती खोलें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Louvri pwatrin nan",
+     "description": "Kanpe, men yo kwaze dèyè do ou. Louvri pwatrin ou pandan w ap rapwoche omoplat yo epi w ap ete men yo dousman lwen do a.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Se lever et marcher",
@@ -228,7 +639,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Stand up and walk",
+     "description": "Get up and walk for a minute or two: to get a glass of water, take a staircase, or go to a window. Also let your eyes look into the distance.",
+     "mt": true
+    },
+    "es": {
+     "name": "Levantarse y caminar",
+     "description": "Levántate y camina uno o dos minutos: para tomar un vaso de agua, subir una escalera o ir a una ventana. Deja también que tus ojos miren a lo lejos.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Levantar e caminhar",
+     "description": "Levante-se e ande por um ou dois minutos: pegue um copo de água, suba uma escada, vá até uma janela. Deixe também os olhos olharem para longe.",
+     "mt": true
+    },
+    "de": {
+     "name": "Aufstehen und gehen",
+     "description": "Steh auf und geh ein bis zwei Minuten umher: ein Glas Wasser holen, eine Treppe steigen, zu einem Fenster gehen. Lass auch deine Augen in die Ferne schauen.",
+     "mt": true
+    },
+    "it": {
+     "name": "Alzarsi e camminare",
+     "description": "Alzati e cammina per uno o due minuti: un bicchiere d'acqua, una scala, una finestra. Lascia anche che gli occhi guardino lontano.",
+     "mt": true
+    },
+    "zh": {
+     "name": "起身走动",
+     "description": "站起来走动几分钟：去倒杯水、走走楼梯或到窗边。也让眼睛看看远处。",
+     "mt": true
+    },
+    "ja": {
+     "name": "立ち上がって歩く",
+     "description": "立ち上がって数分歩きます。水を汲みに行く、階段を上る、窓辺へ行くなどです。遠くを見て目を休めることもしてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Встать и пройтись",
+     "description": "Встаньте и пройдитесь одну-две минуты: за стаканом воды, по лестнице, к окну. Дайте также глазам посмотреть вдаль.",
+     "mt": true
+    },
+    "ko": {
+     "name": "일어나서 걷기",
+     "description": "일어나서 한두 분 동안 걸으세요. 물 한 잔 가지러 가거나, 계단을 오르거나, 창가로 가 보세요. 눈도 먼 곳을 바라보게 하세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "उठकर टहलना",
+     "description": "उठें और एक-दो मिनट टहलें: पानी का गिलास लाने, सीढ़ी चढ़ने, या खिड़की तक जाने। आँखों को भी दूर तक देखने दें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Leve ale mache",
+     "description": "Leve epi mache pandan yon oswa de minit: yon vè dlo, yon eskalye, yon fenèt. Kite je ou tou gade lwen.",
+     "mt": true
+    }
+   }
   }
  ],
  "program": {
@@ -249,6 +717,63 @@
   "positionOrder": [
    "sitting",
    "standing"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "name": "Desk breaks",
+    "description": "- One break at each point of the workday.\n- The movements are gentle: none should hurt.",
+    "mt": true
+   },
+   "es": {
+    "name": "Pausas en el escritorio",
+    "description": "- Una pausa en cada momento de la jornada laboral.\n- Los movimientos son suaves: ninguno debe doler.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Pausas no trabalho",
+    "description": "- Uma pausa em cada momento do dia de trabalho.\n- Os movimentos são suaves: nenhum deve doer.",
+    "mt": true
+   },
+   "de": {
+    "name": "Pausen am Schreibtisch",
+    "description": "- Eine Pause in jedem Abschnitt deines Arbeitstags.\n- Die Bewegungen sind sanft: Keine sollte wehtun.",
+    "mt": true
+   },
+   "it": {
+    "name": "Pause alla scrivania",
+    "description": "- Una pausa in ogni momento della giornata di lavoro.\n- I movimenti sono dolci: nessuno deve far male.",
+    "mt": true
+   },
+   "zh": {
+    "name": "办公室休息活动",
+    "description": "- 工作的每个时段都安排一次休息。\n- 动作要轻柔：任何动作都不应引起疼痛。",
+    "mt": true
+   },
+   "ja": {
+    "name": "デスクワーク中の休憩",
+    "description": "- 仕事の時間帯のそれぞれで休憩を取ってください。\n- 動きは穏やかにしてください。どの動きでも痛みを感じてはいけません。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Перерывы в офисе",
+    "description": "- Один перерыв в каждый период рабочего дня.\n- Движения мягкие: ни одно из них не должно вызывать боль.",
+    "mt": true
+   },
+   "ko": {
+    "name": "사무실 휴식 운동",
+    "description": "- 업무 시간 중 매 시간마다 한 번씩 쉬세요.\n- 동작은 부드럽게 하세요. 어떤 동작도 아프면 안 됩니다.",
+    "mt": true
+   },
+   "hi": {
+    "name": "दफ़्तर में विराम",
+    "description": "- कार्यदिवस के हर समय के लिए एक विराम लें।\n- हरकतें कोमल रखें: कोई भी हरकत दर्द न दे।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Repo nan biwo a",
+    "description": "- Yon repo nan chak moman nan jou travay la.\n- Mouvman yo dou: pa gen okenn ki dwe fè mal.",
+    "mt": true
+   }
+  }
  }
 }

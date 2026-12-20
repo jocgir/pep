@@ -8,6 +8,7 @@ import { needAccount } from './account.ts';
 import { insertBank, exerciseStmts, LIMITS } from './library.ts';
 import { insertProgram } from './programs.ts';
 import type { Body, Env } from './types.ts';
+import { langOf, readI18n } from './translations.ts';
 
 /** POST /api/import */
 export async function importBank(env: Env, req: Request, b: Body): Promise<Response> {
@@ -25,7 +26,10 @@ export async function importBank(env: Env, req: Request, b: Body): Promise<Respo
   const exercises = (b.exercises as unknown[]).slice(0, LIMITS.exercisesPerBank).map(x => (x && typeof x === 'object' ? x : {}) as Body);
   // Check every exercise before writing anything.
   for (const e of exercises) if (!clip(e.name, 160)) fail(400, 'import.badFile');
-  const bank = await insertBank(env, owner, { name: clip(bankIn.name, 120) || fail(400, 'import.badFile'), description: clip(bankIn.description, 2000) }, origin);
+  // Its texts' language (French unless the file says), and their translations.
+  const lang = langOf(b.lang) ?? 'fr';
+  const bank = await insertBank(env, owner, { name: clip(bankIn.name, 120) || fail(400, 'import.badFile'), description: clip(bankIn.description, 2000),
+    lang, i18n: readI18n('bank', bankIn.i18n, lang) }, origin);
   const ids: string[] = [], stmts: D1PreparedStatement[] = [];
   for (const [i, e] of exercises.entries()) {
     const id = rid();
@@ -41,7 +45,7 @@ export async function importBank(env: Env, req: Request, b: Body): Promise<Respo
     // The exercises chosen at first: by their key in the file; without a list, all of them.
     const active = Array.isArray(p.active) ? new Set(p.active.map(String)) : null;
     const items = exercises.map((e, i) => ({ exerciseId: ids[i], active: !active || active.has(String(e.extKey ?? '')) }));
-    program = await insertProgram(env, owner, { ...p, name: clip(p.name, 120) || clip(bankIn.name, 120), items }, origin);
+    program = await insertProgram(env, owner, { ...p, name: clip(p.name, 120) || clip(bankIn.name, 120), items }, origin, undefined, { lang, i18n: readI18n('program', p.i18n, lang) });
   }
   return json({ bank, program } satisfies Imported);
 }

@@ -250,6 +250,7 @@
   "share.in": "Geteilt in {groups}",
   "share.withMe": "Mit mir geteilt",
   "copy.of": "Kopie von „{name}“",
+  "credit.machine": "Maschinell übersetzt",
   "copy.ofBy": "Kopie von „{name}“, von {author}",
   "copy.ofPep": "Kopie der Pep-Sammlung „{name}“",
   "copy.start": "Dieses Programm beginnen",

@@ -250,6 +250,7 @@
   "share.in": "Доступно в {groups}",
   "share.withMe": "Доступные мне",
   "copy.of": "Копия «{name}»",
+  "credit.machine": "Машинный перевод",
   "copy.ofBy": "Копия «{name}», автор: {author}",
   "copy.ofPep": "Копия подборки Pep «{name}»",
   "copy.start": "Начать эту программу",

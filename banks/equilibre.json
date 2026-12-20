@@ -1,9 +1,67 @@
 {
  "format": "pep-bank/1",
  "origin": "pep:equilibre",
+ "lang": "fr",
  "bank": {
   "name": "Équilibre – prévenir les chutes",
-  "description": "Des exercices simples pour améliorer l’équilibre et la force des jambes, à faire près d’un comptoir ou d’une chaise solide. Tenez-vous d’abord à deux mains, puis à une main, puis du bout des doigts, à mesure que c’est facile.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+  "description": "Des exercices simples pour améliorer l’équilibre et la force des jambes, à faire près d’un comptoir ou d’une chaise solide. Tenez-vous d’abord à deux mains, puis à une main, puis du bout des doigts, à mesure que c’est facile.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.",
+  "i18n": {
+   "en": {
+    "name": "Balance – preventing falls",
+    "description": "Simple exercises to improve balance and leg strength, done near a counter or a sturdy chair. Hold on with both hands at first, then with one hand, then with just your fingertips, as it becomes easier.\n\nThese exercises are general suggestions, not medical advice. Before you start, especially if you have a medical condition, pain, an injury or recent surgery, check with a health professional that they are right for you. Stop if you feel pain, dizziness or unusual breathlessness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Equilibrio – prevenir caídas",
+    "description": "Ejercicios sencillos para mejorar el equilibrio y la fuerza de las piernas, para hacer cerca de un mostrador o de una silla firme. Sujétate primero con las dos manos, luego con una, y después solo con las yemas de los dedos, a medida que te resulte más fácil.\n\nEstos ejercicios son sugerencias generales, no un consejo médico. Antes de empezar, sobre todo si tienes alguna condición médica, dolor, una lesión o una cirugía reciente, consulta con un profesional de la salud para asegurarte de que son adecuados para ti. Detente si sientes dolor, mareo o falta de aire inusual.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Equilíbrio – prevenir quedas",
+    "description": "Exercícios simples para melhorar o equilíbrio e a força das pernas, feitos perto de um balcão ou de uma cadeira firme. Primeiro segure-se com as duas mãos, depois com uma, e depois só com a ponta dos dedos, conforme ficar fácil.\n\nEstes exercícios são sugestões gerais, não um parecer médico. Antes de começar, sobretudo se você tem alguma condição de saúde, dor, lesão ou cirurgia recente, confirme com um profissional de saúde que eles são adequados para você. Pare se sentir dor, tontura ou falta de ar fora do normal.",
+    "mt": true
+   },
+   "de": {
+    "name": "Gleichgewicht – Stürze vorbeugen",
+    "description": "Einfache Übungen, um Gleichgewicht und Beinkraft zu verbessern, am besten nahe an einer Theke oder einem stabilen Stuhl. Halte dich zuerst mit beiden Händen fest, dann mit einer Hand und dann nur mit den Fingerspitzen, sobald es leicht fällt.\n\nDiese Übungen sind allgemeine Vorschläge und keine ärztliche Beratung. Vor dem Beginn, besonders wenn du eine Vorerkrankung, Schmerzen, eine Verletzung oder eine kürzliche Operation hast, lass dich von einer Fachperson im Gesundheitswesen bestätigen, dass sie für dich geeignet sind. Hör auf, wenn du Schmerzen, Schwindel oder ungewöhnliche Atemnot spürst.",
+    "mt": true
+   },
+   "it": {
+    "name": "Equilibrio – prevenire le cadute",
+    "description": "Esercizi semplici per migliorare l'equilibrio e la forza delle gambe, da fare vicino a un piano da cucina o a una sedia solida. All'inizio tieniti con due mani, poi con una, poi con la punta delle dita, man mano che ti riesce facile.\n\nQuesti esercizi sono suggerimenti generali, non un parere medico. Prima di cominciare, soprattutto se hai una condizione medica, un dolore, un infortunio o un intervento chirurgico recente, verifica con un professionista sanitario che siano adatti a te. Fermati in caso di dolore, capogiro o affanno insolito.",
+    "mt": true
+   },
+   "zh": {
+    "name": "平衡训练 – 预防跌倒",
+    "description": "简单的练习，帮助提高平衡能力和腿部力量，请在柜台或结实的椅子旁边进行。起初双手扶住支撑物，熟练后改为单手扶，再到只用指尖轻触。\n\n这些练习只是一般性建议，不是医疗意见。开始之前，尤其是如果您患有某种疾病、有疼痛、受过伤或近期做过手术，请先咨询医疗专业人员，确认这些练习适合您。如出现疼痛、头晕或不同寻常的喘不过气，请立即停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "バランス訓練 – 転倒予防",
+    "description": "カウンターや丈夫な椅子のそばで行う、バランスと脚の筋力を高める簡単な運動です。最初は両手で支え、慣れてきたら片手、さらに指先だけで支えるように進めてください。\n\nこれらの運動は一般的な提案であり、医学的な助言ではありません。始める前に、特に持病がある場合、痛みやけが、最近の手術がある場合は、医療の専門家に相談して、ご自身に合っているかどうか確かめてください。痛み、めまい、いつもと違う息切れがあれば、すぐに中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Равновесие – профилактика падений",
+    "description": "Простые упражнения для улучшения равновесия и силы ног, выполняйте их рядом со столешницей или прочным стулом. Сначала держитесь двумя руками, затем одной, затем кончиками пальцев, по мере того как это становится легче.\n\nЭти упражнения — общие рекомендации, а не медицинская консультация. Прежде чем начать, особенно если у вас есть проблемы со здоровьем, боль, травма или недавняя операция, уточните у медицинского специалиста, подходят ли они вам. Прекратите выполнение при боли, головокружении или необычной одышке.",
+    "mt": true
+   },
+   "ko": {
+    "name": "균형 – 낙상 예방",
+    "description": "균형과 다리 힘을 기르는 간단한 운동입니다. 조리대나 튼튼한 의자 가까이에서 하세요. 처음에는 두 손으로 잡고, 쉬워지면 한 손으로, 그다음 손가락 끝으로 잡으세요.\n\n이 운동들은 일반적인 제안이며 의학적 조언이 아닙니다. 시작하기 전에, 특히 지병이나 질환이 있거나, 통증, 부상 또는 최근 수술이 있다면, 이 운동이 자신에게 맞는지 의료 전문가와 확인하세요. 통증, 어지럼증 또는 평소와 다른 숨참이 있으면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "संतुलन – गिरने से बचाव",
+    "description": "संतुलन और पैरों की ताकत बढ़ाने के सरल व्यायाम, किसी काउंटर या मज़बूत कुर्सी के पास करें। पहले दोनों हाथों से सहारा लें, फिर एक हाथ से, फिर उँगलियों के सिरों से, जैसे-जैसे आसान लगे।\n\nये व्यायाम सामान्य सुझाव हैं, चिकित्सीय सलाह नहीं। शुरू करने से पहले, खासकर यदि आपको कोई स्वास्थ्य समस्या, दर्द, चोट या हाल ही में कोई सर्जरी हुई है, तो किसी स्वास्थ्य पेशेवर से जाँच लें कि ये आपके लिए उपयुक्त हैं या नहीं। दर्द, चक्कर या असामान्य सांस फूलने पर रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Ekilib – evite tonbe",
+    "description": "Egzèsis senp pou amelyore ekilib ak fòs janm yo, pou fè toupre yon kontwa oswa yon chèz solid. Kenbe ou ak de men dabò, epi ak yon sèl men, epi ak pwent dwèt, pandan ou vin fasil.\n\nEgzèsis sa yo se sijesyon jeneral, se pa yon avi medikal. Anvan ou kòmanse, sitou si ou gen yon kondisyon medikal, yon doulè, yon blesi oswa yon operasyon resan, verifye ak yon pwofesyonèl sante si yo konvni pou ou. Sispann si ou gen doulè, vètij oswa souf kout ki pa nòmal.",
+    "mt": true
+   }
+  }
  },
  "exercises": [
   {
@@ -36,7 +94,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Sit-to-stand",
+     "description": "Sitting on a sturdy chair, feet flat. Lean slightly forward and stand up without using your hands if possible, then sit back down slowly.",
+     "mt": true
+    },
+    "es": {
+     "name": "Sentarse y levantarse",
+     "description": "Sentado en una silla firme, con los pies planos. Inclínate un poco hacia delante y levántate sin ayudarte con las manos si puedes; luego siéntate despacio.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Sentar e levantar",
+     "description": "Sentado numa cadeira firme, com os pés apoiados no chão. Incline-se um pouco para a frente e levante-se sem usar as mãos, se possível, depois sente-se devagar.",
+     "mt": true
+    },
+    "de": {
+     "name": "Aufstehen und Hinsetzen",
+     "description": "Sitz auf einem stabilen Stuhl, die Füße flach auf dem Boden. Beuge dich etwas nach vorne und steh auf, wenn möglich ohne die Hände zu benutzen, dann setz dich langsam wieder hin.",
+     "mt": true
+    },
+    "it": {
+     "name": "Seduto-in piedi",
+     "description": "Seduto su una sedia solida, i piedi appoggiati a terra. Piegati un po' in avanti e alzati senza usare le mani, se possibile, poi risiediti lentamente.",
+     "mt": true
+    },
+    "zh": {
+     "name": "坐站转换",
+     "description": "坐在结实的椅子上，双脚平放。身体稍微前倾，尽量不借助双手站起来，然后慢慢坐回去。",
+     "mt": true
+    },
+    "ja": {
+     "name": "座った状態から立ち上がる",
+     "description": "丈夫な椅子に座り、足を平らにつけます。少し前かがみになり、できれば手を使わずに立ち上がってから、ゆっくり座り直します。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Встать со стула",
+     "description": "Сядьте на прочный стул, стопы плоско на полу. Слегка наклонитесь вперед и встаньте, по возможности не опираясь руками, затем медленно сядьте обратно.",
+     "mt": true
+    },
+    "ko": {
+     "name": "앉았다 일어서기",
+     "description": "튼튼한 의자에 앉아 두 발을 바닥에 평평하게 둡니다. 몸을 살짝 앞으로 기울이고, 가능하면 손을 쓰지 않고 일어난 뒤, 천천히 다시 앉으세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "बैठना-उठना",
+     "description": "मज़बूत कुर्सी पर बैठें, पैर ज़मीन पर सपाट। थोड़ा आगे झुकें और यदि संभव हो तो हाथों का सहारा लिए बिना उठें, फिर धीरे-धीरे बैठ जाएँ।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Chita-kanpe",
+     "description": "Chita sou yon chèz solid, pye yo plat atè. Panche yon ti kras devan epi leve san ou pa itilize men ou si sa posib, epi chita ankò dousman.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Debout sur une jambe",
@@ -68,7 +183,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Standing on one leg",
+     "description": "Facing a counter, one or two hands resting on it. Lift one foot and hold your balance on the other leg, then switch.",
+     "doseNote": "per leg",
+     "mt": true
+    },
+    "es": {
+     "name": "De pie sobre una pierna",
+     "description": "Frente al mostrador, con una o dos manos apoyadas. Levanta un pie y mantén el equilibrio sobre la otra pierna; luego cambia.",
+     "doseNote": "por pierna",
+     "mt": true
+    },
+    "pt": {
+     "name": "Em pé sobre uma perna",
+     "description": "De frente para o balcão, com uma ou duas mãos de apoio. Levante um pé e mantenha o equilíbrio na outra perna, depois troque.",
+     "doseNote": "por perna",
+     "mt": true
+    },
+    "de": {
+     "name": "Einbeinstand",
+     "description": "Stell dich vor die Theke, eine oder beide Hände als Stütze. Hebe einen Fuß und halte das Gleichgewicht auf dem anderen Bein, dann wechsle.",
+     "doseNote": "pro Bein",
+     "mt": true
+    },
+    "it": {
+     "name": "In piedi su una gamba",
+     "description": "Di fronte al piano da cucina, una o due mani di appoggio. Solleva un piede e mantieni l'equilibrio sull'altra gamba, poi cambia.",
+     "doseNote": "per gamba",
+     "mt": true
+    },
+    "zh": {
+     "name": "单腿站立",
+     "description": "面对柜台，一只手或双手扶住。抬起一只脚，用另一条腿保持平衡，然后换腿。",
+     "doseNote": "每条腿",
+     "mt": true
+    },
+    "ja": {
+     "name": "片脚立ち",
+     "description": "カウンターに向かい、片手か両手を添えます。片脚を上げ、もう片方の脚でバランスを保ち、それから脚を替えます。",
+     "doseNote": "片脚ずつ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Стойка на одной ноге",
+     "description": "Лицом к столешнице, одна или две руки на опоре. Поднимите одну стопу и удерживайте равновесие на другой ноге, затем смените.",
+     "doseNote": "на каждую ногу",
+     "mt": true
+    },
+    "ko": {
+     "name": "한 다리로 서기",
+     "description": "조리대를 마주 보고, 한두 손을 짚으세요. 한 발을 들고 다른 다리로 균형을 잡은 뒤, 다리를 바꾸세요.",
+     "doseNote": "다리마다",
+     "mt": true
+    },
+    "hi": {
+     "name": "एक पैर पर खड़े होना",
+     "description": "काउंटर के सामने, एक या दो हाथ सहारे पर रखें। एक पैर ऊपर उठाएँ और दूसरे पैर पर संतुलन बनाएँ, फिर पैर बदलें।",
+     "doseNote": "हर पैर से",
+     "mt": true
+    },
+    "ht": {
+     "name": "Kanpe sou yon sèl janm",
+     "description": "Fas ak kontwa a, yon oswa de men sou sipò. Leve yon pye epi kenbe ekilib sou lòt janm nan, epi chanje.",
+     "doseNote": "pou chak janm",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Pieds en tandem",
@@ -100,7 +283,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Tandem stance",
+     "description": "Next to the counter, place one foot right in front of the other, heel touching toes, as if on a line. Hold, then switch feet.",
+     "mt": true
+    },
+    "es": {
+     "name": "Pies en tándem",
+     "description": "Junto al mostrador, coloca un pie justo delante del otro, con el talón tocando los dedos, como sobre una línea. Mantén la posición y luego cambia los pies.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Pés em tandem",
+     "description": "Perto do balcão, coloque um pé logo à frente do outro, com o calcanhar encostado nos dedos, como numa linha. Segure e depois troque a posição dos pés.",
+     "mt": true
+    },
+    "de": {
+     "name": "Tandemstand",
+     "description": "Stell dich nahe an die Theke, einen Fuß direkt vor den anderen, die Ferse berührt die Zehen, wie auf einer Linie. Halte die Position und tausche dann die Füße.",
+     "mt": true
+    },
+    "it": {
+     "name": "Piedi in tandem",
+     "description": "Vicino al piano da cucina, metti un piede subito davanti all'altro, il tallone contro le dita, come su una linea. Tieni, poi inverti i piedi.",
+     "mt": true
+    },
+    "zh": {
+     "name": "串联站立",
+     "description": "靠近柜台，将一只脚紧贴在另一只脚的前方，脚跟靠住另一只脚的脚趾，像走在一条线上。保持住，然后交换前后脚。",
+     "mt": true
+    },
+    "ja": {
+     "name": "タンデム立ち",
+     "description": "カウンターのそばで、片方の足をもう片方の足のすぐ前に置き、かかとをもう片方のつま先につけて一直線に並べます。保ったら、足の前後を入れ替えてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Стойка тандем",
+     "description": "Рядом со столешницей поставьте одну стопу прямо перед другой, пятка касается пальцев, как по линии. Задержитесь, затем поменяйте ноги местами.",
+     "mt": true
+    },
+    "ko": {
+     "name": "일렬로 서기",
+     "description": "조리대 가까이에서, 한 발을 다른 발 바로 앞에 두세요. 뒤꿈치가 앞발의 발가락에 닿게, 선 위를 걷듯이 놓습니다. 잠시 버틴 뒤 발을 바꾸세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "एक के पीछे एक पैर",
+     "description": "काउंटर के पास, एक पैर को दूसरे पैर के ठीक सामने रखें, एड़ी पंजों को छूती हुई, जैसे किसी रेखा पर। कुछ पल रुकें, फिर पैर बदल दें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Pye alinye",
+     "description": "Toupre kontwa a, mete yon pye jis devan lòt la, talon an kont zòtèy yo, tankou sou yon liy. Kenbe, epi chanje pozisyon pye yo.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Sur la pointe des pieds",
@@ -132,7 +372,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Tiptoes",
+     "description": "Hands on the counter, slowly rise onto your toes, hold for a second, then lower yourself under control.",
+     "mt": true
+    },
+    "es": {
+     "name": "De puntillas",
+     "description": "Con las manos sobre el mostrador, sube despacio a la punta de los pies, mantén un segundo y luego baja controlando el movimiento.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Na ponta dos pés",
+     "description": "Com as mãos no balcão, suba devagar na ponta dos pés, segure por um segundo e depois desça com controle.",
+     "mt": true
+    },
+    "de": {
+     "name": "Auf den Zehenspitzen",
+     "description": "Die Hände auf der Theke, steig langsam auf die Zehenspitzen, halte eine Sekunde und senk dich dann kontrolliert wieder ab.",
+     "mt": true
+    },
+    "it": {
+     "name": "Sulla punta dei piedi",
+     "description": "Con le mani sul piano da cucina, sali lentamente sulla punta dei piedi, tieni un secondo, poi scendi con controllo.",
+     "mt": true
+    },
+    "zh": {
+     "name": "踮脚尖",
+     "description": "双手扶住柜台，慢慢踮起脚尖，保持片刻，然后有控制地放下脚跟。",
+     "mt": true
+    },
+    "ja": {
+     "name": "つま先立ち",
+     "description": "両手をカウンターに置き、ゆっくりつま先で立ち上がります。少し保ち、コントロールしながらかかとを下ろします。",
+     "mt": true
+    },
+    "ru": {
+     "name": "На носках",
+     "description": "Ладони на столешнице, медленно поднимитесь на носки, задержитесь на секунду, затем опуститесь, контролируя движение.",
+     "mt": true
+    },
+    "ko": {
+     "name": "발끝 들기",
+     "description": "두 손을 조리대에 얹고 천천히 발끝으로 올라서세요. 잠시 버틴 뒤, 조절하며 천천히 내려오세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "पंजों पर उठना",
+     "description": "हाथ काउंटर पर रखें, धीरे-धीरे पंजों पर उठें, एक सेकंड रुकें, फिर नियंत्रण के साथ नीचे आएँ।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Sou pwent pye yo",
+     "description": "Men yo sou kontwa a, monte dousman sou pwent pye yo, kenbe yon segond, epi desann ak kontwòl.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Sur les talons",
@@ -164,7 +461,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "On your heels",
+     "description": "Hands on the counter, lift your toes to stand on your heels, then set your feet back down.",
+     "mt": true
+    },
+    "es": {
+     "name": "Sobre los talones",
+     "description": "Con las manos sobre el mostrador, levanta los dedos de los pies para quedarte sobre los talones y luego apoya los pies de nuevo.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Sobre os calcanhares",
+     "description": "Com as mãos no balcão, levante os dedos dos pés para ficar sobre os calcanhares e depois apoie os pés de novo.",
+     "mt": true
+    },
+    "de": {
+     "name": "Auf den Fersen",
+     "description": "Die Hände auf der Theke, hebe die Zehen an, um auf den Fersen zu stehen, und stell die Füße dann wieder ab.",
+     "mt": true
+    },
+    "it": {
+     "name": "Sui talloni",
+     "description": "Con le mani sul piano da cucina, solleva le dita dei piedi per stare sui talloni, poi riappoggia i piedi.",
+     "mt": true
+    },
+    "zh": {
+     "name": "脚跟站立",
+     "description": "双手扶住柜台，抬起脚趾，用脚跟保持站立，然后放下双脚。",
+     "mt": true
+    },
+    "ja": {
+     "name": "かかと立ち",
+     "description": "両手をカウンターに置き、つま先を上げてかかとで立ちます。その後、足を床に戻してください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "На пятках",
+     "description": "Ладони на столешнице, поднимите пальцы стоп, чтобы стоять на пятках, затем поставьте стопы обратно.",
+     "mt": true
+    },
+    "ko": {
+     "name": "뒤꿈치 들기",
+     "description": "두 손을 조리대에 얹고 발가락을 들어 뒤꿈치로 서세요. 그다음 발을 다시 내려놓으세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "एड़ियों पर खड़े होना",
+     "description": "हाथ काउंटर पर रखें, पंजे ऊपर उठाकर एड़ियों पर खड़े हों, फिर पैर वापस ज़मीन पर रखें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Sou talon yo",
+     "description": "Men yo sou kontwa a, leve zòtèy yo pou w ka kanpe sou talon yo, epi poze pye yo ankò.",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Jambe sur le côté",
@@ -196,7 +550,75 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Leg to the side",
+     "description": "Standing, one hand on the back of a chair. Slowly lift one leg out to the side, foot pointing forward and trunk upright, then lower it.",
+     "doseNote": "per leg",
+     "mt": true
+    },
+    "es": {
+     "name": "Pierna de lado",
+     "description": "De pie, con una mano en el respaldo de una silla. Levanta despacio una pierna hacia el lado, con el pie apuntando al frente y el tronco recto; luego bájala.",
+     "doseNote": "por pierna",
+     "mt": true
+    },
+    "pt": {
+     "name": "Perna para o lado",
+     "description": "Em pé, com uma mão no encosto de uma cadeira. Levante devagar uma perna para o lado, com o pé apontado para a frente e o tronco reto, depois abaixe.",
+     "doseNote": "por perna",
+     "mt": true
+    },
+    "de": {
+     "name": "Bein zur Seite",
+     "description": "Stell dich hin, eine Hand auf der Lehne eines Stuhls. Hebe ein Bein langsam zur Seite, der Fuß zeigt nach vorne und der Rumpf bleibt gerade, dann senk es wieder ab.",
+     "doseNote": "pro Bein",
+     "mt": true
+    },
+    "it": {
+     "name": "Gamba di lato",
+     "description": "In piedi, una mano sullo schienale di una sedia. Solleva lentamente una gamba di lato, il piede rivolto in avanti e il busto dritto, poi riabbassa.",
+     "doseNote": "per gamba",
+     "mt": true
+    },
+    "zh": {
+     "name": "侧抬腿",
+     "description": "站立，一只手扶住椅背。将一条腿缓慢地向侧方抬起，脚尖朝前，躯干保持挺直，然后慢慢放下。",
+     "doseNote": "每条腿",
+     "mt": true
+    },
+    "ja": {
+     "name": "横に脚を上げる",
+     "description": "立って、片手を椅子の背もたれに添えます。つま先を前に向け、体幹をまっすぐ保ったまま、片脚をゆっくり横に上げ、そして下ろします。",
+     "doseNote": "片脚ずつ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Отведение ноги в сторону",
+     "description": "Встаньте прямо, одна рука на спинке стула. Медленно отведите одну ногу в сторону, стопа направлена вперед, корпус прямой, затем опустите.",
+     "doseNote": "на каждую ногу",
+     "mt": true
+    },
+    "ko": {
+     "name": "옆으로 다리 들기",
+     "description": "똑바로 서서, 한 손을 의자 등받이에 얹으세요. 한 다리를 천천히 옆으로 들어 올리되, 발끝은 앞을 향하고 몸통은 곧게 유지하세요. 그다음 천천히 내리세요.",
+     "doseNote": "다리마다",
+     "mt": true
+    },
+    "hi": {
+     "name": "पैर को बगल में उठाना",
+     "description": "सीधे खड़े हों, एक हाथ कुर्सी की पीठ पर रखें। एक पैर धीरे-धीरे बगल में उठाएँ, पंजा आगे की ओर और धड़ सीधा रखें, फिर नीचे लाएँ।",
+     "doseNote": "हर पैर से",
+     "mt": true
+    },
+    "ht": {
+     "name": "Janm sou kote a",
+     "description": "Kanpe, yon men sou do yon chèz. Leve yon janm dousman sou kote a, pye a dirije devan ak kò a dwat, epi desann li.",
+     "doseNote": "pou chak janm",
+     "mt": true
+    }
+   }
   },
   {
    "name": "Marche sur place",
@@ -228,7 +650,64 @@
       "note": "Dessin original fait pour Pep."
      }
     }
-   ]
+   ],
+   "i18n": {
+    "en": {
+     "name": "Marching in place",
+     "description": "Next to the counter, march in place, lifting your knees well, at a comfortable pace.",
+     "mt": true
+    },
+    "es": {
+     "name": "Marcha en el sitio",
+     "description": "Junto al mostrador, marcha en el sitio levantando bien las rodillas, a un ritmo cómodo.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Marcha no lugar",
+     "description": "Perto do balcão, marche no lugar levantando bem os joelhos, num ritmo confortável.",
+     "mt": true
+    },
+    "de": {
+     "name": "Marsch auf der Stelle",
+     "description": "Nahe an der Theke auf der Stelle marschieren, dabei die Knie gut anheben, in einem angenehmen Tempo.",
+     "mt": true
+    },
+    "it": {
+     "name": "Marcia sul posto",
+     "description": "Vicino al piano da cucina, marcia sul posto alzando bene le ginocchia, a un ritmo confortevole.",
+     "mt": true
+    },
+    "zh": {
+     "name": "原地踏步",
+     "description": "靠近柜台，原地踏步，膝盖抬高，节奏舒适即可。",
+     "mt": true
+    },
+    "ja": {
+     "name": "その場足踏み",
+     "description": "カウンターのそばで、膝をしっかり上げながら、心地よいペースでその場で足踏みをします。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Ходьба на месте",
+     "description": "Рядом со столешницей идите на месте, высоко поднимая колени, в комфортном темпе.",
+     "mt": true
+    },
+    "ko": {
+     "name": "제자리 걷기",
+     "description": "조리대 가까이에서, 편한 속도로 무릎을 높이 들어 제자리 걸음을 하세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "जगह पर चलना",
+     "description": "काउंटर के पास, घुटने ऊँचे उठाते हुए आरामदायक गति से जगह पर चलें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Mache sou plas",
+     "description": "Toupre kontwa a, mache sou plas ak jenou yo byen leve, nan yon ritm ki konfòtab.",
+     "mt": true
+    }
+   }
   }
  ],
  "program": {
@@ -250,6 +729,63 @@
   "positionOrder": [
    "sitting",
    "standing"
-  ]
+  ],
+  "i18n": {
+   "en": {
+    "name": "Everyday balance",
+    "description": "- Always stay near a stable support: counter, sturdy chair, handrail.\n- Wear closed shoes, or go barefoot on a non-slip floor.\n- Stop if you feel dizzy.",
+    "mt": true
+   },
+   "es": {
+    "name": "Equilibrio de cada día",
+    "description": "- Mantente siempre cerca de un apoyo estable: mostrador, silla firme, barandilla.\n- Usa zapatos cerrados o ve descalzo sobre un suelo antideslizante.\n- Detente si sientes mareo.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Equilíbrio no dia a dia",
+    "description": "- Sempre perto de um apoio firme: balcão, cadeira firme, corrimão.\n- Use calçados fechados ou fique descalço sobre um piso antiderrapante.\n- Pare se sentir tontura.",
+    "mt": true
+   },
+   "de": {
+    "name": "Gleichgewicht im Alltag",
+    "description": "- Immer in der Nähe einer stabilen Stütze: Theke, fester Stuhl, Geländer.\n- Trage geschlossene Schuhe oder sei barfuß auf rutschfestem Boden.\n- Hör auf, wenn dir schwindelig wird.",
+    "mt": true
+   },
+   "it": {
+    "name": "Equilibrio quotidiano",
+    "description": "- Resta sempre vicino a un appoggio stabile: piano da cucina, sedia solida, corrimano.\n- Indossa scarpe chiuse o stai a piedi nudi su un pavimento antiscivolo.\n- Fermati se hai un capogiro.",
+    "mt": true
+   },
+   "zh": {
+    "name": "日常平衡训练",
+    "description": "- 始终在稳固的支撑物旁边：柜台、结实的椅子、扶手。\n- 穿封闭式鞋子，或在防滑的地面上赤脚练习。\n- 如果感到头晕，请停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "毎日のバランス運動",
+    "description": "- いつも安定したものの近くで行ってください：カウンター、丈夫な椅子、手すり。\n- 閉じたシューズを履くか、滑らない床で裸足になってください。\n- めまいがしたら中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Равновесие каждый день",
+    "description": "- Всегда рядом с устойчивой опорой: столешница, прочный стул, перила.\n- Надевайте закрытую обувь или занимайтесь босиком на нескользком полу.\n- Прекратите, если у вас головокружение.",
+    "mt": true
+   },
+   "ko": {
+    "name": "일상 균형 운동",
+    "description": "- 항상 안정된 받침 가까이에서 하세요. 조리대, 튼튼한 의자, 난간 등.\n- 발을 감싸는 신발을 신거나, 미끄럽지 않은 바닥에서 맨발로 하세요.\n- 어지러우면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "रोज़ का संतुलन",
+    "description": "- हमेशा किसी स्थिर सहारे के पास रहें: काउंटर, मज़बूत कुर्सी, रेलिंग।\n- बंद जूते पहनें, या फिसलन-रहित फ़र्श पर नंगे पैर रहें।\n- चक्कर आए तो रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Ekilib chak jou",
+    "description": "- Toujou toupre yon sipò ki estab: kontwa, chèz solid, rampe.\n- Mete soulye fèmen oswa pye toupi sou yon planche ki pa glise.\n- Sispann si ou gen vètij.",
+    "mt": true
+   }
+  }
  }
 }

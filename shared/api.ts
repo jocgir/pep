@@ -50,6 +50,8 @@ export interface Access {
   shares: ShareView[];
   /** What it was copied from, if it is a copy. */
   attribution: Attribution | null;
+  /** Shown in the reader's language by a machine translation (only to a reader who is not its owner). */
+  machine?: boolean;
 }
 
 /** Where an image comes from, shown under it. */
@@ -204,9 +206,13 @@ export interface ChecksInput { ops: Check[] }
 export interface BankFile {
   format: 'pep-bank/1';
   origin?: string | null;
-  bank: BankInput;
-  exercises: (Omit<ExerciseInput, 'images'> & { images?: (ImageInput | string)[] })[];
-  program?: (Partial<ProgramSettings> & { active?: string[] }) | null;
+  /** The language its texts are written in (default fr). */
+  lang?: string;
+  bank: BankInput & { i18n?: Translations };
+  exercises: (Omit<ExerciseInput, 'images'> & { images?: (ImageInput | string)[]; i18n?: Translations })[];
+  program?: (Partial<ProgramSettings> & { active?: string[]; i18n?: Translations }) | null;
 }
+/** The same texts in other languages, by language: { en: { name, description, mt: true } }; mt: machine-translated. */
+export type Translations = Record<string, Record<string, string | boolean>>;
 export interface Imported { bank: string; program: string | null; existing?: boolean }
 export interface Created { id: string }

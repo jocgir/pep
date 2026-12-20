@@ -111,5 +111,6 @@ export function credit(a: Access): string {
     const at = a.attribution;
     out.push(`<span class="by">${at.official ? h('copy.ofPep', { name: at.name }) : at.author ? h('copy.ofBy', { name: at.name, author: at.author }) : h('copy.of', { name: at.name })}</span>`);
   }
+  if (a.machine) out.push(`<span class="by">${h('credit.machine')}</span>`);
   return out.length ? `<p class="credit">${out.join(' ')}</p>` : '';
 }
