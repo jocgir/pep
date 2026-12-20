@@ -33,7 +33,7 @@ What it needs:
 
 | File | Role |
 |---|---|
-| `public/index.html`, `public/style.css`, `public/sw.js`, `public/manifest.webmanifest` | The page frame, its styles, the service worker (offline) and the installable app's description |
+| `public/index.html`, `public/style.css`, `public/sw.js`, `public/manifest.webmanifest`, `public/icons/` | The page frame, its styles, the service worker (offline), the installable app's description and its icons (PNG drawings of `icon.svg`: iOS and Android need PNG; iOS uses `apple-touch-icon.png`, else it shows a letter on a colored tile) |
 | `src/ui/*.ts` | The UI, one module per view: the day (`today`, with `timer`), the programs and « Configure » (`program`), the banks (`bank`), an exercise and its pictures (`exercise`, with `images`, which shrinks a picture in the browser), importing a file (`importer`), the old knee page's settings (`legacy`), the welcome and start pages and the lists (`home`), sign-in and the account (`signin`, `account`); and the tools (`offline`: the kept program and the queues; `session`, `show`, `layout`, `dom`, `api`, `lang`, `nav`, `apps`). `main.ts` reads the address (`#today=<program>`, `#program=…&tab=…`, `#programs`, `#banks`, `#bank=…`, `#exercise=…`, `#newexercise=<bank>`, `#import`, `#signin`, `#account`). `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
 | `functions/api/[[path]].ts` | The API router (Cloudflare Pages Functions): writes must be JSON (415 otherwise), each route has a body size limit |
 | `server/*.ts` | The API: the session (`account`), sign-in and account mounts (`auth`), banks, exercises and pictures (`library`), programs, their items and the ticks (`programs`), importing a bank file (`importer`) |
