@@ -28,5 +28,15 @@
   "bank.editorsOnly": "Nur Pep-Redakteure veröffentlichen Pep-Sammlungen.",
   "bank.rightsNeeded": "{n, plural, one {Einem externen Bild fehlt die Bestätigung der Rechte} other {# externen Bildern fehlt die Bestätigung der Rechte}}: Eine Pep-Sammlung zeigt nur Bilder, für die die Rechte vorliegen.",
   "group.notFound": "Diese Gruppe wurde nicht gefunden.",
-  "copy.bankName": "Übungen aus „{name}“"
+  "copy.bankName": "Übungen aus „{name}“",
+  "reminder.unavailable": "Erinnerungen werden auf diesem Server nicht angeboten.",
+  "reminder.badSubscription": "Dieses Gerät kann keine Erinnerungen empfangen: Sein Benachrichtigungsabo wird nicht erkannt.",
+  "reminder.badTimezone": "Diese Zeitzone ist unbekannt.",
+  "reminder.tooMany": "Dieses Konto erhält bereits auf {max, number} Geräten Erinnerungen, dem Maximum.",
+  "reminder.notFound": "Erinnerungen sind auf diesem Gerät nicht eingeschaltet.",
+  "reminder.testFailed": "Der Benachrichtigungsdienst hat die Testerinnerung abgelehnt. Schalten Sie die Erinnerungen aus und wieder ein.",
+  "reminder.testTitle": "Erinnerungen eingeschaltet",
+  "reminder.testBody": "Pep erinnert Sie auf diesem Gerät an Ihre Übungen.",
+  "reminder.title": "{slot, select, morning {Übungen am Morgen} noon {Übungen am Mittag} other {Übungen am Abend}}",
+  "reminder.body": "{n, plural, one {# Übung noch abzuhaken} other {# Übungen noch abzuhaken}}: {programs}."
 }

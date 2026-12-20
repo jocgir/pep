@@ -28,5 +28,15 @@
   "bank.editorsOnly": "只有 Pep 编辑才能发布 Pep 动作库。",
   "bank.rightsNeeded": "{n, plural, other {有 # 张外部图片缺少权利确认}}：Pep 动作库只显示有权展示的图片。",
   "group.notFound": "找不到此群组。",
-  "copy.bankName": "“{name}”中的动作"
+  "copy.bankName": "“{name}”中的动作",
+  "reminder.unavailable": "此服务器不提供提醒。",
+  "reminder.badSubscription": "此设备无法接收提醒：无法识别其通知订阅。",
+  "reminder.badTimezone": "未知的时区。",
+  "reminder.tooMany": "此账户已在 {max, number} 台设备上接收提醒，已达上限。",
+  "reminder.notFound": "此设备未开启提醒。",
+  "reminder.testFailed": "通知服务拒绝了测试提醒。请关闭提醒后再重新开启。",
+  "reminder.testTitle": "提醒已开启",
+  "reminder.testBody": "Pep 将在此设备上提醒您做练习。",
+  "reminder.title": "{slot, select, morning {早上的练习} noon {中午的练习} other {晚上的练习}}",
+  "reminder.body": "{n, plural, other {还有 # 个练习未勾选}}：{programs}。"
 }

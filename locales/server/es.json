@@ -28,5 +28,15 @@
   "bank.editorsOnly": "Solo los editores de Pep publican los bancos Pep.",
   "bank.rightsNeeded": "{n, plural, one {Una imagen externa no tiene su confirmación de derechos} other {# imágenes externas no tienen su confirmación de derechos}}: un banco Pep solo muestra imágenes sobre las que se tienen los derechos.",
   "group.notFound": "No se encuentra este grupo.",
-  "copy.bankName": "Ejercicios de «{name}»"
+  "copy.bankName": "Ejercicios de «{name}»",
+  "reminder.unavailable": "Los recordatorios no están disponibles en este servidor.",
+  "reminder.badSubscription": "Este dispositivo no puede recibir recordatorios: su suscripción a las notificaciones no se reconoce.",
+  "reminder.badTimezone": "Esta zona horaria es desconocida.",
+  "reminder.tooMany": "Esta cuenta ya recibe recordatorios en {max, number} dispositivos, el límite.",
+  "reminder.notFound": "Los recordatorios no están activados en este dispositivo.",
+  "reminder.testFailed": "El servicio de notificaciones rechazó el recordatorio de prueba. Desactive los recordatorios y vuelva a activarlos.",
+  "reminder.testTitle": "Recordatorios activados",
+  "reminder.testBody": "Pep le recordará sus ejercicios en este dispositivo.",
+  "reminder.title": "{slot, select, morning {Ejercicios de la mañana} noon {Ejercicios del mediodía} other {Ejercicios de la tarde}}",
+  "reminder.body": "{n, plural, one {Queda # ejercicio por marcar} other {Quedan # ejercicios por marcar}}: {programs}."
 }

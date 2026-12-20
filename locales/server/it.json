@@ -28,5 +28,15 @@
   "bank.editorsOnly": "Solo gli editori di Pep pubblicano le raccolte Pep.",
   "bank.rightsNeeded": "{n, plural, one {Un'immagine esterna non ha la conferma dei diritti} other {# immagini esterne non hanno la conferma dei diritti}}: una raccolta Pep mostra solo immagini di cui si hanno i diritti.",
   "group.notFound": "Questo gruppo non è stato trovato.",
-  "copy.bankName": "Esercizi di «{name}»"
+  "copy.bankName": "Esercizi di «{name}»",
+  "reminder.unavailable": "I promemoria non sono disponibili su questo server.",
+  "reminder.badSubscription": "Questo dispositivo non può ricevere promemoria: la sua iscrizione alle notifiche non è riconosciuta.",
+  "reminder.badTimezone": "Questo fuso orario è sconosciuto.",
+  "reminder.tooMany": "Questo account riceve già promemoria su {max, number} dispositivi, il limite.",
+  "reminder.notFound": "I promemoria non sono attivi su questo dispositivo.",
+  "reminder.testFailed": "Il servizio di notifiche ha rifiutato il promemoria di prova. Disattiva i promemoria, poi riattivali.",
+  "reminder.testTitle": "Promemoria attivati",
+  "reminder.testBody": "Pep ti ricorderà i tuoi esercizi su questo dispositivo.",
+  "reminder.title": "{slot, select, morning {Esercizi del mattino} noon {Esercizi di mezzogiorno} other {Esercizi della sera}}",
+  "reminder.body": "{n, plural, one {# esercizio ancora da spuntare} other {# esercizi ancora da spuntare}}: {programs}."
 }

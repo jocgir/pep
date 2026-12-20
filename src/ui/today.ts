@@ -95,7 +95,8 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
         <div class="today"><div class="prog" aria-hidden="true"><i style="width:${total ? 100 * done / total : 0}%"></i></div>
         <b id="count">${h('today.count', { n: done, total })}</b>
         <button type="button" class="btn sm line" id="reset"${done ? '' : ' disabled'}>${h('today.uncheck')}</button>
-        <a class="btn sm line" href="#program=${esc(p.id)}">${h('today.configure')}</a></div>
+        <a class="btn sm line" href="#program=${esc(p.id)}">${h('today.configure')}</a>
+        <a class="btn sm line" href="#reminders">${h('today.reminders')}</a></div>
         ${week(p, day)}</div>
       ${empty}
       ${groups.map(g => `<h2 class="pos">${esc(posName(g.position))} <small>${esc(posHint(g.position))}</small></h2>${g.items.map(it => card(p, p.exercises[it.exerciseId]!, it, day)).join('')}`).join('')}

@@ -19,6 +19,11 @@ const wrangler = (...args) => execFileSync('npx', ['wrangler', ...args, '--local
 const hash = t => createHash('sha256').update(t).digest('hex');
 const C = `'${new Date().toISOString()}'`;
 const ANA = 't-ana', BEN = 't-ben', DAN = 't-dan', EVE = 't-eve';
+// Reminders: a VAPID key pair made for this run (made-up, thrown away).
+const vapid = await (async () => {
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  return { publicKey: Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url'), privateKey: (await crypto.subtle.exportKey('jwk', pair.privateKey)).d };
+})();
 
 before(async () => {
   wrangler('d1', 'migrations', 'apply', 'DB');
@@ -36,7 +41,8 @@ before(async () => {
     INSERT INTO families (id,group_id,name) VALUES ('f-a','g-fam','Les A'), ('f-x','g-other','Les X');
     INSERT INTO member_families (member_id,family_id) VALUES ('m-ana','f-a'), ('m-ben','f-a'), ('m-x','f-x');`);
   server = spawn('npx', ['wrangler', 'pages', 'dev', 'public', '--ip', '127.0.0.1', '--port', String(PORT), '--persist-to', DIR,
-    '--binding', 'DEV=1', '--binding', 'OFFLINE=1', '--binding', 'ACCOUNTS_SECRET=test-secret', '--binding', 'PEP_EDITORS=acc-ana', '--show-interactive-dev-session=false'], { stdio: 'ignore', detached: true });
+    '--binding', 'DEV=1', '--binding', 'OFFLINE=1', '--binding', 'ACCOUNTS_SECRET=test-secret', '--binding', 'PEP_EDITORS=acc-ana',
+    '--binding', `VAPID_PUBLIC_KEY=${vapid.publicKey}`, '--binding', `VAPID_PRIVATE_KEY=${vapid.privateKey}`, '--show-interactive-dev-session=false'], { stdio: 'ignore', detached: true });
   for (let i = 0; i < 120; i++) {
     try { if ((await fetch(BASE + '/')).ok) return; } catch {}
     await new Promise(r => setTimeout(r, 250));
@@ -435,4 +441,33 @@ test('exercise tags: from a file, kept by edits and copies; importing the file a
   assert.deepEqual([again.bank, again.existing, again.tagged], [r.bank, true, 2]);
   b = await ok('GET', `/banks/${r.bank}`, null, BEN);
   assert.deepEqual([b.exercises[1].name, b.exercises[1].tags.patterns], ['Pont', ['hinge']]);
+});
+
+test('reminders: a device turns them on with its subscription, sees its settings, renews and turns them off; nobody else sees them', async () => {
+  // A browser's subscription to a push service (made-up endpoint, real keys).
+  const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const keys = { p256dh: Buffer.from(await crypto.subtle.exportKey('raw', pair.publicKey)).toString('base64url'), auth: Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('base64url') };
+  const subscription = { endpoint: 'https://fcm.googleapis.com/fcm/send/test-ana-1', keys };
+  assert.equal((await api('POST', '/reminders/status', {})).status, 401);
+  assert.deepEqual(await ok('POST', '/reminders/status', {}, ANA), { available: true, publicKey: vapid.publicKey, device: null });
+  // Refused: a server that is not a push service, an unknown timezone.
+  assert.equal((await api('PUT', '/reminders', { subscription: { ...subscription, endpoint: 'https://example.test/x' }, tz: 'America/Toronto' }, ANA)).body.code, 'reminder.badSubscription');
+  assert.equal((await api('PUT', '/reminders', { subscription, tz: 'Mars/Olympus' }, ANA)).body.code, 'reminder.badTimezone');
+  await ok('PUT', '/reminders', { subscription, tz: 'America/Toronto', lang: 'fr', times: { morning: '07:30', noon: 'nope' } }, ANA);
+  assert.deepEqual((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, ANA)).device,
+    { tz: 'America/Toronto', times: { morning: '07:30', noon: '12:00', evening: '18:00' } });
+  // Another account does not see this device's settings, nor turns them off.
+  assert.equal((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, BEN)).device, null);
+  await ok('POST', '/reminders/off', { endpoint: subscription.endpoint }, BEN);
+  assert.ok((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, ANA)).device);
+  // The browser renews its subscription: the settings follow.
+  const renewed = { ...subscription, endpoint: 'https://fcm.googleapis.com/fcm/send/test-ana-2' };
+  await ok('POST', '/reminders/renew', { oldEndpoint: subscription.endpoint, subscription: renewed }, ANA);
+  assert.equal((await ok('POST', '/reminders/status', { endpoint: subscription.endpoint }, ANA)).device, null);
+  assert.equal((await ok('POST', '/reminders/status', { endpoint: renewed.endpoint }, ANA)).device.times.morning, '07:30');
+  assert.equal((await api('POST', '/reminders/renew', { oldEndpoint: 'https://fcm.googleapis.com/fcm/send/none', subscription: renewed }, ANA)).status, 404);
+  // A test reminder to a device without reminders is refused (none is sent: no network in the tests).
+  assert.equal((await api('POST', '/reminders/test', { endpoint: subscription.endpoint }, ANA)).body.code, 'reminder.notFound');
+  await ok('POST', '/reminders/off', { endpoint: renewed.endpoint }, ANA);
+  assert.equal((await ok('POST', '/reminders/status', { endpoint: renewed.endpoint }, ANA)).device, null);
 });

@@ -18,7 +18,7 @@ const T = "'2026-12-20T00:00:00Z'";
 test('the tables, with the rights confirmation placeholder on images, shares and copies', () => {
   const db = fresh();
   const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(r => r.name);
-  assert.deepEqual(tables, ['banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs', 'result_shares', 'shares']);
+  assert.deepEqual(tables, ['banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs', 'push_subscriptions', 'result_shares', 'shares']);
   const prog = db.prepare('PRAGMA table_info(programs)').all().map(r => r.name);
   for (const c of ['parent', 'attribution']) assert.ok(prog.includes(c), c);
   assert.throws(() => db.exec(`INSERT INTO shares (item_kind, item_id, kind, target, group_id, created) VALUES ('bank','b','everyone','x','g',${T})`), /CHECK/);
@@ -49,4 +49,15 @@ test('deleting a bank removes its exercises, their place in programs and their c
   db.exec(`DELETE FROM banks WHERE id='b'`);
   const n = (t: string) => db.prepare(`SELECT COUNT(*) n FROM ${t}`).get()!.n;
   assert.deepEqual([n('exercises'), n('exercise_images'), n('program_items'), n('checks'), n('programs'), n('images')], [0, 0, 0, 0, 1, 1]);
+});
+
+test('a device with reminders: one row per push subscription, times within the day', () => {
+  const db = fresh();
+  const add = (endpoint: string, morning = 480) => db.exec(`INSERT INTO push_subscriptions (endpoint, account, p256dh, auth, tz, morning, created, updated)
+    VALUES ('${endpoint}','a','k','s','America/Toronto',${morning},${T},${T})`);
+  add('https://push.example/1');
+  assert.throws(() => add('https://push.example/1'), /UNIQUE|PRIMARY/);
+  assert.throws(() => add('https://push.example/2', 1440), /CHECK/);
+  const r = db.prepare('SELECT noon, evening, lang, sent_morning FROM push_subscriptions').get()!;
+  assert.deepEqual({ ...r }, { noon: 720, evening: 1080, lang: 'fr', sent_morning: null });
 });

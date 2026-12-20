@@ -28,5 +28,15 @@
   "bank.editorsOnly": "Se sèlman editè Pep yo ki pibliye bank Pep yo.",
   "bank.rightsNeeded": "{n, plural, one {Yon imaj ekstèn pa gen konfimasyon dwa li} other {# imaj ekstèn pa gen konfimasyon dwa yo}}: yon bank Pep montre sèlman imaj li gen dwa montre.",
   "group.notFound": "Nou pa jwenn gwoup sa a.",
-  "copy.bankName": "Egzèsis « {name} »"
+  "copy.bankName": "Egzèsis « {name} »",
+  "reminder.unavailable": "Sèvè sa a pa ofri rapèl.",
+  "reminder.badSubscription": "Aparèy sa a pa ka resevwa rapèl: yo pa rekonèt abònman notifikasyon li.",
+  "reminder.badTimezone": "Nou pa konnen zòn lè sa a.",
+  "reminder.tooMany": "Kont sa a deja resevwa rapèl sou {max, number} aparèy, se limit la.",
+  "reminder.notFound": "Rapèl yo pa aktive sou aparèy sa a.",
+  "reminder.testFailed": "Sèvis notifikasyon an refize rapèl esè a. Dezaktive rapèl yo, epi reaktive yo.",
+  "reminder.testTitle": "Rapèl aktive",
+  "reminder.testBody": "Pep ap fè w sonje egzèsis ou yo sou aparèy sa a.",
+  "reminder.title": "{slot, select, morning {Egzèsis maten} noon {Egzèsis midi} other {Egzèsis aswè}}",
+  "reminder.body": "{n, plural, one {# egzèsis rete pou make} other {# egzèsis rete pou make}}: {programs}."
 }

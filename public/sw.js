@@ -4,6 +4,7 @@
 //   background; app.js and style.css have their version in their address (?v=…), so a deploy is a new address.
 // - Exercise images (/api/images/:id): their id is their version, so a copy kept is good for ever.
 // - The rest of the API is never kept here: the page keeps the day's data itself, and queues check-offs (offline.ts).
+// Reminders (Web Push, server/reminders.ts): a push shows its notification; touching it opens the day it names.
 const CACHE = 'pep-v1';
 
 self.addEventListener('install', e => {
@@ -45,4 +46,37 @@ self.addEventListener('fetch', e => {
   const fresh = fetch(req).then(res => keep(req, res));
   e.waitUntil(fresh.catch(() => {}));
   e.respondWith(caches.match(req).then(hit => hit || fresh));
+});
+
+// A reminder: { title, body, url, tag } (server/reminders.ts), encrypted for this browser; its push service decrypts it here.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch {}
+  e.waitUntil(self.registration.showNotification(d.title || 'Pep', {
+    body: d.body || '', tag: d.tag || 'pep', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', data: { url: d.url || '/' }
+  }));
+});
+// Touching it: Pep's window, if one is open, goes to the day; else a new one opens there.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || '/', location.origin).href;
+  e.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const win = wins.find(w => new URL(w.url).origin === location.origin);
+    if (win) {
+      try { const moved = await win.navigate(url); await (moved || win).focus(); return; } catch {}
+      try { await win.focus(); return; } catch {}
+    }
+    await self.clients.openWindow(url);
+  })());
+});
+// The browser replaced the subscription (expired, renewed): the server moves this device's reminders to the new one.
+self.addEventListener('pushsubscriptionchange', e => {
+  e.waitUntil((async () => {
+    const old = e.oldSubscription, key = old && old.options && old.options.applicationServerKey;
+    const sub = e.newSubscription || (key ? await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }) : null);
+    if (!old || !sub) return;
+    await fetch('/api/reminders/renew', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ oldEndpoint: old.endpoint, subscription: sub.toJSON() }) });
+  })().catch(() => {}));
 });

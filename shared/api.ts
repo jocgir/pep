@@ -228,3 +228,11 @@ export interface Original { lang: string; texts: Record<string, string | null> }
 export type Translations = Record<string, Record<string, string | boolean>>;
 export interface Imported { bank: string | null; program: string | null; existing?: boolean; /** Exercises already there whose tags the file brought. */ tagged?: number }
 export interface Created { id: string }
+
+/** POST /api/reminders/status: whether the server sends reminders (its VAPID keys are set), the key a browser subscribes
+ *  with, and this device's settings when it has reminders on (times as HH:MM). */
+export interface ReminderStatus {
+  available: boolean;
+  publicKey: string | null;
+  device: { tz: string; times: Record<Slot, string> } | null;
+}
