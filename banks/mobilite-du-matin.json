@@ -1,0 +1,254 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:mobilite-du-matin",
+ "bank": {
+  "name": "Mobilité du matin",
+  "description": "Une routine douce pour réveiller le corps : des mouvements lents, sans forcer, dans une amplitude confortable. Environ 8 minutes.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+ },
+ "exercises": [
+  {
+   "name": "Bras au ciel",
+   "description": "Debout, inspirez en montant les bras sur les côtés jusqu’au-dessus de la tête, expirez en les redescendant.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:mobilite-du-matin:bras-ciel",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjYuNyAtMTY0LjMgMjM1LjEgMTc2LjMiIHdpZHRoPSI0NzAiIGhlaWdodD0iMzUzIj48cmVjdCB4PSItMTI2LjciIHk9Ii0xNjQuMyIgd2lkdGg9IjIzNS4xIiBoZWlnaHQ9IjE3Ni4zIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyNi43IiB5MT0iMCIgeDI9IjEwOC40IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMTguMywtMzEuMCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0yNS40LC03OS41IC0yNy44LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSA3LjAsLTc5LjUgOS40LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItOS4yIiBjeT0iLTEzMC45IiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4yLC02MS45IC0xOC4zLC0zMS4wIC0xOC4zLDAuMCAtMjcuMywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjAuMiwtMTAzLjkgLTI4LjcsLTEyNy40IC0zMC43LC0xNTAuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTkuMiwtNjEuOSAtOS4yLC0xMDcuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yMC4yLC0xMDMuOSAxLjgsLTEwMy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE2LjIsLTYxLjkgLTIuMiwtNjEuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjIsLTYxLjkgMC4wLC0zMS4wIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjEuOCwtMTAzLjkgMTAuNCwtMTI3LjQgMTIuNCwtMTUwLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii05LjIiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Cercles des épaules",
+   "description": "Les bras tendus sur les côtés, faites de petits cercles vers l’avant, puis vers l’arrière. Les épaules restent basses.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 10,
+   "duration": null,
+   "doseNote": "dans chaque sens",
+   "doseTodo": false,
+   "extKey": "pep:mobilite-du-matin:cercles-epaules",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuNCAtMTU0LjkgMjIyLjYgMTY2LjkiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTIwLjQiIHk9Ii0xNTQuOSIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ni45IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyMC40IiB5MT0iMCIgeDI9IjEwMi4xIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMTguMywtMzEuMCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0yNS40LC03OS41IC0yNy44LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSA3LjAsLTc5LjUgOS40LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItOS4yIiBjeT0iLTEzMC45IiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4yLC02MS45IC0xOC4zLC0zMS4wIC0xOC4zLDAuMCAtMjcuMywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjAuMiwtMTAzLjkgLTQ1LjIsLTEwMy45IC02OC4yLC0xMDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTkuMiwtNjEuOSAtOS4yLC0xMDcuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yMC4yLC0xMDMuOSAxLjgsLTEwMy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE2LjIsLTYxLjkgLTIuMiwtNjEuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjIsLTYxLjkgMC4wLC0zMS4wIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjEuOCwtMTAzLjkgMjYuOCwtMTAzLjkgNDkuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii05LjIiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Flexion latérale",
+   "description": "Debout, les pieds à la largeur des hanches. Montez un bras au-dessus de la tête et penchez-vous doucement du côté opposé. Revenez, puis changez de côté.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 5,
+   "hold": 5,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:mobilite-du-matin:flexion-laterale",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuNyAtMTYxLjIgMjMwLjkgMTczLjIiIHdpZHRoPSI0NjIiIGhlaWdodD0iMzQ2Ij48cmVjdCB4PSItMTIwLjciIHk9Ii0xNjEuMiIgd2lkdGg9IjIzMC45IiBoZWlnaHQ9IjE3My4yIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyMC43IiB5MT0iMCIgeDI9IjExMC4yIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMTguMywtMzEuMCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0yNS40LC03OS41IC0yNy44LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSA3LjAsLTc5LjUgOS40LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItOS4yIiBjeT0iLTEzMC45IiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4yLC02MS45IC0xOC4zLC0zMS4wIC0xOC4zLDAuMCAtMjcuMywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItOC4zLC0xMDIuNCAtMTAuNCwtMTI3LjMgMS4xLC0xNDcuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTkuMiwtNjEuOSAyLjcsLTEwNi40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTguMywtMTAyLjQgMTMuNywtMTAyLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTMuNywtMTAyLjQgMTcuMiwtNzcuNiAxNy4yLC01NC42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxMC42IiBjeT0iLTEyOC4wIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Cercles des hanches",
+   "description": "Les mains sur les hanches, faites de grands cercles lents avec le bassin, dans un sens puis dans l’autre.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "dans chaque sens",
+   "doseTodo": false,
+   "extKey": "pep:mobilite-du-matin:hanches",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuNCAtMTU0LjkgMjIyLjYgMTY2LjkiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTIwLjQiIHk9Ii0xNTQuOSIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ni45IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyMC40IiB5MT0iMCIgeDI9IjEwMi4xIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMTguMywtMzEuMCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0zNi4yLC04NC44IC0yMC4wLC02OC41IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSAxNy45LC04NC44IDEuNiwtNjguNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTkuMiIgY3k9Ii0xMzAuOSIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Flexion avant douce",
+   "description": "Les genoux légèrement pliés, enroulez le dos vers l’avant, la tête relâchée, aussi loin que c’est confortable. Remontez lentement, vertèbre par vertèbre.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 4,
+   "hold": 10,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:mobilite-du-matin:flexion-avant",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05MS4yIC0xNTUuMCAyMjIuNiAxNjcuMCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii05MS4yIiB5PSItMTU1LjAiIHdpZHRoPSIyMjIuNiIgaGVpZ2h0PSIxNjcuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii05MS4yIiB5MT0iMCIgeDI9IjEzMS41IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0yLjIsLTMxLjAgLTIuMiwwLjAgNi44LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIC0zLjcsLTgzLjEgLTUuMywtNjAuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAtMS4xLC0xMDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgMC4wLC0zMS4wIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIDEuNSwtODMuMSAzLjEsLTYwLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9Ii0xLjEiIGN5PSItMTMxLjAiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNzYuMSAxLjEsLTQ1LjMgLTEuMSwtMTQuNCA3LjksLTE0LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIzMy4xLC00Ni42IDQwLjgsLTIyLjggNDQuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjIsLTc2LjEgMzMuMSwtNDYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjIsLTc2LjEgMi4yLC00NS40IDAuMCwtMTQuNSA5LjAsLTE0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIzMy4xLC00Ni42IDQxLjYsLTIzLjEgNDUuNiwtMC40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI0NC42IiBjeT0iLTI2LjYiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Chat et vache",
+   "description": "À quatre pattes, les mains sous les épaules et les genoux sous les hanches. Arrondissez le dos en rentrant le menton (le chat), puis creusez doucement en levant le regard (la vache).",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:mobilite-du-matin:chat-vache",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05MS45IC02NC41IDEyNy41IDc2LjUiIHdpZHRoPSIyNTUiIGhlaWdodD0iMTUzIj48cmVjdCB4PSItOTEuOSIgeT0iLTY0LjUiIHdpZHRoPSIxMjcuNSIgaGVpZ2h0PSI3Ni41IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTkxLjkiIHkxPSIwIiB4Mj0iMzUuNiIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTg5LjkwNjg0MDUwOTk5NzgyIiB5PSItMiIgd2lkdGg9IjEyMy41MTk3NzA3ODgwNzM3MSIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iI2ZmZDJiZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00NS44LC00NC4wIC00Ni45LC0xMy4wIC03Ny45LC0xMy4wIC03Ny45LC0yMi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC00OC4wIC0wLjksLTIzLjAgLTEuNywtMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNDUuOCwtNDQuMCAwLjAsLTQ4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNDUuOCwtNDQuMCAtNDUuOCwtMTMuMCAtNzYuOCwtMTMuMCAtNzYuOCwtMjIuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtNDguMCAwLjAsLTIzLjAgMC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjEuNiIgY3k9Ii00MC4xIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Étirement du mollet",
+   "description": "Face au mur, les mains appuyées, une jambe en avant pliée et l’autre en arrière, tendue, le talon au sol. Penchez-vous vers le mur jusqu’à sentir l’étirement du mollet arrière.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 2,
+   "hold": 20,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:mobilite-du-matin:mollet-mur",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTEuNCAtMTY0LjAgMjM0LjcgMTc2LjAiIHdpZHRoPSI0NjkiIGhlaWdodD0iMzUyIj48cmVjdCB4PSItMTExLjQiIHk9Ii0xNjQuMCIgd2lkdGg9IjIzNC43IiBoZWlnaHQ9IjE3Ni4wIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTExMS40IiB5MT0iMCIgeDI9IjEyMy4zIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI0NS4xMjc4NDc5ODY5MDI2OTQiIHk9Ii0xNTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzlhYTdiNCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNS4xLC01Ni4zIC0yOC4yLC0yOC4yIC00MS4zLC0wLjEgLTMyLjMsLTAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0zLjIsLTEwMC43IDE4LjAsLTg3LjUgNDAuOCwtOTAuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE1LjEsLTU2LjMgLTMuMiwtMTAwLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTUuMSwtNTYuMyAyLjcsLTMwLjkgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTMuMiwtMTAwLjcgMTguNSwtODguMiA0MS4xLC05Mi4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyLjgiIGN5PSItMTIyLjkiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  }
+ ],
+ "program": {
+  "name": "Mobilité du matin",
+  "description": "- Bougez lentement, sans à-coups.\n- Restez dans une amplitude sans douleur.\n- Respirez calmement tout au long.",
+  "slots": [
+   "morning"
+  ],
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   0
+  ],
+  "positionOrder": [
+   "standing",
+   "floor"
+  ]
+ }
+}

@@ -3,7 +3,8 @@
 // Accounts are descaps.ca's shared accounts (descaps-common): Pep serves sign-up and sign-in itself (server/auth.ts),
 // with one session for every app of the domain. Everything else belongs to the signed-in account: banks of exercises
 // and their images (server/library.ts), programs and daily check-offs (server/programs.ts), importing a bank file
-// (server/importer.ts). Images are served by their random id, without a session.
+// (server/importer.ts). Banks and programs may be shared with descaps groups, and results shown to them
+// (server/sharing.ts), and copied (server/copies.ts). Images are served by their random id, without a session.
 //
 // The code lives in server/ (one module per area) and shared/ (rules shared with the page). This file only routes requests.
 // Errors are { error, code }: `error` in the request's language (server/i18n.ts, locales/server/, or descaps-common's
@@ -19,6 +20,8 @@ import { homeView, createBank, bankView, updateBank, deleteBank, createExercise,
   createImage, updateImage, serveImage } from '../../server/library.ts';
 import { createProgram, programView, updateProgram, updateItem, deleteProgram, saveChecks } from '../../server/programs.ts';
 import { importBank } from '../../server/importer.ts';
+import { copyBank, copyProgram } from '../../server/copies.ts';
+import { shareOptions, groupsView, setResultShare } from '../../server/sharing.ts';
 import type { Env, Body } from '../../server/types.ts';
 import type { Lang } from 'descaps-common';
 
@@ -43,7 +46,8 @@ for (const m of ['GET', 'POST', 'PUT']) on(m, '/account(?:/.*)?', myAccount);
 
 on('GET', '/home', (env, req) => homeView(env, req));
 on('POST', '/banks', (env, req, b) => createBank(env, req, b));
-on('GET', '/banks/:id', (env, req, b, { id }) => bankView(env, req, id!));
+on('GET', '/banks/:id', (env, req, b, { id }, lang) => bankView(env, req, id!, lang));
+on('POST', '/banks/:id/copy', (env, req, b, { id }) => copyBank(env, req, id!, b));
 on('PUT', '/banks/:id', (env, req, b, { id }) => updateBank(env, req, id!, b));
 on('DELETE', '/banks/:id', (env, req, b, { id }) => deleteBank(env, req, id!));
 on('POST', '/banks/:id/exercises', (env, req, b, { id }) => createExercise(env, req, id!, b));
@@ -55,12 +59,16 @@ on('POST', '/images', (env, req, b) => createImage(env, req, b), 560_000);
 on('PUT', '/images/:id', (env, req, b, { id }) => updateImage(env, req, id!, b));
 on('GET', '/images/:id', (env, req, b, { id }) => serveImage(env, id!));
 on('POST', '/programs', (env, req, b) => createProgram(env, req, b));
-on('GET', '/programs/:id', (env, req, b, { id }) => programView(env, req, id!));
+on('GET', '/programs/:id', (env, req, b, { id }, lang) => programView(env, req, id!, lang));
+on('POST', '/programs/:id/copy', (env, req, b, { id }, lang) => copyProgram(env, req, id!, lang));
 on('PUT', '/programs/:id', (env, req, b, { id }) => updateProgram(env, req, id!, b));
 on('DELETE', '/programs/:id', (env, req, b, { id }) => deleteProgram(env, req, id!));
 on('PUT', '/programs/:id/items/:item', (env, req, b, { id, item }) => updateItem(env, req, id!, item!, b));
 on('POST', '/checks', (env, req, b) => saveChecks(env, req, b));
 on('POST', '/import', (env, req, b) => importBank(env, req, b));
+on('GET', '/share-options', (env, req, b, p, lang) => shareOptions(env, req, lang));
+on('GET', '/groups', (env, req, b, p, lang) => groupsView(env, req, lang));
+on('PUT', '/groups/:id/results', (env, req, b, { id }) => setResultShare(env, req, id!, b));
 
 export async function onRequest({ request, env, params }: EventContext<Env, 'path', unknown>): Promise<Response> {
   const path = '/' + ([] as string[]).concat(params.path || []).join('/');

@@ -15,10 +15,13 @@ const fresh = (): DatabaseSync => {
 };
 const T = "'2026-12-20T00:00:00Z'";
 
-test('the tables, with the rights confirmation placeholder on images', () => {
+test('the tables, with the rights confirmation placeholder on images, shares and copies', () => {
   const db = fresh();
   const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(r => r.name);
-  assert.deepEqual(tables, ['banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs']);
+  assert.deepEqual(tables, ['banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs', 'result_shares', 'shares']);
+  const prog = db.prepare('PRAGMA table_info(programs)').all().map(r => r.name);
+  for (const c of ['parent', 'attribution']) assert.ok(prog.includes(c), c);
+  assert.throws(() => db.exec(`INSERT INTO shares (item_kind, item_id, kind, target, group_id, created) VALUES ('bank','b','everyone','x','g',${T})`), /CHECK/);
   const cols = db.prepare('PRAGMA table_info(images)').all().map(r => r.name);
   for (const c of ['source_kind', 'source_title', 'source_publisher', 'source_url', 'source_note', 'public_rights_confirmed_by', 'public_rights_confirmed_at']) assert.ok(cols.includes(c), c);
 });

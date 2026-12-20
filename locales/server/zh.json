@@ -22,5 +22,11 @@
   "program.noDay": "请至少选择一周中的一天。",
   "program.tooMany": "您已达到 {max, number} 个计划的上限。",
   "import.badFile": "此文件不是 Pep 的动作库。",
-  "mail.appName": "Pep"
+  "mail.appName": "Pep",
+  "share.bad": "此共享无效。",
+  "share.notYourGroup": "您只能与自己的群组共享。",
+  "bank.editorsOnly": "只有 Pep 编辑才能发布 Pep 动作库。",
+  "bank.rightsNeeded": "{n, plural, other {有 # 张外部图片缺少权利确认}}：Pep 动作库只显示有权展示的图片。",
+  "group.notFound": "找不到此群组。",
+  "copy.bankName": "“{name}”中的动作"
 }

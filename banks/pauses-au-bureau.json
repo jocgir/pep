@@ -1,0 +1,254 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:pauses-au-bureau",
+ "bank": {
+  "name": "Pauses au bureau",
+  "description": "De courtes pauses actives pour la journée devant l’écran : chacune prend une ou deux minutes, sur votre chaise ou debout à côté. Une pause toutes les heures vaut mieux qu’une longue pause en fin de journée.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+ },
+ "exercises": [
+  {
+   "name": "Inclinaison du cou",
+   "description": "Assis bien droit, inclinez doucement l’oreille vers l’épaule, sans lever l’épaule. Tenez, puis changez de côté.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": 2,
+   "hold": 15,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:pauses-au-bureau:cou",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTkuNSAtMTUzLjUgMjIwLjcgMTY1LjUiIHdpZHRoPSI0NDEiIGhlaWdodD0iMzMxIj48cmVjdCB4PSItMTE5LjUiIHk9Ii0xNTMuNSIgd2lkdGg9IjIyMC43IiBoZWlnaHQ9IjE2NS41IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTExOS41IiB5MT0iMCIgeDI9IjEwMS4yIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMTguMywtMzEuMCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0yNS40LC03OS41IC0yNy44LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSA3LjAsLTc5LjUgOS40LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItMS4zIiBjeT0iLTEyOS41IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Haussements d’épaules",
+   "description": "Montez les épaules vers les oreilles en inspirant, puis relâchez-les d’un coup en expirant.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:pauses-au-bureau:epaules",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuNCAtMTU0LjkgMjIyLjYgMTY2LjkiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTIwLjQiIHk9Ii0xNTQuOSIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ni45IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyMC40IiB5MT0iMCIgeDI9IjEwMi4xIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMTguMywtMzEuMCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0yNS40LC03OS41IC0yNy44LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSA3LjAsLTc5LjUgOS40LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItOS4yIiBjeT0iLTEzMC45IiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4yLC02MS45IC0xOC4zLC0zMS4wIC0xOC4zLDAuMCAtMjcuMywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjAuMiwtMTAzLjkgLTI0LjUsLTc5LjMgLTI2LjEsLTU2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii05LjIsLTYxLjkgLTkuMiwtMTA3LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjAuMiwtMTAzLjkgMS44LC0xMDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4yLC02MS45IC0yLjIsLTYxLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMi4yLC02MS45IDAuMCwtMzEuMCAwLjAsMC4wIDkuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIxLjgsLTEwMy45IDYuMiwtNzkuMyA3LjgsLTU2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii05LjIiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Grandir le dos",
+   "description": "Assis au bord de la chaise, entrecroisez les doigts et montez les bras au-dessus de la tête, paumes vers le plafond. Grandissez-vous, respirez, puis relâchez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": 3,
+   "hold": 10,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:pauses-au-bureau:dos-assis",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05MS45IC0xMzkuNCAyMDEuOSAxNTEuNCIgd2lkdGg9IjQwNCIgaGVpZ2h0PSIzMDMiPjxyZWN0IHg9Ii05MS45IiB5PSItMTM5LjQiIHdpZHRoPSIyMDEuOSIgaGVpZ2h0PSIxNTEuNCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii05MS45IiB5MT0iMCIgeDI9IjEwOS45IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMCwtMjYuMSAxNi4wLC0yNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE0LjAsLTI2LjEgLTE0LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTQuMCwtMjYuMSAxNC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4wLC0yNi4xIC0yMC4wLC03NC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgMy41LC01My4zIDI2LjAsLTQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMzIuMSAwLjAsLTc4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMzEuMCwtMzIuMSAzMS4wLC0xLjEgNDAuMCwtMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC03OC4xIDQuMywtNTMuNSAyNy4wLC00OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTAxLjEiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNC44LC03Ny44IDAuNCwtMTAyLjMgMi44LC0xMjUuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIC00LjgsLTc3LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMzEuMCwtMzIuMSAzMS4wLC0xLjEgNDAuMCwtMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQuOCwtNzcuOCAtMC41LC0xMDIuNSAxLjEsLTEyNS40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItOC44IiBjeT0iLTEwMC41IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Étirer les bras devant",
+   "description": "Les doigts entrecroisés, poussez les mains loin devant vous en arrondissant le haut du dos et en rentrant le menton.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": 3,
+   "hold": 10,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:pauses-au-bureau:bras-avant",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03NS43IC0xMjQuMSAxODEuNSAxMzYuMSIgd2lkdGg9IjM2MyIgaGVpZ2h0PSIyNzIiPjxyZWN0IHg9Ii03NS43IiB5PSItMTI0LjEiIHdpZHRoPSIxODEuNSIgaGVpZ2h0PSIxMzYuMSIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii03NS43IiB5MT0iMCIgeDI9IjEwNS44IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMCwtMjYuMSAxNi4wLC0yNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE0LjAsLTI2LjEgLTE0LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTQuMCwtMjYuMSAxNC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4wLC0yNi4xIC0yMC4wLC03NC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI0LjAsLTc3LjkgMjkuMCwtNzcuMCA1Mi4wLC03Ni4yIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgNC4wLC03Ny45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMyLjEgMzEuMCwtMS4xIDQwLjAsLTEuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjQuMCwtNzcuOSAyOS4wLC03Ny45IDUyLjAsLTc3LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwLjAiIGN5PSItMTAwLjEiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Marche assise",
+   "description": "Assis bien droit, levez un genou puis l’autre, comme pour marcher, à un rythme régulier.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 45,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:pauses-au-bureau:genoux",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03OC4wIC0xMjUuMSAxODIuOCAxMzcuMSIgd2lkdGg9IjM2NiIgaGVpZ2h0PSIyNzQiPjxyZWN0IHg9Ii03OC4wIiB5PSItMTI1LjEiIHdpZHRoPSIxODIuOCIgaGVpZ2h0PSIxMzcuMSIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii03OC4wIiB5MT0iMCIgeDI9IjEwNC44IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMCwtMjYuMSAxNi4wLC0yNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE0LjAsLTI2LjEgLTE0LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTQuMCwtMjYuMSAxNC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4wLC0yNi4xIC0yMC4wLC03NC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgMy41LC01My4zIDI2LjAsLTQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMzIuMSAwLjAsLTc4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMjkuMSwtNDIuNyAzOS43LC0xMy42IDQ4LjcsLTEzLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgNC4zLC01My41IDI3LjAsLTQ5LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjAuMCIgY3k9Ii0xMDEuMSIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ouvrir la poitrine",
+   "description": "Debout, les mains jointes derrière le dos. Ouvrez la poitrine en rapprochant les omoplates et en éloignant doucement les mains du dos.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 2,
+   "hold": 15,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:pauses-au-bureau:poitrine",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjEuNyAtMTU1LjAgMjIyLjYgMTY3LjAiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTIxLjciIHk9Ii0xNTUuMCIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ny4wIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyMS43IiB5MT0iMCIgeDI9IjEwMC45IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0yLjIsLTMxLjAgLTIuMiwwLjAgNi44LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIC0zLjcsLTgzLjEgLTUuMywtNjAuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAtMS4xLC0xMDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgMC4wLC0zMS4wIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIDEuNSwtODMuMSAzLjEsLTYwLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9Ii0xLjEiIGN5PSItMTMxLjAiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAtMi4yLC0zMS4wIC0yLjIsMC4wIDYuOCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNC4zLC0xMDcuOSAtMTkuMywtODcuOSAtMjkuOCwtNjcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAtNC4zLC0xMDcuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgMC4wLC0zMS4wIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00LjMsLTEwNy45IC0xOC42LC04Ny40IC0yOC40LC02Ni41IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItNy41IiBjeT0iLTEzMC42IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Se lever et marcher",
+   "description": "Levez-vous et marchez une ou deux minutes : un verre d’eau, un escalier, une fenêtre. Laissez aussi les yeux regarder au loin.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 120,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:pauses-au-bureau:se-lever",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii04NS42IC0xNTIuNyAyMTkuNSAxNjQuNyIgd2lkdGg9IjQzOSIgaGVpZ2h0PSIzMjkiPjxyZWN0IHg9Ii04NS42IiB5PSItMTUyLjciIHdpZHRoPSIyMTkuNSIgaGVpZ2h0PSIxNjQuNyIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii04NS42IiB5MT0iMCIgeDI9IjEzNC4wIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSIxNi4wLC01OS43IDI5LjEsLTMxLjYgMjkuMSwtMC42IDM4LjEsLTAuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjE2LjAsLTEwNS43IDI4LjUsLTg0LjAgNDguNCwtNzIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTYuMCwtNTkuNyAxNi4wLC0xMDUuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjE2LjAsLTU5LjcgNS40LC0zMC41IDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjE2LjAsLTEwNS43IDUuNCwtODMuMCAxLjQsLTYwLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjE2LjAiIGN5PSItMTI4LjciIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  }
+ ],
+ "program": {
+  "name": "Pauses au bureau",
+  "description": "- Une pause à chaque moment de la journée de travail.\n- Les mouvements sont doux : aucun ne doit faire mal.",
+  "slots": [
+   "morning",
+   "noon",
+   "evening"
+  ],
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "positionOrder": [
+   "sitting",
+   "standing"
+  ]
+ }
+}

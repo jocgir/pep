@@ -1,0 +1,293 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:poids-du-corps",
+ "bank": {
+  "name": "Poids du corps – progression des pompes",
+  "description": "Quelques minutes par jour, sans matériel, pour gagner de la force pas à pas. Les pompes vont par niveaux : commencez au niveau 1 (au mur) et passez au suivant quand 3 séries de 12 à 15 se font bien, le dos droit. Ajoutez les squats, le pont et la planche selon votre forme.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+ },
+ "exercises": [
+  {
+   "name": "Pompes – niveau 1 : au mur",
+   "description": "Debout face à un mur, à un grand pas, les mains à plat sur le mur à la hauteur des épaules. Pliez les coudes pour approcher la poitrine du mur, puis poussez pour revenir. Le corps reste droit, des talons à la tête.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 12,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 60,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:pompes-1",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03NS4yIC0xNjQuMCAyMzQuNyAxNzYuMCIgd2lkdGg9IjQ2OSIgaGVpZ2h0PSIzNTIiPjxyZWN0IHg9Ii03NS4yIiB5PSItMTY0LjAiIHdpZHRoPSIyMzQuNyIgaGVpZ2h0PSIxNzYuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii03NS4yIiB5MT0iMCIgeDI9IjE1OS40IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI2OS44MDcwODM2NTUyMjY0IiB5PSItMTUwIiB3aWR0aD0iOCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiM5YWE3YjQiLz48cG9seWxpbmUgcG9pbnRzPSIyMS4yLC01OC4zIDEwLjYsLTI5LjEgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMzYuOSwtMTAxLjUgNjEuNCwtOTYuMyA4My45LC05MS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIyMS4yLC01OC4zIDM2LjksLTEwMS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMjEuMiwtNTguMyAxMC42LC0yOS4xIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjM2LjksLTEwMS41IDYxLjYsLTk3LjEgODQuMiwtOTMuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iNDQuOCIgY3k9Ii0xMjMuMSIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIyMy4yLC01Ny41IDExLjYsLTI4LjcgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNDAuNSwtMTAwLjEgNDkuOCwtNzcuMCA2NS41LC05My44IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIyMy4yLC01Ny41IDQwLjUsLTEwMC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMjMuMiwtNTcuNSAxMS42LC0yOC43IDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjQwLjUsLTEwMC4xIDUxLjAsLTc3LjUgNjUuOCwtOTUuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNDkuMSIgY3k9Ii0xMjEuNSIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pompes – niveau 2 : inclinées",
+   "description": "Les mains sur un comptoir ou une table solide, le corps droit et incliné. Descendez la poitrine vers le bord en pliant les coudes, puis poussez. Plus l’appui est bas, plus c’est difficile.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 12,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 60,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:pompes-2",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNC4wIC0xMDYuNCAxOTcuMyAxMTguNCIgd2lkdGg9IjM5NSIgaGVpZ2h0PSIyMzciPjxyZWN0IHg9Ii0xNC4wIiB5PSItMTA2LjQiIHdpZHRoPSIxOTcuMyIgaGVpZ2h0PSIxMTguNCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii0xNC4wIiB5MT0iMCIgeDI9IjE4My4zIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSIxMTEuMywtMjEuMiAxNjUuMywtMjEuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjE1OS4zLC0yMS4yIDE1OS4zLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjExOS4zLC0yMS4yIDExOS4zLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjUwLjgsLTM1LjYgMjUuNCwtMTcuOCAwLjAsMC4wIDkuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI4OC41LC02MS45IDEwMy45LC00Mi4yIDExOC4wLC0yNC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI1MC44LC0zNS42IDg4LjUsLTYxLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI1MC44LC0zNS42IDI1LjQsLTE3LjggMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iODguNSwtNjEuOSAxMDQuNSwtNDIuOCAxMTkuMywtMjUuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTA2LjYiIGN5PSItNzYuMSIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pompes – niveau 3 : sur les genoux",
+   "description": "Au sol, sur les mains et les genoux, les mains un peu plus larges que les épaules. Gardez une ligne droite des genoux à la tête, descendez la poitrine vers le sol, puis poussez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 60,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:pompes-3",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDYuNCAtODQuMyAxMzcuNCA5Ni4zIiB3aWR0aD0iMjc1IiBoZWlnaHQ9IjE5MyI+PHJlY3QgeD0iLTEwNi40IiB5PSItODQuMyIgd2lkdGg9IjEzNy40IiBoZWlnaHQ9Ijk2LjMiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTA2LjQiIHkxPSIwIiB4Mj0iMzEuMCIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTEwNC40MzQ4MDAyMDg4NDA5IiB5PSItMiIgd2lkdGg9IjEzMy40Mjc3ODA1MjA3Nzc0IiBoZWlnaHQ9IjUiIHJ4PSIyIiBmaWxsPSIjZmZkMmJkIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQyLjMsLTI1LjEgLTYxLjQsLTAuNyAtOTIuNCwtMC43IC05Mi40LC05LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMi41LC00OC4xIC0yLjEsLTIzLjEgLTEuNywtMC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNDIuMywtMjUuMSAtMi41LC00OC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQyLjMsLTI1LjEgLTYwLjYsLTAuMCAtOTEuNiwwLjAgLTkxLjYsLTkuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjUsLTQ4LjEgLTEuMiwtMjMuMSAwLjAsLTAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTcuMCIgY3k9Ii02MC4zIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pompes – niveau 4 : complètes",
+   "description": "En appui sur les mains et la pointe des pieds, le corps gainé comme une planche. Descendez jusqu’à ce que la poitrine frôle le sol, puis poussez. Revenez au niveau 3 dès que le dos se creuse.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 90,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:pompes-4",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuMyAtODIuOSAxNTguMSA5NC45IiB3aWR0aD0iMzE2IiBoZWlnaHQ9IjE5MCI+PHJlY3QgeD0iLTEyMC4zIiB5PSItODIuOSIgd2lkdGg9IjE1OC4xIiBoZWlnaHQ9Ijk0LjkiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTIwLjMiIHkxPSIwIiB4Mj0iMzcuOCIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTExNy44MDE3OTg1NTEzODc0OSIgeT0iLTIiIHdpZHRoPSIxNTMuNTk5NTI5NzQzMzcwMzciIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItNDYuNywtMzUuMyAtNzYuNSwtMjYuOCAtMTA2LjMsLTE4LjIgLTEwNi4zLC05LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMi41LC00OC4wIC0yLjEsLTIzLjAgLTEuNywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ni43LC0zNS4zIC0yLjUsLTQ4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItNDYuNywtMzUuMyAtNzYuNSwtMjYuOCAtMTA2LjMsLTE4LjIgLTEwNi4zLC05LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMi41LC00OC4wIC0xLjIsLTIzLjAgMC4wLC0wLjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjE5LjQiIGN5PSItNTUuMSIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItNDQuNCwtMzIuOSAtNzUuMSwtMjguNiAtMTA1LjgsLTI0LjMgLTEwNS44LC0xNS4zIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMS4xLC0zOS4zIC0xMy45LC0xOS40IC0xLjQsLTAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ0LjQsLTMyLjkgMS4xLC0zOS4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ0LjQsLTMyLjkgLTc1LjEsLTI4LjYgLTEwNS44LC0yNC4zIC0xMDUuOCwtMTUuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjEuMSwtMzkuMyAtMTMuMiwtMTguOCAwLjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyMy44IiBjeT0iLTQzLjMiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Squats",
+   "description": "Debout, les pieds à la largeur des épaules. Poussez les fesses vers l’arrière comme pour vous asseoir, les genoux dans l’axe des pieds, puis remontez. Descendez seulement aussi bas que c’est confortable ; une chaise derrière vous peut servir de repère.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 12,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 60,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:squat",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05Mi43IC0xNTUuMCAyMjIuNiAxNjcuMCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii05Mi43IiB5PSItMTU1LjAiIHdpZHRoPSIyMjIuNiIgaGVpZ2h0PSIxNjcuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii05Mi43IiB5MT0iMCIgeDI9IjEzMC4wIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0yLjIsLTMxLjAgLTIuMiwwLjAgNi44LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIDIzLjksLTEwNy4xIDQ2LjksLTEwNi4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0xLjEsLTEwOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgMjMuOSwtMTA4LjAgNDYuOSwtMTA4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9Ii0xLjEiIGN5PSItMTMxLjAiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTE4LjUsLTQwLjQgMTAuMiwtMjguNyAtMS40LDAuMCA3LjYsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNy45LC03OC4wIDMyLjgsLTc3LjIgNTUuOCwtNzYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE4LjUsLTQwLjQgNy45LC03OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE4LjUsLTQwLjQgMTAuNiwtMjkuOCAwLjAsLTAuNiA5LjAsLTAuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjcuOSwtNzguMCAzMi45LC03OC4wIDU1LjksLTc4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjIxLjAiIGN5PSItOTYuOSIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pont fessier",
+   "description": "Couché sur le dos, les genoux pliés, les pieds à plat. Serrez les fesses et soulevez le bassin jusqu’à former une ligne des épaules aux genoux. Tenez, puis redescendez lentement.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "lying",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": 3,
+   "rest": null,
+   "sets": 2,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:pont",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjMuNyAtNzYuNCAxNDcuNCA4OC40IiB3aWR0aD0iMjk1IiBoZWlnaHQ9IjE3NyI+PHJlY3QgeD0iLTEyMy43IiB5PSItNzYuNCIgd2lkdGg9IjE0Ny40IiBoZWlnaHQ9Ijg4LjQiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTIzLjciIHkxPSIwIiB4Mj0iMjMuNyIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTExMS4yNzAyNDUwODc3NTc2NCIgeT0iLTIiIHdpZHRoPSIxMzIuNzYxNDg1MTQ0NDA1MDciIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTUuNywtMTAuOSA4LjcsLTI5LjkgMC43LDAuMCA5LjcsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTYxLjcsLTEwLjkgLTg2LjcsLTEwLjkgLTEwOS43LC0xMC45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTUuNywtMTAuOSAtNjEuNywtMTAuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNS43LC0xMC45IDguMCwtMzAuOCAwLjAsLTAuOCA5LjAsLTAuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii02MS43LC0xMC45IC04Ni43LC0xMC45IC0xMDkuNywtMTAuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iLTg0LjciIGN5PSItMTAuOSIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMjYuMywtNDUuMSAxLjYsLTU4LjcgMC41LC0yNy43IDkuNSwtMjcuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii02Ni45LC0yMy41IC03Ni4zLC0wLjMgLTk5LjMsLTAuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTI2LjMsLTQ1LjEgLTY2LjksLTIzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjYuMywtNDUuMSAxLjEsLTU5LjYgMC4wLC0yOC43IDkuMCwtMjguNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii02Ni45LC0yMy41IC03NS41LDAuMCAtOTguNSwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii04OS42IiBjeT0iLTE5LjUiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Planche",
+   "description": "Sur les avant-bras et la pointe des pieds (ou les genoux pour commencer), le corps droit. Rentrez légèrement le ventre et respirez normalement. Arrêtez dès que le bas du dos se creuse.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": null,
+   "hold": 20,
+   "rest": null,
+   "sets": 3,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:planche",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDMuOSAtODIuOCAxNTcuOSA5NC44IiB3aWR0aD0iMzE2IiBoZWlnaHQ9IjE5MCI+PHJlY3QgeD0iLTE0My45IiB5PSItODIuOCIgd2lkdGg9IjE1Ny45IiBoZWlnaHQ9Ijk0LjgiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTQzLjkiIHkxPSIwIiB4Mj0iMTQuMCIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTE0MS45NDg5NTE0MjQwODk1OSIgeT0iLTIiIHdpZHRoPSIxNTMuOTQ4OTUxNDI0MDg5NTkiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItNjguNiwtMTguNiAtOTkuMywtMTQuMyAtMTI5LjksLTEwLjAgLTEyOS45LC0xLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjMuMCwtMjUuMCAtMjMuMCwwLjAgMC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTY4LjYsLTE4LjYgLTIzLjAsLTI1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNjguNiwtMTguNiAtOTkuMywtMTQuMyAtMTI5LjksLTEwLjAgLTEyOS45LC0xLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjMuMCwtMjUuMCAtMjMuMCwwLjAgMC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTAuMyIgY3k9Ii0yOS4wIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Fentes arrière",
+   "description": "Debout, une main sur un appui si besoin. Faites un grand pas vers l’arrière et pliez les deux genoux, puis revenez. Le genou avant reste au-dessus du pied. Alternez les jambes.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 60,
+   "duration": null,
+   "doseNote": "par jambe",
+   "doseTodo": false,
+   "extKey": "pep:poids-du-corps:fente",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDQuMCAtMTU1LjAgMjIyLjYgMTY3LjAiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTQ0LjAiIHk9Ii0xNTUuMCIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ny4wIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTE0NC4wIiB5MT0iMCIgeDI9Ijc4LjciIHkyPSIwIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgLTIuMiwtMzEuMCAtMi4yLDAuMCA2LjgsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgLTEuMSwtODMuMCAtMS4xLC02MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0xLjEsLTEwOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgLTEuMSwtODMuMCAtMS4xLC02MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItMS4xIiBjeT0iLTEzMS4wIiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNy44LC0zNi4zIC0zNC4zLC01LjkgLTY1LjMsLTUuOSAtNzQuMywtNS45IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTI3LjgsLTgyLjMgLTI3LjgsLTU3LjMgLTI3LjgsLTM0LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNy44LC0zNi4zIC0yNy44LC04Mi4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTI3LjgsLTM2LjMgMi43LC0zMC45IDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNy44LC04Mi4zIC0yNy44LC01Ny4zIC0yNy44LC0zNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItMjcuOCIgY3k9Ii0xMDUuMyIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": "Pep",
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  }
+ ],
+ "program": {
+  "name": "Poids du corps – 10 minutes",
+  "description": "- Prenez votre temps : la qualité du mouvement compte plus que le nombre.\n- Respirez : expirez dans l’effort, ne bloquez pas la respiration.\n- Changez de niveau de pompes dans « Configurer » quand le niveau actuel devient facile.",
+  "slots": [
+   "morning"
+  ],
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   0
+  ],
+  "positionOrder": [
+   "standing",
+   "floor",
+   "lying"
+  ],
+  "active": [
+   "pep:poids-du-corps:pompes-1",
+   "pep:poids-du-corps:squat",
+   "pep:poids-du-corps:pont",
+   "pep:poids-du-corps:planche"
+  ]
+ }
+}

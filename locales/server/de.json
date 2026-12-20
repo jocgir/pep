@@ -22,5 +22,11 @@
   "program.noDay": "Wähle mindestens einen Wochentag.",
   "program.tooMany": "Du hast das Limit von {max, number} Programmen erreicht.",
   "import.badFile": "Diese Datei ist keine Pep-Übungssammlung.",
-  "mail.appName": "Pep"
+  "mail.appName": "Pep",
+  "share.bad": "Diese Freigabe ist ungültig.",
+  "share.notYourGroup": "Du kannst nur mit deinen eigenen Gruppen teilen.",
+  "bank.editorsOnly": "Nur Pep-Redakteure veröffentlichen Pep-Sammlungen.",
+  "bank.rightsNeeded": "{n, plural, one {Einem externen Bild fehlt die Bestätigung der Rechte} other {# externen Bildern fehlt die Bestätigung der Rechte}}: Eine Pep-Sammlung zeigt nur Bilder, für die die Rechte vorliegen.",
+  "group.notFound": "Diese Gruppe wurde nicht gefunden.",
+  "copy.bankName": "Übungen aus „{name}“"
 }

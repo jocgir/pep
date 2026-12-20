@@ -69,6 +69,8 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
   try { loaded = await loadProgram(id); }
   catch (e) { fatal((e as Error).message, navLinks(s, 'today')); return; }
   if (!loaded) { fatal(tx('offline.noCopy'), navLinks(s, 'today')); return; }
+  // A program shared with the account is read on its own page, to copy: its boxes are its owner's.
+  if (loaded.program.mine === false) { location.replace('#program=' + encodeURIComponent(id)); return; }
   setLastProgram(id);
   let p = loaded.program;
   // Online, every picture of the chosen exercises is fetched once, so the service worker keeps them for a day without

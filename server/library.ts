@@ -1,14 +1,17 @@
-// The library: banks of exercises, their exercises and their images. In this version everything is its owner's
-// only: a bank, its exercises and their images are read and changed by the account that made them.
+// The library: banks of exercises, their exercises and their images. A bank, its exercises and their images are
+// changed by the account that made them only. They are read by it, by the members of the groups it shares the bank
+// with, and by everyone signed in for a « Banque Pep » (server/sharing.ts); readers may copy them (server/copies.ts).
 //
 // Images are sent one by one (POST /api/images, a data URL with its source) and then named by id in an exercise.
 // Each carries its source (own work, or a document's title, publisher and address), shown under it everywhere.
 // An image is served by its random id, without a session (like the accounts' images): the id cannot be guessed and
 // is never reused, so its address is cached for good. SVG drawings are served with a policy that runs nothing.
 import type { BankSummary, BankView, ExerciseView, HomeView, ImageSource, ImageView } from '../shared/api.ts';
+import type { Lang } from 'descaps-common';
 import { POSITIONS, isPosition, readDosage, type Dosage } from '../shared/rules.ts';
 import { json, fail, clip, rid, now, safeUrl, placeholders } from './util.ts';
-import { needAccount } from './account.ts';
+import { needAccount, isEditor } from './account.ts';
+import { reach, readBank as readableBank, accessOf, chosenShares, shareStmts, unshareStmt, sharedLists } from './sharing.ts';
 import type { BankRow, Body, Env, ExerciseRow, ImageRow } from './types.ts';
 
 /** Limits: enough for any real use, small enough to keep one account from filling the database. */
@@ -37,7 +40,8 @@ export function readSource(raw: unknown): ImageSource {
 }
 const sourceOf = (r: ImageRow): ImageSource => ({ kind: r.source_kind === 'external' ? 'external' : 'own', title: r.source_title,
   publisher: r.source_publisher, url: r.source_url, note: r.source_note });
-const imageView = (r: ImageRow): ImageView => ({ id: r.id, url: imageUrl(r.id), fit: r.fit === 'contain' ? 'contain' : 'cover', source: sourceOf(r) });
+const imageView = (r: ImageRow): ImageView => ({ id: r.id, url: imageUrl(r.id), fit: r.fit === 'contain' ? 'contain' : 'cover', source: sourceOf(r),
+  rightsConfirmed: !!r.public_rights_confirmed_at });
 
 /** POST /api/images: { data: a data URL, fit?, source? } → { id }. The type is read from the bytes. */
 export async function createImage(env: Env, req: Request, b: Body): Promise<Response> {
@@ -59,13 +63,20 @@ export async function saveImage(env: Env, owner: string, b: Body): Promise<strin
     VALUES (?,?,?,?,?,?,?,?,?,?,?)`).bind(id, owner, type, bytes, b.fit === 'contain' ? 'contain' : 'cover', s.kind, s.title, s.publisher, s.url, s.note, now()).run();
   return id;
 }
-/** PUT /api/images/:id: its fit and source (the owner only). */
+/** PUT /api/images/:id: its fit and source (the owner only). `confirmRights: true` records that the owner confirms
+ *  having the right to make this external image public (who and when), which a « Banque Pep » needs; false withdraws
+ *  it. A change of source withdraws it too: the confirmation was for the source it had. */
 export async function updateImage(env: Env, req: Request, id: string, b: Body): Promise<Response> {
   const owner = await needAccount(env, req);
   const s = readSource(b.source);
-  const r = await env.DB.prepare(`UPDATE images SET fit=?, source_kind=?, source_title=?, source_publisher=?, source_url=?, source_note=? WHERE id=? AND owner=?`)
-    .bind(b.fit === 'contain' ? 'contain' : 'cover', s.kind, s.title, s.publisher, s.url, s.note, id, owner).run();
-  if (!r.meta.changes) fail(404, 'image.notFound');
+  const cur = await env.DB.prepare('SELECT * FROM images WHERE id=? AND owner=?').bind(id, owner).first<ImageRow & { public_rights_confirmed_by: string | null; public_rights_confirmed_at: string | null }>()
+    || fail(404, 'image.notFound');
+  const same = cur.source_kind === s.kind && cur.source_title === s.title && cur.source_publisher === s.publisher && cur.source_url === s.url;
+  let by = same ? cur.public_rights_confirmed_by : null, at = same ? cur.public_rights_confirmed_at : null;
+  if (b.confirmRights === true) { by = owner; at = now(); }
+  if (b.confirmRights === false) { by = null; at = null; }
+  await env.DB.prepare(`UPDATE images SET fit=?, source_kind=?, source_title=?, source_publisher=?, source_url=?, source_note=?, public_rights_confirmed_by=?, public_rights_confirmed_at=? WHERE id=?`)
+    .bind(b.fit === 'contain' ? 'contain' : 'cover', s.kind, s.title, s.publisher, s.url, s.note, by, at, id).run();
   return json({ ok: true });
 }
 /** GET /api/images/:id: the image, cached for good. No session: the id is its secret and its version. */
@@ -90,14 +101,15 @@ async function dropUnusedImages(env: Env, owner: string): Promise<void> {
 export async function ownBank(env: Env, owner: string, id: string): Promise<BankRow> {
   return await env.DB.prepare('SELECT * FROM banks WHERE id=? AND owner=?').bind(id, owner).first<BankRow>() || fail(404, 'bank.notFound');
 }
-/** GET /api/home: the account's banks and programs. */
+/** GET /api/home: the account's banks and programs, the Banques Pep, and what its groups share with it. */
 export async function homeView(env: Env, req: Request): Promise<Response> {
   const owner = await needAccount(env, req);
-  const banks = (await env.DB.prepare(`SELECT b.id, b.name, b.description, b.updated, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
-    FROM banks b WHERE owner=? ORDER BY name COLLATE NOCASE`).bind(owner).all<BankSummary>()).results;
+  const banks = (await env.DB.prepare(`SELECT b.id, b.name, b.description, b.updated, b.visibility='public' official, (SELECT COUNT(*) FROM exercises e WHERE e.bank_id=b.id) count
+    FROM banks b WHERE owner=? ORDER BY name COLLATE NOCASE`).bind(owner).all<BankSummary>()).results.map(b => ({ ...b, official: !!b.official }));
   const programs = (await env.DB.prepare(`SELECT p.id, p.name, p.description, p.updated, (SELECT COUNT(*) FROM program_items i WHERE i.program_id=p.id AND i.active=1) count
     FROM programs p WHERE owner=? ORDER BY updated DESC`).bind(owner).all<HomeView['programs'][number]>()).results;
-  return json({ banks, programs } satisfies HomeView);
+  const { pepBanks, banks: sharedBanks, programs: sharedPrograms } = await sharedLists(env, owner, await reach(env, owner));
+  return json({ banks, programs, pepBanks: pepBanks.filter(b => !banks.some(x => x.id === b.id)), shared: { banks: sharedBanks, programs: sharedPrograms } } satisfies HomeView);
 }
 function readBank(b: Body): { name: string; description: string | null } {
   return { name: clip(b.name, 120) || fail(400, 'bank.nameRequired'), description: clip(b.description, 2000) };
@@ -107,19 +119,32 @@ export async function createBank(env: Env, req: Request, b: Body): Promise<Respo
   const owner = await needAccount(env, req);
   return json({ id: await insertBank(env, owner, readBank(b), null) });
 }
-export async function insertBank(env: Env, owner: string, bank: { name: string; description: string | null }, origin: string | null): Promise<string> {
+export async function insertBank(env: Env, owner: string, bank: { name: string; description: string | null }, origin: string | null,
+  copy?: { parent: string | null; attribution: string }): Promise<string> {
   const n = await env.DB.prepare('SELECT COUNT(*) n FROM banks WHERE owner=?').bind(owner).first<number>('n');
   if ((n ?? 0) >= LIMITS.banks) fail(403, 'bank.tooMany', { max: LIMITS.banks });
   const id = rid(), t = now();
-  await env.DB.prepare('INSERT INTO banks (id, owner, name, description, origin, created, updated) VALUES (?,?,?,?,?,?,?)')
-    .bind(id, owner, bank.name, bank.description, origin, t, t).run();
+  await env.DB.prepare('INSERT INTO banks (id, owner, name, description, origin, parent, attribution, created, updated) VALUES (?,?,?,?,?,?,?,?,?)')
+    .bind(id, owner, bank.name, bank.description, origin, copy?.parent ?? null, copy?.attribution ?? null, t, t).run();
   return id;
 }
-/** PUT /api/banks/:id: its name and description; with `order` (exercise ids), its exercises' order. */
+/** PUT /api/banks/:id: its name and description; with `order` (exercise ids), its exercises' order; with `shares`, whom
+ *  it is shared with; with `official`, whether it is a « Banque Pep » (editors only, and only if every image is the
+ *  editor's own or has its rights confirmed). */
 export async function updateBank(env: Env, req: Request, id: string, b: Body): Promise<Response> {
   const owner = await needAccount(env, req);
   await ownBank(env, owner, id);
   const stmts = [];
+  if (b.shares !== undefined) stmts.push(...shareStmts(env, 'bank', id, await chosenShares(env, owner, b.shares)));
+  if (b.official !== undefined) {
+    if (!isEditor(env, owner)) fail(403, 'bank.editorsOnly');
+    if (b.official === true) {
+      const n = await env.DB.prepare(`SELECT COUNT(*) n FROM images i JOIN exercise_images x ON x.image_id=i.id JOIN exercises e ON e.id=x.exercise_id
+        WHERE e.bank_id=? AND i.source_kind='external' AND i.public_rights_confirmed_at IS NULL`).bind(id).first<number>('n');
+      if (n) fail(400, 'bank.rightsNeeded', { n });
+    }
+    stmts.push(env.DB.prepare('UPDATE banks SET visibility=? WHERE id=?').bind(b.official === true ? 'public' : 'private', id));
+  }
   if (b.name !== undefined) { const v = readBank(b); stmts.push(env.DB.prepare('UPDATE banks SET name=?, description=? WHERE id=?').bind(v.name, v.description, id)); }
   if (Array.isArray(b.order)) b.order.forEach((x, i) => stmts.push(env.DB.prepare('UPDATE exercises SET pos=? WHERE id=? AND bank_id=?').bind(i, String(x), id)));
   stmts.push(env.DB.prepare('UPDATE banks SET updated=? WHERE id=?').bind(now(), id));
@@ -130,16 +155,18 @@ export async function updateBank(env: Env, req: Request, id: string, b: Body): P
 export async function deleteBank(env: Env, req: Request, id: string): Promise<Response> {
   const owner = await needAccount(env, req);
   await ownBank(env, owner, id);
-  await env.DB.prepare('DELETE FROM banks WHERE id=?').bind(id).run();
+  await env.DB.batch([env.DB.prepare('DELETE FROM banks WHERE id=?').bind(id), unshareStmt(env, 'bank', id)]);
   await dropUnusedImages(env, owner);
   return json({ ok: true });
 }
-/** GET /api/banks/:id */
-export async function bankView(env: Env, req: Request, id: string): Promise<Response> {
-  const owner = await needAccount(env, req);
-  const bank = await ownBank(env, owner, id);
+/** GET /api/banks/:id: a bank the account may read, with how it reaches it. */
+export async function bankView(env: Env, req: Request, id: string, lang: Lang): Promise<Response> {
+  const account = await needAccount(env, req);
+  const at = await reach(env, account);
+  const bank = await readableBank(env, account, at, id);
   const rows = (await env.DB.prepare('SELECT * FROM exercises WHERE bank_id=? ORDER BY pos, created').bind(id).all<ExerciseRow>()).results;
-  return json({ id: bank.id, name: bank.name, description: bank.description, origin: bank.origin, exercises: await exerciseViews(env, rows) } satisfies BankView);
+  return json({ id: bank.id, name: bank.name, description: bank.description, origin: bank.origin, exercises: await exerciseViews(env, rows),
+    ...await accessOf(env, 'bank', bank, account, at, lang) } satisfies BankView);
 }
 
 // ---------- Exercises ----------
@@ -153,7 +180,7 @@ export async function exerciseViews(env: Env, rows: ExerciseRow[]): Promise<Exer
   // D1 takes at most 100 bound values per statement.
   for (let i = 0; i < rows.length; i += 90) {
     const ids = rows.slice(i, i + 90).map(r => r.id);
-    const r = await env.DB.prepare(`SELECT x.exercise_id, i.id, i.owner, i.type, i.fit, i.source_kind, i.source_title, i.source_publisher, i.source_url, i.source_note
+    const r = await env.DB.prepare(`SELECT x.exercise_id, i.id, i.owner, i.type, i.fit, i.source_kind, i.source_title, i.source_publisher, i.source_url, i.source_note, i.public_rights_confirmed_at
       FROM exercise_images x JOIN images i ON i.id=x.image_id WHERE x.exercise_id IN (${placeholders(ids.length)}) ORDER BY x.pos`).bind(...ids).all<ImageRow & { exercise_id: string }>();
     for (const row of r.results) imgs.set(row.exercise_id, [...(imgs.get(row.exercise_id) || []), imageView(row)]);
   }
@@ -212,10 +239,12 @@ export async function createExercise(env: Env, req: Request, bankId: string, b: 
   await env.DB.batch(await exerciseStmts(env, owner, id, bankId, b, (n?.last ?? -1) + 1));
   return json({ id });
 }
-/** GET /api/exercises/:id */
+/** GET /api/exercises/:id: an exercise of a bank the account may read; `mine` says whether it may change it. */
 export async function exerciseView(env: Env, req: Request, id: string): Promise<Response> {
-  const owner = await needAccount(env, req);
-  return json((await exerciseViews(env, [await ownExercise(env, owner, id)]))[0]);
+  const account = await needAccount(env, req);
+  const e = await env.DB.prepare('SELECT * FROM exercises WHERE id=?').bind(id).first<ExerciseRow>() || fail(404, 'exercise.notFound');
+  const bank = await readableBank(env, account, await reach(env, account), e.bank_id).catch(() => fail(404, 'exercise.notFound'));
+  return json({ ...(await exerciseViews(env, [e]))[0], mine: bank.owner === account });
 }
 /** PUT /api/exercises/:id */
 export async function updateExercise(env: Env, req: Request, id: string, b: Body): Promise<Response> {

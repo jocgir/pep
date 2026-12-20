@@ -22,5 +22,11 @@
   "program.noDay": "Escolha pelo menos um dia da semana.",
   "program.tooMany": "Você atingiu o limite de {max, number} programas.",
   "import.badFile": "Este arquivo não é um banco de exercícios do Pep.",
-  "mail.appName": "Pep"
+  "mail.appName": "Pep",
+  "share.bad": "Este compartilhamento não é válido.",
+  "share.notYourGroup": "Você só pode compartilhar com seus próprios grupos.",
+  "bank.editorsOnly": "Somente os editores do Pep publicam os bancos Pep.",
+  "bank.rightsNeeded": "{n, plural, one {Uma imagem externa não tem a confirmação de direitos} other {# imagens externas não têm a confirmação de direitos}}: um banco Pep só mostra imagens sobre as quais se tem o direito.",
+  "group.notFound": "Este grupo não foi encontrado.",
+  "copy.bankName": "Exercícios de “{name}”"
 }

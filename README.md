@@ -7,10 +7,14 @@ Pep keeps the exercises a physiotherapist, a coach or a guide gave you, and show
 > **Pep is not medical advice.** It shows the exercises you enter, as you enter them. Follow the advice of your health professional, and stop an exercise that hurts. The page says so on the welcome page, under the day's exercises and in the footer.
 
 - **Banks** of exercises: each exercise has a name, a description, a warning, a position (lying, sitting, standing, on the floor, other), a video link, pictures, and a dosage (repetitions, hold, rest, sets, rest between sets, or a duration). A dosage still to be confirmed is marked « to confirm ».
-- **Every picture carries its source**: whether it is your own, or the document's title, its publisher and its link, shown under the picture. A bank is **private** (only its owner sees it); in V1 nothing is shared.
+- **Every picture carries its source**: whether it is your own, or the document's title, its publisher and its link, shown under the picture. A bank or a program is **private** (only its owner sees it) until its owner shares it.
 - **Programs**: the exercises chosen from one or more banks, in an order, each with its own dosage if needed, the moments of the day (morning, noon, evening) and the days of the week. « Configure » has four tabs: choose, order (with the positions in the order you do them, or hidden), dosage, settings.
 - **Today**: one box per moment of the day for each exercise, ticked when done, a progress bar, the week, and the timer. The timer starts from the dosage (lead-in, hold, rest, rest between sets; or a duration; or a count), its values can be changed on the spot and kept as « my dosage », the screen stays on, and at the end it ticks the next box.
 - **Offline**: once opened, the page and the pictures are kept by a service worker (`public/sw.js`), the program by the browser (`localStorage`). Ticks and dosages made without a network wait in a queue and are sent when it returns; each tick keeps the time it was made, so two devices agree (the latest wins, per exercise, day and moment).
+- **Sharing with a descaps group** (the groups made in Potluck or Pigeon, and their sub-groups): a bank or a program can be shared with whole groups or sub-groups of its owner. Their members read it, never change it, and see who shared it and where; someone who leaves the group loses access. A shared program shows its exercises, dosages, moments and days, never its owner's ticks.
+- **« Make a copy »** of what is shared with you: the copy is yours to change. It keeps a credit line (« Copy of “Back”, by Ana », or « Copy of the Banque Pep … ») and every picture keeps its source; a copy of a copy keeps the first credit. Copying a program copies its exercises into a new bank of yours, with the dosages, moments and days.
+- **Banques Pep**: starter banks every signed-in account can read and copy, or « start » (a copy and a program in one click): body weight with a push-up progression by levels, morning mobility, short tai chi and qi gong sequences, balance (fall prevention), and desk breaks. They are illustrated with original drawings made for Pep (`scripts/figures.mjs`) and carry the health notice. Only an editor (`PEP_EDITORS`) publishes a bank as a Banque Pep, and only if each external picture's rights to be made public are confirmed (who and when); a copy never carries that confirmation.
+- **Groups** (`#groups`): for each of your groups, a switch to show it how your days go — the boxes ticked out of the boxes planned, per day, for the last two weeks, nothing else. Off by default, group by group.
 - **Import a bank from a file** (format `pep-bank/1`, below), with its pictures and a program. Importing the same file twice opens the first import.
 - **The knee page that came before Pep** (« Exercices – prothèse du genou », physio.descaps.ca): its 20 exercises become a bank file (`scripts/genou-bundle.mjs`), and if that page left its settings in the browser (`ex-genou-*` in `localStorage`), Pep offers once to bring them into the program: the exercises chosen, their order, the positions hidden, the dosages, the notes and the boxes ticked. Nothing is removed from the old page.
 
@@ -34,19 +38,20 @@ What it needs:
 | File | Role |
 |---|---|
 | `public/index.html`, `public/style.css`, `public/sw.js`, `public/manifest.webmanifest`, `public/icons/` | The page frame, its styles, the service worker (offline), the installable app's description and its icons (PNG drawings of `icon.svg`: iOS and Android need PNG; iOS uses `apple-touch-icon.png`, else it shows a letter on a colored tile) |
-| `src/ui/*.ts` | The UI, one module per view: the day (`today`, with `timer`), the programs and « Configure » (`program`), the banks (`bank`), an exercise and its pictures (`exercise`, with `images`, which shrinks a picture in the browser), importing a file (`importer`), the old knee page's settings (`legacy`), the welcome and start pages and the lists (`home`), sign-in and the account (`signin`, `account`); and the tools (`offline`: the kept program and the queues; `session`, `show`, `layout`, `dom`, `api`, `lang`, `nav`, `apps`). `main.ts` reads the address (`#today=<program>`, `#program=…&tab=…`, `#programs`, `#banks`, `#bank=…`, `#exercise=…`, `#newexercise=<bank>`, `#import`, `#signin`, `#account`). `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
+| `src/ui/*.ts` | The UI, one module per view: the day (`today`, with `timer`), the programs and « Configure » (`program`), the banks (`bank`), an exercise and its pictures (`exercise`, with `images`, which shrinks a picture in the browser), importing a file (`importer`), the old knee page's settings (`legacy`), the welcome and start pages and the lists (`home`), the groups and the results shown to them (`groups`), sign-in and the account (`signin`, `account`); and the tools (`share`: choosing the groups and sub-groups; `offline`: the kept program and the queues; `session`, `show`, `layout`, `dom`, `api`, `lang`, `nav`, `apps`). `main.ts` reads the address (`#today=<program>`, `#program=…&tab=…`, `#programs`, `#banks`, `#bank=…`, `#exercise=…`, `#newexercise=<bank>`, `#import`, `#groups`, `#signin`, `#account`). `npm run build:ui` bundles them into `public/app.js` and one chunk per language (generated, not in git) |
 | `functions/api/[[path]].ts` | The API router (Cloudflare Pages Functions): writes must be JSON (415 otherwise), each route has a body size limit |
-| `server/*.ts` | The API: the session (`account`), sign-in and account mounts (`auth`), banks, exercises and pictures (`library`), programs, their items and the ticks (`programs`), importing a bank file (`importer`) |
+| `server/*.ts` | The API: the session (`account`), sign-in and account mounts (`auth`), banks, exercises and pictures (`library`), programs, their items and the ticks (`programs`), importing a bank file (`importer`), who reads what and the results shown to groups (`sharing`), copies (`copies`) |
 | `shared/*.ts` | Shared by the server and the page: the API's types (`api.ts`) and the rules (`rules.ts`: positions, moments, dosage limits and defaults, the timer's plan, days and weeks, merging ticks) |
 | `locales/server/<lang>.json`, `locales/ui/<lang>.json` | The catalogs, ICU MessageFormat; French is the source. The API answers errors as `{ error, code }` |
 | `migrations/*.sql` | Pep's D1 tables, tracked in `pep_migrations` |
 | `scripts/genou-bundle.mjs` | Makes the knee bank file from the exercices-genou folder (below) |
 | `scripts/dev-account.mjs` | Makes a ready-made local account |
+| `scripts/pep-banks.mjs`, `scripts/figures.mjs`, `banks/*.json` | The Banques Pep: their exercises and their drawings (a figure built from the angles of its limbs, as SVG), written as bank files in `banks/` (in git: the content and drawings are original) |
 | `wrangler.example.toml` | Template of the Cloudflare configuration; your `wrangler.toml` is not in git |
 
 ### How it is stored
 
-`banks` → `exercises` (in order, with their dosage) → `exercise_images` → `images` (the file as a BLOB, its fit, its source: `own` or `external` with title, publisher, link and note, and `public_rights_confirmed_by` / `_at`, empty until someone confirms the rights to make an external picture public, for later). `programs` (moments, days, order of positions, positions hidden) → `program_items` (one per exercise, active or not, with its own dosage, note, moments and days) → `checks` (account, item, day, moment, done, time of the tick).
+`banks` → `exercises` (in order, with their dosage) → `exercise_images` → `images` (the file as a BLOB, its fit, its source: `own` or `external` with title, publisher, link and note, and `public_rights_confirmed_by` / `_at`, empty until someone confirms the rights to make an external picture public, for later). `programs` (moments, days, order of positions, positions hidden) → `program_items` (one per exercise, active or not, with its own dosage, note, moments and days) → `checks` (account, item, day, moment, done, time of the tick). `banks.visibility` is `public` for a Banque Pep. `shares` (a bank or a program, a group or a sub-group, and its group); `banks.parent` / `programs.parent` and `attribution` (JSON: name, author, Banque Pep or not) for a copy; `result_shares` (an account, a group it shows its results to). Who is in a group is read from the shared database at each request; Pep never writes there.
 
 A picture is served at `/api/images/<id>` without a session and cached for good: its id is random and never reused, and it is attached only to its owner's exercises. A drawing (SVG) is served sandboxed, with nothing to run. Pictures not attached to anything for an hour are removed. Limits: 100 banks, 300 exercises per bank, 2000 pictures (400 KB each) per account.
 
@@ -78,6 +83,14 @@ npm run dev
 
 Then open http://localhost:8791 and sign up with any address: with `DEV=1` the code shows on the page. `npm run dev:account` makes a ready-made account (`move@example.test`) and says which cookie to set.
 
+## Publishing the Banques Pep
+
+```bash
+node scripts/pep-banks.mjs
+```
+
+writes the five bank files in `banks/`. An editor (their account id in `PEP_EDITORS`, in `wrangler.toml`) imports each one (**Banks → Import a bank from a file**), then opens it and ticks **Publish as a Banque Pep**. Unticking it makes the bank private again; copies already made stay with their owners.
+
 ## Importing the knee program
 
 The knee page's pictures come from documents: the bank file is made on your computer and imported into your account, where it stays private. It never goes into the repository (`export/` is git-ignored), and the documents' PDFs are never published.
@@ -98,7 +111,7 @@ npm run typecheck
 - `test/rules.test.ts`: dosages and their limits, the timer's plan, days and weeks, which exercises are due, merging ticks from two devices.
 - `test/i18n.test.ts`: `checkCatalogs` finds nothing missing or invalid, every message formats in every language, every language is translated, and the app is Pep everywhere.
 - `test/migrations.test.ts`: the migrations run in order on an empty SQLite database, with their constraints.
-- `test/api.test.mjs` starts the app on throwaway local databases (Pep's migrations and the shared database's real schema, made-up accounts) and uses it the way the page does: the session, signing up by code, JSON-only writes, banks, exercises and pictures with their sources, the drawings' sandbox, privacy between accounts, programs and their items, ticks from two devices (the latest wins), importing a file twice, and deleting.
+- `test/api.test.mjs` starts the app on throwaway local databases (Pep's migrations and the shared database's real schema, made-up accounts) and uses it the way the page does: the session, signing up by code, JSON-only writes, banks, exercises and pictures with their sources, the drawings' sandbox, privacy between accounts, programs and their items, ticks from two devices (the latest wins), importing a file twice, deleting; sharing with a group or a sub-group (members only, read only), copies with their credit and pictures' sources, publishing a Banque Pep (editors only, rights confirmed), the results shown to a group (opt-in, nothing else), and importing the Banques Pep files.
 
 The tests also run on GitHub for every PR.
 
@@ -113,8 +126,7 @@ The tests also run on GitHub for every PR.
 
 ## What comes next
 
-- **V2, sharing**: share a bank or a program with a descaps group (read only); « make a copy » of what is shared with you, which keeps the attribution of its author and source; and, by choice for each group, share your results (the days done) with it.
-- **V3, community**: public banks, reporting and moderation, and new illustrated banks whose pictures' rights are confirmed before they are made public.
+- **V3, community**: banks anyone can publish, reporting and moderation, and new illustrated banks whose pictures' rights are confirmed before they are made public.
 
 ## Contributing
 
