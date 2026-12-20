@@ -22,6 +22,34 @@ export interface SessionView {
   image: string | null;
   /** The signed-in account's id: the page keeps its offline data under it. */
   account: string | null;
+  /** The account publishes « Banques Pep » (read by every signed-in account). */
+  editor: boolean;
+}
+
+/** Whom a copy credits: the bank or program it was copied from, its author, and whether it was a « Banque Pep ». */
+export interface Attribution { name: string; author: string | null; official: boolean }
+/** A group, or a sub-group of a group (Potluck calls them families), a bank or a program is shared with. */
+export type ShareKind = 'group' | 'family';
+/** A share as the owner sends it. */
+export interface ShareTarget { kind: ShareKind; id: string }
+/** A share as the page shows it: its name and its group's; `id` for the owner only (the picker). */
+export interface ShareView { kind: ShareKind; name: string; group: string; id?: string }
+/** GET /api/share-options: the account's groups, each with its sub-groups. */
+export interface ShareGroup { id: string; name: string; families: { id: string; name: string }[] }
+/** How a bank or a program reaches the reader. */
+export interface Access {
+  /** The reader owns it: they may change it. Otherwise it is read only, and may be copied. */
+  mine: boolean;
+  /** A « Banque Pep » (banks only). */
+  official: boolean;
+  /** Its owner's name in a group the reader shares with them, for a reader who is not its owner (null for a Banque Pep). */
+  author: string | null;
+  /** The groups it reaches the reader through (their names), for a reader who is not its owner. */
+  sharedIn: string[];
+  /** Whom it is shared with: every share for its owner, else none. */
+  shares: ShareView[];
+  /** What it was copied from, if it is a copy. */
+  attribution: Attribution | null;
 }
 
 /** Where an image comes from, shown under it. */
@@ -40,6 +68,8 @@ export interface ImageView {
   url: string;
   fit: 'cover' | 'contain';
   source: ImageSource;
+  /** Its owner confirmed having the right to make it public (an external image in a « Banque Pep »). */
+  rightsConfirmed: boolean;
 }
 /** POST /api/images: an image as a data URL, with its source. */
 export interface ImageInput {
@@ -80,11 +110,21 @@ export interface ExerciseView {
   doseTodo: boolean;
   images: ImageView[];
   extKey: string | null;
+  /** GET /api/exercises/:id only: the reader owns it, and may change it. */
+  mine?: boolean;
 }
 
-export interface BankSummary { id: string; name: string; description: string | null; count: number; updated: string }
-export interface BankView { id: string; name: string; description: string | null; origin: string | null; exercises: ExerciseView[] }
-export interface BankInput { name: string; description?: string | null }
+export interface BankSummary {
+  id: string; name: string; description: string | null; count: number; updated: string;
+  /** A « Banque Pep ». */
+  official?: boolean;
+  /** For a bank shared with the reader: its owner's name, and the groups it is shared in. */
+  author?: string | null; sharedIn?: string[];
+}
+export interface BankView extends Access { id: string; name: string; description: string | null; origin: string | null; exercises: ExerciseView[] }
+/** PUT /api/banks/:id: its name and notes; `order`, its exercises' ids; `shares`, whom it is shared with (all of them);
+ *  `official`, a « Banque Pep » (editors only). */
+export interface BankInput { name: string; description?: string | null; order?: string[]; shares?: ShareTarget[]; official?: boolean }
 
 /** An exercise in a program. `dosage` holds the program's own values only (null: the exercise's). */
 export interface ItemView {
@@ -107,7 +147,7 @@ export interface ItemInput {
   slots?: Slot[] | null;
   days?: number[] | null;
 }
-export interface ProgramSummary { id: string; name: string; description: string | null; count: number; updated: string }
+export interface ProgramSummary { id: string; name: string; description: string | null; count: number; updated: string; author?: string | null; sharedIn?: string[] }
 export interface ProgramSettings {
   name: string;
   description: string | null;
@@ -119,21 +159,40 @@ export interface ProgramSettings {
 /** A check-off: an exercise of the program (item) done or undone in a slot of a day (local date, YYYY-MM-DD). */
 export interface Check { item: string; day: string; slot: Slot; done: boolean; at: string }
 /** GET /api/programs/:id: what the daily view and the settings need, kept by the page to work offline. */
-export interface ProgramView extends ProgramSettings {
+export interface ProgramView extends ProgramSettings, Access {
   id: string;
   /** The items, in order. */
   items: ItemView[];
   /** The exercises of the items, by id. */
   exercises: Record<string, ExerciseView>;
-  /** The account's check-offs of the last weeks (done or undone). */
+  /** The account's check-offs of the last weeks (done or undone); none for a program shared with the reader. */
   checks: Check[];
   updated: string;
 }
 /** PUT /api/programs/:id: its settings and, when given, all its items in order. */
-export interface ProgramInput extends Partial<ProgramSettings> { items?: ItemInput[] }
+export interface ProgramInput extends Partial<ProgramSettings> { items?: ItemInput[]; shares?: ShareTarget[] }
 
-/** GET /api/home */
-export interface HomeView { banks: BankSummary[]; programs: ProgramSummary[] }
+/** GET /api/home: the account's banks and programs, the « Banques Pep », and what its groups share with it. */
+export interface HomeView {
+  banks: BankSummary[];
+  programs: ProgramSummary[];
+  pepBanks: BankSummary[];
+  shared: { banks: BankSummary[]; programs: ProgramSummary[] };
+}
+
+/** POST /api/banks/:id/copy and /api/programs/:id/copy: what was made (a bank, and a program when asked or copied). */
+export interface Copied { bank: string; program: string | null }
+
+/** One day of someone's results: boxes ticked, out of the boxes planned (morning, noon, evening of each exercise). */
+export interface DayResult { day: string; done: number; planned: number }
+/** GET /api/groups: the account's groups, whether it shows its results to each, and the results of the members who do. */
+export interface GroupResults {
+  id: string;
+  name: string;
+  /** The account shows its results to this group. */
+  sharing: boolean;
+  people: { name: string; me: boolean; days: DayResult[] }[];
+}
 
 /** POST /api/checks: check-offs made on this device, maybe offline. */
 export interface ChecksInput { ops: Check[] }

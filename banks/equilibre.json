@@ -1,0 +1,255 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:equilibre",
+ "bank": {
+  "name": "Équilibre – prévenir les chutes",
+  "description": "Des exercices simples pour améliorer l’équilibre et la force des jambes, à faire près d’un comptoir ou d’une chaise solide. Tenez-vous d’abord à deux mains, puis à une main, puis du bout des doigts, à mesure que c’est facile.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+ },
+ "exercises": [
+  {
+   "name": "Assis-debout",
+   "description": "Assis sur une chaise solide, les pieds à plat. Penchez-vous un peu vers l’avant et levez-vous sans vous aider des mains si possible, puis rasseyez-vous lentement.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 60,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:equilibre:assis-debout",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDAuMCAtMTU1LjAgMjIyLjYgMTY3LjAiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTAwLjAiIHk9Ii0xNTUuMCIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ny4wIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEwMC4wIiB5MT0iMCIgeDI9IjEyMi42IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMCwtMjYuMSAxNi4wLC0yNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE0LjAsLTI2LjEgLTE0LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTQuMCwtMjYuMSAxNC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4wLC0yNi4xIC0yMC4wLC03NC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC02Mi4wIC0xLjEsLTMxLjAgLTEuMSwwLjAgNy45LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMTA4LjAgMjEuMiwtOTQuNyA0NC4yLC05My45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTYyLjAgMC4wLC0xMDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtNjIuMCAxLjEsLTMxLjAgMS4xLDAuMCAxMC4xLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMTA4LjAgMjEuNywtOTUuNSA0NC43LC05NS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTMxLjAiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgMy41LC01My4zIDI2LjAsLTQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMzIuMSAwLjAsLTc4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMzEuMCwtMzIuMSAzMS4wLC0xLjEgNDAuMCwtMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC03OC4xIDQuMywtNTMuNSAyNy4wLC00OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTAxLjEiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Debout sur une jambe",
+   "description": "Face au comptoir, une main ou deux en appui. Levez un pied et tenez l’équilibre sur l’autre jambe, puis changez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 3,
+   "hold": 15,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "par jambe",
+   "doseTodo": false,
+   "extKey": "pep:equilibre:une-jambe",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii02NS4xIC0xNTUuMCAyMjIuNiAxNjcuMCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii02NS4xIiB5PSItMTU1LjAiIHdpZHRoPSIyMjIuNiIgaGVpZ2h0PSIxNjcuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii02NS4xIiB5MT0iMCIgeDI9IjE1Ny42IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSIzNS42LC05MS41IDg5LjYsLTkxLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI4My42LC05MS41IDgzLjYsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNDMuNiwtOTEuNSA0My42LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgMjkuNCwtNTYuNiAyNC4xLC0yNi4xIDMzLjEsLTI2LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC0xMDguMCAyMC4xLC05NC43IDQzLjEsLTkzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgLTEuMSwtMTA4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIDAuMCwtMzEuMCAwLjAsMC4wIDkuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC0xMDguMCAyMC42LC05NS41IDQzLjYsLTk1LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii0xLjEiIGN5PSItMTMxLjAiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pieds en tandem",
+   "description": "Près du comptoir, placez un pied juste devant l’autre, le talon contre les orteils, comme sur une ligne. Tenez, puis inversez les pieds.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 3,
+   "hold": 20,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:equilibre:tandem",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii02OC44IC0xNTQuOCAyMjIuNCAxNjYuOCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii02OC44IiB5PSItMTU0LjgiIHdpZHRoPSIyMjIuNCIgaGVpZ2h0PSIxNjYuOCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii02OC44IiB5MT0iMCIgeDI9IjE1My43IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSIzMy40LC05MS4zIDg3LjQsLTkxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI4MS40LC05MS4zIDgxLjQsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNDEuNCwtOTEuMyA0MS40LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0zLjIsLTYxLjggLTYuNSwtMzEuMCAtNi41LDAuMCAyLjUsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTMuMiwtMTA3LjggMTguMCwtOTQuNiA0MC45LC05My44IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMy4yLC02MS44IC0zLjIsLTEwNy44IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTMuMiwtNjEuOCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTMuMiwtMTA3LjggMTguNCwtOTUuMyA0MS40LC05NS4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItMy4yIiBjeT0iLTEzMC44IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sur la pointe des pieds",
+   "description": "Les mains sur le comptoir, montez lentement sur la pointe des pieds, tenez une seconde, puis redescendez en contrôlant.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 12,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:equilibre:pointes",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03MC44IC0xNjIuOCAyMzMuMCAxNzQuOCIgd2lkdGg9IjQ2NiIgaGVpZ2h0PSIzNTAiPjxyZWN0IHg9Ii03MC44IiB5PSItMTYyLjgiIHdpZHRoPSIyMzMuMCIgaGVpZ2h0PSIxNzQuOCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii03MC44IiB5MT0iMCIgeDI9IjE2Mi4yIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSIzNS42LC05OS4zIDg5LjYsLTk5LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI4My42LC05OS4zIDgzLjYsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNDMuNiwtOTkuMyA0My42LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgLTIuMiwtMzEuMCAtMi4yLDAuMCA2LjgsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgMjAuMSwtOTQuNyA0My4xLC05My45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0xLjEsLTEwOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgMjAuNiwtOTUuNSA0My42LC05NS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItMS4xIiBjeT0iLTEzMS4wIiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTY5LjggLTIuMiwtMzguOCAtMi4yLC03LjggMi4zLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTExNS44IDIwLjEsLTEwMi41IDQzLjEsLTEwMS43IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02OS44IC0xLjEsLTExNS44IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjkuOCAwLjAsLTM4LjggMC4wLC03LjggNC41LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTExNS44IDIwLjYsLTEwMy4zIDQzLjYsLTEwMy4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItMS4xIiBjeT0iLTEzOC44IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sur les talons",
+   "description": "Les mains sur le comptoir, soulevez les orteils pour vous tenir sur les talons, puis reposez les pieds.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:equilibre:talons",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii02Ni4yIC0xNTUuMCAyMjIuNiAxNjcuMCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii02Ni4yIiB5PSItMTU1LjAiIHdpZHRoPSIyMjIuNiIgaGVpZ2h0PSIxNjcuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii02Ni4yIiB5MT0iMCIgeDI9IjE1Ni41IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSIzNi42LC05MS4zIDkwLjYsLTkxLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI4NC42LC05MS4zIDg0LjYsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNDQuNiwtOTEuMyA0NC42LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgLTIuMiwtMzEuMCAtMi4yLDAuMCA2LjgsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgMjAuMSwtOTQuNyA0My4xLC05My45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0xLjEsLTEwOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgMjAuNiwtOTUuNSA0My42LC05NS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItMS4xIiBjeT0iLTEzMS4wIiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0zLjIsLTYxLjkgLTQuMywtMzAuOSAtMi4yLDAuMCAyLjMsLTcuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0wLjAsLTEwNy44IDIxLjIsLTk0LjUgNDQuMiwtOTMuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTMuMiwtNjEuOSAtMC4wLC0xMDcuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0zLjIsLTYxLjkgLTIuMiwtMzAuOSAwLjAsMC4wIDQuNSwtNy44IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTAuMCwtMTA3LjggMjEuNiwtOTUuMyA0NC42LC05NS4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxLjYiIGN5PSItMTMwLjciIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Jambe sur le côté",
+   "description": "Debout, une main sur le dossier d’une chaise. Levez lentement une jambe sur le côté, le pied pointé vers l’avant et le tronc droit, puis redescendez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "par jambe",
+   "doseTodo": false,
+   "extKey": "pep:equilibre:cote",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMzMuNyAtMTU0LjkgMjIyLjYgMTY2LjkiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTMzLjciIHk9Ii0xNTQuOSIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ni45IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEzMy43IiB5MT0iMCIgeDI9Ijg4LjkiIHkyPSIwIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4yLC02MS45IC0xOC4zLC0zMS4wIC0xOC4zLDAuMCAtMjcuMywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMjAuMiwtMTAzLjkgLTM2LjIsLTg0LjggLTQwLjIsLTYyLjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii05LjIsLTYxLjkgLTkuMiwtMTA3LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMjAuMiwtMTAzLjkgMS44LC0xMDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4yLC02MS45IC0yLjIsLTYxLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMi4yLC02MS45IDAuMCwtMzEuMCAwLjAsMC4wIDkuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIxLjgsLTEwMy45IDcuMCwtNzkuNSA5LjQsLTU2LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9Ii05LjIiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTE2LjIsLTYxLjkgLTMwLjcsLTM0LjYgLTQ1LjMsLTcuMiAtNTQuMywtNy4yIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0zNi4yLC04NC44IC00MC4yLC02Mi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSA3LjAsLTc5LjUgOS40LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItOS4yIiBjeT0iLTEzMC45IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Marche sur place",
+   "description": "Près du comptoir, marchez sur place en levant bien les genoux, à un rythme confortable.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 60,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:equilibre:marche-sur-place",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03Ni44IC0xNTUuMCAyMjIuNiAxNjcuMCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii03Ni44IiB5PSItMTU1LjAiIHdpZHRoPSIyMjIuNiIgaGVpZ2h0PSIxNjcuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii03Ni44IiB5MT0iMCIgeDI9IjE0NS44IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSIyOC42LC03Ny4wIDgyLjYsLTc3LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI3Ni42LC03Ny4wIDc2LjYsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMzYuNiwtNzcuMCAzNi42LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgMjkuOCwtNTkuMyAyOS44LC0yOC4zIDM4LjgsLTI4LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC0xMDguMCAxNS4wLC04OC44IDM2LjYsLTgxLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgLTEuMSwtMTA4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIDAuMCwtMzEuMCAwLjAsMC4wIDkuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC0xMDguMCAtMTMuNiwtODYuMyAtMTcuNiwtNjMuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTEuMSIgY3k9Ii0xMzEuMCIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  }
+ ],
+ "program": {
+  "name": "Équilibre au quotidien",
+  "description": "- Toujours près d’un appui stable : comptoir, chaise solide, rampe.\n- Portez des chaussures fermées ou soyez pieds nus sur un sol non glissant.\n- Arrêtez si vous avez un étourdissement.",
+  "slots": [
+   "morning",
+   "evening"
+  ],
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   0
+  ],
+  "positionOrder": [
+   "sitting",
+   "standing"
+  ]
+ }
+}

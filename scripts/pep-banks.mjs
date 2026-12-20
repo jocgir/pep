@@ -1,0 +1,221 @@
+// Writes the « Banques Pep »: starter banks of general exercises, each a pep-bank/1 file in banks/, illustrated with
+// original drawings (scripts/figures.mjs, source « own »). The app's owner imports them, then publishes each one as a
+// Banque Pep from its page (« Publier comme banque Pep »): every signed-in account then reads it and may copy it.
+//   node scripts/pep-banks.mjs            → banks/*.json
+//   node scripts/pep-banks.mjs --sheet F  → also an SVG sheet of every drawing, to look at them at once
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { figure, pose } from './figures.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const HEALTH = 'Ces exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une '
+  + 'condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils '
+  + 'vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.';
+const SOURCE = { kind: 'own', title: null, publisher: null, url: null, note: 'Dessin original fait pour Pep.' };
+const DOSE = { reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null };
+
+// ---------- Poses ----------
+const P = {
+  stand: pose(),
+  front: pose({ front: true, armR: [12, 6], armL: [-12, -6], legR: [4, 0, 90], legL: [-4, 0, -90] }),
+  sit: pose({ armR: [10, 80], armL: [8, 78], legR: [90, 0, 90], legL: [88, 0, 90] }),
+};
+const front = o => pose({ ...P.front, ...o });
+const sit = o => pose({ ...P.sit, ...o });
+const SEAT = { anchor: 'hip', props: ['chair'] };
+
+// An exercise: its text, where it is done, its dosage and its drawing.
+const ex = (key, name, position, fig, text, dose = {}, more = {}) => ({ key, name, position, fig, text, dose, ...more });
+
+// ---------- The banks ----------
+const BANKS = [
+  {
+    file: 'poids-du-corps', name: 'Poids du corps – progression des pompes',
+    about: 'Quelques minutes par jour, sans matériel, pour gagner de la force pas à pas. Les pompes vont par niveaux : '
+      + 'commencez au niveau 1 (au mur) et passez au suivant quand 3 séries de 12 à 15 se font bien, le dos droit. '
+      + 'Ajoutez les squats, le pont et la planche selon votre forme.',
+    program: { name: 'Poids du corps – 10 minutes', slots: ['morning'], days: [1, 2, 3, 4, 5, 6, 0], active: ['pompes-1', 'squat', 'pont', 'planche'],
+      description: '- Prenez votre temps : la qualité du mouvement compte plus que le nombre.\n- Respirez : expirez dans l’effort, ne bloquez pas la respiration.\n- Changez de niveau de pompes dans « Configurer » quand le niveau actuel devient facile.' },
+    exercises: [
+      ex('pompes-1', 'Pompes – niveau 1 : au mur', 'standing',
+        { pose: pose({ torso: 158, armR: [25, 140], armL: [22, 137], legR: [-22, -22, 90], legL: [-22, -22, 90] }), from: pose({ torso: 160, armR: [80, 80], armL: [78, 78], legR: [-20, -20, 90], legL: [-20, -20, 90] }), props: ['wall'] },
+        'Debout face à un mur, à un grand pas, les mains à plat sur le mur à la hauteur des épaules. Pliez les coudes pour approcher la poitrine du mur, puis poussez pour revenir. Le corps reste droit, des talons à la tête.',
+        { reps: 12, sets: 3, setRest: 60 }),
+      ex('pompes-2', 'Pompes – niveau 2 : inclinées', 'standing',
+        { pose: pose({ torso: 125, head: 128, armR: [40, 40], armL: [38, 38], legR: [-55, -55, 90], legL: [-55, -55, 90] }), props: ['counter'] },
+        'Les mains sur un comptoir ou une table solide, le corps droit et incliné. Descendez la poitrine vers le bord en pliant les coudes, puis poussez. Plus l’appui est bas, plus c’est difficile.',
+        { reps: 12, sets: 3, setRest: 60 }),
+      ex('pompes-3', 'Pompes – niveau 3 : sur les genoux', 'floor',
+        { pose: pose({ torso: 120, head: 122, armR: [3, 3], armL: [1, 1], legR: [-36, -90, 180], legL: [-38, -90, 180] }), anchor: 'hands', props: ['mat'] },
+        'Au sol, sur les mains et les genoux, les mains un peu plus larges que les épaules. Gardez une ligne droite des genoux à la tête, descendez la poitrine vers le sol, puis poussez.',
+        { reps: 10, sets: 3, setRest: 60 }),
+      ex('pompes-4', 'Pompes – niveau 4 : complètes', 'floor',
+        { pose: pose({ torso: 98, head: 100, armR: [-35, 35], armL: [-37, 33], legR: [-82, -82, 0], legL: [-82, -82, 0] }), from: pose({ torso: 106, head: 108, armR: [3, 3], armL: [1, 1], legR: [-74, -74, 0], legL: [-74, -74, 0] }), anchor: 'hands', props: ['mat'] },
+        'En appui sur les mains et la pointe des pieds, le corps gainé comme une planche. Descendez jusqu’à ce que la poitrine frôle le sol, puis poussez. Revenez au niveau 3 dès que le dos se creuse.',
+        { reps: 8, sets: 3, setRest: 90 }),
+      ex('squat', 'Squats', 'standing',
+        { pose: pose({ torso: 145, armR: [90, 90], armL: [88, 88], legR: [70, -20, 90], legL: [68, -22, 90] }), from: pose({ armR: [90, 90], armL: [88, 88] }) },
+        'Debout, les pieds à la largeur des épaules. Poussez les fesses vers l’arrière comme pour vous asseoir, les genoux dans l’axe des pieds, puis remontez. Descendez seulement aussi bas que c’est confortable ; une chaise derrière vous peut servir de repère.',
+        { reps: 12, sets: 3, setRest: 60 }),
+      ex('pont', 'Pont fessier', 'lying',
+        { pose: pose({ torso: -62, head: -80, armR: [-20, -90], armL: [-22, -90], legR: [118, -2, 90], legL: [116, -2, 90] }), from: pose({ torso: -90, head: -90, armR: [-90, -90], armL: [-90, -90], legR: [130, -15, 90], legL: [128, -15, 90] }), props: ['mat'] },
+        'Couché sur le dos, les genoux pliés, les pieds à plat. Serrez les fesses et soulevez le bassin jusqu’à former une ligne des épaules aux genoux. Tenez, puis redescendez lentement.',
+        { reps: 10, hold: 3, sets: 2, setRest: 45 }),
+      ex('planche', 'Planche', 'floor',
+        { pose: pose({ torso: 98, head: 100, armR: [0, 90], armL: [0, 90], legR: [-82, -82, 0], legL: [-82, -82, 0] }), anchor: 'hands', props: ['mat'] },
+        'Sur les avant-bras et la pointe des pieds (ou les genoux pour commencer), le corps droit. Rentrez légèrement le ventre et respirez normalement. Arrêtez dès que le bas du dos se creuse.',
+        { hold: 20, sets: 3, setRest: 45 }),
+      ex('fente', 'Fentes arrière', 'standing',
+        { pose: pose({ armR: [0, 0], armL: [0, 0], legR: [80, -5, 90], legL: [-12, -90, -90] }), from: pose({ armR: [0, 0], armL: [0, 0] }) },
+        'Debout, une main sur un appui si besoin. Faites un grand pas vers l’arrière et pliez les deux genoux, puis revenez. Le genou avant reste au-dessus du pied. Alternez les jambes.',
+        { reps: 8, sets: 2, setRest: 60 }, { doseNote: 'par jambe' }),
+    ]
+  },
+  {
+    file: 'mobilite-du-matin', name: 'Mobilité du matin',
+    about: 'Une routine douce pour réveiller le corps : des mouvements lents, sans forcer, dans une amplitude confortable. Environ 8 minutes.',
+    program: { name: 'Mobilité du matin', slots: ['morning'], days: [1, 2, 3, 4, 5, 6, 0],
+      description: '- Bougez lentement, sans à-coups.\n- Restez dans une amplitude sans douleur.\n- Respirez calmement tout au long.' },
+    exercises: [
+      ex('bras-ciel', 'Bras au ciel', 'standing',
+        { pose: front({ armR: [160, 175], armL: [-160, -175] }), from: front({}) },
+        'Debout, inspirez en montant les bras sur les côtés jusqu’au-dessus de la tête, expirez en les redescendant.', { reps: 8 }),
+      ex('cercles-epaules', 'Cercles des épaules', 'standing',
+        { pose: front({ armR: [90, 90], armL: [-90, -90] }), from: front({}) },
+        'Les bras tendus sur les côtés, faites de petits cercles vers l’avant, puis vers l’arrière. Les épaules restent basses.', { reps: 10, sets: 2, setRest: 10 }, { doseNote: 'dans chaque sens' }),
+      ex('flexion-laterale', 'Flexion latérale', 'standing',
+        { pose: front({ torso: 165, head: 160, armR: [8, 0], armL: [-175, 150] }), from: front({}) },
+        'Debout, les pieds à la largeur des hanches. Montez un bras au-dessus de la tête et penchez-vous doucement du côté opposé. Revenez, puis changez de côté.', { reps: 5, hold: 5 }, { doseNote: 'de chaque côté' }),
+      ex('hanches', 'Cercles des hanches', 'standing',
+        { pose: front({ armR: [40, -45], armL: [-40, 45] }) },
+        'Les mains sur les hanches, faites de grands cercles lents avec le bassin, dans un sens puis dans l’autre.', { reps: 8 }, { doseNote: 'dans chaque sens' }),
+      ex('flexion-avant', 'Flexion avant douce', 'standing',
+        { pose: pose({ torso: 50, head: 30, armR: [20, 10], armL: [18, 8], legR: [8, -4, 90], legL: [6, -4, 90] }), from: pose() },
+        'Les genoux légèrement pliés, enroulez le dos vers l’avant, la tête relâchée, aussi loin que c’est confortable. Remontez lentement, vertèbre par vertèbre.', { reps: 4, hold: 10 }),
+      ex('chat-vache', 'Chat et vache', 'floor',
+        { pose: pose({ torso: 95, head: 70, armR: [0, 0], armL: [-2, -2], legR: [0, -90, 180], legL: [-2, -90, 180] }), anchor: 'hands', props: ['mat'] },
+        'À quatre pattes, les mains sous les épaules et les genoux sous les hanches. Arrondissez le dos en rentrant le menton (le chat), puis creusez doucement en levant le regard (la vache).', { reps: 8 }),
+      ex('mollet-mur', 'Étirement du mollet', 'standing',
+        { pose: pose({ torso: 165, armR: [60, 100], armL: [58, 98], legR: [35, -5, 90], legL: [-25, -25, 90] }), props: ['wall'] },
+        'Face au mur, les mains appuyées, une jambe en avant pliée et l’autre en arrière, tendue, le talon au sol. Penchez-vous vers le mur jusqu’à sentir l’étirement du mollet arrière.', { hold: 20, reps: 2 }, { doseNote: 'de chaque côté' }),
+    ]
+  },
+  {
+    file: 'tai-chi-qi-gong', name: 'Tai-chi et qi gong – courtes séquences',
+    about: 'Des mouvements lents et continus inspirés du tai-chi et du qi gong, à faire en suivant la minuterie : '
+      + 'respirez lentement, gardez les genoux souples et laissez le mouvement suivre la respiration.',
+    program: { name: 'Qi gong – 10 minutes', slots: ['morning', 'evening'], days: [1, 2, 3, 4, 5, 6, 0],
+      description: '- Les genoux restent souples, jamais verrouillés.\n- Le mouvement suit la respiration : lent et continu.\n- Faites-le le matin, le soir, ou les deux.' },
+    exercises: [
+      ex('arbre', 'Posture de l’arbre', 'standing',
+        { pose: pose({ torso: 178, armR: [75, 120], armL: [72, 118], legR: [18, -12, 90], legL: [16, -12, 90] }) },
+        'Debout, les pieds à la largeur des épaules, les genoux légèrement pliés. Arrondissez les bras devant la poitrine comme pour tenir un gros ballon. Restez immobile, respirez par le ventre, relâchez les épaules.', { duration: 120 }),
+      ex('soulever-ciel', 'Soulever le ciel', 'standing',
+        { pose: front({ armR: [172, 178], armL: [-172, -178] }), from: front({ armR: [30, 60], armL: [-30, -60] }) },
+        'Les mains devant le ventre, paumes vers le haut. Inspirez en les montant devant vous jusqu’au-dessus de la tête, paumes vers le ciel ; expirez en les redescendant sur les côtés.', { duration: 90 }),
+      ex('ouvrir-fermer', 'Ouvrir et fermer', 'standing',
+        { pose: front({ armR: [70, 100], armL: [-70, -100], legR: [10, -6, 90], legL: [-10, 6, -90] }), from: front({ armR: [30, 150], armL: [-30, -150], legR: [10, -6, 90], legL: [-10, 6, -90] }) },
+        'Les mains devant la poitrine, paumes face à face. Inspirez en les écartant lentement, expirez en les rapprochant, comme si un ballon se gonflait et se dégonflait entre elles.', { duration: 90 }),
+      ex('pousser', 'Pousser la montagne', 'standing',
+        { pose: pose({ torso: 172, armR: [85, 92], armL: [83, 90], legR: [35, -8, 90], legL: [-25, -10, 90] }), from: pose({ torso: 182, armR: [10, 160], armL: [8, 158], legR: [35, -8, 90], legL: [-25, -10, 90] }) },
+        'Un pied en avant, le poids sur la jambe arrière, les mains près des épaules. Expirez en transférant le poids vers l’avant et en poussant doucement les mains devant vous ; inspirez en revenant.', { duration: 90 }, { doseNote: 'changez de pied à la moitié' }),
+      ex('balancer', 'Balancer les bras', 'standing',
+        { pose: pose({ armR: [70, 80], armL: [-50, -45], legR: [10, -5, 90], legL: [-8, -5, 90] }), from: pose({ armR: [-50, -45], armL: [70, 80], legR: [10, -5, 90], legL: [-8, -5, 90] }) },
+        'Debout, les genoux souples. Laissez les bras se balancer librement d’avant en arrière, portés par un léger mouvement des genoux. Le haut du corps reste détendu.', { duration: 60 }),
+      ex('transfert', 'Transfert du poids', 'standing',
+        { pose: front({ torso: 174, head: 178, legR: [22, -12, 90], legL: [-12, -12, -90], armR: [30, 70], armL: [-30, -70] }) },
+        'Les pieds plus larges que les hanches, les genoux pliés. Transférez lentement le poids d’une jambe à l’autre, sans bouger les pieds, le regard à l’horizon.', { duration: 90 }),
+      ex('fermeture', 'Fermeture', 'standing',
+        { pose: pose({ armR: [20, 120], armL: [18, 118] }) },
+        'Debout, les mains posées l’une sur l’autre sur le bas du ventre. Fermez les yeux si vous êtes stable, respirez lentement et laissez le calme s’installer.', { duration: 60 }),
+    ]
+  },
+  {
+    file: 'equilibre', name: 'Équilibre – prévenir les chutes',
+    about: 'Des exercices simples pour améliorer l’équilibre et la force des jambes, à faire près d’un comptoir ou d’une chaise solide. '
+      + 'Tenez-vous d’abord à deux mains, puis à une main, puis du bout des doigts, à mesure que c’est facile.',
+    program: { name: 'Équilibre au quotidien', slots: ['morning', 'evening'], days: [1, 2, 3, 4, 5, 6, 0],
+      description: '- Toujours près d’un appui stable : comptoir, chaise solide, rampe.\n- Portez des chaussures fermées ou soyez pieds nus sur un sol non glissant.\n- Arrêtez si vous avez un étourdissement.' },
+    exercises: [
+      ex('assis-debout', 'Assis-debout', 'sitting',
+        { pose: P.sit, from: pose({ armR: [60, 90], armL: [58, 88] }), ...SEAT },
+        'Assis sur une chaise solide, les pieds à plat. Penchez-vous un peu vers l’avant et levez-vous sans vous aider des mains si possible, puis rasseyez-vous lentement.', { reps: 8, sets: 2, setRest: 60 }),
+      ex('une-jambe', 'Debout sur une jambe', 'standing',
+        { pose: pose({ armR: [60, 90], armL: [58, 88], legR: [2, 0, 90], legL: [80, -10, 90] }), props: ['counter'] },
+        'Face au comptoir, une main ou deux en appui. Levez un pied et tenez l’équilibre sur l’autre jambe, puis changez.', { hold: 15, reps: 3 }, { doseNote: 'par jambe' }),
+      ex('tandem', 'Pieds en tandem', 'standing',
+        { pose: pose({ armR: [60, 90], armL: [58, 88], legR: [6, 0, 90], legL: [-6, 0, 90] }), props: ['counter'] },
+        'Près du comptoir, placez un pied juste devant l’autre, le talon contre les orteils, comme sur une ligne. Tenez, puis inversez les pieds.', { hold: 20, reps: 3 }),
+      ex('pointes', 'Sur la pointe des pieds', 'standing',
+        { pose: pose({ armR: [60, 90], armL: [58, 88], legR: [2, 0, 30], legL: [-2, 0, 30] }), from: pose({ armR: [60, 90], armL: [58, 88] }), props: ['counter'] },
+        'Les mains sur le comptoir, montez lentement sur la pointe des pieds, tenez une seconde, puis redescendez en contrôlant.', { reps: 12, sets: 2, setRest: 45 }),
+      ex('talons', 'Sur les talons', 'standing',
+        { pose: pose({ torso: 176, armR: [60, 90], armL: [58, 88], legR: [2, 4, 150], legL: [-2, 4, 150] }), from: pose({ armR: [60, 90], armL: [58, 88] }), props: ['counter'] },
+        'Les mains sur le comptoir, soulevez les orteils pour vous tenir sur les talons, puis reposez les pieds.', { reps: 10, sets: 2, setRest: 45 }),
+      ex('cote', 'Jambe sur le côté', 'standing',
+        { pose: front({ armR: [12, 6], armL: [-40, -10], legR: [4, 0, 90], legL: [-28, -28, -90] }), from: front({ armL: [-40, -10] }) },
+        'Debout, une main sur le dossier d’une chaise. Levez lentement une jambe sur le côté, le pied pointé vers l’avant et le tronc droit, puis redescendez.', { reps: 8 }, { doseNote: 'par jambe' }),
+      ex('marche-sur-place', 'Marche sur place', 'standing',
+        { pose: pose({ armR: [-30, -10], armL: [40, 70], legR: [2, 0, 90], legL: [85, 0, 90] }), props: ['counter'] },
+        'Près du comptoir, marchez sur place en levant bien les genoux, à un rythme confortable.', { duration: 60 }),
+    ]
+  },
+  {
+    file: 'pauses-au-bureau', name: 'Pauses au bureau',
+    about: 'De courtes pauses actives pour la journée devant l’écran : chacune prend une ou deux minutes, sur votre chaise ou debout à côté. '
+      + 'Une pause toutes les heures vaut mieux qu’une longue pause en fin de journée.',
+    program: { name: 'Pauses au bureau', slots: ['morning', 'noon', 'evening'], days: [1, 2, 3, 4, 5],
+      description: '- Une pause à chaque moment de la journée de travail.\n- Les mouvements sont doux : aucun ne doit faire mal.' },
+    exercises: [
+      ex('cou', 'Inclinaison du cou', 'sitting',
+        { pose: front({ head: 160 }) },
+        'Assis bien droit, inclinez doucement l’oreille vers l’épaule, sans lever l’épaule. Tenez, puis changez de côté.', { hold: 15, reps: 2 }, { doseNote: 'de chaque côté' }),
+      ex('epaules', 'Haussements d’épaules', 'sitting',
+        { pose: front({ armR: [10, 4], armL: [-10, -4] }), from: front({}) },
+        'Montez les épaules vers les oreilles en inspirant, puis relâchez-les d’un coup en expirant.', { reps: 10 }),
+      ex('dos-assis', 'Grandir le dos', 'sitting',
+        { pose: sit({ torso: 186, head: 190, armR: [170, 176], armL: [168, 174] }), from: P.sit, ...SEAT },
+        'Assis au bord de la chaise, entrecroisez les doigts et montez les bras au-dessus de la tête, paumes vers le plafond. Grandissez-vous, respirez, puis relâchez.', { hold: 10, reps: 3 }),
+      ex('bras-avant', 'Étirer les bras devant', 'sitting',
+        { pose: sit({ torso: 175, head: 165, armR: [90, 90], armL: [88, 88] }), ...SEAT },
+        'Les doigts entrecroisés, poussez les mains loin devant vous en arrondissant le haut du dos et en rentrant le menton.', { hold: 10, reps: 3 }),
+      ex('genoux', 'Marche assise', 'sitting',
+        { pose: sit({ legR: [110, 20, 90] }), ...SEAT },
+        'Assis bien droit, levez un genou puis l’autre, comme pour marcher, à un rythme régulier.', { duration: 45 }),
+      ex('poitrine', 'Ouvrir la poitrine', 'standing',
+        { pose: pose({ torso: 184, head: 188, armR: [-35, -25], armL: [-37, -27] }), from: pose() },
+        'Debout, les mains jointes derrière le dos. Ouvrez la poitrine en rapprochant les omoplates et en éloignant doucement les mains du dos.', { hold: 15, reps: 2 }),
+      ex('se-lever', 'Se lever et marcher', 'standing',
+        { pose: pose({ armR: [-25, -10], armL: [30, 60], legR: [-20, -10, 90], legL: [25, 0, 90] }) },
+        'Levez-vous et marchez une ou deux minutes : un verre d’eau, un escalier, une fenêtre. Laissez aussi les yeux regarder au loin.', { duration: 120 }),
+    ]
+  }
+];
+
+// ---------- Files ----------
+const svgData = f => 'data:image/svg+xml;base64,' + Buffer.from(figure(f)).toString('base64');
+const sheet = [];
+mkdirSync(join(root, 'banks'), { recursive: true });
+for (const b of BANKS) {
+  const exercises = b.exercises.map(e => {
+    sheet.push([`${b.file}/${e.key}`, figure(e.fig)]);
+    return { name: e.name, description: e.text, warning: null, caption: null, note: null, source: null, position: e.position, videoUrl: null,
+      ...DOSE, ...e.dose, doseNote: e.doseNote ?? null, doseTodo: false, extKey: `pep:${b.file}:${e.key}`,
+      images: [{ data: svgData(e.fig), fit: 'contain', source: SOURCE }] };
+  });
+  const positionOrder = [...new Set(b.exercises.map(e => e.position))];
+  const program = { name: b.program.name, description: b.program.description, slots: b.program.slots, days: b.program.days, positionOrder,
+    ...(b.program.active ? { active: b.program.active.map(k => `pep:${b.file}:${k}`) } : {}) };
+  const file = { format: 'pep-bank/1', origin: `pep:${b.file}`, bank: { name: b.name, description: `${b.about}\n\n${HEALTH}` }, exercises, program };
+  writeFileSync(join(root, 'banks', b.file + '.json'), JSON.stringify(file, null, 1) + '\n');
+}
+
+const at = process.argv.indexOf('--sheet');
+if (at > 0) {
+  const W = 220, H = 190, cols = 6;
+  const cells = sheet.map(([name, s], i) => s.replace(/^<svg[^>]*?viewBox="([^"]+)"[^>]*>/, (m, vb) => `<svg x="${(i % cols) * W + 5}" y="${Math.floor(i / cols) * H + 5}" width="${W - 10}" height="${H - 30}" viewBox="${vb}">`)
+    + `<text x="${(i % cols) * W + 8}" y="${Math.floor(i / cols) * H + H - 10}" font-size="11" font-family="sans-serif">${name}</text>`);
+  writeFileSync(process.argv[at + 1], `<svg xmlns="http://www.w3.org/2000/svg" width="${cols * W}" height="${Math.ceil(sheet.length / cols) * H}"><rect width="100%" height="100%" fill="#fff"/>${cells.join('')}</svg>`);
+}
+console.log(BANKS.map(b => `${b.file}: ${b.exercises.length}`).join(', '));

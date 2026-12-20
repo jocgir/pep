@@ -14,6 +14,8 @@ export interface Env {
   OFFLINE?: string;
   /** Pep's address on the shared domain: elsewhere (pages.dev), people are sent there, to share the session. */
   PEP_URL?: string;
+  /** The accounts that publish « Banques Pep » (read by every signed-in account): their ids, separated by commas. */
+  PEP_EDITORS?: string;
 }
 
 /** An untrusted JSON body: each handler reads the fields it needs and checks them. */
@@ -33,10 +35,12 @@ export interface ExerciseRow {
 export interface ImageRow {
   id: string; owner: string; type: string; fit: string; source_kind: string; source_title: string | null;
   source_publisher: string | null; source_url: string | null; source_note: string | null;
+  public_rights_confirmed_at?: string | null;
 }
 export interface ProgramRow {
   id: string; owner: string; name: string; description: string | null; slots: string; days: string;
-  position_order: string; positions_off: string; origin: string | null; created: string; updated: string;
+  position_order: string; positions_off: string; origin: string | null; parent: string | null; attribution: string | null;
+  created: string; updated: string;
 }
 export interface ItemRow {
   id: string; program_id: string; exercise_id: string; pos: number; active: number;

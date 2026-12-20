@@ -1,7 +1,9 @@
 // Writing an exercise (#exercise=<id>, or #newexercise=<bank>): its name, position, where it comes from, how it is
 // done, its default dosage, a video, and its images. Each image says where it comes from: an image of one's own, or a
 // document or site (its title, publisher and address), shown under it everywhere. Images are sent as soon as they are
-// chosen (POST /api/images); their source is saved with the exercise.
+// chosen (POST /api/images); their source is saved with the exercise. An editor of Pep also confirms, for an external
+// image, having the right to make it public (a « Banque Pep » shows only such images). An exercise of a bank shared
+// with the account is shown read only.
 import type { ExerciseView, ImageSource, ImageView, SessionView } from '../../shared/api.ts';
 import { DOSAGE_FIELDS, POSITIONS, dosageValue, type DosageField } from '../../shared/rules.ts';
 import { $, $$, app, esc, oops, toast } from './dom.ts';
@@ -10,7 +12,7 @@ import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
-import { posName } from './show.ts';
+import { posName, exerciseCard } from './show.ts';
 import { prepareImage } from './images.ts';
 
 const LAST_SOURCE = 'pep:last-source';
@@ -20,6 +22,11 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   let e: ExerciseView | null = null;
   if (id) { try { e = await api<ExerciseView>('GET', '/exercises/' + encodeURIComponent(id)); } catch (err) { fatal((err as Error).message, navLinks(s, 'banks')); return; } }
   const bank = e?.bankId ?? bankId!;
+  if (e && e.mine === false) {
+    app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap"><p><a href="#bank=${esc(bank)}">← ${h('exercise.backToBank')}</a></p>${exerciseCard(e)}</main>${footer()}`;
+    title(e.name);
+    return;
+  }
   const images: ImageView[] = e ? e.images.map(i => ({ ...i, source: { ...i.source } })) : [];
   const v = (x: string | null | undefined): string => esc(x ?? '');
   const field = (key: string, label: string, val: string | null | undefined, opts = ''): string =>
@@ -41,6 +48,7 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
         <label class="f">${h('exercise.sourceUrl')}</label><input type="url" data-k="url" maxlength="600" value="${v(sr.url)}" placeholder="https://">
       </div>
       <label class="f">${h('exercise.sourceNote')}</label><input type="text" data-k="note" maxlength="300" value="${v(sr.note)}" placeholder="${h('exercise.sourceNoteHint')}">
+      ${s.editor ? `<label class="row mt" data-ext${ext ? '' : ' hidden'} style="gap:8px"><input type="checkbox" data-k="rights" ${img.rightsConfirmed ? 'checked' : ''} style="width:22px;height:22px">${h('exercise.rights')}</label>` : ''}
     </div>`;
   };
   const drawImages = (): void => {
@@ -84,7 +92,7 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
         // A new image takes the source of the last one written: often the same document.
         const source = { ...lastSource(), note: null };
         const r = await api<{ id: string }>('POST', '/images', { data, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source });
-        images.push({ id: r.id, url: `/api/images/${r.id}`, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source });
+        images.push({ id: r.id, url: `/api/images/${r.id}`, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source, rightsConfirmed: false });
         drawImages();
       } catch (err) { oops(err); }
     }
@@ -96,7 +104,8 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
     if (!box || !k) return;
     const img = images[Number(box.dataset.img)]!;
     if (k === 'fit') { img.fit = t.value === 'contain' ? 'contain' : 'cover'; box.querySelector('.pic img')!.className = img.fit === 'contain' ? 'fit' : ''; return; }
-    if (k === 'kind') { img.source.kind = t.value === 'external' ? 'external' : 'own'; box.querySelector<HTMLElement>('[data-ext]')!.hidden = img.source.kind !== 'external'; return; }
+    if (k === 'kind') { img.source.kind = t.value === 'external' ? 'external' : 'own'; for (const x of box.querySelectorAll<HTMLElement>('[data-ext]')) x.hidden = img.source.kind !== 'external'; return; }
+    if (k === 'rights') { img.rightsConfirmed = (t as HTMLInputElement).checked; return; }
     (img.source as unknown as Record<string, string | null>)[k] = t.value.trim() || null;
   };
   app.onclick = async ev => {
@@ -117,7 +126,8 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
       images: images.map(i => i.id) };
     try {
       // The images' sources first: they are shown with the exercise.
-      for (const img of images) await api('PUT', '/images/' + encodeURIComponent(img.id), { fit: img.fit, source: img.source });
+      for (const img of images) await api('PUT', '/images/' + encodeURIComponent(img.id), { fit: img.fit, source: img.source,
+        ...(s.editor && img.source.kind === 'external' ? { confirmRights: !!img.rightsConfirmed } : {}) });
       const ext = images.filter(i => i.source.kind === 'external').pop();
       if (ext) try { localStorage.setItem(LAST_SOURCE, JSON.stringify({ ...ext.source, note: null })); } catch {}
       if (e) await api('PUT', '/exercises/' + encodeURIComponent(e.id), body);

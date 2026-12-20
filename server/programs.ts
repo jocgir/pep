@@ -1,4 +1,4 @@
-// Programs: exercises picked from the account's banks, in order, with a dosage of their own, done in some slots of
+// Programs: exercises picked from the account's banks (or copies of shared ones), in order, with a dosage of their own, done in some slots of
 // some days; and the daily check-offs.
 //
 // A program is saved whole by the « Configure » page (PUT with its settings and all its items): an exercise already in
@@ -9,6 +9,8 @@ import type { Check, ProgramView, ItemView } from '../shared/api.ts';
 import { POSITIONS, SLOTS, isDay, isSlot, readDays, readDosage, readPositionOrder, readSlots, addDays, dayKey, type Dosage, type Position, type Slot } from '../shared/rules.ts';
 import { json, fail, clip, rid, now, parseJson, placeholders } from './util.ts';
 import { needAccount } from './account.ts';
+import { reach, readProgram, accessOf, chosenShares, shareStmts, unshareStmt } from './sharing.ts';
+import type { Lang } from 'descaps-common';
 import { exerciseViews, dosageOf } from './library.ts';
 import type { Body, Env, ExerciseRow, ItemRow, ProgramRow } from './types.ts';
 
@@ -43,12 +45,13 @@ export async function createProgram(env: Env, req: Request, b: Body): Promise<Re
   const owner = await needAccount(env, req);
   return json({ id: await insertProgram(env, owner, b, null) });
 }
-export async function insertProgram(env: Env, owner: string, b: Body, origin: string | null): Promise<string> {
+export async function insertProgram(env: Env, owner: string, b: Body, origin: string | null, copy?: { parent: string; attribution: string }): Promise<string> {
   const n = await env.DB.prepare('SELECT COUNT(*) n FROM programs WHERE owner=?').bind(owner).first<number>('n');
   if ((n ?? 0) >= PROGRAM_LIMITS.programs) fail(403, 'program.tooMany', { max: PROGRAM_LIMITS.programs });
   const s = readSettings(b, defaults()), id = rid(), t = now();
-  const stmts = [env.DB.prepare(`INSERT INTO programs (id, owner, name, description, slots, days, position_order, positions_off, origin, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?)`)
-    .bind(id, owner, s.name, s.description, JSON.stringify(s.slots), JSON.stringify(s.days), JSON.stringify(s.positionOrder), JSON.stringify(s.positionsOff), origin, t, t)];
+  const stmts = [env.DB.prepare(`INSERT INTO programs (id, owner, name, description, slots, days, position_order, positions_off, origin, parent, attribution, created, updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+    .bind(id, owner, s.name, s.description, JSON.stringify(s.slots), JSON.stringify(s.days), JSON.stringify(s.positionOrder), JSON.stringify(s.positionsOff), origin,
+      copy?.parent ?? null, copy?.attribution ?? null, t, t)];
   if (Array.isArray(b.items)) stmts.push(...await itemStmts(env, owner, id, b.items, new Map()));
   await env.DB.batch(stmts);
   return id;
@@ -90,6 +93,7 @@ export async function updateProgram(env: Env, req: Request, id: string, b: Body)
   const s = readSettings(b, settingsOf(p));
   const stmts = [env.DB.prepare('UPDATE programs SET name=?, description=?, slots=?, days=?, position_order=?, positions_off=?, updated=? WHERE id=?')
     .bind(s.name, s.description, JSON.stringify(s.slots), JSON.stringify(s.days), JSON.stringify(s.positionOrder), JSON.stringify(s.positionsOff), now(), id)];
+  if (b.shares !== undefined) stmts.push(...shareStmts(env, 'program', id, await chosenShares(env, owner, b.shares)));
   if (Array.isArray(b.items)) {
     const current = new Map((await env.DB.prepare('SELECT exercise_id, id FROM program_items WHERE program_id=?').bind(id).all<{ exercise_id: string; id: string }>()).results.map(r => [r.exercise_id, r.id]));
     stmts.push(...await itemStmts(env, owner, id, b.items, current));
@@ -112,7 +116,7 @@ export async function updateItem(env: Env, req: Request, id: string, item: strin
 export async function deleteProgram(env: Env, req: Request, id: string): Promise<Response> {
   const owner = await needAccount(env, req);
   await ownProgram(env, owner, id);
-  await env.DB.prepare('DELETE FROM programs WHERE id=?').bind(id).run();
+  await env.DB.batch([env.DB.prepare('DELETE FROM programs WHERE id=?').bind(id), unshareStmt(env, 'program', id)]);
   return json({ ok: true });
 }
 
@@ -122,10 +126,12 @@ const settingsOf = (p: ProgramRow) => ({
 });
 const itemView = (r: ItemRow): ItemView => ({ id: r.id, exerciseId: r.exercise_id, active: !!r.active, dosage: dosageOf(r) as Dosage, note: r.note, slots: slotsOf(r.slots), days: daysOf(r.days) });
 
-/** GET /api/programs/:id: the program, its items and their exercises, and the account's check-offs of the last weeks. */
-export async function programView(env: Env, req: Request, id: string): Promise<Response> {
+/** GET /api/programs/:id: the program, its items and their exercises, and the account's check-offs of the last weeks.
+ *  A program shared with the account is read the same way, without check-offs. */
+export async function programView(env: Env, req: Request, id: string, lang: Lang): Promise<Response> {
   const owner = await needAccount(env, req);
-  const p = await ownProgram(env, owner, id);
+  const at = await reach(env, owner);
+  const p = await readProgram(env, owner, at, id);
   const items = (await env.DB.prepare('SELECT * FROM program_items WHERE program_id=? ORDER BY pos').bind(id).all<ItemRow>()).results;
   const exRows = (await env.DB.prepare('SELECT e.* FROM exercises e JOIN program_items i ON i.exercise_id=e.id WHERE i.program_id=?').bind(id).all<ExerciseRow>()).results;
   const since = addDays(dayKey(new Date()), -CHECK_DAYS - 1);
@@ -134,7 +140,8 @@ export async function programView(env: Env, req: Request, id: string): Promise<R
   const out: ProgramView = {
     id: p.id, ...settingsOf(p), updated: p.updated, items: items.map(itemView),
     exercises: Object.fromEntries((await exerciseViews(env, exRows)).map(e => [e.id, e])),
-    checks: checks.map(c => ({ ...c, done: !!c.done }))
+    checks: p.owner === owner ? checks.map(c => ({ ...c, done: !!c.done })) : [],
+    ...await accessOf(env, 'program', p, owner, at, lang)
   };
   return json(out);
 }

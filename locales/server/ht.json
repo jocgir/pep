@@ -22,5 +22,11 @@
   "program.noDay": "Chwazi omwen yon jou nan semèn nan.",
   "program.tooMany": "Ou rive nan limit {max, number} pwogram.",
   "import.badFile": "Fichye sa a se pa yon bank egzèsis Pep.",
-  "mail.appName": "Pep"
+  "mail.appName": "Pep",
+  "share.bad": "Pataj sa a pa valab.",
+  "share.notYourGroup": "Ou ka pataje sèlman ak pwòp gwoup ou yo.",
+  "bank.editorsOnly": "Se sèlman editè Pep yo ki pibliye bank Pep yo.",
+  "bank.rightsNeeded": "{n, plural, one {Yon imaj ekstèn pa gen konfimasyon dwa li} other {# imaj ekstèn pa gen konfimasyon dwa yo}}: yon bank Pep montre sèlman imaj li gen dwa montre.",
+  "group.notFound": "Nou pa jwenn gwoup sa a.",
+  "copy.bankName": "Egzèsis « {name} »"
 }

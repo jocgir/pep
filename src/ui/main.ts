@@ -18,6 +18,7 @@ import { viewProgram } from './program.ts';
 import { viewBank } from './bank.ts';
 import { viewExercise } from './exercise.ts';
 import { viewImport } from './importer.ts';
+import { viewGroups } from './groups.ts';
 import { viewSignIn } from './signin.ts';
 import { viewAccount } from './account.ts';
 import { sync } from './offline.ts';
@@ -43,6 +44,7 @@ async function route(): Promise<void> {
   if (q.has('programs')) return viewPrograms(s);
   if (q.has('banks')) return viewBanks(s);
   if (q.has('import')) return viewImport(s);
+  if (q.has('groups')) return viewGroups(s);
   return viewHome(s);
 }
 setRouter(() => { void route(); });

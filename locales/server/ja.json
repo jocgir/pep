@@ -22,5 +22,11 @@
   "program.noDay": "曜日を1つ以上選んでください。",
   "program.tooMany": "プログラムの上限（{max, number} 件）に達しました。",
   "import.badFile": "このファイルは Pep の運動バンクではありません。",
-  "mail.appName": "Pep"
+  "mail.appName": "Pep",
+  "share.bad": "この共有は無効です。",
+  "share.notYourGroup": "共有できるのは自分のグループだけです。",
+  "bank.editorsOnly": "Pep バンクを公開できるのは Pep の編集者だけです。",
+  "bank.rightsNeeded": "{n, plural, other {外部画像 # 件の権利が確認されていません}}。Pep バンクには権利のある画像しか表示できません。",
+  "group.notFound": "このグループは見つかりません。",
+  "copy.bankName": "「{name}」の運動"
 }

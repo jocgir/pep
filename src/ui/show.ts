@@ -1,6 +1,6 @@
 // How exercises are shown, in every view: their images with their source, their dosage as chips, thumbnails, the
 // names of positions, slots and days.
-import type { ExerciseView, ImageView, ItemView } from '../../shared/api.ts';
+import type { Access, ExerciseView, ImageView, ItemView } from '../../shared/api.ts';
 import { DOSAGE_FIELDS, effective, hasOwn, type Dosage, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
 import { formatList, formatNumber, locale } from 'descaps-common/i18n';
 import { esc } from './dom.ts';
@@ -81,4 +81,35 @@ export function notes(text: string): string {
   }
   flush();
   return out.join('');
+}
+
+/** An exercise as a card, read only: its pictures with their source, what to do, its dosage (a program's own when given). */
+export function exerciseCard(ex: ExerciseView, it: ItemView | null = null): string {
+  return `<section class="ex ro">
+    ${pictures(ex)}
+    <div>${ex.source ? `<div class="src">${esc(ex.source)}</div>` : ''}
+      <h3>${esc(ex.name)}</h3>
+      ${ex.description ? `<p>${esc(ex.description)}</p>` : ''}
+      ${ex.warning ? `<p class="warn">${esc(ex.warning)}</p>` : ''}
+      ${ex.caption ? `<p class="cap">${esc(ex.caption)}</p>` : ''}
+      ${doseChips(ex, it)}
+      ${ex.videoUrl ? `<p><a href="${esc(ex.videoUrl)}" target="_blank" rel="noopener">${h('today.video')}</a></p>` : ''}
+    </div>
+  </section>`;
+}
+
+/** How a bank or a program reaches the reader, and what it was copied from: « Banque Pep », « Shared by Ana in
+ *  Famille », « Copy of “Mobilité” by Ana ». */
+export function credit(a: Access): string {
+  const out: string[] = [];
+  if (a.official) out.push(`<span class="tag pep">${h('pep.badge')}</span>`);
+  if (!a.mine && !a.official) {
+    const groups = formatList(lang(), a.sharedIn);
+    out.push(`<span class="by">${a.author ? h('share.by', { name: a.author, groups }) : h('share.in', { groups })}</span>`);
+  }
+  if (a.attribution) {
+    const at = a.attribution;
+    out.push(`<span class="by">${at.official ? h('copy.ofPep', { name: at.name }) : at.author ? h('copy.ofBy', { name: at.name, author: at.author }) : h('copy.of', { name: at.name })}</span>`);
+  }
+  return out.length ? `<p class="credit">${out.join(' ')}</p>` : '';
 }

@@ -88,11 +88,11 @@ function accountMenu(s: SessionView, on: boolean): string {
     <button class="mi" type="button" data-signout>${h('nav.signOut')}</button>${appList(true)}</div></details>`;
 }
 
-export type Here = 'today' | 'programs' | 'banks' | 'account' | '';
-/** The top bar's links: today, programs, banks and the account menu; or signing in. */
+export type Here = 'today' | 'programs' | 'banks' | 'groups' | 'account' | '';
+/** The top bar's links: today, programs, banks, groups and the account menu; or signing in. */
 export function navLinks(s: SessionView | null, here: Here = ''): string {
   const a = (href: string, key: Parameters<typeof h>[0], on: boolean) => `<a class="l${on ? ' on' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${h(key)}</a>`;
-  if (s?.signedIn) return a('#', 'nav.today', here === 'today') + a('#programs', 'nav.programs', here === 'programs') + a('#banks', 'nav.banks', here === 'banks')
+  if (s?.signedIn) return a('#', 'nav.today', here === 'today') + a('#programs', 'nav.programs', here === 'programs') + a('#banks', 'nav.banks', here === 'banks') + a('#groups', 'nav.groups', here === 'groups')
     + (offline ? '' : accountMenu(s, here === 'account'));
   return s?.enabled ? `<a class="btn sm" href="${esc(loginUrl())}">${h('nav.login')}</a>` : '';
 }

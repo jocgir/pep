@@ -7,10 +7,14 @@ Pep garde les exercices qu’un ou une physiothérapeute, un entraîneur ou un g
 > **Pep n’est pas un avis médical.** Elle montre les exercices que vous entrez, tels que vous les entrez. Suivez les conseils de votre professionnel de la santé, et arrêtez un exercice qui fait mal. La page le dit à l’accueil, sous les exercices du jour et dans le pied de page.
 
 - **Banques** d’exercices : chaque exercice a un nom, une description, une mise en garde, une position (couché, assis, debout, au sol, autre), un lien vidéo, des images et un dosage (répétitions, maintien, repos, séries, repos entre les séries, ou une durée). Un dosage encore à confirmer est marqué « à confirmer ».
-- **Chaque image porte sa source** : la vôtre, ou le titre du document, son éditeur et son lien, affichés sous l’image. Une banque est **privée** (seul son propriétaire la voit) ; en V1, rien n’est partagé.
+- **Chaque image porte sa source** : la vôtre, ou le titre du document, son éditeur et son lien, affichés sous l’image. Une banque ou un programme est **privé** (seul son propriétaire le voit) jusqu’à ce que son propriétaire le partage.
 - **Programmes** : les exercices choisis dans une ou plusieurs banques, dans un ordre, chacun avec son propre dosage au besoin, les moments de la journée (matin, midi, soir) et les jours de la semaine. « Configurer » a quatre onglets : choisir, ordonner (avec les positions dans l’ordre où vous les faites, ou masquées), dosage, réglages.
 - **Aujourd’hui** : une case par moment de la journée pour chaque exercice, cochée quand c’est fait, une barre de progression, la semaine et la minuterie. La minuterie part du dosage (mise en place, maintien, repos, repos entre les séries ; ou une durée ; ou un compte). Ses valeurs se changent sur le moment et se gardent comme « mon dosage », l’écran reste allumé, et à la fin elle coche la case suivante.
 - **Hors ligne** : une fois ouverte, la page et les images sont gardées par un service worker (`public/sw.js`), le programme par le navigateur (`localStorage`). Les cases et dosages faits sans réseau attendent dans une file et partent au retour du réseau ; chaque case garde l’heure où elle a été cochée, si bien que deux appareils s’accordent (la plus récente l’emporte, par exercice, jour et moment).
+- **Partager avec un groupe descaps** (les groupes créés dans Potluck ou Pigeon, et leurs sous-groupes) : une banque ou un programme peut être partagé avec des groupes entiers ou des sous-groupes de son propriétaire. Leurs membres le lisent, ne le modifient jamais, et voient qui l’a partagé et où ; qui quitte le groupe perd l’accès. Un programme partagé montre ses exercices, dosages, moments et jours, jamais les cases de son propriétaire.
+- **« Faire une copie »** de ce qui vous est partagé : la copie est à vous, modifiable. Elle garde une ligne de crédit (« Copie de « Dos », de Ana », ou « Copie de la banque Pep … ») et chaque image garde sa source ; la copie d’une copie garde le premier crédit. Copier un programme copie ses exercices dans une nouvelle banque à vous, avec les dosages, moments et jours.
+- **Banques Pep** : des banques de départ que tout compte connecté peut lire et copier, ou « commencer » (une copie et un programme d’un clic) : poids du corps avec une progression des pompes par niveaux, mobilité du matin, courtes séquences de tai-chi et de qi gong, équilibre (prévention des chutes) et pauses au bureau. Elles sont illustrées de dessins originaux faits pour Pep (`scripts/figures.mjs`) et portent l’avis de santé. Seul un éditeur (`PEP_EDITORS`) publie une banque comme banque Pep, et seulement si les droits de rendre publique chaque image externe sont confirmés (qui et quand) ; une copie ne garde jamais cette confirmation.
+- **Groupes** (`#groups`) : pour chacun de vos groupes, un interrupteur pour lui montrer comment vont vos journées — les cases cochées sur les cases prévues, par jour, sur deux semaines, rien d’autre. Désactivé par défaut, groupe par groupe.
 - **Importer une banque d’un fichier** (format `pep-bank/1`, plus bas), avec ses images et un programme. Importer deux fois le même fichier ouvre le premier import.
 - **La page du genou d’avant Pep** (« Exercices – prothèse du genou », physio.descaps.ca) : ses 20 exercices deviennent un fichier de banque (`scripts/genou-bundle.mjs`). Si cette page a laissé ses réglages dans le navigateur (`ex-genou-*` dans `localStorage`), Pep propose une fois de les reprendre dans le programme : les exercices choisis, leur ordre, les positions masquées, les dosages, les notes et les cases cochées. Rien n’est effacé de l’ancienne page.
 
@@ -34,19 +38,20 @@ Ce qu’il faut :
 | Fichier | Rôle |
 |---|---|
 | `public/index.html`, `public/style.css`, `public/sw.js`, `public/manifest.webmanifest`, `public/icons/` | Le cadre de la page, ses styles, le service worker (hors ligne), la description de l’appli installable et ses icônes (des PNG tirés de `icon.svg` : iOS et Android veulent du PNG ; iOS prend `apple-touch-icon.png`, sinon il affiche une lettre sur une tuile de couleur) |
-| `src/ui/*.ts` | L’interface, un module par vue : le jour (`today`, avec `timer`), les programmes et « Configurer » (`program`), les banques (`bank`), un exercice et ses images (`exercise`, avec `images`, qui réduit une image dans le navigateur), l’import d’un fichier (`importer`), les réglages de l’ancienne page du genou (`legacy`), l’accueil, le démarrage et les listes (`home`), la connexion et le compte (`signin`, `account`) ; et les outils (`offline` : le programme gardé et les files ; `session`, `show`, `layout`, `dom`, `api`, `lang`, `nav`, `apps`). `main.ts` lit l’adresse (`#today=<programme>`, `#program=…&tab=…`, `#programs`, `#banks`, `#bank=…`, `#exercise=…`, `#newexercise=<banque>`, `#import`, `#signin`, `#account`). `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
+| `src/ui/*.ts` | L’interface, un module par vue : le jour (`today`, avec `timer`), les programmes et « Configurer » (`program`), les banques (`bank`), un exercice et ses images (`exercise`, avec `images`, qui réduit une image dans le navigateur), l’import d’un fichier (`importer`), les réglages de l’ancienne page du genou (`legacy`), l’accueil, le démarrage et les listes (`home`), les groupes et les résultats qu’on leur montre (`groups`), la connexion et le compte (`signin`, `account`) ; et les outils (`share` : le choix des groupes et sous-groupes ; `offline` : le programme gardé et les files ; `session`, `show`, `layout`, `dom`, `api`, `lang`, `nav`, `apps`). `main.ts` lit l’adresse (`#today=<programme>`, `#program=…&tab=…`, `#programs`, `#banks`, `#bank=…`, `#exercise=…`, `#newexercise=<banque>`, `#import`, `#groups`, `#signin`, `#account`). `npm run build:ui` les regroupe dans `public/app.js` et un morceau par langue (générés, pas dans git) |
 | `functions/api/[[path]].ts` | Le routeur de l’API (Cloudflare Pages Functions) : les écritures doivent être en JSON (415 sinon), chaque route a une taille maximale |
-| `server/*.ts` | L’API : la session (`account`), les montages de connexion et de compte (`auth`), banques, exercices et images (`library`), programmes, leurs éléments et les cases (`programs`), l’import d’un fichier de banque (`importer`) |
+| `server/*.ts` | L’API : la session (`account`), les montages de connexion et de compte (`auth`), banques, exercices et images (`library`), programmes, leurs éléments et les cases (`programs`), l’import d’un fichier de banque (`importer`), qui lit quoi et les résultats montrés aux groupes (`sharing`), les copies (`copies`) |
 | `shared/*.ts` | Commun au serveur et à la page : les types de l’API (`api.ts`) et les règles (`rules.ts` : positions, moments, limites et valeurs par défaut du dosage, le plan de la minuterie, jours et semaines, fusion des cases) |
 | `locales/server/<langue>.json`, `locales/ui/<langue>.json` | Les catalogues, en ICU MessageFormat ; le français est la source. L’API répond aux erreurs par `{ error, code }` |
 | `migrations/*.sql` | Les tables D1 de Pep, suivies dans `pep_migrations` |
 | `scripts/genou-bundle.mjs` | Fait le fichier de la banque du genou à partir du dossier exercices-genou (plus bas) |
 | `scripts/dev-account.mjs` | Crée un compte local prêt à l’emploi |
+| `scripts/pep-banks.mjs`, `scripts/figures.mjs`, `banks/*.json` | Les banques Pep : leurs exercices et leurs dessins (un personnage construit à partir des angles de ses membres, en SVG), écrits en fichiers de banque dans `banks/` (dans git : le contenu et les dessins sont originaux) |
 | `wrangler.example.toml` | Modèle de la configuration Cloudflare ; votre `wrangler.toml` n’est pas dans git |
 
 ### Comment c’est rangé
 
-`banks` → `exercises` (en ordre, avec leur dosage) → `exercise_images` → `images` (le fichier en BLOB, son cadrage, sa source : `own` ou `external` avec titre, éditeur, lien et note, et `public_rights_confirmed_by` / `_at`, vides tant que personne n’a confirmé les droits pour rendre publique une image externe, pour plus tard). `programs` (moments, jours, ordre des positions, positions masquées) → `program_items` (un par exercice, actif ou non, avec son propre dosage, sa note, ses moments et ses jours) → `checks` (compte, élément, jour, moment, fait, heure de la case).
+`banks` → `exercises` (en ordre, avec leur dosage) → `exercise_images` → `images` (le fichier en BLOB, son cadrage, sa source : `own` ou `external` avec titre, éditeur, lien et note, et `public_rights_confirmed_by` / `_at`, vides tant que personne n’a confirmé les droits pour rendre publique une image externe, pour plus tard). `programs` (moments, jours, ordre des positions, positions masquées) → `program_items` (un par exercice, actif ou non, avec son propre dosage, sa note, ses moments et ses jours) → `checks` (compte, élément, jour, moment, fait, heure de la case). `banks.visibility` vaut `public` pour une banque Pep. `shares` (une banque ou un programme, un groupe ou un sous-groupe, et son groupe) ; `banks.parent` / `programs.parent` et `attribution` (JSON : nom, auteur, banque Pep ou non) pour une copie ; `result_shares` (un compte, un groupe à qui il montre ses résultats). Qui est dans un groupe se lit dans la base commune à chaque requête ; Pep n’y écrit jamais.
 
 Une image est servie à `/api/images/<id>` sans session et gardée en cache pour de bon : son identifiant est aléatoire, jamais réutilisé, et elle ne s’attache qu’aux exercices de son propriétaire. Un dessin (SVG) est servi isolé, sans rien à exécuter. Les images rattachées à rien depuis une heure sont supprimées. Limites : 100 banques, 300 exercices par banque, 2000 images (400 Ko chacune) par compte.
 
@@ -78,6 +83,14 @@ npm run dev
 
 Ouvrez ensuite http://localhost:8791 et inscrivez-vous avec n’importe quelle adresse : avec `DEV=1`, le code s’affiche sur la page. `npm run dev:account` crée un compte prêt à l’emploi (`move@example.test`) et dit quel témoin régler.
 
+## Publier les banques Pep
+
+```bash
+node scripts/pep-banks.mjs
+```
+
+écrit les cinq fichiers de banque dans `banks/`. Un éditeur (son identifiant de compte dans `PEP_EDITORS`, dans `wrangler.toml`) importe chacun (**Banques → Importer une banque à partir d'un fichier**), puis l’ouvre et coche **Publier comme banque Pep**. Décocher rend la banque privée de nouveau ; les copies déjà faites restent à leurs propriétaires.
+
 ## Importer le programme du genou
 
 Les images de la page du genou viennent de documents : le fichier de banque se fait sur votre ordinateur et s’importe dans votre compte, où il reste privé. Il ne va jamais dans le dépôt (`export/` est ignoré par git), et les PDF des documents ne sont jamais publiés.
@@ -98,7 +111,7 @@ npm run typecheck
 - `test/rules.test.ts` : les dosages et leurs limites, le plan de la minuterie, jours et semaines, les exercices du jour, la fusion des cases de deux appareils.
 - `test/i18n.test.ts` : `checkCatalogs` ne trouve rien de manquant ni d’invalide, chaque message se met en forme dans chaque langue, chaque langue est traduite, et l’appli s’appelle Pep partout.
 - `test/migrations.test.ts` : les migrations s’appliquent dans l’ordre sur une base SQLite vide, avec leurs contraintes.
-- `test/api.test.mjs` démarre l’appli sur des bases locales jetables (les migrations de Pep et le vrai schéma de la base commune, des comptes inventés) et s’en sert comme la page : la session, l’inscription par code, les écritures en JSON seulement, banques, exercices et images avec leurs sources, l’isolement des dessins, la confidentialité entre comptes, les programmes et leurs éléments, les cases de deux appareils (la plus récente l’emporte), l’import d’un fichier deux fois, et la suppression.
+- `test/api.test.mjs` démarre l’appli sur des bases locales jetables (les migrations de Pep et le vrai schéma de la base commune, des comptes inventés) et s’en sert comme la page : la session, l’inscription par code, les écritures en JSON seulement, banques, exercices et images avec leurs sources, l’isolement des dessins, la confidentialité entre comptes, les programmes et leurs éléments, les cases de deux appareils (la plus récente l’emporte), l’import d’un fichier deux fois, la suppression ; le partage avec un groupe ou un sous-groupe (membres seulement, en lecture), les copies avec leur crédit et la source des images, la publication d’une banque Pep (éditeurs seulement, droits confirmés), les résultats montrés à un groupe (sur demande, rien d’autre), et l’import des fichiers des banques Pep.
 
 Les tests roulent aussi sur GitHub pour chaque PR.
 
@@ -113,8 +126,7 @@ Les tests roulent aussi sur GitHub pour chaque PR.
 
 ## La suite
 
-- **V2, le partage** : partager une banque ou un programme avec un groupe descaps (en lecture) ; « faire une copie » de ce qui vous est partagé, qui garde l’attribution de son auteur et de sa source ; et, au choix pour chaque groupe, lui partager vos résultats (les jours faits).
-- **V3, la communauté** : banques publiques, signalement et modération, et de nouvelles banques illustrées dont les droits des images sont confirmés avant qu’elles deviennent publiques.
+- **V3, la communauté** : des banques que chacun peut publier, signalement et modération, et de nouvelles banques illustrées dont les droits des images sont confirmés avant qu’elles deviennent publiques.
 
 ## Contribuer
 

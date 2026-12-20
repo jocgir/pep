@@ -1,7 +1,8 @@
 // The home page (#): signed out, what Pep is, the health notice and signing in; signed in, the day of the program
 // opened last (today.ts), or, without any program yet, how to start (a program, a bank, a bank file).
-// #programs lists the programs, #banks the banks, each with a way to make a new one.
-import type { HomeView, SessionView } from '../../shared/api.ts';
+// #programs lists the programs (the account's, then those its groups share with it), #banks the banks (the account's,
+// the « Banques Pep », those its groups share with it), each with a way to make a new one.
+import type { BankSummary, HomeView, ProgramSummary, SessionView } from '../../shared/api.ts';
 import { $, app, esc, oops } from './dom.ts';
 import { api } from './api.ts';
 import { top, footer, art, fatal, title, offlineBanner } from './layout.ts';
@@ -11,6 +12,9 @@ import { h, tx } from './lang.ts';
 import { lastProgram } from './offline.ts';
 import { viewToday } from './today.ts';
 import { legacyWaiting } from './legacy.ts';
+import { copyAndOpen } from './bank.ts';
+import { lang } from './lang.ts';
+import { formatList } from 'descaps-common/i18n';
 
 function welcome(s: SessionView): void {
   const hero = `<div class="hero"><div><h1>${h('home.headline')}</h1><p>${h('home.pitch')}</p>
@@ -38,11 +42,20 @@ function newForm(id: string, label: string, make: (name: string) => Promise<stri
 const newProgram = (): string => newForm('newProgram', tx('programs.newName'), async name => '#program=' + (await api<{ id: string }>('POST', '/programs', { name })).id + '&tab=add');
 const newBank = (): string => newForm('newBank', tx('banks.newName'), async name => '#bank=' + (await api<{ id: string }>('POST', '/banks', { name })).id);
 
+/** Who shares it, under a shared bank's or program's name: « Ana · Famille ». */
+const sharedBy = (x: { author?: string | null; sharedIn?: string[] }): string =>
+  `<small class="by">${esc([x.author, formatList(lang(), x.sharedIn ?? [])].filter(Boolean).join(' · '))}</small>`;
+const progTile = (p: ProgramSummary, shared = false): string =>
+  `<a class="tile prog" href="#${shared ? 'program' : 'today'}=${esc(p.id)}"><b>${esc(p.name)}</b><small>${h('programs.count', { n: p.count })}</small>${shared ? sharedBy(p) : ''}</a>`;
+const bankTile = (b: BankSummary, shared = false): string =>
+  `<a class="tile${b.official ? ' pep' : ''}" href="#bank=${esc(b.id)}"><b>${esc(b.name)}</b><small>${h('banks.count', { n: b.count })}${b.official ? ` · ${h('pep.badge')}` : ''}</small>${shared ? sharedBy(b) : ''}</a>`;
+
 function lists(v: HomeView, which: 'programs' | 'banks'): string {
-  if (which === 'programs') return v.programs.length ? `<div class="list">${v.programs.map(p => `<a class="tile prog" href="#today=${esc(p.id)}"><b>${esc(p.name)}</b><small>${h('programs.count', { n: p.count })}</small></a>`).join('')}</div>`
-    : `<p class="empty">${h('programs.none')}</p>`;
-  return v.banks.length ? `<div class="list">${v.banks.map(b => `<a class="tile" href="#bank=${esc(b.id)}"><b>${esc(b.name)}</b><small>${h('banks.count', { n: b.count })}</small></a>`).join('')}</div>`
-    : `<p class="empty">${h('banks.none')}</p>`;
+  if (which === 'programs') return (v.programs.length ? `<div class="list">${v.programs.map(p => progTile(p)).join('')}</div>` : `<p class="empty">${h('programs.none')}</p>`)
+    + (v.shared.programs.length ? `<section class="sec"><h2>${h('share.withMe')}</h2><div class="list">${v.shared.programs.map(p => progTile(p, true)).join('')}</div></section>` : '');
+  return (v.banks.length ? `<div class="list">${v.banks.map(b => bankTile(b)).join('')}</div>` : `<p class="empty">${h('banks.none')}</p>`)
+    + (v.pepBanks.length ? `<section class="sec"><h2>${h('pep.title')}</h2><p class="hint">${h('pep.intro')}</p><div class="list">${v.pepBanks.map(b => bankTile(b)).join('')}</div></section>` : '')
+    + (v.shared.banks.length ? `<section class="sec"><h2>${h('share.withMe')}</h2><div class="list">${v.shared.banks.map(b => bankTile(b, true)).join('')}</div></section>` : '');
 }
 
 /** Signed in: the day of the last program opened; without a program, how to start. */
@@ -58,11 +71,16 @@ export async function viewHome(s: SessionView): Promise<void> {
   app.innerHTML = top(navLinks(s, 'today')) + `<main class="wrap narrow">
     <h1>${h('start.title')}</h1><p class="hint">${h('start.intro')}</p>
     <div class="health-box"><p>${h('health.long')}</p></div>
+    ${v.pepBanks.length ? `<section class="card mt"><h2>${h('start.pep')}</h2><p class="hint">${h('start.pepHint')}</p>
+      <div class="list">${v.pepBanks.map(b => `<div class="tile pep"><b>${esc(b.name)}</b><small>${h('banks.count', { n: b.count })}</small>
+        <div class="row"><button type="button" class="btn sm" data-start="${esc(b.id)}">${h('copy.start')}</button><a class="btn sm ghost" href="#bank=${esc(b.id)}">${h('pep.see')}</a></div></div>`).join('')}</div></section>` : ''}
+    ${v.shared.programs.length ? `<section class="card mt"><h2>${h('share.withMe')}</h2><div class="list">${v.shared.programs.map(p => progTile(p, true)).join('')}</div></section>` : ''}
     <section class="card mt"><h2>${h('start.program')}</h2><p class="hint">${h('start.programHint')}</p>${newProgram()}</section>
     <section class="card mt"><h2>${h('start.bank')}</h2><p class="hint">${h('start.bankHint')}</p>${newBank()}</section>
     <section class="card mt"><h2>${h('start.import')}</h2><p class="hint">${h('start.importHint')}</p><a class="btn ghost mt" href="#import">${h('import.title')}</a></section>
   </main>${footer()}`;
   title();
+  app.onclick = e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-start]'); if (b) void copyAndOpen('banks', b.dataset.start!, true); };
 }
 
 async function listPage(s: SessionView, which: 'programs' | 'banks'): Promise<void> {

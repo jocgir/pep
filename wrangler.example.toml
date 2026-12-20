@@ -25,3 +25,6 @@ database_id = "replace-with-the-potluck-database-id"
 # The session cookie is set for this whole domain when Pep is on it (pep.descaps.ca): one sign-in for every app.
 # Elsewhere (pages.dev, localhost) the cookie is for the host only.
 COOKIE_DOMAIN = "descaps.ca"
+# The accounts that may publish a bank as a « Banque Pep » (read by every signed-in account), comma-separated account
+# ids (the account page shows nothing of it: read yours in the accounts table of the shared database). Empty: nobody.
+PEP_EDITORS = ""

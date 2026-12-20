@@ -18,17 +18,25 @@ let server;
 const wrangler = (...args) => execFileSync('npx', ['wrangler', ...args, '--local', '--persist-to', DIR], { stdio: 'pipe' });
 const hash = t => createHash('sha256').update(t).digest('hex');
 const C = `'${new Date().toISOString()}'`;
-const ANA = 't-ana', BEN = 't-ben';
+const ANA = 't-ana', BEN = 't-ben', DAN = 't-dan', EVE = 't-eve';
 
 before(async () => {
   wrangler('d1', 'migrations', 'apply', 'DB');
   wrangler('d1', 'execute', 'PL', '--file', 'node_modules/descaps-common/schema.sql');
-  // Made-up people: Ana and Ben, each with a confirmed address and a session.
-  wrangler('d1', 'execute', 'PL', '--command', `INSERT INTO accounts (id,email,created) VALUES ('acc-ana','ana@exemple.test',${C}), ('acc-ben','ben@exemple.test',${C});
-    INSERT INTO account_emails (email,account_id,confirmed) VALUES ('ana@exemple.test','acc-ana',${C}), ('ben@exemple.test','acc-ben',${C});
-    INSERT INTO sessions (hash,account_id,created,seen,agent) VALUES ('${hash(ANA)}','acc-ana',${C},${C},NULL), ('${hash(BEN)}','acc-ben',${C},${C},NULL);`);
+  // Made-up people, each with a confirmed address and a session. Ana, Ben and Dan are in the group « Famille Test »
+  // (Ana by her account, the others by their address); its sub-group « Les A » holds Ana and Ben. Eve is in no group.
+  // Ana is an editor of Pep (PEP_EDITORS).
+  const people = [['ana', ANA], ['ben', BEN], ['dan', DAN], ['eve', EVE]];
+  wrangler('d1', 'execute', 'PL', '--command', `INSERT INTO accounts (id,email,created) VALUES ${people.map(([n]) => `('acc-${n}','${n}@exemple.test',${C})`).join(',')};
+    INSERT INTO account_emails (email,account_id,confirmed) VALUES ${people.map(([n]) => `('${n}@exemple.test','acc-${n}',${C})`).join(',')};
+    INSERT INTO sessions (hash,account_id,created,seen,agent) VALUES ${people.map(([n, t]) => `('${hash(t)}','acc-${n}',${C},${C},NULL)`).join(',')};
+    INSERT INTO groups (id,name,created) VALUES ('g-fam','Famille Test',${C}), ('g-other','Autre groupe',${C});
+    INSERT INTO members (id,group_id,name,email,account_id,created) VALUES ('m-ana','g-fam','Ana',NULL,'acc-ana',${C}), ('m-ben','g-fam','Ben','ben@exemple.test',NULL,${C}),
+      ('m-dan','g-fam','Dan','dan@exemple.test',NULL,${C}), ('m-x','g-other','Xavier','x@exemple.test',NULL,${C});
+    INSERT INTO families (id,group_id,name) VALUES ('f-a','g-fam','Les A'), ('f-x','g-other','Les X');
+    INSERT INTO member_families (member_id,family_id) VALUES ('m-ana','f-a'), ('m-ben','f-a'), ('m-x','f-x');`);
   server = spawn('npx', ['wrangler', 'pages', 'dev', 'public', '--ip', '127.0.0.1', '--port', String(PORT), '--persist-to', DIR,
-    '--binding', 'DEV=1', '--binding', 'OFFLINE=1', '--binding', 'ACCOUNTS_SECRET=test-secret', '--show-interactive-dev-session=false'], { stdio: 'ignore', detached: true });
+    '--binding', 'DEV=1', '--binding', 'OFFLINE=1', '--binding', 'ACCOUNTS_SECRET=test-secret', '--binding', 'PEP_EDITORS=acc-ana', '--show-interactive-dev-session=false'], { stdio: 'ignore', detached: true });
   for (let i = 0; i < 120; i++) {
     try { if ((await fetch(BASE + '/')).ok) return; } catch {}
     await new Promise(r => setTimeout(r, 250));
@@ -201,4 +209,150 @@ test('deleting: an exercise leaves the programs, a bank takes its exercises, a p
   assert.deepEqual([p.items.length, p.checks.length], [0, 0]);
   await ok('DELETE', `/programs/${S.prog}`, null, ANA);
   assert.equal((await api('GET', `/programs/${S.prog}`, null, ANA)).status, 404);
+});
+
+test("sharing a bank with a sub-group: its members read it, nobody else; only one's own groups", async () => {
+  const opts = await ok('GET', '/share-options', null, ANA);
+  assert.deepEqual(opts.map(g => [g.id, g.families.map(f => f.id)]), [['g-fam', ['f-a']]]);
+  assert.deepEqual(await ok('GET', '/share-options', null, EVE), []);
+  S.sbank = (await ok('POST', '/banks', { name: 'Dos', description: 'Pour le dos' }, ANA)).id;
+  S.ext = (await ok('POST', '/images', { data: PNG, source: { title: 'Guide du dos', publisher: 'Clinique Exemple' } }, ANA)).id;
+  S.own = (await ok('POST', '/images', { data: SVG, fit: 'contain' }, ANA)).id;
+  S.sex = (await ok('POST', `/banks/${S.sbank}/exercises`, { name: 'Chat et vache', position: 'floor', reps: 8, images: [S.ext, S.own] }, ANA)).id;
+  assert.equal((await api('PUT', `/banks/${S.sbank}`, { shares: [{ kind: 'group', id: 'g-other' }] }, ANA)).body.code, 'share.notYourGroup');
+  assert.equal((await api('PUT', `/banks/${S.sbank}`, { shares: [{ kind: 'family', id: 'f-x' }] }, ANA)).body.code, 'share.notYourGroup');
+  assert.equal((await api('PUT', `/banks/${S.sbank}`, { shares: [{ kind: 'nope', id: 'x' }] }, ANA)).body.code, 'share.bad');
+  await ok('PUT', `/banks/${S.sbank}`, { shares: [{ kind: 'family', id: 'f-a' }] }, ANA);
+  const mine = await ok('GET', `/banks/${S.sbank}`, null, ANA);
+  assert.equal(mine.mine, true);
+  assert.deepEqual(mine.shares.map(x => [x.kind, x.id]), [['family', 'f-a']]);
+  const b = await ok('GET', `/banks/${S.sbank}`, null, BEN);
+  assert.equal(b.mine, false);
+  assert.equal(b.author, 'Ana');
+  assert.deepEqual(b.exercises[0].images.map(i => i.source.kind), ['external', 'own']);
+  assert.equal((await ok('GET', `/exercises/${S.sex}`, null, BEN)).mine, false);
+  assert.deepEqual((await ok('GET', '/home', null, BEN)).shared.banks.map(x => x.id), [S.sbank]);
+  // Dan is in the group but not in the sub-group; Eve in neither.
+  assert.equal((await api('GET', `/banks/${S.sbank}`, null, DAN)).status, 404);
+  assert.equal((await api('GET', `/banks/${S.sbank}`, null, EVE)).status, 404);
+  // Readers never change it.
+  assert.equal((await api('PUT', `/banks/${S.sbank}`, { name: 'x' }, BEN)).status, 404);
+  assert.equal((await api('PUT', `/exercises/${S.sex}`, { name: 'x' }, BEN)).status, 404);
+  assert.equal((await api('POST', `/banks/${S.sbank}/exercises`, { name: 'x' }, BEN)).status, 404);
+});
+
+test("copying a shared bank: it becomes the reader's, with the author's credit and every image's source", async () => {
+  const r = await ok('POST', `/banks/${S.sbank}/copy`, {}, BEN);
+  assert.equal(r.program, null);
+  const c = await ok('GET', `/banks/${r.bank}`, null, BEN);
+  assert.equal(c.mine, true);
+  assert.equal(c.name, 'Dos');
+  assert.deepEqual(c.attribution, { name: 'Dos', author: 'Ana', official: false });
+  const [img] = c.exercises[0].images;
+  assert.notEqual(img.id, S.ext, 'the copy has its own images');
+  assert.deepEqual([img.source.kind, img.source.title, img.source.publisher], ['external', 'Guide du dos', 'Clinique Exemple']);
+  assert.equal(img.rightsConfirmed, false);
+  // Ben changes his copy; Ana's bank stays as it was.
+  await ok('PUT', `/exercises/${c.exercises[0].id}`, { name: 'Chat et vache, doucement' }, BEN);
+  assert.equal((await ok('GET', `/banks/${S.sbank}`, null, ANA)).exercises[0].name, 'Chat et vache');
+  // Dan cannot copy what he cannot read.
+  assert.equal((await api('POST', `/banks/${S.sbank}/copy`, {}, DAN)).status, 404);
+});
+
+test("sharing a program with a group: read without the owner's check-offs, and copied whole", async () => {
+  S.sprog = (await ok('POST', '/programs', { name: 'Dos du matin', items: [{ exerciseId: S.sex }] }, ANA)).id;
+  const p0 = await ok('GET', `/programs/${S.sprog}`, null, ANA);
+  await ok('PUT', `/programs/${S.sprog}`, { slots: ['morning'], items: [{ exerciseId: S.sex, dosage: { reps: 12 }, note: 'lentement' }], shares: [{ kind: 'group', id: 'g-fam' }] }, ANA);
+  await ok('POST', '/checks', { ops: [{ item: p0.items[0].id, day: today(), slot: 'morning', done: true, at: new Date().toISOString() }] }, ANA);
+  const p = await ok('GET', `/programs/${S.sprog}`, null, DAN);
+  assert.equal(p.mine, false);
+  assert.deepEqual(p.checks, [], "the owner's check-offs stay hers");
+  assert.equal(p.exercises[S.sex].name, 'Chat et vache');
+  assert.deepEqual((await ok('GET', '/home', null, DAN)).shared.programs.map(x => x.id), [S.sprog]);
+  assert.equal((await api('GET', `/programs/${S.sprog}`, null, EVE)).status, 404);
+  assert.equal((await api('PUT', `/programs/${S.sprog}`, { name: 'x' }, DAN)).status, 404);
+  const r = await ok('POST', `/programs/${S.sprog}/copy`, null, DAN);
+  const c = await ok('GET', `/programs/${r.program}`, null, DAN);
+  assert.equal(c.mine, true);
+  assert.deepEqual(c.slots, ['morning']);
+  assert.deepEqual([c.items[0].dosage.reps, c.items[0].note], [12, 'lentement']);
+  assert.deepEqual(c.attribution, { name: 'Dos du matin', author: 'Ana', official: false });
+  assert.equal((await ok('GET', `/banks/${r.bank}`, null, DAN)).name, 'Exercices de « Dos du matin »');
+});
+
+test('a Banque Pep: published by an editor only, never with an external image whose rights are not confirmed; read by all', async () => {
+  assert.equal((await ok('GET', '/session', null, ANA)).editor, true);
+  assert.equal((await ok('GET', '/session', null, BEN)).editor, false);
+  const benBank = (await ok('POST', '/banks', { name: 'Ben publie' }, BEN)).id;
+  assert.equal((await api('PUT', `/banks/${benBank}`, { official: true }, BEN)).body.code, 'bank.editorsOnly');
+  const r = await api('PUT', `/banks/${S.sbank}`, { official: true }, ANA);
+  assert.equal(r.body.code, 'bank.rightsNeeded');
+  assert.equal((await api('GET', `/banks/${S.sbank}`, null, EVE)).status, 404);
+  await ok('PUT', `/images/${S.ext}`, { source: { kind: 'external', title: 'Guide du dos', publisher: 'Clinique Exemple' }, confirmRights: true }, ANA);
+  assert.equal((await ok('GET', `/banks/${S.sbank}`, null, ANA)).exercises[0].images[0].rightsConfirmed, true);
+  await ok('PUT', `/banks/${S.sbank}`, { official: true }, ANA);
+  const e = await ok('GET', `/banks/${S.sbank}`, null, EVE);
+  assert.deepEqual([e.mine, e.official], [false, true]);
+  assert.deepEqual((await ok('GET', '/home', null, EVE)).pepBanks.map(x => x.id), [S.sbank]);
+  assert.deepEqual((await ok('GET', '/home', null, ANA)).pepBanks, [], 'her own banks are listed as hers');
+  // Starting it: a copy and a program; the credit names the Banque Pep, not a person; the rights confirmation stays behind.
+  const c = await ok('POST', `/banks/${S.sbank}/copy`, { program: true }, EVE);
+  assert.ok(c.program);
+  const cb = await ok('GET', `/banks/${c.bank}`, null, EVE);
+  assert.deepEqual([cb.attribution.official, cb.official, cb.exercises[0].images[0].rightsConfirmed], [true, false, false]);
+  // Back to private.
+  await ok('PUT', `/banks/${S.sbank}`, { official: false }, ANA);
+  assert.equal((await api('GET', `/banks/${S.sbank}`, null, EVE)).status, 404);
+});
+
+test("results shown to a group: opt-in, the group's members only, boxes done out of planned", async () => {
+  let g = await ok('GET', `/groups?today=${today()}`, null, BEN);
+  assert.deepEqual(g.map(x => [x.id, x.name, x.sharing, x.people.length]), [['g-fam', 'Famille Test', false, 0]]);
+  assert.deepEqual(await ok('GET', '/groups', null, EVE), []);
+  assert.equal((await api('PUT', '/groups/g-fam/results', { share: true }, EVE)).body.code, 'group.notFound');
+  assert.equal((await api('PUT', '/groups/g-other/results', { share: true }, ANA)).body.code, 'group.notFound');
+  await ok('PUT', '/groups/g-fam/results', { share: true }, ANA);
+  g = await ok('GET', `/groups?today=${today()}`, null, BEN);
+  const [ana] = g[0].people;
+  assert.equal(ana.name, 'Ana');
+  assert.equal(ana.me, false);
+  assert.equal(ana.days.length, 14);
+  const last = ana.days.at(-1);
+  assert.equal(last.day, today());
+  assert.ok(last.planned >= 1 && last.done >= 1, JSON.stringify(last));
+  assert.deepEqual(Object.keys(last).sort(), ['day', 'done', 'planned'], 'nothing else is shown');
+  assert.equal((await ok('GET', `/groups?today=${today()}`, null, ANA))[0].sharing, true);
+  await ok('PUT', '/groups/g-fam/results', { share: false }, ANA);
+  assert.deepEqual((await ok('GET', `/groups?today=${today()}`, null, BEN))[0].people, []);
+});
+
+test('the Banques Pep files import as the page does it: original drawings only', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const files = readdirSync('banks').filter(f => f.endsWith('.json'));
+  assert.ok(files.length >= 5);
+  for (const f of files) {
+    const file = JSON.parse(readFileSync(join('banks', f), 'utf8'));
+    assert.equal(file.format, 'pep-bank/1');
+    assert.match(file.bank.description, /pas un avis médical/, `${f}: the health notice`);
+    for (const e of file.exercises) for (const i of e.images) assert.equal(i.source.kind, 'own', `${f}: ${e.name}`);
+  }
+  const file = JSON.parse(readFileSync('banks/equilibre.json', 'utf8'));
+  const exercises = [];
+  for (const e of file.exercises) exercises.push({ ...e, images: await Promise.all(e.images.map(async i => (await ok('POST', '/images', i, DAN)).id)) });
+  const r = await ok('POST', '/import', { ...file, exercises }, DAN);
+  const p = await ok('GET', `/programs/${r.program}`, null, DAN);
+  assert.equal(p.items.length, file.exercises.length);
+  assert.ok(Object.values(p.exercises).every(e => e.images.every(i => i.source.kind === 'own')), 'saved as own drawings: publishable as is');
+  assert.ok(p.items.every(i => i.active));
+  // Started by someone else once published: the suggested program comes along (its slots, its exercises chosen at first).
+  const body = JSON.parse(readFileSync('banks/poids-du-corps.json', 'utf8'));
+  const ex2 = [];
+  for (const e of body.exercises) ex2.push({ ...e, images: await Promise.all(e.images.map(async i => (await ok('POST', '/images', i, ANA)).id)) });
+  const pb = await ok('POST', '/import', { ...body, exercises: ex2 }, ANA);
+  await ok('PUT', `/banks/${pb.bank}`, { official: true }, ANA);
+  const started = await ok('POST', `/banks/${pb.bank}/copy`, { program: true }, EVE);
+  const sp = await ok('GET', `/programs/${started.program}`, null, EVE);
+  assert.equal(sp.name, body.program.name);
+  assert.deepEqual(sp.slots, ['morning']);
+  assert.deepEqual(sp.items.filter(i => i.active).map(i => sp.exercises[i.exerciseId].extKey).sort(), [...body.program.active].sort());
 });

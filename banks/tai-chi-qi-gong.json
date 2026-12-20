@@ -1,0 +1,254 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:tai-chi-qi-gong",
+ "bank": {
+  "name": "Tai-chi et qi gong – courtes séquences",
+  "description": "Des mouvements lents et continus inspirés du tai-chi et du qi gong, à faire en suivant la minuterie : respirez lentement, gardez les genoux souples et laissez le mouvement suivre la respiration.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel."
+ },
+ "exercises": [
+  {
+   "name": "Posture de l’arbre",
+   "description": "Debout, les pieds à la largeur des épaules, les genoux légèrement pliés. Arrondissez les bras devant la poitrine comme pour tenir un gros ballon. Restez immobile, respirez par le ventre, relâchez les épaules.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 120,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:tai-chi-qi-gong:arbre",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05MC4zIC0xNTMuMSAyMjAuMSAxNjUuMSIgd2lkdGg9IjQ0MCIgaGVpZ2h0PSIzMzAiPjxyZWN0IHg9Ii05MC4zIiB5PSItMTUzLjEiIHdpZHRoPSIyMjAuMSIgaGVpZ2h0PSIxNjUuMSIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii05MC4zIiB5MT0iMCIgeDI9IjEyOS44IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMy4xLC02MC4xIDUuNCwtMzAuMyAtMS4wLDAuMCA4LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEuNSwtMTA2LjEgMjIuMiwtOTguNCA0Mi42LC0xMDkuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTMuMSwtNjAuMSAtMS41LC0xMDYuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0zLjEsLTYwLjEgNi40LC0zMC42IDAuMCwtMC4zIDkuMCwtMC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEuNSwtMTA2LjEgMjIuNiwtOTkuNiA0Mi41LC0xMTEuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTAuNyIgY3k9Ii0xMjkuMSIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Soulever le ciel",
+   "description": "Les mains devant le ventre, paumes vers le haut. Inspirez en les montant devant vous jusqu’au-dessus de la tête, paumes vers le ciel ; expirez en les redescendant sur les côtés.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 90,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:tai-chi-qi-gong:soulever-ciel",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjcuNiAtMTY1LjcgMjM2LjkgMTc3LjciIHdpZHRoPSI0NzQiIGhlaWdodD0iMzU1Ij48cmVjdCB4PSItMTI3LjYiIHk9Ii0xNjUuNyIgd2lkdGg9IjIzNi45IiBoZWlnaHQ9IjE3Ny43IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyNy42IiB5MT0iMCIgeDI9IjEwOS4zIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMTguMywtMzEuMCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IC0zMi43LC04Mi4zIC01Mi42LC03MC44IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSAxNC4zLC04Mi4zIDM0LjMsLTcwLjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9Ii05LjIiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTE2LjIsLTYxLjkgLTE4LjMsLTMxLjAgLTE4LjMsMC4wIC0yNy4zLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yMC4yLC0xMDMuOSAtMjMuNiwtMTI4LjcgLTI0LjQsLTE1MS43IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItOS4yLC02MS45IC05LjIsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjIsLTEwMy45IDEuOCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMiwtNjEuOSAtMi4yLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMiwtNjEuOSAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMS44LC0xMDMuOSA1LjMsLTEyOC43IDYuMSwtMTUxLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii05LjIiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ouvrir et fermer",
+   "description": "Les mains devant la poitrine, paumes face à face. Inspirez en les écartant lentement, expirez en les rapprochant, comme si un ballon se gonflait et se dégonflait entre elles.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 90,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:tai-chi-qi-gong:ouvrir-fermer",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuMCAtMTU0LjQgMjIxLjggMTY2LjQiIHdpZHRoPSI0NDQiIGhlaWdodD0iMzMzIj48cmVjdCB4PSItMTIwLjAiIHk9Ii0xNTQuNCIgd2lkdGg9IjIyMS44IiBoZWlnaHQ9IjE2Ni40IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyMC4wIiB5MT0iMCIgeDI9IjEwMS44IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMSwtNjEuNCAtMjEuNSwtMzAuOCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjEsLTEwMy40IC0zMi42LC04MS43IC00NC4xLC0xMDEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTkuMSwtNjEuNCAtOS4xLC0xMDcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yMC4xLC0xMDMuNCAxLjksLTEwMy40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTE2LjEsLTYxLjQgLTIuMSwtNjEuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjEsLTYxLjQgMy4yLC0zMC44IDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjEuOSwtMTAzLjQgMTQuNCwtODEuNyAyNS45LC0xMDEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iLTkuMSIgY3k9Ii0xMzAuNCIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMSwtNjEuNCAtMjEuNSwtMzAuOCAtMTguMywwLjAgLTI3LjMsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjEsLTEwMy40IC00My42LC05NC44IC02Ni4zLC05OC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItOS4xLC02MS40IC05LjEsLTEwNy40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIwLjEsLTEwMy40IDEuOSwtMTAzLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMSwtNjEuNCAtMi4xLC02MS40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuMSwtNjEuNCAzLjIsLTMwLjggMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMS45LC0xMDMuNCAyNS4zLC05NC44IDQ4LjAsLTk4LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii05LjEiIGN5PSItMTMwLjQiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pousser la montagne",
+   "description": "Un pied en avant, le poids sur la jambe arrière, les mains près des épaules. Expirez en transférant le poids vers l’avant et en poussant doucement les mains devant vous ; inspirez en revenant.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 90,
+   "doseNote": "changez de pied à la moitié",
+   "doseTodo": false,
+   "extKey": "pep:tai-chi-qi-gong:pousser",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDQuNiAtMTUxLjYgMjE4LjEgMTYzLjYiIHdpZHRoPSI0MzYiIGhlaWdodD0iMzI3Ij48cmVjdCB4PSItMTA0LjYiIHk9Ii0xNTEuNiIgd2lkdGg9IjIxOC4xIiBoZWlnaHQ9IjE2My42IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEwNC42IiB5MT0iMCIgeDI9IjExMy41IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTMuNSwtNTguNiAtMjYuNiwtMzAuNSAtMzIuMCwwLjAgLTIzLjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTE1LjEsLTEwNC42IC0xMS42LC03OS44IC0zLjAsLTEwMS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTMuNSwtNTguNiAtMTUuMSwtMTA0LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTMuNSwtNTguNiA0LjMsLTMzLjIgMC4wLC0yLjUgOS4wLC0yLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTUuMSwtMTA0LjYgLTEwLjcsLTgwLjAgLTIuOSwtMTAxLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9Ii0xNS45IiBjeT0iLTEyNy42IiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMy41LC01OC42IC0yNi42LC0zMC41IC0zMi4wLDAuMCAtMjMuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNy4xLC0xMDQuMiAxNy43LC0xMDEuMSA0MC43LC0xMDEuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEzLjUsLTU4LjYgLTcuMSwtMTA0LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTMuNSwtNTguNiA0LjMsLTMzLjIgMC4wLC0yLjUgOS4wLC0yLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNy4xLC0xMDQuMiAxNy44LC0xMDIuMCA0MC44LC0xMDIuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTMuOSIgY3k9Ii0xMjcuMCIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Balancer les bras",
+   "description": "Debout, les genoux souples. Laissez les bras se balancer librement d’avant en arrière, portés par un léger mouvement des genoux. Le haut du corps reste détendu.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 60,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:tai-chi-qi-gong:balancer",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDguNCAtMTU0LjYgMjIyLjEgMTY2LjYiIHdpZHRoPSI0NDQiIGhlaWdodD0iMzMzIj48cmVjdCB4PSItMTA4LjQiIHk9Ii0xNTQuNiIgd2lkdGg9IjIyMi4xIiBoZWlnaHQ9IjE2Ni42IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEwOC40IiB5MT0iMCIgeDI9IjExMy43IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMi43LC02MS42IC03LjAsLTMwLjkgLTkuNywwLjAgLTAuNywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMi43LC0xMDcuNiAyMC44LC05OS4wIDQzLjUsLTk1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjcsLTYxLjYgLTIuNywtMTA3LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMi43LC02MS42IDIuNywtMzEuMSAwLjAsLTAuMiA5LjAsLTAuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjcsLTEwNy42IC0yMS44LC05MS41IC0zOC4xLC03NS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItMi43IiBjeT0iLTEzMC42IiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjcsLTYxLjYgLTcuMCwtMzAuOSAtOS43LDAuMCAtMC43LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjcsLTEwNy42IC0yMS44LC05MS41IC0zOC4xLC03NS4yIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMi43LC02MS42IC0yLjcsLTEwNy42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuNywtNjEuNiAyLjcsLTMxLjEgMC4wLC0wLjIgOS4wLC0wLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMi43LC0xMDcuNiAyMC44LC05OS4wIDQzLjUsLTk1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii0yLjciIGN5PSItMTMwLjYiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Transfert du poids",
+   "description": "Les pieds plus larges que les hanches, les genoux pliés. Transférez lentement le poids d’une jambe à l’autre, sans bouger les pieds, le regard à l’horizon.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 90,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:tai-chi-qi-gong:transfert",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTcuNiAtMTUzLjQgMjIwLjUgMTY1LjQiIHdpZHRoPSI0NDEiIGhlaWdodD0iMzMxIj48cmVjdCB4PSItMTE3LjYiIHk9Ii0xNTMuNCIgd2lkdGg9IjIyMC41IiBoZWlnaHQ9IjE2NS40IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTExNy42IiB5MT0iMCIgeDI9IjEwMi45IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTkuMiwtNjAuNiAtMjUuNiwtMzAuMyAtMzIuMSwwLjAgLTQxLjEsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE4LjQsLTEwMi40IC0zMC45LC04MC43IC01Mi41LC03Mi45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTIuMiwtNjAuNiAtNy40LC0xMDYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xOC40LC0xMDIuNCAzLjYsLTEwMi40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE5LjIsLTYwLjYgLTUuMiwtNjAuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii01LjIsLTYwLjYgNi40LC0zMS45IDAuMCwtMS42IDkuMCwtMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMy42LC0xMDIuNCAxNi4xLC04MC43IDM3LjgsLTcyLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii02LjYiIGN5PSItMTI5LjQiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  },
+  {
+   "name": "Fermeture",
+   "description": "Debout, les mains posées l’une sur l’autre sur le bas du ventre. Fermez les yeux si vous êtes stable, respirez lentement et laissez le calme s’installer.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": 60,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:tai-chi-qi-gong:fermeture",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05OC43IC0xNTUuMCAyMjIuNiAxNjcuMCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii05OC43IiB5PSItMTU1LjAiIHdpZHRoPSIyMjIuNiIgaGVpZ2h0PSIxNjcuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii05OC43IiB5MT0iMCIgeDI9IjEyMy45IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0yLjIsLTMxLjAgLTIuMiwwLjAgNi44LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIDYuNiwtODQuMiAyNy4wLC05NS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0xLjEsLTEwOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgNy41LC04NC41IDI3LjQsLTk2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii0xLjEiIGN5PSItMTMxLjAiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ]
+  }
+ ],
+ "program": {
+  "name": "Qi gong – 10 minutes",
+  "description": "- Les genoux restent souples, jamais verrouillés.\n- Le mouvement suit la respiration : lent et continu.\n- Faites-le le matin, le soir, ou les deux.",
+  "slots": [
+   "morning",
+   "evening"
+  ],
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   0
+  ],
+  "positionOrder": [
+   "standing"
+  ]
+ }
+}

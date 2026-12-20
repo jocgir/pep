@@ -19,17 +19,21 @@ export async function needAccount(env: Env, req: Request): Promise<string> {
   return (await signedIn(env, req))?.id || fail(401, 'account.loginRequired');
 }
 
+/** The account publishes « Banques Pep »: its id is in PEP_EDITORS. */
+export const isEditor = (env: Env, account: string): boolean => (env.PEP_EDITORS || '').split(',').map(x => x.trim()).filter(Boolean).includes(account);
+
 /** Sign-up and sign-in are offered: the shared database is bound and the accounts' secret is set. */
 export const accountsOn = (env: Env): boolean => !!(env.PL && env.ACCOUNTS_SECRET);
 
 /** GET /api/session */
 export async function sessionView(env: Env, req: Request, _lang: Lang): Promise<Response> {
   const out: SessionView = { enabled: accountsOn(env), site: env.PEP_URL || null, signedIn: false, email: null, lang: null,
-    password: false, needsEmail: false, image: null, account: null };
+    password: false, needsEmail: false, image: null, account: null, editor: false };
   const a = await signedIn(env, req);
   if (!a || !env.PL) return json(out);
   out.signedIn = true;
   out.account = a.id;
+  out.editor = isEditor(env, a.id);
   out.email = a.email;
   out.lang = a.lang;
   out.password = a.password;

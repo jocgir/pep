@@ -4,7 +4,9 @@
 //   2. Order: the positions, then the exercises of each, with ↑ and ↓.
 //   3. Dosage: each chosen exercise's own repetitions, hold, rest, sets, rest between sets or duration (empty: the
 //      exercise's), a note, and when it is done (its own slots and days, or the program's).
-//   4. Settings: the name, notes shown under the day, the slots of the day and the days of the week; deleting.
+//   4. Settings: the name, notes shown under the day, the slots of the day and the days of the week; whom it is shared
+//      with (members of the account's descaps groups read it and may copy it); deleting.
+// A program shared with the account is shown read only (its exercises, their dosage, when they are done), to copy.
 // Every change is saved at once (PUT /api/programs/:id with the settings and all the items, in order).
 import type { BankSummary, BankView, ExerciseView, HomeView, ItemView, ProgramView, SessionView } from '../../shared/api.ts';
 import { DOSAGE_FIELDS, POSITIONS, SLOTS, dosageValue, hasOwn, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
@@ -15,7 +17,9 @@ import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
 import { keepProgram, forgetProgram } from './offline.ts';
-import { posName, slotName, thumb, dayNames, weekOrder } from './show.ts';
+import { posName, slotName, thumb, dayNames, weekOrder, credit, exerciseCard, daysText, notes } from './show.ts';
+import { sharePicker } from './share.ts';
+import { copyAndOpen } from './bank.ts';
 
 type Tab = 'sel' | 'ord' | 'dos' | 'set' | 'add';
 const TABS = ['sel', 'ord', 'dos', 'set'] as const;
@@ -25,6 +29,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
   let p: ProgramView;
   try { p = await api<ProgramView>('GET', '/programs/' + encodeURIComponent(id)); }
   catch (e) { fatal((e as Error).message, navLinks(s, 'programs')); return; }
+  if (!p.mine) { readOnly(s, p); return; }
   let tab: Tab = (['sel', 'ord', 'dos', 'set', 'add'] as Tab[]).includes(tab0 as Tab) ? tab0 as Tab : 'sel';
   let banks: BankSummary[] | null = null, bank: BankView | null = null;
 
@@ -93,6 +98,8 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
     <label class="f" for="pdesc">${h('config.notes')}</label><textarea id="pdesc" maxlength="2000" rows="5">${esc(p.description ?? '')}</textarea><p class="hint">${h('config.notesHint')}</p>
     <label class="f">${h('config.slots')}</label>${picks('pslot', SLOTS.map(sl => [sl, slotName(sl)]), p.slots)}
     <label class="f">${h('config.days')}</label>${picks('pday', dayOpts(), p.days.map(String))}
+    <h2 class="mt">${h('share.title')}</h2><p class="hint">${h('share.programHint')}</p>
+    ${sharePicker('progShare', p.shares, async shares => { await api('PUT', '/programs/' + encodeURIComponent(p.id), { shares }); p.shares = shares.map(x => ({ ...x, name: '', group: '' })); })}
     <details class="danger"><summary>${h('config.delete')}</summary><p class="hint">${h('config.deleteHint')}</p><button type="button" class="btn danger" id="del">${h('config.deleteNow')}</button></details>`;
 
   const add = (): string => {
@@ -120,7 +127,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
   };
 
   app.innerHTML = top(navLinks(s, 'programs')) + `<main class="wrap narrow"><div class="row between"><h1 id="ptitle">${esc(p.name)}</h1>
-      <a class="btn" href="#today=${esc(p.id)}">${h('config.toDay')}</a></div>
+      <a class="btn" href="#today=${esc(p.id)}">${h('config.toDay')}</a></div>${credit(p)}
     <div class="tabs" role="tablist">${TABS.map((t, i) => `<button type="button" role="tab" data-tab="${t}" aria-selected="false">${i + 1}. ${h(`config.tab.${t}` as const)}</button>`).join('')}</div>
     <div id="cfgBody" role="tabpanel"></div></main>${footer()}`;
   title(p.name);
@@ -213,4 +220,20 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
     if (hasOwn(it.dosage) && !row.querySelector('[data-reset]')) row.querySelector('.dz')!.insertAdjacentHTML('beforeend', `<button type="button" class="link" data-reset="${esc(it.exerciseId)}">${h('config.resetDose')}</button>`);
     save(true);
   };
+}
+
+/** A program shared with the account: what is done and when, read only, to copy. */
+function readOnly(s: SessionView, p: ProgramView): void {
+  const items = p.items.filter(it => it.active && p.exercises[it.exerciseId]);
+  const groups = p.positionOrder.filter(pos => !p.positionsOff.includes(pos)).map(pos => ({ pos, its: items.filter(it => p.exercises[it.exerciseId]!.position === pos) })).filter(g => g.its.length);
+  app.innerHTML = top(navLinks(s, 'programs')) + `<main class="wrap">
+    <p><a href="#programs">← ${h('nav.programs')}</a></p>
+    <h1>${esc(p.name)}</h1>${credit(p)}
+    <p class="hint">${esc(p.slots.map(slotName).join(' · '))} — ${esc(daysText(p.days))}</p>
+    ${p.description ? `<div class="hint">${notes(p.description)}</div>` : ''}
+    <div class="row mt"><button type="button" class="btn" id="copy">${h('copy.program')}</button></div><p class="hint">${h('copy.programHint')}</p>
+    ${groups.map(g => `<h2 class="pos">${esc(posName(g.pos))}</h2>${g.its.map(it => exerciseCard(p.exercises[it.exerciseId]!, it)).join('')}`).join('') || `<p class="empty">${h('config.noneChosen')}</p>`}
+  </main>${footer()}`;
+  title(p.name);
+  app.onclick = e => { if ((e.target as HTMLElement).id === 'copy') void copyAndOpen('programs', p.id, false); };
 }

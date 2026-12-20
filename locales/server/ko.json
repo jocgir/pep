@@ -22,5 +22,11 @@
   "program.noDay": "요일을 하루 이상 선택하세요.",
   "program.tooMany": "프로그램 한도({max, number}개)에 도달했어요.",
   "import.badFile": "이 파일은 Pep 운동 모음이 아니에요.",
-  "mail.appName": "Pep"
+  "mail.appName": "Pep",
+  "share.bad": "올바르지 않은 공유예요.",
+  "share.notYourGroup": "내 그룹에만 공유할 수 있어요.",
+  "bank.editorsOnly": "Pep 운동 모음은 Pep 편집자만 게시할 수 있어요.",
+  "bank.rightsNeeded": "{n, plural, other {외부 이미지 #개의 권리 확인이 없어요}}. Pep 운동 모음에는 권리가 있는 이미지만 보여요.",
+  "group.notFound": "이 그룹을 찾을 수 없어요.",
+  "copy.bankName": "‘{name}’의 운동"
 }
