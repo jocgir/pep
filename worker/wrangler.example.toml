@@ -1,0 +1,21 @@
+# Pep's reminders Worker (worker/index.ts): sends the Web Push reminders due, every 10 minutes. Copy to worker/wrangler.toml
+# (git-ignored), with the same database as Pep's wrangler.toml. Deploy: npm run deploy:reminders
+name = "pep-reminders"
+main = "index.ts"
+compatibility_date = "2026-11-01"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pep"
+database_id = "replace-with-your-database-id"
+
+[vars]
+# The same public key as the Pages project's. The private key is a secret, on both:
+#   npx wrangler secret put VAPID_PRIVATE_KEY -c worker/wrangler.toml
+#   npx wrangler pages secret put VAPID_PRIVATE_KEY
+VAPID_PUBLIC_KEY = ""
+# Names a program in a notification in the device's language, and tells push services where the app lives.
+PEP_URL = "https://pep.descaps.ca"

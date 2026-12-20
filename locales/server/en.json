@@ -28,5 +28,15 @@
   "bank.editorsOnly": "Only Pep editors publish Pep banks.",
   "bank.rightsNeeded": "{n, plural, one {One external image is missing its rights confirmation} other {# external images are missing their rights confirmation}}: a Pep bank only shows images it has the right to show.",
   "group.notFound": "This group can't be found.",
-  "copy.bankName": "Exercises from “{name}”"
+  "copy.bankName": "Exercises from “{name}”",
+  "reminder.unavailable": "Reminders are not offered on this server.",
+  "reminder.badSubscription": "This device cannot receive reminders: its notification subscription is not recognized.",
+  "reminder.badTimezone": "This time zone is unknown.",
+  "reminder.tooMany": "This account already gets reminders on {max, number} devices, the limit.",
+  "reminder.notFound": "Reminders are not turned on for this device.",
+  "reminder.testFailed": "The notification service refused the test reminder. Turn reminders off, then on again.",
+  "reminder.testTitle": "Reminders on",
+  "reminder.testBody": "Pep will remind you of your exercises on this device.",
+  "reminder.title": "{slot, select, morning {Morning exercises} noon {Noon exercises} other {Evening exercises}}",
+  "reminder.body": "{n, plural, one {# exercise left to check off} other {# exercises left to check off}}: {programs}."
 }

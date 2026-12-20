@@ -9,6 +9,7 @@ import { api } from './api.ts';
 import { app, esc } from './dom.ts';
 import { go } from './nav.ts';
 import { appList } from './apps.ts';
+import { pushOff } from './push.ts';
 import { h, lang, choose, useLang } from './lang.ts';
 
 const KEEP = 'pep:session';
@@ -61,8 +62,9 @@ export const known = (): SessionView | null => session;
 export const forget = (): void => { session = null; };
 
 /** Signs out of every app of descaps.ca (the server removes the cookie for the whole domain and this host), then home.
- *  This device forgets its copy of the session and of the programs. */
+ *  This device forgets its copy of the session and of the programs, and stops getting the account's reminders. */
 export async function signOutNow(): Promise<void> {
+  await pushOff();
   await api('POST', '/auth/signout').catch(() => {});
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('pep:')) localStorage.removeItem(k); } catch {}
   session = null;
@@ -78,13 +80,14 @@ app.addEventListener('click', e => {
   signOutNow();
 });
 
-/** The account menu of the top bar: the account's image for Pep (if any), who is signed in, My account, Sign out,
+/** The account menu of the top bar: the account's image for Pep (if any), who is signed in, My account, Reminders, Sign out,
  *  and the other apps of descaps.ca. */
 function accountMenu(s: SessionView, on: boolean): string {
   const face = s.image ? `<img class="face" src="${esc(s.image)}" alt="" width="28" height="28">` : '';
   return `<details class="menu"><summary class="l${on ? ' on' : ''}${face ? ' has-face' : ''}" aria-label="${h('nav.accountMenu')}">${face}${h('nav.account')}</summary>
     <div class="pop">${s.email ? `<p class="who">${esc(s.email)}</p>` : ''}
-    <a class="mi" href="#account"${on ? ' aria-current="page"' : ''}>${h('nav.account')}</a>
+    <a class="mi" href="#account"${on && location.hash.startsWith('#account') ? ' aria-current="page"' : ''}>${h('nav.account')}</a>
+    <a class="mi" href="#reminders"${location.hash.startsWith('#reminders') ? ' aria-current="page"' : ''}>${h('nav.reminders')}</a>
     <button class="mi" type="button" data-signout>${h('nav.signOut')}</button>${appList(true)}</div></details>`;
 }
 

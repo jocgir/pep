@@ -28,5 +28,15 @@
   "bank.editorsOnly": "Pep バンクを公開できるのは Pep の編集者だけです。",
   "bank.rightsNeeded": "{n, plural, other {外部画像 # 件の権利が確認されていません}}。Pep バンクには権利のある画像しか表示できません。",
   "group.notFound": "このグループは見つかりません。",
-  "copy.bankName": "「{name}」の運動"
+  "copy.bankName": "「{name}」の運動",
+  "reminder.unavailable": "このサーバーではリマインダーを利用できません。",
+  "reminder.badSubscription": "この端末はリマインダーを受け取れません：通知の購読が認識されません。",
+  "reminder.badTimezone": "不明なタイムゾーンです。",
+  "reminder.tooMany": "このアカウントはすでに {max, number} 台の端末でリマインダーを受け取っています（上限）。",
+  "reminder.notFound": "この端末ではリマインダーがオンになっていません。",
+  "reminder.testFailed": "通知サービスがテスト用リマインダーを拒否しました。リマインダーをオフにしてから、もう一度オンにしてください。",
+  "reminder.testTitle": "リマインダーがオンになりました",
+  "reminder.testBody": "Pep がこの端末でエクササイズをお知らせします。",
+  "reminder.title": "{slot, select, morning {朝のエクササイズ} noon {昼のエクササイズ} other {夜のエクササイズ}}",
+  "reminder.body": "{n, plural, other {未チェックのエクササイズが # 件あります}}：{programs}。"
 }

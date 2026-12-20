@@ -3,6 +3,7 @@
 //   #programs the programs · #program=<id>[&tab=sel|ord|dos|set|add] configuring one
 //   #banks the banks · #bank=<id> a bank · #exercise=<id> / #newexercise=<bank> writing an exercise · #import a bank file
 //   #signin[&back=…] signing in or up · #account the account's addresses, password, language and images
+//   #reminders this device's exercise reminders (notifications)
 // The service worker (sw.js) keeps the page and its files for offline use; the queued check-offs are sent on start.
 import { app } from './dom.ts';
 import { setRouter, redraw } from './nav.ts';
@@ -22,6 +23,7 @@ import { viewImport } from './importer.ts';
 import { viewGroups } from './groups.ts';
 import { viewSignIn } from './signin.ts';
 import { viewAccount } from './account.ts';
+import { viewReminders } from './reminders.ts';
 import { sync } from './offline.ts';
 
 async function route(): Promise<void> {
@@ -46,6 +48,7 @@ async function route(): Promise<void> {
   if (q.has('banks')) return viewBanks(s);
   if (q.has('import')) return viewImport(s);
   if (q.has('groups')) return viewGroups(s);
+  if (q.has('reminders')) return viewReminders(s);
   return viewHome(s);
 }
 setRouter(() => { void route(); });

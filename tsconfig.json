@@ -1,5 +1,5 @@
 {
-  // Type-checks the API (Cloudflare Pages Functions, server/ and shared/) with Workers types. The UI and the tests have their own configs.
+  // Type-checks the API (Cloudflare Pages Functions, server/ and shared/) and the reminders Worker (worker/) with Workers types. The UI and the tests have their own configs.
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
@@ -18,5 +18,5 @@
     "verbatimModuleSyntax": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["functions/**/*", "server/**/*", "shared/**/*"]
+  "include": ["functions/**/*", "server/**/*", "shared/**/*", "worker/**/*"]
 }

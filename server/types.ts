@@ -16,6 +16,12 @@ export interface Env {
   PEP_URL?: string;
   /** The accounts that publish « Banques Pep » (read by every signed-in account): their ids, separated by commas. */
   PEP_EDITORS?: string;
+  /** Reminders (Web Push): the app's VAPID public key (a variable) and private key (a secret, on the Pages project and on
+   *  the reminders Worker). Without both, reminders are not offered. VAPID_SUBJECT: how push services may reach the
+   *  operator (https: or mailto:), PEP_URL when not set. */
+  VAPID_PUBLIC_KEY?: string;
+  VAPID_PRIVATE_KEY?: string;
+  VAPID_SUBJECT?: string;
 }
 
 /** An untrusted JSON body: each handler reads the fields it needs and checks them. */

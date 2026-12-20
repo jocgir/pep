@@ -28,3 +28,7 @@ COOKIE_DOMAIN = "descaps.ca"
 # The accounts that may publish a bank as a « Banque Pep » (read by every signed-in account), comma-separated account
 # ids (the account page shows nothing of it: read yours in the accounts table of the shared database). Empty: nobody.
 PEP_EDITORS = ""
+# Reminders (Web Push, server/reminders.ts): the app's VAPID public key (npm run vapid-keys makes a pair). Its private key
+# is a secret, here and on the reminders Worker (worker/wrangler.example.toml): npx wrangler pages secret put VAPID_PRIVATE_KEY
+# Empty: reminders are not offered.
+VAPID_PUBLIC_KEY = ""

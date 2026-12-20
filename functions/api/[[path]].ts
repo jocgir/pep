@@ -4,7 +4,8 @@
 // with one session for every app of the domain. Everything else belongs to the signed-in account: banks of exercises
 // and their images (server/library.ts), programs and daily check-offs (server/programs.ts), importing a bank file
 // (server/importer.ts). Banks and programs may be shared with descaps groups, and results shown to them
-// (server/sharing.ts), and copied (server/copies.ts). Images are served by their random id, without a session.
+// (server/sharing.ts), and copied (server/copies.ts). Reminders are Web Push notifications (server/reminders.ts), sent by
+// the scheduled Worker in worker/. Images are served by their random id, without a session.
 //
 // The code lives in server/ (one module per area) and shared/ (rules shared with the page). This file only routes requests.
 // Errors are { error, code }: `error` in the request's language (server/i18n.ts, locales/server/, or descaps-common's
@@ -22,6 +23,7 @@ import { createProgram, programView, updateProgram, updateItem, deleteProgram, s
 import { importBank } from '../../server/importer.ts';
 import { copyBank, copyProgram } from '../../server/copies.ts';
 import { shareOptions, groupsView, setResultShare } from '../../server/sharing.ts';
+import { reminderStatus, saveReminders, reminderOff, renewReminders, testReminder } from '../../server/reminders.ts';
 import type { Env, Body } from '../../server/types.ts';
 import type { Lang } from 'descaps-common';
 
@@ -69,6 +71,12 @@ on('POST', '/import', (env, req, b) => importBank(env, req, b));
 on('GET', '/share-options', (env, req, b, p, lang) => shareOptions(env, req, lang));
 on('GET', '/groups', (env, req, b, p, lang) => groupsView(env, req, lang));
 on('PUT', '/groups/:id/results', (env, req, b, { id }) => setResultShare(env, req, id!, b));
+// Reminders (server/reminders.ts): the endpoint of this device's push subscription comes in the body, never in the address.
+on('POST', '/reminders/status', (env, req, b) => reminderStatus(env, req, b));
+on('PUT', '/reminders', (env, req, b) => saveReminders(env, req, b));
+on('POST', '/reminders/off', (env, req, b) => reminderOff(env, req, b));
+on('POST', '/reminders/renew', (env, req, b) => renewReminders(env, req, b));
+on('POST', '/reminders/test', (env, req, b) => testReminder(env, req, b));
 
 export async function onRequest({ request, env, params }: EventContext<Env, 'path', unknown>): Promise<Response> {
   const path = '/' + ([] as string[]).concat(params.path || []).join('/');
