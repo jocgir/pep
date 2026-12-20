@@ -95,6 +95,23 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "neck",
+     "traps"
+    ],
+    "secondary": [],
+    "joints": [
+     "neck"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Neck tilt",
@@ -195,6 +212,24 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "traps"
+    ],
+    "secondary": [
+     "neck"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "mobility"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Shoulder shrugs",
@@ -284,6 +319,27 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "upperBack",
+     "shoulders"
+    ],
+    "secondary": [
+     "abs"
+    ],
+    "joints": [
+     "spine",
+     "shoulder"
+    ],
+    "types": [
+     "stretch",
+     "breathing"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Stretching your back tall",
@@ -373,6 +429,25 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "upperBack"
+    ],
+    "secondary": [
+     "shoulders"
+    ],
+    "joints": [
+     "spine",
+     "shoulder"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Arm stretch forward",
@@ -462,6 +537,28 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "hipFlexors"
+    ],
+    "secondary": [
+     "abs",
+     "quads"
+    ],
+    "joints": [
+     "hip"
+    ],
+    "types": [
+     "mobility",
+     "cardio"
+    ],
+    "patterns": [
+     "gait"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Seated march",
@@ -551,6 +648,25 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "chest",
+     "shoulders"
+    ],
+    "secondary": [
+     "upperBack"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Open the chest",
@@ -640,6 +756,29 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "full"
+    ],
+    "primary": [
+     "quads"
+    ],
+    "secondary": [
+     "calves",
+     "glutes"
+    ],
+    "joints": [
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "cardio"
+    ],
+    "patterns": [
+     "gait"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Stand up and walk",

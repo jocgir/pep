@@ -39,7 +39,8 @@ test('every message formats in every language (no argument left, no stray ICU qu
 });
 
 test('the catalogs are translated: only names and numbers may stay as in French', () => {
-  const same = (lang: string) => Object.entries(UI_CATALOGS.fr).filter(([k, v]) => (UI_CATALOGS as Record<string, Record<string, string>>)[lang]![k] === v && /[a-zé]{4}/i.test(v.replace(/\{[^}]*\}/g, '')));
+  // The tag vocabulary is left out: anatomy and sports words are often the same (Biceps, Squat, Cardio).
+  const same = (lang: string) => Object.entries(UI_CATALOGS.fr).filter(([k, v]) => !k.startsWith('tag.') && (UI_CATALOGS as Record<string, Record<string, string>>)[lang]![k] === v && /[a-zé]{4}/i.test(v.replace(/\{[^}]*\}/g, '')));
   for (const lang of LANGS.filter(l => l !== 'fr')) assert.ok(same(lang).length < 6, `${lang}: ${same(lang).map(([k]) => k).join(', ')}`);
 });
 

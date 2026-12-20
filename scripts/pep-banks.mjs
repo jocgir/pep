@@ -197,6 +197,60 @@ const BANKS = [
   }
 ];
 
+// ---------- What each exercise works (shared/tags.ts) ----------
+// T(regions, main muscles, helping muscles, joints, types, movements): space-separated values of the vocabulary.
+const T = (regions, primary, secondary, joints, types, patterns) => Object.fromEntries(Object.entries({ regions, primary, secondary, joints, types, patterns })
+  .map(([k, v]) => [k, v ? v.split(' ') : []]));
+const TAGS = {
+  'poids-du-corps': {
+    'pompes-1': T('upper', 'chest triceps', 'shoulders abs', 'shoulder elbow wrist', 'strength', 'push'),
+    'pompes-2': T('upper', 'chest triceps', 'shoulders abs', 'shoulder elbow wrist', 'strength', 'push'),
+    'pompes-3': T('upper', 'chest triceps', 'shoulders abs', 'shoulder elbow wrist', 'strength', 'push'),
+    'pompes-4': T('upper', 'chest triceps', 'shoulders abs glutes', 'shoulder elbow wrist', 'strength', 'push antiRotation'),
+    squat: T('lower', 'quads glutes', 'hamstrings adductors lowerBack', 'hip knee ankle', 'strength', 'squat'),
+    pont: T('lower', 'glutes hamstrings', 'lowerBack abs', 'hip', 'strength', 'hinge'),
+    planche: T('core', 'abs', 'obliques shoulders glutes', 'shoulder spine', 'strength', 'antiRotation'),
+    fente: T('lower', 'quads glutes', 'hamstrings adductors calves', 'hip knee ankle', 'strength balance', 'lunge'),
+  },
+  'mobilite-du-matin': {
+    'bras-ciel': T('upper', 'shoulders', 'upperBack traps', 'shoulder', 'mobility breathing', ''),
+    'cercles-epaules': T('upper', 'shoulders', 'traps upperBack', 'shoulder', 'mobility', 'rotation'),
+    'flexion-laterale': T('core', 'obliques', 'upperBack lowerBack', 'spine', 'stretch mobility', ''),
+    hanches: T('lower', 'glutes hipFlexors', 'lowerBack obliques', 'hip spine', 'mobility', 'rotation'),
+    'flexion-avant': T('full', 'hamstrings lowerBack', 'calves glutes', 'spine hip', 'stretch', 'hinge'),
+    'chat-vache': T('core', 'lowerBack abs', 'upperBack neck', 'spine', 'mobility', ''),
+    'mollet-mur': T('lower', 'calves', 'hipFlexors', 'ankle knee', 'stretch', ''),
+  },
+  'tai-chi-qi-gong': {
+    arbre: T('full', 'quads', 'glutes shoulders abs', 'knee hip', 'balance breathing strength', ''),
+    'soulever-ciel': T('upper', 'shoulders', 'upperBack traps abs', 'shoulder spine', 'mobility breathing', ''),
+    'ouvrir-fermer': T('upper', 'shoulders chest', 'upperBack', 'shoulder', 'mobility breathing', ''),
+    pousser: T('full', 'quads shoulders', 'glutes triceps', 'knee hip shoulder elbow', 'balance breathing', 'push'),
+    balancer: T('full', 'shoulders', 'obliques calves', 'shoulder knee', 'mobility cardio', 'rotation'),
+    transfert: T('lower', 'quads glutes', 'adductors abductors', 'hip knee ankle', 'balance', ''),
+    fermeture: T('core', '', '', '', 'breathing', ''),
+  },
+  equilibre: {
+    'assis-debout': T('lower', 'quads glutes', 'hamstrings abs', 'hip knee', 'strength balance', 'squat'),
+    'une-jambe': T('lower', 'glutes abductors', 'calves abs', 'hip ankle', 'balance', ''),
+    tandem: T('lower', 'calves', 'abductors adductors abs', 'ankle hip', 'balance', ''),
+    pointes: T('lower', 'calves', '', 'ankle', 'strength balance', ''),
+    talons: T('lower', 'tibialis', '', 'ankle', 'strength balance', ''),
+    cote: T('lower', 'abductors glutes', 'obliques', 'hip', 'strength balance', ''),
+    'marche-sur-place': T('lower', 'hipFlexors quads', 'calves abs', 'hip knee ankle', 'cardio balance', 'gait'),
+  },
+  'pauses-au-bureau': {
+    cou: T('upper', 'neck traps', '', 'neck', 'stretch', ''),
+    epaules: T('upper', 'traps', 'neck', 'shoulder', 'mobility', ''),
+    'dos-assis': T('upper', 'upperBack shoulders', 'abs', 'spine shoulder', 'stretch breathing', ''),
+    'bras-avant': T('upper', 'upperBack', 'shoulders', 'spine shoulder', 'stretch', ''),
+    genoux: T('lower', 'hipFlexors', 'abs quads', 'hip', 'mobility cardio', 'gait'),
+    poitrine: T('upper', 'chest shoulders', 'upperBack', 'shoulder', 'stretch', ''),
+    'se-lever': T('full', 'quads', 'calves glutes', 'hip knee ankle', 'cardio', 'gait'),
+  },
+};
+for (const b of BANKS) for (const e of b.exercises) if (!TAGS[b.file]?.[e.key]) throw new Error(`No tags for ${b.file}/${e.key}`);
+
 // ---------- Texts and their translations ----------
 const LANGS = ['en', 'es', 'pt', 'de', 'it', 'zh', 'ja', 'ru', 'ko', 'hi', 'ht'];
 const texts = { health: HEALTH };
@@ -241,6 +295,7 @@ for (const b of BANKS) {
     return { name: e.name, description: e.text, warning: null, caption: null, note: null, source: null, position: e.position, videoUrl: null,
       ...DOSE, ...e.dose, doseNote: e.doseNote ?? null, doseTodo: false, extKey: `pep:${b.file}:${e.key}`,
       images: [{ data: svgData(e.fig), fit: 'contain', source: SOURCE }],
+      tags: TAGS[b.file][e.key],
       i18n: i18n({ name: `${b.file}.${e.key}.name`, description: `${b.file}.${e.key}.text`, ...(e.doseNote ? { doseNote: `${b.file}.${e.key}.doseNote` } : {}) }) };
   });
   const positionOrder = [...new Set(b.exercises.map(e => e.position))];

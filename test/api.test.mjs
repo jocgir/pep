@@ -196,7 +196,7 @@ test('importing a bank file: its exercises, images and program; the same file tw
   assert.deepEqual(p.positionOrder.slice(0, 2), ['sitting', 'lying']);
   assert.equal(p.exercises[p.items[0].exerciseId].images[0].source.publisher, 'Physio Exemple');
   const again = await ok('POST', '/import', file, ANA);
-  assert.deepEqual(again, { bank: r.bank, program: r.program, existing: true });
+  assert.deepEqual(again, { bank: r.bank, program: r.program, existing: true, tagged: 0 });
   assert.equal((await api('POST', '/import', { format: 'other' }, ANA)).body.code, 'import.badFile');
   assert.equal((await api('POST', '/import', { ...file, origin: 'autre', exercises: [{ name: '' }] }, ANA)).body.code, 'import.badFile');
 });
@@ -339,6 +339,7 @@ test('the Banques Pep files import as the page does it: original drawings only',
     assert.equal(file.lang, 'fr');
     for (const x of [file.bank, file.program, ...file.exercises]) assert.equal(Object.keys(x.i18n).length, 11, `${f}: ${x.name}`);
     assert.ok(file.exercises.every(e => e.i18n.en.mt === true && e.i18n.en.name));
+    assert.ok(file.exercises.every(e => e.tags?.types.length && e.tags.regions.length), `${f}: every exercise is tagged`);
   }
   const file = JSON.parse(readFileSync('banks/equilibre.json', 'utf8'));
   const exercises = [];
@@ -400,4 +401,29 @@ test("bank texts in the reader's language: readers see a translation, the owner 
   // Changing only the bank's order keeps its translated name.
   await ok('PUT', `/banks/${c.bank}`, { order: [cb.exercises[0].id] }, BEN);
   assert.equal((await ok('GET', `/banks/${c.bank}`, null, DAN)).name, 'Équilibre');
+});
+
+test('exercise tags: from a file, kept by edits and copies; importing the file again brings new tags without sending anything else', async () => {
+  const file = { format: 'pep-bank/1', origin: 'test-tags', bank: { name: 'Jambes' }, program: null,
+    exercises: [{ name: 'Mini-squat', extKey: 'j:1', images: [], tags: { regions: ['lower'], primary: ['quads', 'glutes'], joints: ['knee'], types: ['strength'], patterns: ['squat', 'dance'] } },
+      { name: 'Pont', extKey: 'j:2', images: [] }] };
+  const r = await ok('POST', '/import', file, BEN);
+  let b = await ok('GET', `/banks/${r.bank}`, null, BEN);
+  assert.deepEqual(b.exercises[0].tags, { regions: ['lower'], primary: ['quads', 'glutes'], secondary: [], joints: ['knee'], types: ['strength'], patterns: ['squat'] });
+  assert.equal(b.exercises[1].tags, null);
+  // The editor does not send tags: saving keeps them.
+  await ok('PUT', `/exercises/${b.exercises[0].id}`, { name: 'Mini-squat lent', position: 'standing' }, BEN);
+  assert.deepEqual((await ok('GET', `/exercises/${b.exercises[0].id}`, null, BEN)).tags.primary, ['quads', 'glutes']);
+  // A copy keeps them.
+  await ok('PUT', `/banks/${r.bank}`, { shares: [{ kind: 'family', id: 'f-a' }] }, BEN);
+  const c = await ok('POST', `/banks/${r.bank}/copy`, {}, ANA);
+  assert.deepEqual((await ok('GET', `/banks/${c.bank}`, null, ANA)).exercises[0].tags.joints, ['knee']);
+  // The page asks first whether the file was imported (no images sent); a new file is not imported by that question.
+  assert.deepEqual(await ok('POST', '/import', { ...file, origin: 'test-tags-new', onlyIfImported: true }, BEN), { bank: null, program: null });
+  assert.equal((await ok('GET', '/home', null, BEN)).banks.filter(x => x.name === 'Jambes').length, 1);
+  // The same file again, now with tags on the second exercise: they reach the bank already there, nothing else changes.
+  const again = await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [file.exercises[0], { ...file.exercises[1], name: 'Autre nom', tags: { regions: ['lower'], primary: ['glutes'], types: ['strength'], patterns: ['hinge'] } }] }, BEN);
+  assert.deepEqual([again.bank, again.existing, again.tagged], [r.bank, true, 2]);
+  b = await ok('GET', `/banks/${r.bank}`, null, BEN);
+  assert.deepEqual([b.exercises[1].name, b.exercises[1].tags.patterns], ['Pont', ['hinge']]);
 });

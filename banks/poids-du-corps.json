@@ -95,6 +95,30 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "chest",
+     "triceps"
+    ],
+    "secondary": [
+     "shoulders",
+     "abs"
+    ],
+    "joints": [
+     "shoulder",
+     "elbow",
+     "wrist"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "push"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Push-ups – level 1: against the wall",
@@ -184,6 +208,30 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "chest",
+     "triceps"
+    ],
+    "secondary": [
+     "shoulders",
+     "abs"
+    ],
+    "joints": [
+     "shoulder",
+     "elbow",
+     "wrist"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "push"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Push-ups – level 2: incline",
@@ -273,6 +321,30 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "chest",
+     "triceps"
+    ],
+    "secondary": [
+     "shoulders",
+     "abs"
+    ],
+    "joints": [
+     "shoulder",
+     "elbow",
+     "wrist"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "push"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Push-ups – level 3: on the knees",
@@ -362,6 +434,32 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "chest",
+     "triceps"
+    ],
+    "secondary": [
+     "shoulders",
+     "abs",
+     "glutes"
+    ],
+    "joints": [
+     "shoulder",
+     "elbow",
+     "wrist"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "push",
+     "antiRotation"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Push-ups – level 4: full",
@@ -451,6 +549,31 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "quads",
+     "glutes"
+    ],
+    "secondary": [
+     "hamstrings",
+     "adductors",
+     "lowerBack"
+    ],
+    "joints": [
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "squat"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Squats",
@@ -540,6 +663,28 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "glutes",
+     "hamstrings"
+    ],
+    "secondary": [
+     "lowerBack",
+     "abs"
+    ],
+    "joints": [
+     "hip"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "hinge"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Glute bridge",
@@ -629,6 +774,29 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "shoulders",
+     "glutes"
+    ],
+    "joints": [
+     "shoulder",
+     "spine"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Plank",
@@ -718,6 +886,32 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "quads",
+     "glutes"
+    ],
+    "secondary": [
+     "hamstrings",
+     "adductors",
+     "calves"
+    ],
+    "joints": [
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "strength",
+     "balance"
+    ],
+    "patterns": [
+     "lunge"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Reverse lunges",

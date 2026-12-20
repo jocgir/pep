@@ -9,7 +9,7 @@ import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
-import { posName, thumb, notes, credit, exerciseCard } from './show.ts';
+import { posName, thumb, notes, credit, exerciseCard, tagFilter, tagValues, applyTagFilter } from './show.ts';
 import { sharePicker } from './share.ts';
 
 export async function viewBank(s: SessionView, id: string): Promise<void> {
@@ -26,7 +26,8 @@ export async function viewBank(s: SessionView, id: string): Promise<void> {
       <p><a href="#banks">← ${h('nav.banks')}</a></p>
       <h1>${esc(b.name)}</h1>${credit(b)}${b.official ? `<div class="health-box"><p>${h('health.short')}</p></div>` : ''}${b.description ? `<div class="hint">${notes(b.description)}</div>` : ''}
       <div class="row mt"><a class="btn" href="#newexercise=${esc(b.id)}">${h('bank.newExercise')}</a>${n ? `<button type="button" class="btn ghost" id="mkProgram">${h('bank.makeProgram')}</button>` : ''}</div>
-      <div class="grp mt">${b.exercises.map((e, i) => `<div class="it"><a class="it" style="flex:1;border:0;padding:0" href="#exercise=${esc(e.id)}">${thumb(e)}<span class="nm"><b>${esc(e.name)}</b><small>${esc(posName(e.position))}${e.source ? ' · ' + esc(e.source) : ''}</small></span></a>
+      ${tagFilter('tagf', b.exercises)}
+      <div class="grp mt">${b.exercises.map((e, i) => `<div class="it" data-tags="${esc(tagValues(e.tags).join(' '))}"><a class="it" style="flex:1;border:0;padding:0" href="#exercise=${esc(e.id)}">${thumb(e)}<span class="nm"><b>${esc(e.name)}</b><small>${esc(posName(e.position))}${e.source ? ' · ' + esc(e.source) : ''}</small></span></a>
         <span class="mv"><button type="button" data-mv="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="${h('config.up', { what: e.name })}">↑</button><button type="button" data-mv="${i}" data-d="1" ${i === n - 1 ? 'disabled' : ''} aria-label="${h('config.down', { what: e.name })}">↓</button></span></div>`).join('')
         || `<p class="empty" style="padding:10px 14px">${h('config.bankEmpty')}</p>`}</div>
       <details class="mt"${b.shares.length ? ' open' : ''}><summary>${h('share.title')}${b.shares.length ? ` · ${h('share.count', { n: b.shares.length })}` : ''}</summary>
@@ -49,6 +50,7 @@ export async function viewBank(s: SessionView, id: string): Promise<void> {
   };
   draw();
 
+  app.onchange = e => { const t = e.target as HTMLSelectElement; if (t.id === 'tagf') applyTagFilter(t.value); };
   app.onclick = async e => {
     const t = e.target as HTMLElement;
     const m = t.closest<HTMLElement>('[data-mv]');
@@ -98,9 +100,11 @@ function readOnly(s: SessionView, b: BankView): void {
     ${b.description ? `<div class="hint">${notes(b.description)}</div>` : ''}
     <div class="row mt">${b.exercises.length ? `<button type="button" class="btn" id="start">${h('copy.start')}</button>` : ''}<button type="button" class="btn ghost" id="copy">${h('copy.bank')}</button></div>
     <p class="hint">${h(b.official ? 'copy.pepHint' : 'copy.hint')}</p>
+    ${tagFilter('tagf', b.exercises)}
     ${b.exercises.map(e => exerciseCard(e)).join('') || `<p class="empty">${h('config.bankEmpty')}</p>`}
   </main>${footer()}`;
   title(b.name);
+  app.onchange = e => { const t = e.target as HTMLSelectElement; if (t.id === 'tagf') applyTagFilter(t.value); };
   app.onclick = e => {
     const t = e.target as HTMLElement;
     if (t.id === 'start') void copyAndOpen('banks', b.id, true);

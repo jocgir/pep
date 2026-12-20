@@ -95,6 +95,26 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "shoulders"
+    ],
+    "secondary": [
+     "upperBack",
+     "traps"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "mobility",
+     "breathing"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Arms to the sky",
@@ -184,6 +204,27 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "shoulders"
+    ],
+    "secondary": [
+     "traps",
+     "upperBack"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "mobility"
+    ],
+    "patterns": [
+     "rotation"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Shoulder circles",
@@ -284,6 +325,26 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "obliques"
+    ],
+    "secondary": [
+     "upperBack",
+     "lowerBack"
+    ],
+    "joints": [
+     "spine"
+    ],
+    "types": [
+     "stretch",
+     "mobility"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Side bend",
@@ -384,6 +445,29 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "glutes",
+     "hipFlexors"
+    ],
+    "secondary": [
+     "lowerBack",
+     "obliques"
+    ],
+    "joints": [
+     "hip",
+     "spine"
+    ],
+    "types": [
+     "mobility"
+    ],
+    "patterns": [
+     "rotation"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Hip circles",
@@ -484,6 +568,29 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "full"
+    ],
+    "primary": [
+     "hamstrings",
+     "lowerBack"
+    ],
+    "secondary": [
+     "calves",
+     "glutes"
+    ],
+    "joints": [
+     "spine",
+     "hip"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": [
+     "hinge"
+    ]
+   },
    "i18n": {
     "en": {
      "name": "Gentle forward bend",
@@ -573,6 +680,26 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "lowerBack",
+     "abs"
+    ],
+    "secondary": [
+     "upperBack",
+     "neck"
+    ],
+    "joints": [
+     "spine"
+    ],
+    "types": [
+     "mobility"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Cat and cow",
@@ -662,6 +789,25 @@
      }
     }
    ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "calves"
+    ],
+    "secondary": [
+     "hipFlexors"
+    ],
+    "joints": [
+     "ankle",
+     "knee"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
    "i18n": {
     "en": {
      "name": "Calf stretch",

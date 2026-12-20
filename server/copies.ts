@@ -18,7 +18,7 @@ import { t } from './i18n.ts';
 import { forCopy } from './translations.ts';
 import type { BankRow, Body, Env, ExerciseRow, ItemRow, ProgramRow } from './types.ts';
 
-const COLS = 'pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n';
+const COLS = 'pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, tags';
 
 /** What a copy of this bank or program credits: what it credits already, else itself and its author. */
 async function creditOf(env: Env, row: BankRow | ProgramRow, official: boolean, account: string): Promise<string> {
@@ -47,7 +47,7 @@ async function copyExercises(env: Env, account: string, bank: string, rows: Exer
   for (const [old, id] of newImage) stmts.push(env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, created)
     SELECT ?, ?, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, ? FROM images WHERE id=?`).bind(id, account, t0, old));
   for (const [i, r] of rows.entries()) stmts.push(env.DB.prepare(`INSERT INTO exercises (id, bank_id, ${COLS}, created, updated)
-    SELECT ?, ?, ?, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, ?, ? FROM exercises WHERE id=?`)
+    SELECT ?, ?, ?, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, tags, ?, ? FROM exercises WHERE id=?`)
     .bind(ids.get(r.id), bank, i, t0, t0, r.id));
   const langs = new Set<string | null>();
   for (const r of rows) {

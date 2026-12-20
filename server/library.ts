@@ -9,11 +9,12 @@
 import type { BankSummary, BankView, ExerciseView, HomeView, ImageSource, ImageView } from '../shared/api.ts';
 import type { Lang } from 'descaps-common';
 import { POSITIONS, isPosition, readDosage, type Dosage } from '../shared/rules.ts';
-import { json, fail, clip, rid, now, safeUrl, placeholders } from './util.ts';
+import { json, fail, clip, rid, now, safeUrl, placeholders, parseJson } from './util.ts';
 import { needAccount, isEditor } from './account.ts';
 import { reach, readBank as readableBank, accessOf, chosenShares, shareStmts, unshareStmt, sharedLists } from './sharing.ts';
 import type { BankRow, Body, Env, ExerciseRow, ImageRow } from './types.ts';
 import { localize, readI18n, textsChanged } from './translations.ts';
+import { readTags } from '../shared/tags.ts';
 
 /** Limits: enough for any real use, small enough to keep one account from filling the database. */
 export const LIMITS = { banks: 100, exercisesPerBank: 300, images: 2000, imageBytes: 400_000 };
@@ -195,7 +196,7 @@ export async function exerciseViews(env: Env, rows: ExerciseRow[]): Promise<Exer
   return rows.map(r => ({
     id: r.id, bankId: r.bank_id, name: r.name, description: r.description, warning: r.warning, caption: r.caption, note: r.note,
     source: r.source, position: isPosition(r.position) ? r.position : 'other', videoUrl: r.video_url, dosage: dosageOf(r),
-    doseNote: r.dose_note, doseTodo: !!r.dose_todo, images: imgs.get(r.id) || [], extKey: r.ext_key
+    doseNote: r.dose_note, doseTodo: !!r.dose_todo, images: imgs.get(r.id) || [], extKey: r.ext_key, tags: readTags(parseJson(r.tags, null))
   }));
 }
 /** An exercise of the account, with its bank's owner checked, or 404. */
@@ -225,12 +226,15 @@ export async function exerciseStmts(env: Env, owner: string, id: string, bankId:
   const e = readExercise(b), t = now(), d = e.dosage;
   // A new exercise may come with translations (a bank file); a changed text drops them.
   const i18n = pos != null ? readI18n('exercise', b.i18n, null) : cur && !textsChanged('exercise', cur, e) ? cur.i18n : null;
+  // Its tags: given (a bank file), else kept.
+  const tagsIn = b.tags !== undefined ? readTags(b.tags) : undefined;
+  const tags = tagsIn !== undefined ? (tagsIn ? JSON.stringify(tagsIn) : null) : cur?.tags ?? null;
   const vals = [e.name, e.description, e.warning, e.caption, e.note, e.source, e.position, e.videoUrl, d.reps, d.hold, d.rest, d.sets, d.setRest, d.duration, e.doseNote, e.doseTodo ? 1 : 0];
   const stmts: D1PreparedStatement[] = [pos != null
-    ? env.DB.prepare(`INSERT INTO exercises (id, bank_id, pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, created, updated)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, bankId, pos, ...vals, e.extKey, i18n, t, t)
-    : env.DB.prepare(`UPDATE exercises SET name=?, description=?, warning=?, caption=?, note=?, source=?, position=?, video_url=?, reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=?, dose_note=?, dose_todo=?, i18n=?, updated=? WHERE id=?`)
-        .bind(...vals, i18n, t, id)];
+    ? env.DB.prepare(`INSERT INTO exercises (id, bank_id, pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, tags, created, updated)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, bankId, pos, ...vals, e.extKey, i18n, tags, t, t)
+    : env.DB.prepare(`UPDATE exercises SET name=?, description=?, warning=?, caption=?, note=?, source=?, position=?, video_url=?, reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=?, dose_note=?, dose_todo=?, i18n=?, tags=?, updated=? WHERE id=?`)
+        .bind(...vals, i18n, tags, t, id)];
   if (b.images !== undefined) {
     const imgs = await ownImages(env, owner, b.images);
     stmts.push(env.DB.prepare('DELETE FROM exercise_images WHERE exercise_id=?').bind(id));

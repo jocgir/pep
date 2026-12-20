@@ -31,7 +31,7 @@ export interface ExerciseRow {
   caption: string | null; note: string | null; source: string | null; position: string; video_url: string | null;
   reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
   duration: number | null; dose_note: string | null; dose_todo: number; ext_key: string | null;
-  created: string; updated: string; i18n: string | null;
+  created: string; updated: string; i18n: string | null; tags: string | null;
 }
 export interface ImageRow {
   id: string; owner: string; type: string; fit: string; source_kind: string; source_title: string | null;

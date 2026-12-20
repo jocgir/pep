@@ -32,6 +32,13 @@ export function viewImport(s: SessionView): void {
       const btn = $<HTMLButtonElement>('#go'), bar = $<HTMLProgressElement>('#bar');
       btn.disabled = true; bar.hidden = false;
       try {
+        // Imported already? Then nothing is sent again (the server brings the file's tags to that bank).
+        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: f.exercises.map(e => ({ ...e, images: [] })) });
+        if (had.bank) {
+          toast(had.tagged ? tx('import.tagged', { n: had.tagged }) : tx('import.existing'));
+          go(had.program ? 'today=' + had.program : 'bank=' + had.bank);
+          return;
+        }
         const exercises = [];
         for (const e of f.exercises) {
           const ids: string[] = [];

@@ -12,7 +12,7 @@ import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
-import { posName, exerciseCard } from './show.ts';
+import { posName, exerciseCard, tagChips } from './show.ts';
 import { prepareImage } from './images.ts';
 
 const LAST_SOURCE = 'pep:last-source';
@@ -56,7 +56,7 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   };
 
   app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap narrow"><p><a href="#bank=${esc(bank)}">← ${h('exercise.backToBank')}</a></p>
-    <h1>${e ? esc(e.name) : h('exercise.new')}</h1>
+    <h1>${e ? esc(e.name) : h('exercise.new')}</h1>${e ? tagChips(e.tags) : ''}
     <form id="exForm" class="card mt">
       ${field('name', tx('exercise.name'), e?.name, 'maxlength="160" required')}
       <div class="cols"><div><label class="f" for="position">${h('exercise.position')}</label><select id="position">${POSITIONS.map(p => `<option value="${p}"${(e?.position ?? 'other') === p ? ' selected' : ''}>${esc(posName(p))}</option>`).join('')}</select></div>
