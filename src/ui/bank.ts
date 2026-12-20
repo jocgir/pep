@@ -9,7 +9,7 @@ import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
-import { posName, thumb, notes, credit, exerciseCard, tagFilter, tagValues, applyTagFilter } from './show.ts';
+import { posName, thumb, notes, credit, exerciseCard, tagChips, tagFilter, tagValues, applyTagFilter } from './show.ts';
 import { sharePicker } from './share.ts';
 
 export async function viewBank(s: SessionView, id: string): Promise<void> {
@@ -27,7 +27,7 @@ export async function viewBank(s: SessionView, id: string): Promise<void> {
       <h1>${esc(b.name)}</h1>${credit(b)}${b.official ? `<div class="health-box"><p>${h('health.short')}</p></div>` : ''}${b.description ? `<div class="hint">${notes(b.description)}</div>` : ''}
       <div class="row mt"><a class="btn" href="#newexercise=${esc(b.id)}">${h('bank.newExercise')}</a>${n ? `<button type="button" class="btn ghost" id="mkProgram">${h('bank.makeProgram')}</button>` : ''}</div>
       ${tagFilter('tagf', b.exercises)}
-      <div class="grp mt">${b.exercises.map((e, i) => `<div class="it" data-tags="${esc(tagValues(e.tags).join(' '))}"><a class="it" style="flex:1;border:0;padding:0" href="#exercise=${esc(e.id)}">${thumb(e)}<span class="nm"><b>${esc(e.name)}</b><small>${esc(posName(e.position))}${e.source ? ' · ' + esc(e.source) : ''}</small></span></a>
+      <div class="grp mt">${b.exercises.map((e, i) => `<div class="it" data-tags="${esc(tagValues(e.tags).join(' '))}"><a class="it" style="flex:1;border:0;padding:0" href="#exercise=${esc(e.id)}">${thumb(e)}<span class="nm"><b>${esc(e.name)}</b><small>${esc(posName(e.position))}${e.source ? ' · ' + esc(e.source) : ''}</small>${tagChips(e.tags, true)}</span></a>
         <span class="mv"><button type="button" data-mv="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="${h('config.up', { what: e.name })}">↑</button><button type="button" data-mv="${i}" data-d="1" ${i === n - 1 ? 'disabled' : ''} aria-label="${h('config.down', { what: e.name })}">↓</button></span></div>`).join('')
         || `<p class="empty" style="padding:10px 14px">${h('config.bankEmpty')}</p>`}</div>
       <details class="mt"${b.shares.length ? ' open' : ''}><summary>${h('share.title')}${b.shares.length ? ` · ${h('share.count', { n: b.shares.length })}` : ''}</summary>

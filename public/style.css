@@ -176,6 +176,8 @@ h2.pos{margin-top:24px}
 .tg-primary{font-weight:700}
 .tg-secondary{color:var(--soft)}
 .tg-joints,.tg-patterns{background:transparent;border:1px solid var(--line);color:var(--soft)}
+.tags.sm{margin:4px 0 0;gap:4px}
+.tags.sm .tg{font-size:11.5px;padding:1px 7px}
 .tagf{margin:14px 0 4px}
 .tagf select{width:auto;max-width:100%}
 @media(max-width:640px){.ex,.ex.ro{grid-template-columns:120px minmax(0,1fr)}.checks{grid-column:1/-1}}
