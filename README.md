@@ -27,7 +27,7 @@ Pep is free software ([AGPL-3.0](LICENSE)): you may run it yourself or propose i
 
 ## Accounts: shared with every app of descaps.ca
 
-Pep uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)), like [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon) and [Popote](https://github.com/jocgir/popote): one account and one session for every app. Sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Pep's frame (`mountSignIn`, `mountAccountPage`); the server mounts descaps-common's handlers under `/api/auth` and `/api/account` (`server/auth.ts`), which only email their codes in Pep's look. The account menu lists the other apps (`descapsApps`, where Pep has its own entry since descaps-common 1.6.0).
+Pep uses descaps.ca's shared accounts ([descaps-common](https://github.com/jocgir/descaps-common)), like [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon) and [Popote](https://github.com/jocgir/popote): one account and one session for every app. Sign-in (`#signin`) and « My account » (`#account`) are descaps-common's form and page, drawn in Pep's frame (`mountSignIn`, `mountAccountPage`); the server mounts descaps-common's handlers under `/api/auth` and `/api/account` (`server/auth.ts`), which only email their codes in Pep's look. The logo opens the other apps of descaps.ca, for everyone (descaps-common's app switcher; Pep's home first).
 
 What it needs:
 
