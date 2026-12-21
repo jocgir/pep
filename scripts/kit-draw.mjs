@@ -14,9 +14,9 @@ const dir = args[0];
 const opt = (name, dflt) => { const i = args.indexOf('--' + name); return i > 0 ? args[i + 1] : dflt; };
 const API = opt('api', 'http://127.0.0.1:7860');
 const tries = Number(opt('tries', 2)), strength = Number(opt('strength', 1)), only = opt('only', null), person = opt('person', null);
-if (!dir || !existsSync(join(dir, 'jobs.json'))) throw new Error('usage: node scripts/kit-draw.mjs <kit folder with jobs.json> [--only NN-exercise] [--tries N]');
+if (!dir || !existsSync(join(dir, 'jobs.json'))) throw new Error('usage: node scripts/kit-draw.mjs <kit folder with jobs.json> [--only NN-exercise,… (prefixes)] [--tries N]');
 
-const jobs = JSON.parse(readFileSync(join(dir, 'jobs.json'), 'utf8')).filter(j => (!only || j.exercise === only) && (!person || j.person === person));
+const jobs = JSON.parse(readFileSync(join(dir, 'jobs.json'), 'utf8')).filter(j => (!only || only.split(',').some(o => j.exercise.startsWith(o))) && (!person || j.person === person));
 const out = join(dir, 'essais');
 mkdirSync(out, { recursive: true });
 console.log(`${jobs.length} jobs × ${tries} tries → ${out}`);

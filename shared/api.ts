@@ -1,5 +1,5 @@
 // The API's response and request types, shared by the server (which produces them) and the page (which reads them).
-import type { Dosage, Figure, Position, Slot } from './rules.ts';
+import type { Dosage, Persona, Position, Slot } from './rules.ts';
 import type { ExerciseTags } from './tags.ts';
 export type { ExerciseTags } from './tags.ts';
 export type { Dosage, Position, Slot } from './rules.ts';
@@ -26,8 +26,8 @@ export interface SessionView {
   account: string | null;
   /** The account publishes « Banques Pep » (read by every signed-in account). */
   editor: boolean;
-  /** Whom the account wants the exercises' pictures to show (null: everyone). */
-  figure: Figure | null;
+  /** The persona the account chose for the exercises' pictures (null: the default one, DEFAULT_PERSONA). */
+  persona: Persona | null;
 }
 
 /** Whom a copy credits: the bank or program it was copied from, its author, and whether it was a « Banque Pep ». */
@@ -79,14 +79,19 @@ export interface ImageView {
   /** Its owner confirmed having the right to make it public (an external image in a « Banque Pep »). */
   rightsConfirmed: boolean;
   /** Whom it shows, for a picture drawn once per person (a woman, a man); null for any other. */
-  figure: Figure | null;
+  persona: Persona | null;
+  /** Its step in the exercise's sequence (1: the start), and the side it shows (2: the other side); null when it is the only one. */
+  step: number | null;
+  side: 1 | 2 | null;
 }
 /** POST /api/images: an image as a data URL, with its source. */
 export interface ImageInput {
   data: string;
   fit?: 'cover' | 'contain';
   source?: Partial<ImageSource>;
-  figure?: Figure | null;
+  persona?: Persona | null;
+  step?: number | null;
+  side?: 1 | 2 | null;
 }
 
 /** An exercise as the editor sends it. Each dosage field may be empty. */
@@ -232,7 +237,7 @@ export interface Original { lang: string; texts: Record<string, string | null> }
 /** The same texts in other languages, by language: { en: { name, description, mt: true } }; mt: machine-translated. */
 export type Translations = Record<string, Record<string, string | boolean>>;
 export interface Imported { bank: string | null; program: string | null; existing?: boolean; /** Exercises already there whose tags the file brought. */ tagged?: number;
-  /** Imported already: the file's pictures drawn once per person that its exercises lack, by exercise key (to send). */ missing?: Record<string, Figure[]>;
+  /** Imported already: the file's pictures drawn once per person that its exercises lack or have in another version, by exercise key: their keys (pictureKey), to send. */ missing?: Record<string, string[]>;
   /** Pictures the file brought to the exercises already there. */ pictured?: number }
 export interface Created { id: string }
 

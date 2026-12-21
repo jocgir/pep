@@ -98,7 +98,7 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
         // A new image takes the source of the last one written: often the same document.
         const source = { ...lastSource(), note: null };
         const r = await api<{ id: string }>('POST', '/images', { data, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source });
-        images.push({ id: r.id, url: `/api/images/${r.id}`, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source, rightsConfirmed: false, figure: null });
+        images.push({ id: r.id, url: `/api/images/${r.id}`, fit: file.type === 'image/svg+xml' ? 'contain' : 'cover', source, rightsConfirmed: false, persona: null, step: null, side: null });
         drawImages();
       } catch (err) { oops(err); }
     }

@@ -9,6 +9,7 @@ import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
+import { pictureKey } from '../../shared/rules.ts';
 
 /** The SHA-256 of a data URL's bytes, in hex (as the server reckons it). */
 async function sha256(data: string): Promise<string> {
@@ -39,25 +40,28 @@ export function viewImport(s: SessionView): void {
       btn.disabled = true; bar.hidden = false;
       try {
         // Imported already? Then only what the bank lacks is sent: the server brings the file's tags to it, and says which of
-        // its pictures drawn once per person (a woman, a man) its exercises lack; those are sent, then put on them.
-        // Each picture's hash tells a new version from the one already there.
-        const figures = async (e: (typeof f.exercises)[number]): Promise<{ figure: string; hash: string }[]> => Promise.all((e.images ?? [])
-          .flatMap(i => typeof i === 'object' && i.figure ? [i] : []).map(async i => ({ figure: i.figure!, hash: await sha256(i.data) })));
-        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: await Promise.all(f.exercises.map(async e => ({ ...e, images: [], figures: await figures(e) }))) });
+        // its pictures drawn once per person (a woman, a man; maybe a step of a sequence, a side) its exercises lack or have
+        // in another version (told by each picture's hash); those are sent, then put on them, and those the file no longer
+        // has are taken away.
+        const pictures = async (e: (typeof f.exercises)[number]): Promise<{ persona: string; step: number | null; side: number | null; hash: string }[]> =>
+          Promise.all((e.images ?? []).flatMap(i => typeof i === 'object' && i.persona ? [i] : [])
+            .map(async i => ({ persona: i.persona!, step: i.step ?? null, side: i.side ?? null, hash: await sha256(i.data) })));
+        const asked = await Promise.all(f.exercises.map(async e => ({ ...e, images: [], pictures: await pictures(e) })));
+        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: asked });
         if (had.bank) {
           let pictured = 0;
-          if (had.missing && Object.keys(had.missing).length) {
+          if (asked.some(e => e.pictures.length)) {
             const addImages: Record<string, string[]> = {};
             for (const e of f.exercises) {
-              const lack = e.extKey ? had.missing[e.extKey] : undefined;
+              const lack = e.extKey ? had.missing?.[e.extKey] : undefined;
               if (!lack || !e.extKey) continue;
               for (const img of e.images ?? []) {
-                if (typeof img !== 'object' || !img.figure || !lack.includes(img.figure)) continue;
+                if (typeof img !== 'object' || !img.persona || !lack.includes(pictureKey(img))) continue;
                 (addImages[e.extKey] ??= []).push((await api<{ id: string }>('POST', '/images', img)).id);
                 bar.value++;
               }
             }
-            pictured = (await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: [], addImages })).pictured ?? 0;
+            pictured = (await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: asked, addImages })).pictured ?? 0;
           }
           toast([had.tagged ? tx('import.tagged', { n: had.tagged }) : '', pictured ? tx('import.pictured', { n: pictured }) : ''].filter(Boolean).join(' ') || tx('import.existing'));
           go(had.program ? 'today=' + had.program : 'bank=' + had.bank);

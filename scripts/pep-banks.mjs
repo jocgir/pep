@@ -12,13 +12,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { figure, pose, skeleton } from './figures.mjs';
+import { LOOKS } from './pep-looks.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HEALTH = 'Ces exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une '
   + 'condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils '
   + 'vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.';
 const SOURCE = { kind: 'own', title: null, publisher: null, url: null, note: 'Dessin original fait pour Pep.' };
-// A picture drawn from that drawing by a local image model (scripts/kit-draw.mjs), once per person: banks/images/<bank>/<key>-<figure>.jpg.
+// A picture drawn from that drawing by a local image model (scripts/kit-draw.mjs), once per persona (PEOPLE): banks/images/<name>-<persona>.jpg.
 const AI_SOURCE = { kind: 'own', title: null, publisher: null, url: null, note: 'Image générée localement (Draw Things, FLUX.3 [klein]) à partir d’un dessin original fait pour Pep.' };
 const DOSE = { reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null };
 
@@ -521,12 +522,55 @@ for (const lang of LANGS) {
 const i18n = fields => Object.fromEntries(Object.entries(tr).map(([lang, d]) => [lang, {
   ...Object.fromEntries(Object.entries(fields).map(([f, k]) => [f, Array.isArray(k) ? k.map(x => d[x]).join('\n\n') : d[k]]).filter(([, v]) => typeof v === 'string' && !v.includes('undefined'))), mt: true }]));
 
+// The people drawn (the « personas »): each exercise is drawn once for each, every one always in the same clothes and
+// colours, so a person looks the same in every picture of every bank. Fitted clothes, so joints and limbs read well;
+// no logos, no text. The ids are Pep's (shared/rules.ts PERSONAS).
+const PEOPLE = {
+  'woman-young': { who: 'a fit young Black woman in her twenties with curly hair tied up in a puff, wearing a fitted coral tank top and charcoal leggings, barefoot', her: 'her' },
+  'woman-adult': { who: 'a fit woman in her forties with shoulder-length auburn hair, wearing a fitted teal t-shirt and navy leggings, barefoot', her: 'her' },
+  'woman-senior': { who: 'an older South Asian woman in her seventies with white hair in a low bun, wearing a fitted lavender long-sleeve top, soft grey straight yoga pants and light grey sneakers', her: 'her' },
+  'man-young': { who: 'a fit young East Asian man in his twenties with short black hair, wearing a fitted royal blue t-shirt and black jogger pants, barefoot', her: 'his' },
+  'man-adult': { who: 'a fit man in his forties with short dark brown hair and a short trimmed beard, wearing a fitted forest green t-shirt and dark grey jogger pants, barefoot', her: 'his' },
+  'man-senior': { who: 'an older Black man in his seventies with short white hair and a white moustache, wearing a fitted light blue long-sleeve shirt, beige comfortable trousers and white sneakers', her: 'his' },
+  'neutral-young': { who: 'a fit young androgynous person in their twenties, neither clearly male nor female, with soft facial features and a chin-length straight black bob, slim build, wearing a fitted mint green t-shirt and black jogger pants, barefoot', her: 'their' },
+  'neutral-adult': { who: 'a fit androgynous Latino person in their forties, neither clearly male nor female, with soft facial features and chin-length wavy dark hair, no beard, wearing a fitted mustard yellow t-shirt and navy jogger pants, barefoot', her: 'their' },
+  'neutral-senior': { who: 'an older androgynous person in their seventies, neither clearly male nor female, with soft facial features, short silver hair and round glasses, wearing a fitted terracotta long-sleeve top, grey comfortable trousers and grey sneakers', her: 'their' },
+};
+// The pictures of each exercise (banks/images/<name>-<persona>.jpg, names shared by every bank): its steps in order
+// and whether it is done on each side (then each picture is also given mirrored, for the other side:
+// <name>-<persona>-miroir.jpg). By default an exercise with a start pose has two steps, <key>-depart then <key>; one
+// without, its own picture; it is done on each side when its dosage says so. STEPS changes that, for an exercise (by its
+// key, or <bank>:<key> for that bank's only); its steps that are not an exercise's own are drawn from SHOTS.
+const STEPS = {
+  'genoux-poitrine': { steps: ['couche-plie', 'genoux-poitrine'] },
+  'bascule-bassin': { steps: ['couche-plie', 'bascule-bassin'] },
+  pont: { steps: ['couche-plie', 'pont'] },
+  'chat-vache': { steps: ['quatre-pattes', 'chat', 'vache'] },
+  'bird-dog': { steps: ['quatre-pattes', 'bird-dog'] },
+  enfant: { steps: ['a-genoux', 'enfant'] },
+  sphinx: { steps: ['ventre', 'sphinx'] },
+  // The same positions as elsewhere, drawn once.
+  'callisthenie-militaire:squats': { steps: ['squat-depart', 'squat'] },
+  'callisthenie-militaire:pompes': { steps: ['pompes-4-depart', 'pompes-4'] },
+  'callisthenie-militaire:grimpeur': { steps: ['grimpeur-rapide'], sides: true },
+};
+const SIDES = /chaque côté|par jambe|changez de pied/;
+/** An exercise's pictures plan: { steps: [names], sides }. */
+function planOf(bank, e) {
+  const own = STEPS[`${bank}:${e.key}`] ?? STEPS[e.key];
+  return { steps: own?.steps ?? (e.fig.from ? [`${e.key}-depart`, e.key] : [e.key]), sides: own?.sides ?? SIDES.test(e.doseNote ?? '') };
+}
 // ---------- Files ----------
 const svgData = f => 'data:image/svg+xml;base64,' + Buffer.from(figure(f)).toString('base64');
-/** The pictures of an exercise drawn once per person, if there are: a woman, then a man; the drawing follows them (shown only where there are none, src/ui/show.ts). */
-const drawn = (bank, key) => ['woman', 'man'].flatMap(figure => {
-  const p = join(root, 'banks', 'images', bank, `${key}-${figure}.jpg`);
-  return existsSync(p) ? [{ data: 'data:image/jpeg;base64,' + readFileSync(p).toString('base64'), fit: 'contain', source: AI_SOURCE, figure }] : [];
+/** The pictures of an exercise drawn once per persona, if there are: for each persona, its steps in order, then for an
+ *  exercise done on each side the same mirrored. A persona with one missing has none (src/ui/show.ts shows the nearest
+ *  persona). The stick drawing follows them, shown only where no persona was drawn yet. */
+const drawn = (bank, e) => Object.keys(PEOPLE).flatMap(persona => {
+  const plan = planOf(bank, e), many = plan.steps.length > 1;
+  const file = (name, mirror) => join(root, 'banks', 'images', `${name}-${persona}${mirror ? '-miroir' : ''}.jpg`);
+  const all = (plan.sides ? [false, true] : [false]).flatMap(mirror => plan.steps.map((name, i) => ({ path: file(name, mirror), step: many ? i + 1 : null, side: plan.sides ? (mirror ? 2 : 1) : null })));
+  if (!all.every(x => existsSync(x.path))) return [];
+  return all.map(x => ({ data: 'data:image/jpeg;base64,' + readFileSync(x.path).toString('base64'), fit: 'contain', source: AI_SOURCE, persona, step: x.step, side: x.side }));
 });
 const sheet = [];
 mkdirSync(join(root, 'banks'), { recursive: true });
@@ -535,7 +579,7 @@ for (const b of BANKS) {
     sheet.push([`${b.file}/${e.key}`, figure(e.fig)]);
     return { name: e.name, description: e.text, warning: null, caption: null, note: null, source: null, position: e.position, videoUrl: null,
       ...DOSE, ...e.dose, doseNote: e.doseNote ?? null, doseTodo: false, extKey: `pep:${b.file}:${e.key}`,
-      images: [...drawn(b.file, e.key), { data: svgData(e.fig), fit: 'contain', source: SOURCE }],
+      images: [...drawn(b.file, e), { data: svgData(e.fig), fit: 'contain', source: SOURCE }],
       tags: TAGS[b.file][e.key],
       i18n: i18n({ name: `${b.file}.${e.key}.name`, description: `${b.file}.${e.key}.text`, ...(e.doseNote ? { doseNote: `${b.file}.${e.key}.doseNote` } : {}) }) };
   });
@@ -552,46 +596,61 @@ for (const b of BANKS) {
 // Each exercise's drawing, given to a model that edits from a reference image (FLUX.3 [klein] in Draw Things), with one
 // prompt: redraw this stick figure in the same pose, the same person and style for every picture, then what the exercise
 // shows. Also its pose as an OpenPose skeleton, for a model with a pose control. In English: image models follow it best.
-// The people drawn: each exercise is drawn once for each, with the same clothes so a bank looks the same throughout.
-const PEOPLE = {
-  'femme-50': { who: 'a fit woman in her fifties with short grey hair, wearing a teal t-shirt and navy leggings, barefoot', her: 'her' },
-  'homme-50': { who: 'a fit man in his fifties with short salt-and-pepper hair and a short grey beard, wearing a teal t-shirt and navy jogging pants, barefoot', her: 'his' },
-};
-const prompt = (look, p) => 'Redraw the stick figure from the reference image as a polished flat vector illustration in the style of a health app, '
-  + 'keeping exactly the same pose, the same side view and the same position. The person is ' + p.who + ', ' + look.replace(/\{her\}/g, p.her) + '. '
+const prompt = (look, p, front) => 'Redraw the stick figure from the reference image as a polished flat vector illustration in the style of a health app, '
+  + `keeping exactly the same pose, the same ${front ? 'front' : 'side'} view and the same position. The person is ` + p.who + ', ' + look.replace(/\{her\}/g, p.her) + '. '
   + 'Plain very light grey background, soft shadow, clean lines, gentle colours. No text.';
-const LOOKS = {
-  dos: {
-    'genoux-poitrine': 'lying on {her} back on a pink yoga mat, hugging both knees to {her} chest, head resting on the mat, relaxed',
-    'bascule-bassin': 'lying on {her} back on a pink yoga mat, knees bent, feet flat, arms along {her} body, lower back pressed to the mat',
-    pont: 'doing a glute bridge on a pink yoga mat: shoulders and head on the mat, knees bent, feet flat, hips lifted high so {her} shoulders, hips and knees form one straight line, arms resting on the mat beside {her} body',
-    'chat-vache': 'on hands and knees on a pink yoga mat, back rounded upward like a cat, chin tucked, hands under shoulders, knees under hips',
-    'bird-dog': 'on hands and knees on a pink yoga mat, with only one hand on the mat under {her} shoulder while {her} other arm reaches straight forward at shoulder height, and the opposite leg straight back at hip height, flat back; exactly two arms and two legs',
-    enfant: 'child pose: kneeling on a pink yoga mat, sitting back on {her} heels, torso folded over {her} thighs, forehead down, arms stretched forward on the mat',
-    sphinx: 'sphinx pose: lying on {her} belly on a pink yoga mat, propped on {her} forearms, elbows under shoulders, chest lifted, legs long',
-  },
+// The steps that are no exercise's own position: their drawing (what the person does is in LOOKS, scripts/pep-looks.mjs).
+const SHOTS = {
+  'quatre-pattes': F.catCow,
+  'couche-plie': { pose: lieBent, props: ['mat'] },
+  chat: { ...F.catCow, pose: pose({ ...F.catCow.pose, head: 25 }) },
+  vache: { ...F.catCow, pose: pose({ ...F.catCow.pose, head: 125 }) },
+  'a-genoux': { pose: pose({ torso: 180, head: 180, armR: [20, 80], armL: [18, 78], legR: [90, -90, -90], legL: [88, -90, -90] }), anchor: 'hip', props: ['mat'] },
+  ventre: { pose: pose({ torso: 90, head: 95, armR: [100, -80], armL: [98, -82], legR: [-90, -90, 0], legL: [-92, -92, 0] }), anchor: 'hip', props: ['mat'] },
 };
+/** Every picture to draw, by name: its drawing (no start ghost), what the person does, and which exercises use it. Two
+ *  exercises naming the same picture with different drawings is an error (give one its own name in STEPS). */
+function toDraw() {
+  const out = new Map();
+  for (const b of BANKS) for (const e of b.exercises) {
+    const grimpe = e.key === 'grimpeur' && b.file === 'callisthenie-militaire';
+    for (const name of planOf(b.file, e).steps) {
+      const fig = SHOTS[name] ?? (name === e.key || grimpe ? { ...e.fig, from: null } : name === `${e.key}-depart` ? { ...e.fig, pose: e.fig.from, from: null } : null);
+      if (!fig) { if (!out.has(name)) out.set(name, { fig: null, look: LOOKS[name], uses: [] }); out.get(name).uses.push(`${b.file}:${e.key}`); continue; }
+      const had = out.get(name);
+      if (had?.fig && JSON.stringify(had.fig) !== JSON.stringify(fig)) problems.push(`picture ${name}: different drawings (${had.uses[0]}, ${b.file}:${e.key})`);
+      if (!had || !had.fig) out.set(name, { fig, look: LOOKS[name], uses: [...(had?.uses ?? [])] });
+      out.get(name).uses.push(`${b.file}:${e.key}`);
+    }
+  }
+  for (const [name, p] of out) { if (!p.fig) problems.push(`picture ${name}: no drawing (${p.uses.join(', ')})`); if (!p.look) problems.push(`picture ${name}: no prompt in pep-looks.mjs`); }
+  return out;
+}
 const ki = process.argv.indexOf('--kit');
 if (ki > 0) {
-  const dir = process.argv[ki + 1], b = BANKS.find(x => x.file === process.argv[ki + 2]);
-  if (!b || !LOOKS[b.file]) throw new Error('--kit DIR BANK: a bank with prompts (' + Object.keys(LOOKS).join(', ') + ')');
+  // --kit DIR [NAME…]: in DIR, each picture's drawing (-dessin.svg, to make a 1024 px PNG of) and OpenPose skeleton,
+  // PROMPTS.md, and jobs.json (one job for each picture and persona) for scripts/kit-draw.mjs; all pictures, or those named.
+  const dir = process.argv[ki + 1], only = process.argv.slice(ki + 2).filter(a => !a.startsWith('--'));
+  const pics = [...toDraw()].filter(([name, p]) => p.fig && p.look && (!only.length || only.includes(name)));
   mkdirSync(dir, { recursive: true });
-  const md = [`# ${b.name}`, '', 'Put the drawing (`-dessin.png`) on the canvas, then paste its prompt.', ''];
+  const md = ['# Pictures of the Banques Pep', '', 'Put the drawing (`-dessin.png`) on the canvas, then paste its prompt.', ''];
   const jobs = [];
-  b.exercises.forEach((e, i) => {
-    const n = String(i + 1).padStart(2, '0') + '-' + e.key;
-    writeFileSync(join(dir, n + '-pose.svg'), skeleton(e.fig));
-    writeFileSync(join(dir, n + '-dessin.svg'), figure(e.fig).replace(/ width="\d+" height="\d+">/, ' width="1024" height="1024">'));
-    md.push(`## ${i + 1}. ${e.name}`, '', `Drawing: \`${n}-dessin.png\` · skeleton: \`${n}-pose.png\``, '');
-    for (const [who, p] of Object.entries(PEOPLE)) {
-      md.push(`**${who}**`, '', '```', prompt(LOOKS[b.file][e.key], p), '```', '');
-      jobs.push({ exercise: n, person: who, image: n + '-dessin.png', prompt: prompt(LOOKS[b.file][e.key], p) });
+  for (const [name, p] of pics) {
+    writeFileSync(join(dir, name + '-pose.svg'), skeleton(p.fig));
+    writeFileSync(join(dir, name + '-dessin.svg'), figure(p.fig).replace(/ width="\d+" height="\d+">/, ' width="1024" height="1024">'));
+    md.push(`## ${name} (${p.uses.join(', ')})`, '');
+    for (const [who, person] of Object.entries(PEOPLE)) {
+      const text = prompt(p.look, person, p.fig.pose.front);
+      md.push(`**${who}**`, '', '```', text, '```', '');
+      jobs.push({ exercise: name, person: who, image: name + '-dessin.png', prompt: text });
     }
-  });
+  }
   writeFileSync(join(dir, 'PROMPTS.md'), md.join('\n'));
   writeFileSync(join(dir, 'jobs.json'), JSON.stringify(jobs, null, 1) + '\n');
+  console.log(`kit: ${pics.length} pictures × ${Object.keys(PEOPLE).length} personas = ${jobs.length} jobs`);
 }
-
+// --list: each exercise, to write its pictures' prompts from (bank, key, name, position, start pose, per-side note, text).
+if (process.argv.includes('--list')) for (const b of BANKS) for (const e of b.exercises) console.log([b.file, e.key, e.name, e.position, e.fig.from ? 'FROM' : '-', e.doseNote ?? '', e.text].join(' | '));
 const at = process.argv.indexOf('--sheet');
 if (at > 0) {
   const W = 220, H = 190, cols = 6;

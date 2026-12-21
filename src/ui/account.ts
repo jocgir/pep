@@ -9,8 +9,9 @@ import { top, footer, fatal } from './layout.ts';
 import { getSession, navLinks, forget, loginUrl } from './session.ts';
 import { go } from './nav.ts';
 import { lang, tx, h } from './lang.ts';
-import { wantFigure } from './show.ts';
-import { isFigure, type Figure } from '../../shared/rules.ts';
+import { wantPersona } from './show.ts';
+import { AGES, DEFAULT_PERSONA, GENDERS, isPersona, type Persona } from '../../shared/rules.ts';
+import type { MessageKey } from './lang.ts';
 import type { SessionView } from '../../shared/api.ts';
 
 /** Pep's classes for the parts of descaps-common's pages (« My account », the sign-in form; public/style.css). */
@@ -30,12 +31,14 @@ async function changed(): Promise<void> {
   if (typeof s === 'object' && bar && location.hash.startsWith('#account')) bar.outerHTML = top(navLinks(s, 'account'));
 }
 
-/** Pep's own choices, under « My account »: whom the exercises' pictures show. */
+/** Pep's own choices, under « My account »: whom the exercises' pictures show, one of the personas (a table: a row for
+ *  each person, a column for each age). */
 function prefs(s: SessionView): string {
-  const opt = (v: Figure | null, label: string): string =>
-    `<label class="row" style="gap:8px"><input type="radio" name="figure" value="${esc(v ?? '')}"${(s.figure ?? null) === v ? ' checked' : ''} style="width:20px;height:20px">${label}</label>`;
-  return `<section class="card mt" id="prefs"><h2>${h('prefs.figure.title')}</h2><p class="hint">${h('prefs.figure.hint')}</p>
-    <div class="row" style="gap:18px">${opt('woman', h('prefs.figure.woman'))}${opt('man', h('prefs.figure.man'))}${opt(null, h('prefs.figure.both'))}</div></section>`;
+  const now = s.persona ?? DEFAULT_PERSONA;
+  const cell = (p: Persona): string => `<label class="persona"><input type="radio" name="persona" value="${esc(p)}"${now === p ? ' checked' : ''}>
+    <span>${h(`persona.${p.split('-')[1]}` as MessageKey)}</span></label>`;
+  return `<section class="card mt" id="prefs"><h2>${h('persona.title')}</h2><p class="hint">${h('persona.hint')}</p>
+    <div class="personas">${GENDERS.map(g => `<div class="personaRow"><b>${h(`persona.${g}` as MessageKey)}</b>${AGES.map(a => cell(`${g}-${a}`)).join('')}</div>`).join('')}</div></section>`;
 }
 
 export async function viewAccount(): Promise<void> {
@@ -48,8 +51,8 @@ export async function viewAccount(): Promise<void> {
   app.innerHTML = top(navLinks(s, 'account')) + `<main class="wrap narrow"><div id="accountPage"></div>${prefs(s)}</main>${footer()}`;
   const el = document.getElementById('accountPage')!;
   document.getElementById('prefs')!.addEventListener('change', async e => {
-    const v = (e.target as HTMLInputElement).value, figure: Figure | null = isFigure(v) ? v : null;
-    try { await api('PUT', '/prefs', { figure }); wantFigure(figure); forget(); toast(tx('prefs.saved')); }
+    const v = (e.target as HTMLInputElement).value, persona: Persona | null = isPersona(v) ? v : null;
+    try { await api('PUT', '/prefs', { persona }); wantPersona(persona); forget(); toast(tx('prefs.saved')); }
     catch (err) { oops(err); }
   });
   let first = true;

@@ -3,10 +3,10 @@
 // their ids; so this request stays small. A file whose `origin` the account already imported is not imported twice:
 // the answer names the bank already there. Importing it again brings the file's tags to the exercises already there
 // (matched by their key in the file): that is how tags reach a bank imported before they existed. So do its pictures drawn
-// once per person (a woman, a man): asked first with the figures each exercise has in the file and their pictures' hashes
-// (`figures`), the answer says which the exercises lack or have in another version (`missing`); the page sends those
-// pictures, then their ids (`addImages`): a new version takes the old one's place, a missing one goes first. Nothing
-// else changes.
+// once per person (a woman, a man; each maybe a step, a side): asked first with those each exercise has in the file and their hashes
+// (`pictures`), the answer says which the exercises lack or have in another version (`missing`); the page sends those
+// pictures, then their ids (`addImages`): a new version takes the old one's place, a missing one goes first, and one
+// the file no longer has leaves (morePictures). Nothing else changes.
 import type { Imported } from '../shared/api.ts';
 import { json, fail, clip, rid } from './util.ts';
 import { needAccount } from './account.ts';
@@ -15,7 +15,7 @@ import { insertProgram } from './programs.ts';
 import type { Body, Env } from './types.ts';
 import { langOf, readI18n } from './translations.ts';
 import { readTags } from '../shared/tags.ts';
-import { isFigure, type Figure } from '../shared/rules.ts';
+import { isPersona, pictureKey } from '../shared/rules.ts';
 
 /** POST /api/import */
 export async function importBank(env: Env, req: Request, b: Body): Promise<Response> {
@@ -69,64 +69,81 @@ export async function importBank(env: Env, req: Request, b: Body): Promise<Respo
 export async function sha256(bytes: Uint8Array): Promise<string> {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
 }
-/** What a file says of an exercise's pictures drawn once per person: each figure, with its picture's hash when given. */
-const wanted = (raw: unknown): { figure: Figure; hash: string | null }[] => (Array.isArray(raw) ? raw : []).flatMap(x => {
-  const o = (x && typeof x === 'object' ? x : { figure: x }) as Body;
-  return isFigure(o.figure) ? [{ figure: o.figure, hash: typeof o.hash === 'string' && /^[0-9a-f]{64}$/.test(o.hash) ? o.hash : null }] : [];
+/** What a file says of an exercise's pictures drawn once per person: each one's key (whom, step, side) and hash when given. */
+const wanted = (raw: unknown): { key: string; hash: string | null }[] => (Array.isArray(raw) ? raw : []).flatMap(x => {
+  const o = (x && typeof x === 'object' ? x : { persona: x }) as Body;
+  return isPersona(o.persona) ? [{ key: pictureKey(o), hash: typeof o.hash === 'string' && /^[0-9a-f]{64}$/.test(o.hash) ? o.hash : null }] : [];
 });
 
-/** A bank imported already: which of the file's pictures drawn once per person its exercises lack or have in another
- *  version (from each exercise's `figures`: the figure and its picture's hash), and the pictures sent for them
- *  (`addImages`: exercise key → image ids of the account). A new picture takes the place of the one of the same person,
- *  which is deleted if nothing else shows it; one for a person the exercise lacks goes first. */
-async function morePictures(env: Env, owner: string, bank: string, b: Body): Promise<{ missing: Record<string, Figure[]>; pictured: number }> {
-  const rows = (await env.DB.prepare(`SELECT e.id, e.ext_key, i.id image, i.figure, CASE WHEN i.figure IS NOT NULL THEN i.data END data, x.pos
+/** A bank imported already, and its exercises' pictures drawn once per person (a woman, a man; maybe a step of a
+ *  sequence, a side). Asked with each exercise's `pictures` (each picture's persona, step, side and hash), the answer names
+ *  those its exercises lack or have in another version (`missing`, by their key). Then sent the ids of those pictures
+ *  (`addImages`: exercise key → image ids of the account), with the same `pictures`: a new version takes the old one's
+ *  place, a picture the exercise lacked goes before the others, and a picture of that kind the file no longer has
+ *  leaves the exercise. A picture left out is deleted if nothing else shows it. */
+async function morePictures(env: Env, owner: string, bank: string, b: Body): Promise<{ missing: Record<string, string[]>; pictured: number }> {
+  const rows = (await env.DB.prepare(`SELECT e.id, e.ext_key, i.id image, i.persona, i.step, i.side, CASE WHEN i.persona IS NOT NULL THEN i.data END data, x.pos
     FROM exercises e LEFT JOIN exercise_images x ON x.exercise_id=e.id LEFT JOIN images i ON i.id=x.image_id
-    WHERE e.bank_id=? AND e.ext_key IS NOT NULL`).bind(bank).all<{ id: string; ext_key: string; image: string | null; figure: string | null; data: ArrayBuffer | number[] | null; pos: number | null }>()).results;
+    WHERE e.bank_id=? AND e.ext_key IS NOT NULL`).bind(bank).all<{ id: string; ext_key: string; image: string | null; persona: string | null; step: number | null; side: number | null;
+      data: ArrayBuffer | number[] | null; pos: number | null }>()).results;
   const byKey = new Map<string, { id: string; has: Map<string, { image: string; data: ArrayBuffer | number[] | null }>; first: number }>();
   for (const r of rows) {
     const x = byKey.get(r.ext_key) ?? { id: r.id, has: new Map(), first: 0 };
-    if (r.figure && r.image) x.has.set(r.figure, { image: r.image, data: r.data });
+    if (isPersona(r.persona) && r.image) x.has.set(pictureKey(r), { image: r.image, data: r.data });
     if (r.pos !== null) x.first = Math.min(x.first, r.pos);
     byKey.set(r.ext_key, x);
   }
-  const missing: Record<string, Figure[]> = {};
+  const files = new Map<string, { key: string; hash: string | null }[]>();
   for (const e of (b.exercises as Body[])) {
-    const key = clip(e?.extKey, 80), x = key ? byKey.get(key) : undefined;
-    if (!key || !x) continue;
-    const lack: Figure[] = [];
-    for (const w of wanted(e?.figures)) {
-      const had = x.has.get(w.figure);
-      if (!had || (w.hash && had.data && w.hash !== await sha256(new Uint8Array(had.data)))) lack.push(w.figure);
+    const key = clip(e?.extKey, 80);
+    if (key && byKey.has(key) && Array.isArray(e?.pictures)) files.set(key, wanted(e.pictures));
+  }
+  const missing: Record<string, string[]> = {};
+  for (const [key, want] of files) {
+    const x = byKey.get(key)!, lack: string[] = [];
+    for (const w of want) {
+      const had = x.has.get(w.key);
+      if (!had || (w.hash && had.data && w.hash !== await sha256(new Uint8Array(had.data)))) lack.push(w.key);
     }
     if (lack.length) missing[key] = [...new Set(lack)];
   }
+  if (!b.addImages || typeof b.addImages !== 'object') return { missing, pictured: 0 };
   let pictured = 0;
-  const add = b.addImages && typeof b.addImages === 'object' ? Object.entries(b.addImages as Record<string, unknown>) : [];
-  const stmts: D1PreparedStatement[] = [], replaced: string[] = [];
-  for (const [key, ids] of add) {
+  const stmts: D1PreparedStatement[] = [], dropped: string[] = [];
+  for (const [key, ids] of Object.entries(b.addImages as Record<string, unknown>)) {
     const x = byKey.get(key);
     if (!x || !Array.isArray(ids)) continue;
     const take: string[] = [], done = new Set<string>();
-    for (const id of ids.filter((v): v is string => typeof v === 'string').slice(0, 10)) {
-      const f = await env.DB.prepare('SELECT figure FROM images WHERE id=? AND owner=?').bind(id, owner).first<string | null>('figure');
-      if (!isFigure(f) || done.has(f)) continue;
-      done.add(f);
-      const had = x.has.get(f);
+    for (const id of ids.filter((v): v is string => typeof v === 'string').slice(0, 40)) {
+      const r = await env.DB.prepare('SELECT persona, step, side FROM images WHERE id=? AND owner=?').bind(id, owner).first<{ persona: string | null; step: number | null; side: number | null }>();
+      if (!r || !isPersona(r.persona)) continue;
+      const k = pictureKey(r);
+      if (done.has(k)) continue;
+      done.add(k);
+      const had = x.has.get(k);
       if (had) {
         // In its place.
         stmts.push(env.DB.prepare('UPDATE exercise_images SET image_id=? WHERE exercise_id=? AND image_id=?').bind(id, x.id, had.image));
-        replaced.push(had.image);
-        pictured++;
+        dropped.push(had.image);
       } else take.push(id);
+      x.has.set(k, { image: id, data: null });
+      pictured++;
     }
     // In the file's order, before the pictures already there.
     take.forEach((id, i) => stmts.push(env.DB.prepare('INSERT OR IGNORE INTO exercise_images (exercise_id, image_id, pos) VALUES (?,?,?)')
       .bind(x.id, id, x.first - take.length + i)));
     x.first -= take.length;
-    pictured += take.length;
   }
-  for (const id of replaced) stmts.push(env.DB.prepare('DELETE FROM images WHERE id=? AND owner=? AND NOT EXISTS (SELECT 1 FROM exercise_images WHERE image_id=?)').bind(id, owner, id));
+  // The pictures drawn once per person that the file no longer has (a single picture that became a sequence…).
+  for (const [key, want] of files) {
+    const x = byKey.get(key)!, keep = new Set(want.map(w => w.key));
+    if (!keep.size) continue;
+    for (const [k, had] of x.has) if (!keep.has(k)) {
+      stmts.push(env.DB.prepare('DELETE FROM exercise_images WHERE exercise_id=? AND image_id=?').bind(x.id, had.image));
+      dropped.push(had.image);
+    }
+  }
+  for (const id of dropped) stmts.push(env.DB.prepare('DELETE FROM images WHERE id=? AND owner=? AND NOT EXISTS (SELECT 1 FROM exercise_images WHERE image_id=?)').bind(id, owner, id));
   if (stmts.length) await env.DB.batch(stmts);
   return { missing, pictured };
 }
