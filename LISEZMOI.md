@@ -130,7 +130,7 @@ Les tests roulent aussi sur GitHub pour chaque PR.
 2. `cp wrangler.example.toml wrangler.toml`, mettez l’identifiant de la base commune (celle de Potluck) dans le bloc `PL`, gardez `COOKIE_DOMAIN`, et réglez `ACCOUNTS_SECRET` (le même que dans les autres applis) : `npx wrangler pages secret put ACCOUNTS_SECRET`.
 3. `npx wrangler d1 create pep`, et copiez son `database_id` dans le bloc `DB`.
 4. `npm run db:remote`.
-5. `npm run deploy`.
+5. `npm run deploy`. Il ne déploie que la dernière `main` : il vérifie d’abord (`scripts/deploy-check.mjs`, aussi lancé par `npm run deploy:reminders`) que la branche est `main`, qu’elle est le même commit que `origin/main`, qu’aucun fichier suivi n’est modifié et que les paquets installés sont ceux de `package-lock.json`, et s’arrête sinon.
 6. **Workers & Pages → pep → Custom domains** : ajoutez `pep.descaps.ca`.
 7. Rappels (facultatif) : `npm run vapid-keys` fait une paire de clés. Mettez la clé publique dans `VAPID_PUBLIC_KEY` dans `wrangler.toml` et dans `worker/wrangler.toml` (copié de `worker/wrangler.example.toml`, avec le même identifiant `DB`). Gardez la clé privée dans un gestionnaire de mots de passe, puis réglez-la sur les deux : `npx wrangler pages secret put VAPID_PRIVATE_KEY` et `npx wrangler secret put VAPID_PRIVATE_KEY -c worker/wrangler.toml`. Ensuite `npm run deploy` et `npm run deploy:reminders`. Changer de clés plus tard oblige chaque appareil à réactiver ses rappels.
 
