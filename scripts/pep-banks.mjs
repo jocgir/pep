@@ -523,7 +523,7 @@ const i18n = fields => Object.fromEntries(Object.entries(tr).map(([lang, d]) => 
 
 // ---------- Files ----------
 const svgData = f => 'data:image/svg+xml;base64,' + Buffer.from(figure(f)).toString('base64');
-/** The pictures of an exercise drawn once per person, if there are: a woman, then a man; the drawing follows them. */
+/** The pictures of an exercise drawn once per person, if there are: a woman, then a man; the drawing follows them (shown only where there are none, src/ui/show.ts). */
 const drawn = (bank, key) => ['woman', 'man'].flatMap(figure => {
   const p = join(root, 'banks', 'images', bank, `${key}-${figure}.jpg`);
   return existsSync(p) ? [{ data: 'data:image/jpeg;base64,' + readFileSync(p).toString('base64'), fit: 'contain', source: AI_SOURCE, figure }] : [];
@@ -566,7 +566,7 @@ const LOOKS = {
     'bascule-bassin': 'lying on {her} back on a pink yoga mat, knees bent, feet flat, arms along {her} body, lower back pressed to the mat',
     pont: 'doing a glute bridge on a pink yoga mat: shoulders and head on the mat, knees bent, feet flat, hips lifted high so {her} shoulders, hips and knees form one straight line, arms resting on the mat beside {her} body',
     'chat-vache': 'on hands and knees on a pink yoga mat, back rounded upward like a cat, chin tucked, hands under shoulders, knees under hips',
-    'bird-dog': 'on hands and knees on a pink yoga mat, one arm reaching straight forward and the opposite leg straight back, flat back',
+    'bird-dog': 'on hands and knees on a pink yoga mat, with only one hand on the mat under {her} shoulder while {her} other arm reaches straight forward at shoulder height, and the opposite leg straight back at hip height, flat back; exactly two arms and two legs',
     enfant: 'child pose: kneeling on a pink yoga mat, sitting back on {her} heels, torso folded over {her} thighs, forehead down, arms stretched forward on the mat',
     sphinx: 'sphinx pose: lying on {her} belly on a pink yoga mat, propped on {her} forearms, elbows under shoulders, chest lifted, legs long',
   },

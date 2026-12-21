@@ -10,6 +10,12 @@ import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { h, tx } from './lang.ts';
 
+/** The SHA-256 of a data URL's bytes, in hex (as the server reckons it). */
+async function sha256(data: string): Promise<string> {
+  const bytes = Uint8Array.from(atob(data.slice(data.indexOf(',') + 1).replace(/\s/g, '')), c => c.charCodeAt(0));
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 export function viewImport(s: SessionView): void {
   if (isOffline()) { fatal(tx('offline.needed'), navLinks(s, 'banks')); return; }
   app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap narrow"><h1>${h('import.title')}</h1><p class="hint">${h('import.intro')}</p>
@@ -34,8 +40,10 @@ export function viewImport(s: SessionView): void {
       try {
         // Imported already? Then only what the bank lacks is sent: the server brings the file's tags to it, and says which of
         // its pictures drawn once per person (a woman, a man) its exercises lack; those are sent, then put on them.
-        const figures = (e: (typeof f.exercises)[number]): string[] => (e.images ?? []).flatMap(i => typeof i === 'object' && i.figure ? [i.figure] : []);
-        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: f.exercises.map(e => ({ ...e, images: [], figures: figures(e) })) });
+        // Each picture's hash tells a new version from the one already there.
+        const figures = async (e: (typeof f.exercises)[number]): Promise<{ figure: string; hash: string }[]> => Promise.all((e.images ?? [])
+          .flatMap(i => typeof i === 'object' && i.figure ? [i] : []).map(async i => ({ figure: i.figure!, hash: await sha256(i.data) })));
+        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: await Promise.all(f.exercises.map(async e => ({ ...e, images: [], figures: await figures(e) }))) });
         if (had.bank) {
           let pictured = 0;
           if (had.missing && Object.keys(had.missing).length) {
