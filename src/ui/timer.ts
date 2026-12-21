@@ -7,6 +7,7 @@
 // + and − change the dosage before starting; the change is saved as the program's own dosage (onChange). The screen
 // stays on while it runs (Wake Lock), and it works offline: nothing here needs the network.
 import { timerPlan, type Dosage, type DosageField, DOSAGE_MAX } from '../../shared/rules.ts';
+import { PACE } from '../../shared/duration.ts';
 import { $, esc } from './dom.ts';
 import { h, tx } from './lang.ts';
 import { formatNumber } from 'descaps-common/i18n';
@@ -24,7 +25,8 @@ export interface TimerOptions {
   onDone: () => string;
 }
 
-const LEAD = 3;
+/** The « get ready » countdown: the same one the session's estimate counts. */
+const LEAD = PACE.lead;
 type Phase = 'idle' | 'lead' | 'hold' | 'rest' | 'setrest' | 'run' | 'count' | 'done';
 const STEP: Partial<Record<DosageField, number>> = { hold: 1, rest: 1, reps: 1, sets: 1, setRest: 5, duration: 5 };
 
