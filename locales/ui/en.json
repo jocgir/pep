@@ -368,5 +368,12 @@
   "reminders.allPrograms": "All my programs",
   "reminders.days": "Days",
   "reminders.delete": "Delete this reminder",
-  "reminders.noDay": "Keep at least one day, or delete the reminder."
+  "reminders.noDay": "Keep at least one day, or delete the reminder.",
+  "prefs.figure.title": "Exercise pictures",
+  "prefs.figure.hint": "Some exercises are pictured twice, by a woman and by a man. Which would you like to see?",
+  "prefs.figure.woman": "A woman",
+  "prefs.figure.man": "A man",
+  "prefs.figure.both": "Both",
+  "prefs.saved": "Choice saved.",
+  "import.pictured": "{n, plural, one {# picture added} other {# pictures added}} to the exercises."
 }

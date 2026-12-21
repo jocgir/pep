@@ -43,5 +43,6 @@
   "reminder.noDay": "कम से कम एक दिन चुनें।",
   "reminder.badProgram": "यह कार्यक्रम मौजूद नहीं है, या आपका नहीं है।",
   "reminder.ruleNotFound": "यह रिमाइंडर मौजूद नहीं है।",
-  "reminder.tooManyRules": "आप {max, number} रिमाइंडर की सीमा तक पहुँच गए हैं।"
+  "reminder.tooManyRules": "आप {max, number} रिमाइंडर की सीमा तक पहुँच गए हैं।",
+  "prefs.bad": "यह विकल्प मान्य नहीं है।"
 }

@@ -368,5 +368,12 @@
   "reminders.allPrograms": "我的所有计划",
   "reminders.days": "日期",
   "reminders.delete": "删除此提醒",
-  "reminders.noDay": "请至少保留一天，或删除这条提醒。"
+  "reminders.noDay": "请至少保留一天，或删除这条提醒。",
+  "prefs.figure.title": "练习插图",
+  "prefs.figure.hint": "有些练习有两张插图，一张是女性，一张是男性。您想看哪一种？",
+  "prefs.figure.woman": "女性",
+  "prefs.figure.man": "男性",
+  "prefs.figure.both": "两者",
+  "prefs.saved": "已保存选择。",
+  "import.pictured": "已为练习添加 {n, number} 张图片。"
 }

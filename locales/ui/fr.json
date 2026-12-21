@@ -368,5 +368,12 @@
   "reminders.allPrograms": "Tous mes programmes",
   "reminders.days": "Jours",
   "reminders.delete": "Supprimer ce rappel",
-  "reminders.noDay": "Gardez au moins un jour, ou supprimez le rappel."
+  "reminders.noDay": "Gardez au moins un jour, ou supprimez le rappel.",
+  "prefs.figure.title": "Illustrations des exercices",
+  "prefs.figure.hint": "Certains exercices sont illustrés deux fois, par une femme et par un homme. Lesquelles voulez-vous voir ?",
+  "prefs.figure.woman": "Une femme",
+  "prefs.figure.man": "Un homme",
+  "prefs.figure.both": "Les deux",
+  "prefs.saved": "Choix enregistré.",
+  "import.pictured": "{n, plural, one {# image ajoutée} other {# images ajoutées}} aux exercices."
 }

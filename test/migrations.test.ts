@@ -18,7 +18,7 @@ const T = "'2026-12-20T00:00:00Z'";
 test('the tables, with the rights confirmation placeholder on images, shares and copies', () => {
   const db = fresh();
   const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name").all().map(r => r.name);
-  assert.deepEqual(tables, ['banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs', 'push_subscriptions', 'reminder_sends', 'reminders', 'result_shares', 'shares']);
+  assert.deepEqual(tables, ['account_prefs', 'banks', 'checks', 'exercise_images', 'exercises', 'images', 'program_items', 'programs', 'push_subscriptions', 'reminder_sends', 'reminders', 'result_shares', 'shares']);
   const prog = db.prepare('PRAGMA table_info(programs)').all().map(r => r.name);
   for (const c of ['parent', 'attribution']) assert.ok(prog.includes(c), c);
   assert.throws(() => db.exec(`INSERT INTO shares (item_kind, item_id, kind, target, group_id, created) VALUES ('bank','b','everyone','x','g',${T})`), /CHECK/);

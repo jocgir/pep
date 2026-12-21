@@ -73,3 +73,31 @@ export function figure({ pose: main, from = null, anchor = 'feet', props: list =
     + `<line x1="${x0.toFixed(1)}" y1="0" x2="${(x0 + w).toFixed(1)}" y2="0" stroke="${PROP}" stroke-width="2"/>`
     + pr.svg + (g ? person(g, true) : '') + person(f, false) + '</svg>';
 }
+
+// ---------- Pose skeletons, for an image generator ----------
+// The same pose as an OpenPose skeleton (the 18 COCO keypoints, drawn with OpenPose's colours on black), so a local
+// image model with a pose control (ControlNet OpenPose) draws a person in exactly this pose. R is the near side.
+const OP_COLORS = [[255, 0, 0], [255, 85, 0], [255, 170, 0], [255, 255, 0], [170, 255, 0], [85, 255, 0], [0, 255, 0], [0, 255, 85], [0, 255, 170],
+  [0, 255, 255], [0, 170, 255], [0, 85, 255], [0, 0, 255], [85, 0, 255], [170, 0, 255], [255, 0, 255], [255, 0, 170], [255, 0, 85]];
+const OP_LIMBS = [[1, 2], [1, 5], [2, 3], [3, 4], [5, 6], [6, 7], [1, 8], [8, 9], [9, 10], [1, 11], [11, 12], [12, 13], [1, 0], [0, 14], [14, 16], [0, 15], [15, 17]];
+
+/** An exercise's pose as an OpenPose skeleton, W × H pixels, as an SVG document. */
+export function skeleton({ pose: main, anchor = 'feet' }, W = 1024, H = 1024) {
+  const f = place(main, anchor), a = main.head ?? main.torso;
+  const face = dir(f.front ? a : a - 90), up = dir(a);
+  const plus = (p, d, l) => [p[0] + d[0] * l, p[1] + d[1] * l];
+  const h = f.head;
+  let nose, eyeR, eyeL, earR, earL;
+  if (f.front) { nose = plus(h, [0, 1], 2); eyeR = [h[0] + 4, h[1] - 2]; eyeL = [h[0] - 4, h[1] - 2]; earR = [h[0] + 8, h[1]]; earL = [h[0] - 8, h[1]]; }
+  else { nose = plus(h, face, 9); eyeR = plus(plus(h, face, 5), up, 3); earR = plus(h, face, -2); eyeL = null; earL = null; }
+  // 0 nose, 1 neck, 2-4 right arm, 5-7 left arm, 8-10 right leg, 11-13 left leg, 14-17 eyes and ears.
+  const k = [nose, f.neck, f.armR[0], f.armR[1], f.armR[2], f.armL[0], f.armL[1], f.armL[2], f.legR[0], f.legR[1], f.legR[2], f.legL[0], f.legL[1], f.legL[2], eyeR, eyeL, earR, earL];
+  const pts = k.filter(Boolean), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+  const s = Math.min(W * 0.8 / (Math.max(...xs) - Math.min(...xs) || 1), H * 0.8 / (Math.max(...ys) - Math.min(...ys) || 1));
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const P = q => [W / 2 + (q[0] - cx) * s, H / 2 + (q[1] - cy) * s];
+  const rgb = c => `rgb(${c.join(',')})`, w = Math.max(6, s * 2.2);
+  const limbs = OP_LIMBS.map(([i, j], n) => k[i] && k[j] ? `<line x1="${P(k[i])[0].toFixed(1)}" y1="${P(k[i])[1].toFixed(1)}" x2="${P(k[j])[0].toFixed(1)}" y2="${P(k[j])[1].toFixed(1)}" stroke="${rgb(OP_COLORS[n])}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="0.6"/>` : '').join('');
+  const dots = k.map((q, n) => q ? `<circle cx="${P(q)[0].toFixed(1)}" cy="${P(q)[1].toFixed(1)}" r="${(w * 0.7).toFixed(1)}" fill="${rgb(OP_COLORS[n])}"/>` : '').join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#000"/>${limbs}${dots}</svg>`;
+}

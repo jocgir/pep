@@ -1,7 +1,7 @@
 // How exercises are shown, in every view: their images with their source, their dosage as chips, thumbnails, the
 // names of positions, slots and days.
 import type { Access, ExerciseView, ImageView, ItemView } from '../../shared/api.ts';
-import { DOSAGE_FIELDS, effective, hasOwn, type Dosage, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
+import { DOSAGE_FIELDS, effective, hasOwn, type Dosage, type DosageField, type Figure, type Position, type Slot } from '../../shared/rules.ts';
 import { formatList, formatNumber, locale } from 'descaps-common/i18n';
 import { esc } from './dom.ts';
 import { h, tx, lang } from './lang.ts';
@@ -98,16 +98,28 @@ export function sourceLine(img: ImageView): string {
   const link = s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">${what ? h('source.link') : esc(new URL(s.url).hostname)}</a>` : '';
   return h('source.external', { what: what || tx('source.unknown') }) + link + (s.note ? ' · ' + esc(s.note) : '');
 }
+/** Whom the account wants the pictures to show (its session says), or null: everyone. */
+let wanted: Figure | null = null;
+export const wantFigure = (f: Figure | null): void => { wanted = f; };
+/** An exercise's pictures for the account: those drawn for the other person are left out (unless none would be left). */
+export function picturesFor(images: ImageView[]): ImageView[] {
+  if (!wanted) return images;
+  const mine = images.filter(i => !i.figure || i.figure === wanted);
+  return mine.length ? mine : images;
+}
 /** An exercise's images, each with its source under it; a placeholder figure when it has none. */
 export function pictures(ex: ExerciseView, all = true): string {
-  if (!ex.images.length) return `<div class="pic none">${NO_PIC}</div>`;
-  return `<div class="pics">${(all ? ex.images : ex.images.slice(0, 1)).map(img => `<figure><div class="pic"><img class="${img.fit === 'contain' ? 'fit' : ''}" src="${esc(img.url)}" alt="${esc(ex.name)}" loading="lazy"></div>
+  const imgs = picturesFor(ex.images);
+  if (!imgs.length) return `<div class="pic none">${NO_PIC}</div>`;
+  return `<div class="pics">${(all ? imgs : imgs.slice(0, 1)).map(img => `<figure><div class="pic"><img class="${img.fit === 'contain' ? 'fit' : ''}" src="${esc(img.url)}" alt="${esc(ex.name)}" loading="lazy"></div>
     <figcaption>${sourceLine(img)}</figcaption></figure>`).join('')}</div>`;
 }
 /** A small picture for lists (its source is shown on the exercise itself). */
-export const thumb = (ex: ExerciseView): string => ex.images[0]
-  ? `<span class="th"><img class="${ex.images[0].fit === 'contain' ? '' : 'ph'}" src="${esc(ex.images[0].url)}" alt="" loading="lazy"></span>`
-  : `<span class="th none">${NO_PIC}</span>`;
+export function thumb(ex: ExerciseView): string {
+  const img = picturesFor(ex.images)[0];
+  return img ? `<span class="th"><img class="${img.fit === 'contain' ? '' : 'ph'}" src="${esc(img.url)}" alt="" loading="lazy"></span>`
+    : `<span class="th none">${NO_PIC}</span>`;
+}
 
 /** A program's or a bank's notes: paragraphs, and lines starting with « - » as a list. */
 export function notes(text: string): string {

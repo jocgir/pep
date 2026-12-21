@@ -43,5 +43,6 @@
   "reminder.noDay": "少なくとも1日を選んでください。",
   "reminder.badProgram": "このプログラムは存在しないか、あなたのものではありません。",
   "reminder.ruleNotFound": "このリマインダーは存在しません。",
-  "reminder.tooManyRules": "リマインダーは {max, number} 件までです。"
+  "reminder.tooManyRules": "リマインダーは {max, number} 件までです。",
+  "prefs.bad": "この選択は無効です。"
 }

@@ -43,5 +43,6 @@
   "reminder.noDay": "Выберите хотя бы один день.",
   "reminder.badProgram": "Этой программы нет, или она не ваша.",
   "reminder.ruleNotFound": "Этого напоминания нет.",
-  "reminder.tooManyRules": "Вы достигли предела в {max, number} напоминаний."
+  "reminder.tooManyRules": "Вы достигли предела в {max, number} напоминаний.",
+  "prefs.bad": "Этот выбор недопустим."
 }

@@ -43,6 +43,7 @@ export interface ImageRow {
   id: string; owner: string; type: string; fit: string; source_kind: string; source_title: string | null;
   source_publisher: string | null; source_url: string | null; source_note: string | null;
   public_rights_confirmed_at?: string | null;
+  figure?: string | null;
 }
 export interface ProgramRow {
   id: string; owner: string; name: string; description: string | null; slots: string; days: string;
