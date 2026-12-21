@@ -85,7 +85,7 @@ export const STATION_EXERCISES = [
 
 // ---------- Pictures ----------
 /** The machine every picture shows: the same generic one, no brand, no text. */
-export const MACHINE = 'a generic unbranded black home gym multi-station with a tall frame, a weight stack behind a guard, padded seat and back pad, press arms, a high pulley with a long bar, a mid pulley and a low pulley with cables, and a leg station with foam rollers';
+export const MACHINE = 'a generic unbranded black home gym multi-station with a tall frame, a weight stack behind a guard, padded seat and back pad, press arms, a high pulley with a long bar, a mid pulley and a low pulley with cables, and a leg station with foam rollers; no barbell, no loose weight plates';
 /** What the person does in each exercise's picture (for the local image model, in English: it follows it best). */
 export const STATION_LOOKS = {
   'developpe-couche': 'sitting upright on the seat of the machine, back against the back pad, pushing the two horizontal press handles forward at chest height, arms almost straight',
