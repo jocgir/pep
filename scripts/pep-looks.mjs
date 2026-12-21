@@ -7,7 +7,7 @@ const MAT = 'on a pink yoga mat';
 
 export const LOOKS = {
   // ---------- Lower back (and the same exercises elsewhere) ----------
-  'genoux-poitrine': `lying on {her} back ${MAT}, hugging both knees to {her} chest, head resting on the mat, relaxed`,
+  'genoux-poitrine': `lying on {her} back ${MAT}, both knees pulled in tight against {her} chest, thighs touching the belly, shins close to the thighs, both arms wrapped around the shins just below the knees, head resting on the mat, relaxed`,
   'bascule-bassin': `lying on {her} back ${MAT}, knees bent, feet flat, arms along {her} body, lower back pressed to the mat`,
   pont: `doing a glute bridge ${MAT}: shoulders and head on the mat, knees bent, feet flat, hips lifted high so {her} shoulders, hips and knees form one straight line, arms resting on the mat beside {her} body`,
   'bird-dog': `on hands and knees ${MAT}, with only one hand on the mat under {her} shoulder while {her} other arm reaches straight forward at shoulder height, and the opposite leg straight back at hip height, flat back; exactly two arms and two legs`,
