@@ -1,0 +1,977 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:gainage",
+ "lang": "fr",
+ "bank": {
+  "name": "Tronc – gainage progressif",
+  "description": "Pour un tronc solide qui protège le dos : des exercices qui demandent de garder le corps stable plutôt que de faire des redressements. Commencez par les versions faciles (sur les genoux) et allongez les temps de maintien à mesure que c’est facile, le dos toujours droit.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.",
+  "i18n": {
+   "en": {
+    "name": "Core – progressive strengthening",
+    "description": "For a strong core that protects the back: exercises that ask you to keep the body stable rather than doing sit-ups. Start with the easier versions (on the knees) and hold for longer as it becomes easy, always keeping your back straight.\n\nThese exercises are general suggestions, not medical advice. Before you start, especially if you have a medical condition, pain, an injury or recent surgery, check with a health professional that they are right for you. Stop if you feel pain, dizziness or unusual breathlessness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Tronco – fortalecimiento progresivo",
+    "description": "Para un tronco firme que protege la espalda: ejercicios que piden mantener el cuerpo estable en lugar de hacer abdominales. Empiece por las versiones fáciles (de rodillas) y alargue los tiempos de mantenimiento a medida que le resulten fáciles, con la espalda siempre recta.\n\nEstos ejercicios son sugerencias generales, no un consejo médico. Antes de empezar, sobre todo si tienes alguna condición médica, dolor, una lesión o una cirugía reciente, consulta con un profesional de la salud para asegurarte de que son adecuados para ti. Detente si sientes dolor, mareo o falta de aire inusual.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Tronco – fortalecimento progressivo",
+    "description": "Para um tronco firme que protege as costas: exercícios que pedem manter o corpo estável em vez de fazer abdominais. Comece pelas versões fáceis (de joelhos) e aumente os tempos de sustentação conforme ficar fácil, sempre com as costas retas.\n\nEstes exercícios são sugestões gerais, não um parecer médico. Antes de começar, sobretudo se você tem alguma condição de saúde, dor, lesão ou cirurgia recente, confirme com um profissional de saúde que eles são adequados para você. Pare se sentir dor, tontura ou falta de ar fora do normal.",
+    "mt": true
+   },
+   "de": {
+    "name": "Rumpf – schrittweise Kräftigung",
+    "description": "Für einen stabilen Rumpf, der den Rücken schützt: Übungen, bei denen der Körper stabil gehalten wird, statt Crunches zu machen. Beginnen Sie mit den leichten Varianten (auf den Knien) und verlängern Sie die Haltezeiten, sobald es leichtfällt, wobei der Rücken immer gerade bleibt.\n\nDiese Übungen sind allgemeine Vorschläge und keine ärztliche Beratung. Vor dem Beginn, besonders wenn du eine Vorerkrankung, Schmerzen, eine Verletzung oder eine kürzliche Operation hast, lass dich von einer Fachperson im Gesundheitswesen bestätigen, dass sie für dich geeignet sind. Hör auf, wenn du Schmerzen, Schwindel oder ungewöhnliche Atemnot spürst.",
+    "mt": true
+   },
+   "it": {
+    "name": "Tronco – core progressivo",
+    "description": "Per un tronco solido che protegge la schiena: esercizi che richiedono di mantenere il corpo stabile invece di fare sollevamenti del busto. Iniziate con le versioni facili (in ginocchio) e allungate i tempi di tenuta man mano che diventano facili, con la schiena sempre dritta.\n\nQuesti esercizi sono suggerimenti generali, non un parere medico. Prima di cominciare, soprattutto se hai una condizione medica, un dolore, un infortunio o un intervento chirurgico recente, verifica con un professionista sanitario che siano adatti a te. Fermati in caso di dolore, capogiro o affanno insolito.",
+    "mt": true
+   },
+   "zh": {
+    "name": "核心 – 循序渐进的核心训练",
+    "description": "打造能保护背部的稳定核心：这些练习要求身体保持稳定，而不是靠做卷腹。从较简单的版本（跪姿）开始，随着动作变得轻松，逐渐延长保持时间，全程保持背部挺直。\n\n这些练习只是一般性建议，不是医疗意见。开始之前，尤其是如果您患有某种疾病、有疼痛、受过伤或近期做过手术，请先咨询医疗专业人员，确认这些练习适合您。如出现疼痛、头晕或不同寻常的喘不过气，请立即停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "体幹 – 段階的な体幹トレーニング",
+    "description": "背中を守る強い体幹のためのトレーニングです。上体を起こす運動ではなく、体を安定させ続けることを目指します。最初は簡単な版（ひざをついて行う）から始め、楽にできるようになったら保持時間を長くしてください。背中はいつもまっすぐに保ちます。\n\nこれらの運動は一般的な提案であり、医学的な助言ではありません。始める前に、特に持病がある場合、痛みやけが、最近の手術がある場合は、医療の専門家に相談して、ご自身に合っているかどうか確かめてください。痛み、めまい、いつもと違う息切れがあれば、すぐに中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Корпус – постепенная статика",
+    "description": "Для крепкого корпуса, защищающего спину: упражнения, где нужно удерживать тело стабильно, а не делать подъёмы. Начинайте с простых вариантов (на коленях) и увеличивайте время удержания по мере того, как становится легче, спина всегда прямая.\n\nЭти упражнения — общие рекомендации, а не медицинская консультация. Прежде чем начать, особенно если у вас есть проблемы со здоровьем, боль, травма или недавняя операция, уточните у медицинского специалиста, подходят ли они вам. Прекратите выполнение при боли, головокружении или необычной одышке.",
+    "mt": true
+   },
+   "ko": {
+    "name": "코어 – 단계별 플랭크",
+    "description": "허리를 지키는 튼튼한 코어를 위한 운동입니다. 몸을 일으키는 대신 몸을 안정적으로 유지하는 동작들이에요. 무릎을 대고 하는 쉬운 버전부터 시작하고, 쉬워지면 버티는 시간을 늘리세요. 등은 항상 곧게 유지합니다.\n\n이 운동들은 일반적인 제안이며 의학적 조언이 아닙니다. 시작하기 전에, 특히 지병이나 질환이 있거나, 통증, 부상 또는 최근 수술이 있다면, 이 운동이 자신에게 맞는지 의료 전문가와 확인하세요. 통증, 어지럼증 또는 평소와 다른 숨참이 있으면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "धड़ – धीरे-धीरे मज़बूती",
+    "description": "रीढ़ की रक्षा करने वाला मज़बूत धड़: ऐसे व्यायाम जिनमें शरीर को स्थिर रखना होता है, न कि उठक-बैठक। आसान रूप (घुटनों पर) से शुरू करें और जैसे-जैसे आसान लगे, रुकने का समय बढ़ाएं, पीठ हमेशा सीधी रखते हुए।\n\nये व्यायाम सामान्य सुझाव हैं, चिकित्सीय सलाह नहीं। शुरू करने से पहले, खासकर यदि आपको कोई स्वास्थ्य समस्या, दर्द, चोट या हाल ही में कोई सर्जरी हुई है, तो किसी स्वास्थ्य पेशेवर से जाँच लें कि ये आपके लिए उपयुक्त हैं या नहीं। दर्द, चक्कर या असामान्य सांस फूलने पर रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Kò – ranfòsman pwogresif",
+    "description": "Pou yon kò solid ki pwoteje do a : egzèsis ki mande pou kenbe kò a estab olye fè abdominal. Kòmanse ak vèsyon ki fasil yo (sou ginou) epi lonje tan pou kenbe pozisyon an lè li vin fasil, do a toujou dwat.\n\nEgzèsis sa yo se sijesyon jeneral, se pa yon avi medikal. Anvan ou kòmanse, sitou si ou gen yon kondisyon medikal, yon doulè, yon blesi oswa yon operasyon resan, verifye ak yon pwofesyonèl sante si yo konvni pou ou. Sispann si ou gen doulè, vètij oswa souf kout ki pa nòmal.",
+    "mt": true
+   }
+  }
+ },
+ "exercises": [
+  {
+   "name": "Insecte mort",
+   "description": "Couché sur le dos, les bras vers le plafond et les genoux pliés au-dessus des hanches. Allongez lentement un bras vers l’arrière et la jambe opposée vers l’avant, le bas du dos collé au sol, puis revenez et changez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "lying",
+   "videoUrl": null,
+   "reps": 6,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:gainage:dead-bug",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNTcuOCAtOTEuMSAxNzEuOCAxMDMuMSIgd2lkdGg9IjM0NCIgaGVpZ2h0PSIyMDYiPjxyZWN0IHg9Ii0xNTcuOCIgeT0iLTkxLjEiIHdpZHRoPSIxNzEuOCIgaGVpZ2h0PSIxMDMuMSIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii0xNTcuOCIgeTE9IjAiIHgyPSIxNC4wIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSItMTU1LjgyODIxMzk1NjQ2NzgzIiB5PSItMiIgd2lkdGg9IjE2Ny44MjgyMTM5NTY0Njc4MyIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iI2ZmZDJiZCIvPjxwb2x5bGluZSBwb2ludHM9Ii02MS4xLC0xMC4wIC02MC4wLC00MS4wIC0yOS4wLC00MS4wIC0yOS4wLC01MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEwNy4xLC0xMC4wIC0xMDYuMiwtMzUuMCAtMTA1LjQsLTU4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii02MS4xLC0xMC4wIC0xMDcuMSwtMTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii02MS4xLC0xMC4wIC0zMC41LC0xNS40IDAuMCwtMjAuOCAwLjAsLTI5LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTA3LjEsLTEwLjAgLTEyNi4yLC0yNi4xIC0xNDMuOCwtNDAuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTEzMC4xIiBjeT0iLTEwLjAiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "hipFlexors",
+     "shoulders"
+    ],
+    "joints": [
+     "hip",
+     "shoulder",
+     "spine"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Dead bug",
+     "description": "Lying on your back, arms pointing to the ceiling and knees bent above the hips. Slowly extend one arm backward and the opposite leg forward, keeping your lower back pressed to the floor, then return and switch.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Bicho muerto",
+     "description": "Tumbado boca arriba, los brazos hacia el techo y las rodillas dobladas sobre las caderas. Estire lentamente un brazo hacia atrás y la pierna contraria hacia delante, con la zona lumbar pegada al suelo; luego vuelva y cambie.",
+     "doseNote": "a cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Inseto morto",
+     "description": "Deitado de costas, braços apontando para o teto e joelhos dobrados sobre os quadris. Estenda lentamente um braço para trás e a perna oposta para frente, com a lombar colada ao chão, depois volte e troque.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Toter Käfer",
+     "description": "Auf dem Rücken liegend, die Arme zur Decke und die Knie über den Hüften angewinkelt. Strecken Sie langsam einen Arm nach hinten und das gegenüberliegende Bein nach vorn, der untere Rücken bleibt am Boden. Dann zurück und wechseln.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Insetto morto",
+     "description": "Sdraiati sulla schiena, con le braccia verso il soffitto e le ginocchia piegate sopra i fianchi. Allungate lentamente un braccio indietro e la gamba opposta in avanti, con la zona lombare appoggiata al pavimento, poi tornate e cambiate.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "死虫式",
+     "description": "仰卧，双臂朝天花板伸展，双膝弯曲并位于髋部上方。缓慢将一只手臂伸向身后，同时将对侧腿伸向前方，保持下背部贴地，然后收回并换边。",
+     "doseNote": "每侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "デッドバグ",
+     "description": "仰向けになり、両腕を天井へ向けて伸ばし、ひざは股関節の上で曲げます。腰を床につけたまま、片腕を頭の後ろへ、反対側の脚を前へゆっくり伸ばします。戻して反対側を行います。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Мёртвый жук",
+     "description": "Лёжа на спине, руки направлены к потолку, колени согнуты над бёдрами. Медленно вытяните одну руку назад, а противоположную ногу вперёд, поясница прижата к полу; затем вернитесь и смените сторону.",
+     "doseNote": "с каждой стороны",
+     "mt": true
+    },
+    "ko": {
+     "name": "죽은 벌레 자세",
+     "description": "등을 대고 누워 팔은 천장을 향해 들고 무릎은 엉덩이 위에서 구부리세요. 허리 아래쪽을 바닥에 붙인 채 한쪽 팔은 천천히 뒤로, 반대쪽 다리는 앞으로 뻗으세요. 다시 돌아와 반대쪽도 같게 하세요.",
+     "doseNote": "양쪽 각각",
+     "mt": true
+    },
+    "hi": {
+     "name": "मृत कीड़ा",
+     "description": "पीठ के बल लेटें, बाहें छत की ओर और घुटने कूल्हों के ऊपर मुड़े। एक बांह धीरे से पीछे और विपरीत पैर आगे फैलाएं, कमर का निचला हिस्सा ज़मीन से चिपका रहे, फिर वापस आएं और बदलें।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Ensèk mouri",
+     "description": "Kouche sou do, bra yo leve vè plafon an ak ginou yo plye sou ranch yo. Lonje dousman yon bra dèyè ak janm opoze a devan, ba do a kole sou tè a, epi tounen epi chanje.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Planche sur les genoux",
+   "description": "Sur les avant-bras et les genoux, le corps droit des genoux à la tête. Rentrez légèrement le ventre et respirez normalement.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": null,
+   "hold": 20,
+   "rest": null,
+   "sets": 3,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:gainage:planche-genoux",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMzYuMiAtNzguMSAxNTAuMiA5MC4xIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjE4MCI+PHJlY3QgeD0iLTEzNi4yIiB5PSItNzguMSIgd2lkdGg9IjE1MC4yIiBoZWlnaHQ9IjkwLjEiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTM2LjIiIHkxPSIwIiB4Mj0iMTQuMCIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTEzNC4xNzY5MzMxMTEzODU0NCIgeT0iLTIiIHdpZHRoPSIxNDYuMTc2OTMzMTExMzg1NDQiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItNjYuNywtMTkuOSAtOTEuMiwtMC44IC0xMjIuMiwtMC44IC0xMjIuMiwtOS44IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIzLjAsLTM0LjEgLTIzLjAsLTkuMSAwLjAsLTkuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTY2LjcsLTE5LjkgLTIzLjAsLTM0LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNjYuNywtMTkuOSAtOTAuNSwtMC4wIC0xMjEuNSwwLjAgLTEyMS41LC05LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjMuMCwtMzQuMSAtMjMuMCwtOS4xIDAuMCwtOS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItMS40IiBjeT0iLTQyLjAiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "shoulders"
+    ],
+    "joints": [
+     "shoulder",
+     "spine"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Knee plank",
+     "description": "On your forearms and knees, body straight from knees to head. Gently draw in your stomach and breathe normally.",
+     "mt": true
+    },
+    "es": {
+     "name": "Plancha de rodillas",
+     "description": "Apoyado en los antebrazos y las rodillas, con el cuerpo recto desde las rodillas hasta la cabeza. Meta ligeramente el abdomen y respire con normalidad.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Prancha de joelhos",
+     "description": "Apoiado sobre os antebraços e os joelhos, corpo reto dos joelhos à cabeça. Contraia levemente a barriga e respire normalmente.",
+     "mt": true
+    },
+    "de": {
+     "name": "Plank auf den Knien",
+     "description": "Auf den Unterarmen und Knien, der Körper gerade von den Knien bis zum Kopf. Ziehen Sie den Bauch leicht ein und atmen Sie normal.",
+     "mt": true
+    },
+    "it": {
+     "name": "Plancia in ginocchio",
+     "description": "Sugli avambracci e le ginocchia, il corpo dritto dalle ginocchia alla testa. Contraete leggermente l'addome e respirate normalmente.",
+     "mt": true
+    },
+    "zh": {
+     "name": "跪姿平板支撑",
+     "description": "以前臂和膝盖撑地，身体从膝盖到头部保持一条直线。轻收腹部，正常呼吸。",
+     "mt": true
+    },
+    "ja": {
+     "name": "ひざつきプランク",
+     "description": "前腕とひざで体を支え、ひざから頭まで一直線にします。おなかを軽く引き締め、普通に呼吸してください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Планка на коленях",
+     "description": "На предплечьях и коленях, тело прямое от колен до головы. Слегка втяните живот и дышите обычно.",
+     "mt": true
+    },
+    "ko": {
+     "name": "무릎 플랭크",
+     "description": "팔뚝과 무릎으로 몸을 받치고, 무릎부터 머리까지 몸을 곧게 세우세요. 배에 살짝 힘을 주고 평소처럼 숨을 쉬세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "घुटनों पर प्लैंक",
+     "description": "अग्रबाहों और घुटनों पर, घुटनों से सिर तक शरीर सीधा। पेट हल्का अंदर खींचें और सामान्य सांस लें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Planch sou ginou",
+     "description": "Sou avan-bra ak ginou yo, kò a dwat soti nan ginou rive nan tèt. Rantre vant ou yon ti kras epi respire nòmalman.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Planche",
+   "description": "Sur les avant-bras et la pointe des pieds, le corps droit. Rentrez légèrement le ventre et respirez normalement. Arrêtez dès que le bas du dos se creuse.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": null,
+   "hold": 20,
+   "rest": null,
+   "sets": 3,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:gainage:planche",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDMuOSAtODIuOCAxNTcuOSA5NC44IiB3aWR0aD0iMzE2IiBoZWlnaHQ9IjE5MCI+PHJlY3QgeD0iLTE0My45IiB5PSItODIuOCIgd2lkdGg9IjE1Ny45IiBoZWlnaHQ9Ijk0LjgiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTQzLjkiIHkxPSIwIiB4Mj0iMTQuMCIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTE0MS45NDg5NTE0MjQwODk1OSIgeT0iLTIiIHdpZHRoPSIxNTMuOTQ4OTUxNDI0MDg5NTkiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItNjguNiwtMTguNiAtOTkuMywtMTQuMyAtMTI5LjksLTEwLjAgLTEyOS45LC0xLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjMuMCwtMjUuMCAtMjMuMCwwLjAgMC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTY4LjYsLTE4LjYgLTIzLjAsLTI1LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNjguNiwtMTguNiAtOTkuMywtMTQuMyAtMTI5LjksLTEwLjAgLTEyOS45LC0xLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMjMuMCwtMjUuMCAtMjMuMCwwLjAgMC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTAuMyIgY3k9Ii0yOS4wIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "shoulders",
+     "glutes"
+    ],
+    "joints": [
+     "shoulder",
+     "spine"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Plank",
+     "description": "On your forearms and toes, body straight. Gently draw in your stomach and breathe normally. Stop as soon as your lower back sags.",
+     "mt": true
+    },
+    "es": {
+     "name": "Plancha",
+     "description": "Apoyado en los antebrazos y las puntas de los pies, con el cuerpo recto. Meta ligeramente el abdomen y respire con normalidad. Pare en cuanto la zona lumbar se hunda.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Prancha",
+     "description": "Apoiado sobre os antebraços e a ponta dos pés, corpo reto. Contraia levemente a barriga e respire normalmente. Pare assim que a lombar afundar.",
+     "mt": true
+    },
+    "de": {
+     "name": "Plank",
+     "description": "Auf den Unterarmen und Zehenspitzen, der Körper gerade. Ziehen Sie den Bauch leicht ein und atmen Sie normal. Hören Sie sofort auf, wenn sich der untere Rücken einsenkt.",
+     "mt": true
+    },
+    "it": {
+     "name": "Plancia",
+     "description": "Sugli avambracci e sulla punta dei piedi, il corpo dritto. Contraete leggermente l'addome e respirate normalmente. Fermatevi appena la zona lombare si incava.",
+     "mt": true
+    },
+    "zh": {
+     "name": "平板支撑",
+     "description": "以前臂和脚尖撑地，身体保持平直。轻收腹部，正常呼吸。一旦下背部开始塌陷，就停止。",
+     "mt": true
+    },
+    "ja": {
+     "name": "プランク",
+     "description": "前腕とつま先で体を支え、体をまっすぐに保ちます。おなかを軽く引き締め、普通に呼吸してください。腰が反り始めたらすぐに止めてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Планка",
+     "description": "На предплечьях и носках, тело прямое. Слегка втяните живот и дышите обычно. Остановитесь, как только поясница прогибается.",
+     "mt": true
+    },
+    "ko": {
+     "name": "플랭크",
+     "description": "팔뚝과 발끝으로 몸을 받치고 몸을 곧게 세우세요. 배에 살짝 힘을 주고 평소처럼 숨을 쉬세요. 허리 아래쪽이 꺼지면 바로 멈추세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "प्लैंक",
+     "description": "अग्रबाहों और पंजों के सिरों पर, शरीर सीधा। पेट हल्का अंदर खींचें और सामान्य सांस लें। जैसे ही कमर का निचला हिस्सा मुड़े, रुक जाएं।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Planch",
+     "description": "Sou avan-bra ak pwent pye yo, kò a dwat. Rantre vant ou yon ti kras epi respire nòmalman. Sispann dèzan si ba do a kreze.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Planche de côté",
+   "description": "Couché sur le côté, en appui sur un avant-bras, le coude sous l’épaule. Soulevez le bassin pour former une ligne droite ; pliez les genoux pour commencer. Tenez, puis changez de côté.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": 2,
+   "hold": 15,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:gainage:planche-cote",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDAuNiAtMTA0LjIgMTU0LjkgMTE2LjIiIHdpZHRoPSIzMTAiIGhlaWdodD0iMjMyIj48cmVjdCB4PSItMTQwLjYiIHk9Ii0xMDQuMiIgd2lkdGg9IjE1NC45IiBoZWlnaHQ9IjExNi4yIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTE0MC42IiB5MT0iMCIgeDI9IjE0LjMiIHkyPSIwIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9Ii0xMzguMzQ2ODI0ODk3NzUyODQiIHk9Ii0yIiB3aWR0aD0iMTUwLjM0NjgyNDg5Nzc1Mjg0IiBoZWlnaHQ9IjUiIHJ4PSIyIiBmaWxsPSIjZmZkMmJkIi8+PHBvbHlsaW5lIHBvaW50cz0iLTY2LjcsLTI4LjIgLTk2LjUsLTE5LjYgLTEyNi4zLC0xMS4xIC0xMjYuMywtMi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIzLjAsLTQyLjQgLTIwLjgsLTY3LjMgLTE4LjgsLTkwLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii02Ni43LC0yOC4yIC0yMy4wLC00Mi40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTY2LjcsLTI4LjIgLTk2LjIsLTE4LjYgLTEyNS43LC05LjAgLTEyNS43LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yMy4wLC00Mi40IC0yMy4wLC0xNy40IDAuMCwtMTcuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTEuNCIgY3k9Ii01MC4yIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "obliques"
+    ],
+    "secondary": [
+     "abs",
+     "abductors",
+     "shoulders"
+    ],
+    "joints": [
+     "shoulder",
+     "spine",
+     "hip"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Side plank",
+     "description": "Lying on your side, supported on one forearm with your elbow under your shoulder. Lift your hips to form a straight line; bend your knees to start. Hold, then switch sides.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Plancha lateral",
+     "description": "Tumbado de lado, apoyado en un antebrazo, con el codo bajo el hombro. Levante la pelvis para formar una línea recta; para empezar, doble las rodillas. Mantenga y cambie de lado.",
+     "doseNote": "a cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Prancha lateral",
+     "description": "Deitado de lado, apoiado sobre um antebraço, cotovelo sob o ombro. Eleve a pelve formando uma linha reta; dobre os joelhos para começar. Segure e troque de lado.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Seitstütz",
+     "description": "Auf der Seite liegend, auf einem Unterarm abgestützt, der Ellbogen unter der Schulter. Heben Sie das Becken zu einer geraden Linie an; zum Einstieg die Knie beugen. Halten, dann die Seite wechseln.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Plancia laterale",
+     "description": "Sdraiati su un fianco, appoggiati su un avambraccio, con il gomito sotto la spalla. Sollevate il bacino per formare una linea dritta; per iniziare, piegate le ginocchia. Tenete, poi cambiate lato.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "侧平板支撑",
+     "description": "侧卧，一侧前臂撑地，手肘位于肩膀下方。抬起骨盆，使身体形成一条直线；如有需要，可先弯曲膝盖作为起始姿势。保持片刻，然后换边。",
+     "doseNote": "每侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "サイドプランク",
+     "description": "横向きに寝て、肘を肩の真下に置いた前腕で体を支えます。骨盤を持ち上げて一直線にします。始めるときはひざを曲げてもかまいません。保持してから反対側を行います。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Боковая планка",
+     "description": "Лёжа на боку, опора на одном предплечье, локоть под плечом. Поднимите таз, чтобы образовалась прямая линия; для начала согните колени. Задержитесь, затем смените сторону.",
+     "doseNote": "с каждой стороны",
+     "mt": true
+    },
+    "ko": {
+     "name": "옆 플랭크",
+     "description": "옆으로 누워 한쪽 팔뚝으로 몸을 받치고, 팔꿈치는 어깨 아래에 두세요. 골반을 들어 몸을 일직선으로 만드세요. 시작할 때는 무릎을 구부려도 됩니다. 잠시 버틴 뒤 반대쪽도 같게 하세요.",
+     "doseNote": "양쪽 각각",
+     "mt": true
+    },
+    "hi": {
+     "name": "साइड प्लैंक",
+     "description": "करवट के बल लेटें, एक अग्रबाह पर टिके, कोहनी कंधे के नीचे। कूल्हे उठाएं ताकि सीधी रेखा बने; शुरू करने के लिए घुटने मोड़ें। रुकें, फिर दूसरी तरफ करें।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Planch sou kote",
+     "description": "Kouche sou kote, pote sou yon avan-bra, kod la anba zepòl la. Leve basen an pou fè yon liy dwat ; plye ginou yo pou kòmanse. Kenbe, epi chanje bò.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Pont en marche",
+   "description": "En position de pont, le bassin levé. Allongez une jambe sans laisser le bassin descendre, reposez-la, puis l’autre.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "lying",
+   "videoUrl": null,
+   "reps": 6,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:gainage:pont-marche",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDEuNyAtOTcuMiAxNjUuMiAxMDkuMiIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIyMTgiPjxyZWN0IHg9Ii0xNDEuNyIgeT0iLTk3LjIiIHdpZHRoPSIxNjUuMiIgaGVpZ2h0PSIxMDkuMiIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii0xNDEuNyIgeTE9IjAiIHgyPSIyMy41IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSItMTM5LjcyMzUwNDg2NDE2MTkyIiB5PSItMiIgd2lkdGg9IjE1MS43MjM1MDQ4NjQxNjE5MiIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iI2ZmZDJiZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNi4zLC00NS4xIDEuNiwtNTguNyAwLjUsLTI3LjcgOS41LC0yNy43IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTY2LjksLTIzLjUgLTc2LjMsLTAuMyAtOTkuMywtMC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMjYuMywtNDUuMSAtNjYuOSwtMjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNi4zLC00NS4xIDEuMSwtNTkuNiAwLjAsLTI4LjcgOS4wLC0yOC43IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTY2LjksLTIzLjUgLTc1LjUsMC4wIC05OC41LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iLTg5LjYiIGN5PSItMTkuNSIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItNTQuNywtNDUuMSAtMjYuOSwtNTguNyAtMjguMCwtMjcuNyAtMTkuMCwtMjcuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii05NS40LC0yMy41IC0xMDQuNywtMC4zIC0xMjcuNywtMC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNTQuNywtNDUuMSAtOTUuNCwtMjMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii01NC43LC00NS4xIC0yNy40LC01OS42IDAuMCwtNzQuMiAwLjAsLTgzLjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItOTUuNCwtMjMuNSAtMTAzLjksMC4wIC0xMjYuOSwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii0xMTguMCIgY3k9Ii0xOS41IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "glutes",
+     "hamstrings"
+    ],
+    "secondary": [
+     "abs",
+     "lowerBack"
+    ],
+    "joints": [
+     "hip"
+    ],
+    "types": [
+     "strength",
+     "balance"
+    ],
+    "patterns": [
+     "hinge",
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Marching bridge",
+     "description": "In the bridge position, hips lifted. Extend one leg without letting your hips drop, place it back down, then the other.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Puente con marcha",
+     "description": "En posición de puente, con la pelvis levantada. Estire una pierna sin dejar caer la pelvis, apóyela y luego la otra.",
+     "doseNote": "a cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Ponte com caminhada",
+     "description": "Na posição de ponte, com a pelve elevada. Estenda uma perna sem deixar a pelve descer, apoie-a de volta e depois a outra.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Brücke im Gehen",
+     "description": "In der Brückenposition, das Becken angehoben. Strecken Sie ein Bein aus, ohne das Becken absinken zu lassen, setzen Sie es wieder ab, dann das andere.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Ponte in movimento",
+     "description": "In posizione di ponte, con il bacino sollevato. Distendete una gamba senza far scendere il bacino, riappoggiatela, poi fate l'altra.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "行进式臀桥",
+     "description": "保持臀桥姿势，骨盆抬起。伸直一条腿，同时不让骨盆下沉，然后放下，再换另一条腿。",
+     "doseNote": "每侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "歩きブリッジ",
+     "description": "ブリッジの姿勢で骨盤を持ち上げたまま、片脚を伸ばします。骨盤を下げないようにし、脚を戻してから反対の脚を伸ばします。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Мостик с шагом",
+     "description": "В положении мостика таз приподнят. Вытяните одну ногу, не давая тазу опуститься, поставьте её обратно, затем другую.",
+     "doseNote": "с каждой стороны",
+     "mt": true
+    },
+    "ko": {
+     "name": "걷는 브릿지",
+     "description": "브릿지 자세에서 골반을 들고 있으세요. 골반이 내려가지 않게 한쪽 다리를 길게 뻗었다가 내려놓고, 다음에 반대쪽을 하세요.",
+     "doseNote": "양쪽 각각",
+     "mt": true
+    },
+    "hi": {
+     "name": "चलता पुल",
+     "description": "पुल की स्थिति में, कूल्हे उठे हुए। एक पैर सीधा फैलाएं बिना कूल्हे नीचे होने दिए, उसे वापस रखें, फिर दूसरा।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Pont ak mache",
+     "description": "Nan pozisyon pont la, basen an leve. Lonje yon janm san kite basen an desann, poze l, epi fè lòt la.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Nageur",
+   "description": "Couché sur le ventre, les bras allongés devant. Soulevez un peu les bras et les jambes du sol, le regard vers le sol, puis redescendez. Le mouvement reste petit.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "lying",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": 3,
+   "rest": null,
+   "sets": 2,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:gainage:nageur",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03Ni45IC05Ny4wIDE4MS42IDEwOS4wIiB3aWR0aD0iMzYzIiBoZWlnaHQ9IjIxOCI+PHJlY3QgeD0iLTc2LjkiIHk9Ii05Ny4wIiB3aWR0aD0iMTgxLjYiIGhlaWdodD0iMTA5LjAiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItNzYuOSIgeTE9IjAiIHgyPSIxMDQuNyIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTc0LjkyOTI4NTkwNDExNjc0IiB5PSItMiIgd2lkdGg9IjE3Ny41OTcwNTc5MzcxMTQ1NiIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iI2ZmZDJiZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwwLjAgLTMwLjUsLTUuNCAtNjEuMSwtMTAuOCAtNjIuOSwtMi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNDUuMywtOC4wIDY4LjgsLTE2LjUgOTAuNywtMjMuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLDAuMCA0NS4zLC04LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsMC4wIC0zMC4zLC02LjQgLTYwLjYsLTEyLjkgLTYyLjUsLTQuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjQ1LjMsLTguMCA2OC41LC0xNy40IDkwLjEsLTI1LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjY3LjYiIGN5PSItMTMuNiIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "lowerBack",
+     "glutes"
+    ],
+    "secondary": [
+     "upperBack",
+     "shoulders",
+     "hamstrings"
+    ],
+    "joints": [
+     "spine",
+     "shoulder",
+     "hip"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Swimmer",
+     "description": "Lying on your stomach, arms stretched out in front. Lift your arms and legs slightly off the floor, gaze toward the floor, then lower back down. The movement stays small.",
+     "mt": true
+    },
+    "es": {
+     "name": "Nadador",
+     "description": "Tumbado boca abajo, con los brazos estirados delante. Levante un poco los brazos y las piernas del suelo, con la mirada hacia el suelo, y luego baje. El movimiento sigue siendo pequeño.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Nadador",
+     "description": "Deitado de bruços, braços estendidos à frente. Eleve um pouco os braços e as pernas do chão, olhando para o chão, depois desça. O movimento continua pequeno.",
+     "mt": true
+    },
+    "de": {
+     "name": "Schwimmer",
+     "description": "Auf dem Bauch liegend, die Arme nach vorn gestreckt. Heben Sie Arme und Beine leicht vom Boden, den Blick zum Boden gerichtet, dann senken Sie sie wieder ab. Die Bewegung bleibt klein.",
+     "mt": true
+    },
+    "it": {
+     "name": "Nuotatore",
+     "description": "Sdraiati a pancia in giù, con le braccia distese davanti. Sollevate un po' braccia e gambe dal pavimento, lo sguardo verso il pavimento, poi scendete. Il movimento resta piccolo.",
+     "mt": true
+    },
+    "zh": {
+     "name": "游泳者",
+     "description": "俯卧，双臂向前伸直。将手臂和双腿稍微抬离地面，目光朝下，然后放下。动作幅度保持较小。",
+     "mt": true
+    },
+    "ja": {
+     "name": "スイマー",
+     "description": "うつ伏せになり、腕を前に伸ばします。視線は床に向けたまま、腕と脚を少しだけ床から浮かせてから下ろします。動きは小さく保ちます。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Пловец",
+     "description": "Лёжа на животе, руки вытянуты вперёд. Слегка приподнимите руки и ноги от пола, взгляд направлен в пол, затем опуститесь. Движение остаётся небольшим.",
+     "mt": true
+    },
+    "ko": {
+     "name": "수영 자세",
+     "description": "엎드려 누워 팔을 앞으로 길게 뻗으세요. 바닥을 바라보며 팔과 다리를 살짝 들었다가 내리세요. 움직임은 작게 합니다.",
+     "mt": true
+    },
+    "hi": {
+     "name": "तैराक",
+     "description": "पेट के बल लेटें, बाहें सामने फैली हुई। बाहें और पैर ज़मीन से थोड़ा उठाएं, नज़र ज़मीन की ओर, फिर नीचे आएं। हरकत छोटी रहती है।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Naje",
+     "description": "Kouche sou vant, bra yo lonje devan. Leve yon ti kras bra yo ak janm yo nan tè a, je a gade tè a, epi desann. Mouvman an rete piti.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Grimpeur lent",
+   "description": "En appui sur les mains, le corps droit. Amenez lentement un genou vers la poitrine sans lever les fesses, reposez le pied, puis l’autre.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:gainage:grimpeur",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjEuMyAtOTIuOCAxNTQuOSAxMDQuOCIgd2lkdGg9IjMxMCIgaGVpZ2h0PSIyMTAiPjxyZWN0IHg9Ii0xMjEuMyIgeT0iLTkyLjgiIHdpZHRoPSIxNTQuOSIgaGVpZ2h0PSIxMDQuOCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii0xMjEuMyIgeTE9IjAiIHgyPSIzMy42IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSItMTE5LjMwNDA2NDMzNzQ2ODkzIiB5PSItMiIgd2lkdGg9IjE1MC45MDA5NTc0NDQzODg5NSIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iI2ZmZDJiZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ny4xLC01MS4zIC03Ny4yLC00My44IC0xMDcuMywtMzYuMyAtMTA3LjMsLTI3LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMi41LC02Mi41IC0yLjEsLTM3LjUgLTEuNywtMTQuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ3LjEsLTUxLjMgLTIuNSwtNjIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ny4xLC01MS4zIC0zMS42LC0yNC41IC01OC41LC05LjAgLTU4LjUsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuNSwtNjIuNSAtMS4yLC0zNy41IDAuMCwtMTQuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTkuNiIgY3k9Ii02OC44IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs",
+     "hipFlexors"
+    ],
+    "secondary": [
+     "shoulders",
+     "obliques"
+    ],
+    "joints": [
+     "shoulder",
+     "hip"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Slow climber",
+     "description": "Supported on your hands, body straight. Slowly bring one knee toward your chest without lifting your hips, place the foot back down, then the other.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Escalador lento",
+     "description": "Apoyado en las manos, con el cuerpo recto. Lleve lentamente una rodilla hacia el pecho sin levantar los glúteos, apoye el pie y luego la otra.",
+     "doseNote": "a cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Escalador lento",
+     "description": "Apoiado nas mãos, corpo reto. Traga lentamente um joelho em direção ao peito sem levantar os glúteos, apoie o pé e depois o outro.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Langsamer Bergsteiger",
+     "description": "Auf den Händen abgestützt, der Körper gerade. Ziehen Sie ein Knie langsam zur Brust, ohne das Gesäß anzuheben, setzen Sie den Fuß ab, dann das andere.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Scalatore lento",
+     "description": "Appoggiati sulle mani, il corpo dritto. Portate lentamente un ginocchio verso il petto senza alzare i glutei, riappoggiate il piede, poi l'altro.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "慢速登山者",
+     "description": "双手撑地，身体保持平直。缓慢将一侧膝盖收向胸部，同时不抬高臀部，然后放下脚，再换另一侧。",
+     "doseNote": "每侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "ゆっくりクライマー",
+     "description": "手で体を支え、体をまっすぐにします。お尻を上げずに、片ひざをゆっくり胸へ引き寄せ、足を戻してから反対側を行います。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Медленный альпинист",
+     "description": "Упор на руки, тело прямое. Медленно подтяните одно колено к груди, не поднимая ягодицы, поставьте стопу обратно, затем другую.",
+     "doseNote": "с каждой стороны",
+     "mt": true
+    },
+    "ko": {
+     "name": "느린 등산가",
+     "description": "손으로 몸을 받치고 몸을 곧게 세우세요. 엉덩이를 들지 않고 한쪽 무릎을 천천히 가슴 쪽으로 당긴 뒤 발을 내려놓고, 다음에 반대쪽을 하세요.",
+     "doseNote": "양쪽 각각",
+     "mt": true
+    },
+    "hi": {
+     "name": "धीमा पर्वतारोही",
+     "description": "हाथों पर टिके, शरीर सीधा। नितंब ऊपर उठाए बिना एक घुटना धीरे से छाती की ओर लाएं, पैर वापस रखें, फिर दूसरा।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Grenpe dousman",
+     "description": "Pote sou men yo, kò a dwat. Mennen yon ginou dousman sou pwatrin san leve fès yo, poze pye a, epi fè lòt la.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
+  }
+ ],
+ "program": {
+  "name": "Gainage – 3 fois par semaine",
+  "description": "- Respirez normalement pendant les maintiens, ne bloquez pas l’air.\n- Arrêtez dès que le bas du dos se creuse.\n- Passez à la planche complète quand 30 secondes sur les genoux se font bien.",
+  "slots": [
+   "morning"
+  ],
+  "days": [
+   1,
+   3,
+   5
+  ],
+  "positionOrder": [
+   "lying",
+   "floor"
+  ],
+  "active": [
+   "pep:gainage:dead-bug",
+   "pep:gainage:planche-genoux",
+   "pep:gainage:pont-marche",
+   "pep:gainage:nageur"
+  ],
+  "i18n": {
+   "en": {
+    "name": "Core – 3 times a week",
+    "description": "- Breathe normally during holds, don't hold your breath.\n- Stop as soon as your lower back sags.\n- Move to the full plank when 30 seconds on the knees feels comfortable.",
+    "mt": true
+   },
+   "es": {
+    "name": "Fortalecimiento – 3 veces por semana",
+    "description": "- Respire con normalidad durante las posturas, no retenga el aire.\n- Pare en cuanto la zona lumbar se hunda.\n- Pase a la plancha completa cuando 30 segundos de rodillas le resulten bien.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Fortalecimento – 3 vezes por semana",
+    "description": "- Respire normalmente durante as sustentações, não prenda o ar.\n- Pare assim que a lombar afundar.\n- Passe para a prancha completa quando 30 segundos de joelhos forem bem executados.",
+    "mt": true
+   },
+   "de": {
+    "name": "Rumpfkräftigung – 3-mal pro Woche",
+    "description": "- Atmen Sie während der Haltepositionen normal weiter und halten Sie die Luft nicht an.\n- Hören Sie sofort auf, wenn sich der untere Rücken einsenkt.\n- Gehen Sie zur vollen Plank über, wenn 30 Sekunden auf den Knien gut gelingen.",
+    "mt": true
+   },
+   "it": {
+    "name": "Core – 3 volte a settimana",
+    "description": "- Respirate normalmente durante le tenute, non bloccate il respiro.\n- Fermatevi appena la zona lombare si incava.\n- Passate alla plancia completa quando 30 secondi in ginocchio vi riescono bene.",
+    "mt": true
+   },
+   "zh": {
+    "name": "核心训练 – 每周 3 次",
+    "description": "- 保持动作时正常呼吸，不要憋气。\n- 一旦下背部开始塌陷，就停止。\n- 当跪姿平板支撑能轻松维持 30 秒时，改做标准平板支撑。",
+    "mt": true
+   },
+   "ja": {
+    "name": "体幹トレーニング – 週3回",
+    "description": "- 保持中も普通に呼吸してください。息を止めないでください。\n- 腰が反り始めたらすぐに止めてください。\n- ひざをついた状態で30秒きつくなくできるようになったら、通常のプランクに進みましょう。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Статика – 3 раза в неделю",
+    "description": "- Дышите обычно во время удержания, не задерживайте воздух.\n- Остановитесь, как только поясница прогибается.\n- Переходите к полной планке, когда 30 секунд на коленях даются легко.",
+    "mt": true
+   },
+   "ko": {
+    "name": "코어 – 주 3회",
+    "description": "- 버티는 동안 평소처럼 숨을 쉬고, 숨을 참지 마세요.\n- 허리 아래쪽이 꺼지기 시작하면 바로 멈추세요.\n- 무릎 플랭크를 30초 잘 버티면 전체 플랭크로 넘어가세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "मज़बूती – हफ्ते में 3 बार",
+    "description": "- रुकने के दौरान सामान्य सांस लें, सांस न रोकें।\n- जैसे ही कमर का निचला हिस्सा मुड़ने लगे, रुक जाएं।\n- घुटनों पर 30 सेकंड आसानी से हो जाएं तो पूरी प्लैंक पर जाएं।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Ranfòsman – 3 fwa pa semèn",
+    "description": "- Respire nòmalman pandan w ap kenbe pozisyon, pa bloke souf la.\n- Sispann dèzan si ba do a kreze.\n- Pase nan planch konplè lè 30 segonn sou ginou yo vin bon.",
+    "mt": true
+   }
+  }
+ }
+}

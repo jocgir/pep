@@ -335,7 +335,7 @@ test("results shown to a group: opt-in, the group's members only, boxes done out
 test('the Banques Pep files import as the page does it: original drawings only', async () => {
   const { readdirSync, readFileSync } = await import('node:fs');
   const files = readdirSync('banks').filter(f => f.endsWith('.json'));
-  assert.ok(files.length >= 5);
+  assert.ok(files.length >= 10);
   for (const f of files) {
     const file = JSON.parse(readFileSync(join('banks', f), 'utf8'));
     assert.equal(file.format, 'pep-bank/1');

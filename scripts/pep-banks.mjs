@@ -29,6 +29,22 @@ const front = o => pose({ ...P.front, ...o });
 const sit = o => pose({ ...P.sit, ...o });
 const SEAT = { anchor: 'hip', props: ['chair'] };
 
+// Figures used by several banks, and lying on the back (head on the left).
+const LIEP = o => pose({ torso: -90, head: -90, armR: [86, 92], armL: [84, 90], ...o });
+const LIE = (o, more = {}) => ({ pose: LIEP(o), props: ['mat'], ...more });
+const lieBent = LIEP({ legR: [130, -15, 90], legL: [128, -15, 90] });
+const F = {
+  lieBent,
+  bridge: { pose: pose({ torso: -62, head: -80, armR: [-20, -90], armL: [-22, -90], legR: [118, -2, 90], legL: [116, -2, 90] }), from: lieBent, props: ['mat'] },
+  catCow: { pose: pose({ torso: 95, head: 70, armR: [0, 0], armL: [-2, -2], legR: [0, -90, 180], legL: [-2, -90, 180] }), anchor: 'hands', props: ['mat'] },
+  child: { pose: pose({ torso: 70, head: 70, armR: [80, 92], armL: [78, 90], legR: [45, -90, -90], legL: [43, -90, -90] }), anchor: 'hip', props: ['mat'] },
+  sphinx: { pose: pose({ torso: 125, head: 140, armR: [0, 90], armL: [-2, 88], legR: [-90, -90, 0], legL: [-92, -92, 0] }), anchor: 'hip', props: ['mat'] },
+  plank: { pose: pose({ torso: 98, head: 100, armR: [0, 90], armL: [0, 90], legR: [-82, -82, 0], legL: [-82, -82, 0] }), anchor: 'hands', props: ['mat'] },
+  pushUp: { pose: pose({ torso: 98, head: 100, armR: [-35, 35], armL: [-37, 33], legR: [-82, -82, 0], legL: [-82, -82, 0] }), from: pose({ torso: 106, head: 108, armR: [3, 3], armL: [1, 1], legR: [-74, -74, 0], legL: [-74, -74, 0] }), anchor: 'hands', props: ['mat'] },
+  squat: { pose: pose({ torso: 145, armR: [90, 90], armL: [88, 88], legR: [70, -20, 90], legL: [68, -22, 90] }), from: pose({ armR: [90, 90], armL: [88, 88] }) },
+  lunge: { pose: pose({ armR: [0, 0], armL: [0, 0], legR: [80, -5, 90], legL: [-12, -90, -90] }), from: pose({ armR: [0, 0], armL: [0, 0] }) },
+};
+
 // An exercise: its text, where it is done, its dosage and its drawing.
 const ex = (key, name, position, fig, text, dose = {}, more = {}) => ({ key, name, position, fig, text, dose, ...more });
 
@@ -194,7 +210,178 @@ const BANKS = [
         { pose: pose({ armR: [-25, -10], armL: [30, 60], legR: [-20, -10, 90], legL: [25, 0, 90] }) },
         'Levez-vous et marchez une ou deux minutes : un verre d’eau, un escalier, une fenêtre. Laissez aussi les yeux regarder au loin.', { duration: 120 }),
     ]
+  },
+  // ---------- V3: more illustrated banks ----------
+  {
+    file: 'dos', name: 'Dos – le bas du dos en douceur',
+    about: 'Des mouvements doux pour garder le bas du dos mobile et le renforcer petit à petit, la plupart couchés sur un tapis. '
+      + 'Bougez lentement, dans une amplitude confortable : une légère tension est normale, une douleur ne l’est pas. Environ 10 minutes.',
+    program: { name: 'Dos en douceur', slots: ['morning'], days: [1, 2, 3, 4, 5, 6, 0],
+      description: '- Bougez lentement, sans à-coups.\n- Expirez pendant l’effort.\n- Arrêtez si une douleur descend dans la jambe.' },
+    exercises: [
+      ex('genoux-poitrine', 'Genoux à la poitrine', 'lying', LIE({ armR: [150, 110], armL: [148, 108], legR: [-160, 75, 160], legL: [-158, 73, 158] }),
+        'Couché sur le dos, ramenez les deux genoux vers la poitrine et tenez-les avec les mains. Respirez calmement et laissez le bas du dos s’allonger sur le sol.',
+        { hold: 20, reps: 3 }),
+      ex('bascule-bassin', 'Bascule du bassin', 'lying', LIE({ torso: -86, armR: [-60, -90], armL: [-62, -90], legR: [128, -12, 90], legL: [126, -12, 90] }, { from: F.lieBent }),
+        'Couché sur le dos, les genoux pliés. Rentrez doucement le ventre pour plaquer le bas du dos au sol, en basculant le bassin, puis relâchez. Le mouvement est petit.',
+        { reps: 10, hold: 3 }),
+      ex('pont', 'Pont fessier', 'lying', F.bridge,
+        'Couché sur le dos, les genoux pliés, les pieds à plat. Serrez les fesses et soulevez le bassin jusqu’à former une ligne des épaules aux genoux. Tenez, puis redescendez lentement.',
+        { reps: 10, hold: 3, sets: 2, setRest: 45 }),
+      ex('chat-vache', 'Chat et vache', 'floor', F.catCow,
+        'À quatre pattes, les mains sous les épaules et les genoux sous les hanches. Arrondissez le dos en rentrant le menton, puis creusez doucement en levant le regard.',
+        { reps: 8 }),
+      ex('bird-dog', 'Bras et jambe opposés', 'floor',
+        { pose: pose({ torso: 95, head: 92, armR: [100, 100], armL: [-2, -2], legR: [-88, -88, 0], legL: [-2, -90, 180] }), from: F.catCow.pose, anchor: 'hip', props: ['mat'] },
+        'À quatre pattes, le dos plat. Allongez un bras vers l’avant et la jambe opposée vers l’arrière, sans creuser le dos ni tourner le bassin. Tenez, revenez, puis changez de côté.',
+        { reps: 6, hold: 5, sets: 2, setRest: 30 }, { doseNote: 'de chaque côté' }),
+      ex('enfant', 'Posture de l’enfant', 'floor', F.child,
+        'À genoux, assis sur les talons. Penchez-vous vers l’avant, le front vers le sol, les bras allongés devant vous. Respirez dans le dos.',
+        { hold: 30, reps: 2 }),
+      ex('sphinx', 'Sphinx', 'lying', F.sphinx,
+        'Couché sur le ventre, appuyé sur les avant-bras, les coudes sous les épaules. Laissez le bas du dos se creuser doucement, les épaules basses, puis redescendez.',
+        { hold: 20, reps: 3 }),
+    ]
+  },
+  {
+    file: 'cou-epaules', name: 'Cou et épaules',
+    about: 'Pour détendre le cou et les épaules et redresser la posture, surtout après de longues heures assis ou devant un écran. '
+      + 'Les mouvements sont lents et petits ; ne forcez jamais une position du cou. Environ 6 minutes.',
+    program: { name: 'Cou et épaules – pause', slots: ['noon'], days: [1, 2, 3, 4, 5],
+      description: '- Gardez les épaules basses, loin des oreilles.\n- Bougez le cou lentement, sans faire de grands cercles.\n- Arrêtez si vous sentez un engourdissement ou un étourdissement.' },
+    exercises: [
+      ex('menton', 'Rentrer le menton', 'sitting', { pose: sit({ head: 182 }), from: sit({ head: 150 }), ...SEAT },
+        'Assis bien droit, reculez doucement la tête comme pour faire un double menton, le regard à l’horizontale. Tenez, puis relâchez.',
+        { reps: 10, hold: 3 }),
+      ex('flexion-cou', 'Menton vers la poitrine', 'sitting', { pose: sit({ head: 120 }), from: sit(), ...SEAT },
+        'Assis, laissez le menton descendre lentement vers la poitrine jusqu’à sentir l’étirement derrière le cou. Respirez, puis remontez lentement.',
+        { hold: 15, reps: 3 }),
+      ex('trapeze', 'Étirement du trapèze', 'standing', { pose: front({ head: 150, armR: [150, -110] }), from: front({}), anchor: 'hip' },
+        'Debout ou assis, penchez la tête vers une épaule. La main du même côté peut poser un poids léger sur la tête, sans tirer. Tenez, puis changez de côté.',
+        { hold: 20, reps: 2 }, { doseNote: 'de chaque côté' }),
+      ex('omoplates', 'Serrer les omoplates', 'standing', { pose: pose({ armR: [-35, 70], armL: [-37, 68] }), from: pose({ armR: [40, 90], armL: [38, 88] }) },
+        'Debout, les coudes pliés à 90 degrés devant vous. Reculez les coudes en rapprochant les omoplates, sans monter les épaules. Tenez, puis relâchez.',
+        { reps: 12, hold: 3 }),
+      ex('ange-mur', 'Ange au mur', 'standing', { pose: front({ armR: [110, 175], armL: [-110, -175] }), from: front({ armR: [95, 10], armL: [-95, -10] }), anchor: 'hip' },
+        'Le dos, la tête et les fesses contre un mur. Les bras en forme de W contre le mur, glissez-les lentement vers le haut sans les décoller, puis redescendez.',
+        { reps: 8, sets: 2, setRest: 30 }),
+      ex('porte', 'Étirement dans le cadre de porte', 'standing',
+        { pose: pose({ torso: 172, armR: [88, 178], armL: [86, 176], legR: [20, 0, 90], legL: [-15, -10, 90] }), props: ['wall'] },
+        'Dans un cadre de porte, les avant-bras appuyés de chaque côté, les coudes à la hauteur des épaules. Avancez d’un petit pas jusqu’à sentir l’étirement de la poitrine.',
+        { hold: 20, reps: 3 }),
+      ex('bras-croise', 'Bras croisé devant', 'standing', { pose: front({ armR: [-80, -95], armL: [-30, 60] }), from: front({}), anchor: 'hip' },
+        'Amenez un bras tendu devant la poitrine et tenez-le avec l’autre main, au-dessus du coude. Gardez l’épaule basse. Tenez, puis changez de bras.',
+        { hold: 20, reps: 2 }, { doseNote: 'de chaque côté' }),
+    ]
+  },
+  {
+    file: 'gainage', name: 'Tronc – gainage progressif',
+    about: 'Pour un tronc solide qui protège le dos : des exercices qui demandent de garder le corps stable plutôt que de faire des redressements. '
+      + 'Commencez par les versions faciles (sur les genoux) et allongez les temps de maintien à mesure que c’est facile, le dos toujours droit.',
+    program: { name: 'Gainage – 3 fois par semaine', slots: ['morning'], days: [1, 3, 5], active: ['dead-bug', 'planche-genoux', 'pont-marche', 'nageur'],
+      description: '- Respirez normalement pendant les maintiens, ne bloquez pas l’air.\n- Arrêtez dès que le bas du dos se creuse.\n- Passez à la planche complète quand 30 secondes sur les genoux se font bien.' },
+    exercises: [
+      ex('dead-bug', 'Insecte mort', 'lying', LIE({ armR: [-130, -130], armL: [178, 178], legR: [100, 100, 180], legL: [178, 90, 180] }),
+        'Couché sur le dos, les bras vers le plafond et les genoux pliés au-dessus des hanches. Allongez lentement un bras vers l’arrière et la jambe opposée vers l’avant, le bas du dos collé au sol, puis revenez et changez.',
+        { reps: 6, sets: 2, setRest: 45 }, { doseNote: 'de chaque côté' }),
+      ex('planche-genoux', 'Planche sur les genoux', 'floor',
+        { pose: pose({ torso: 108, head: 110, armR: [0, 90], armL: [0, 90], legR: [-50, -90, 180], legL: [-52, -90, 180] }), anchor: 'hands', props: ['mat'] },
+        'Sur les avant-bras et les genoux, le corps droit des genoux à la tête. Rentrez légèrement le ventre et respirez normalement.',
+        { hold: 20, sets: 3, setRest: 45 }),
+      ex('planche', 'Planche', 'floor', F.plank,
+        'Sur les avant-bras et la pointe des pieds, le corps droit. Rentrez légèrement le ventre et respirez normalement. Arrêtez dès que le bas du dos se creuse.',
+        { hold: 20, sets: 3, setRest: 45 }),
+      ex('planche-cote', 'Planche de côté', 'floor',
+        { pose: pose({ torso: 108, head: 110, armR: [0, 90], armL: [175, 175], legR: [-72, -72, 0], legL: [-74, -74, 0] }), anchor: 'hands', props: ['mat'] },
+        'Couché sur le côté, en appui sur un avant-bras, le coude sous l’épaule. Soulevez le bassin pour former une ligne droite ; pliez les genoux pour commencer. Tenez, puis changez de côté.',
+        { hold: 15, reps: 2 }, { doseNote: 'de chaque côté' }),
+      ex('pont-marche', 'Pont en marche', 'lying',
+        { pose: pose({ torso: -62, head: -80, armR: [-20, -90], armL: [-22, -90], legR: [118, 118, 180], legL: [116, -2, 90] }), from: F.bridge.pose, props: ['mat'] },
+        'En position de pont, le bassin levé. Allongez une jambe sans laisser le bassin descendre, reposez-la, puis l’autre.',
+        { reps: 6, sets: 2, setRest: 45 }, { doseNote: 'de chaque côté' }),
+      ex('nageur', 'Nageur', 'lying',
+        { pose: pose({ torso: 100, head: 104, armR: [112, 110], armL: [110, 108], legR: [-102, -102, -12], legL: [-100, -100, -12] }), anchor: 'hip', props: ['mat'] },
+        'Couché sur le ventre, les bras allongés devant. Soulevez un peu les bras et les jambes du sol, le regard vers le sol, puis redescendez. Le mouvement reste petit.',
+        { reps: 8, hold: 3, sets: 2, setRest: 45 }),
+      ex('grimpeur', 'Grimpeur lent', 'floor',
+        { pose: pose({ torso: 104, head: 106, armR: [3, 3], armL: [1, 1], legR: [30, -60, 0], legL: [-76, -76, 0] }), anchor: 'hands', props: ['mat'] },
+        'En appui sur les mains, le corps droit. Amenez lentement un genou vers la poitrine sans lever les fesses, reposez le pied, puis l’autre.',
+        { reps: 8, sets: 2, setRest: 45 }, { doseNote: 'de chaque côté' }),
+    ]
+  },
+  {
+    file: 'etirements-soir', name: 'Étirements du soir',
+    about: 'Une routine calme au sol pour relâcher les hanches, l’arrière des jambes et le dos avant de dormir. '
+      + 'Entrez dans chaque étirement doucement, sans rebond, et respirez lentement. Environ 10 minutes.',
+    program: { name: 'Étirements du soir', slots: ['evening'], days: [1, 2, 3, 4, 5, 6, 0],
+      description: '- Jamais de rebond : tenez la position.\n- Une sensation d’étirement, jamais de douleur.\n- Expirez pour vous relâcher un peu plus.' },
+    exercises: [
+      ex('ischios', 'Arrière de la cuisse', 'lying', LIE({ armR: [140, 140], armL: [138, 138], legR: [172, 172, 90], legL: [90, 90, 180] }),
+        'Couché sur le dos, levez une jambe tendue et tenez-la derrière la cuisse (ou avec une serviette autour du pied). L’autre jambe reste au sol. Tenez, puis changez.',
+        { hold: 30, reps: 2 }, { doseNote: 'de chaque côté' }),
+      ex('fessier', 'Étirement du fessier', 'lying', LIE({ armR: [150, 120], armL: [148, 118], legR: [150, 60, 160], legL: [125, 30, 120] }),
+        'Couché sur le dos, les genoux pliés. Posez une cheville sur le genou opposé, puis ramenez les deux jambes vers vous en tenant la cuisse. Tenez, puis changez.',
+        { hold: 30, reps: 2 }, { doseNote: 'de chaque côté' }),
+      ex('psoas', 'Fente basse à genou', 'floor',
+        { pose: pose({ armR: [40, 40], armL: [38, 38], legR: [80, 0, 90], legL: [-35, -90, -90] }), anchor: 'hip', props: ['mat'] },
+        'Un genou au sol, l’autre pied devant, le genou avant au-dessus du pied. Avancez doucement le bassin jusqu’à sentir l’étirement à l’avant de la hanche arrière. Tenez, puis changez.',
+        { hold: 30, reps: 2 }, { doseNote: 'de chaque côté' }),
+      ex('papillon', 'Papillon', 'floor',
+        { pose: pose({ torso: 168, head: 160, armR: [30, 60], armL: [28, 58], legR: [125, -50, 90], legL: [123, -52, 90] }), anchor: 'hip', props: ['mat'] },
+        'Assis au sol, les plantes des pieds l’une contre l’autre, les genoux qui tombent sur les côtés. Tenez les pieds, le dos droit, et laissez les genoux descendre doucement.',
+        { hold: 30, reps: 2 }),
+      ex('flexion-assise', 'Flexion assise', 'floor',
+        { pose: pose({ torso: 125, head: 115, armR: [95, 92], armL: [93, 90], legR: [90, 90, 180], legL: [88, 88, 180] }), from: pose({ armR: [10, 5], armL: [8, 3], legR: [90, 90, 180], legL: [88, 88, 180] }), anchor: 'hip', props: ['mat'] },
+        'Assis au sol, les jambes allongées, les genoux un peu pliés si besoin. Penchez-vous vers l’avant à partir des hanches, le dos long, les mains vers les pieds.',
+        { hold: 30, reps: 2 }),
+      ex('enfant', 'Posture de l’enfant', 'floor', F.child,
+        'À genoux, assis sur les talons. Penchez-vous vers l’avant, le front vers le sol, les bras allongés devant vous. Respirez dans le dos.',
+        { hold: 30, reps: 2 }),
+      ex('respiration', 'Respiration couchée', 'lying', LIE({ armR: [150, 60], armL: [148, 58], legR: [128, -12, 90], legL: [126, -12, 90] }),
+        'Couché sur le dos, les genoux pliés, les mains sur le ventre. Inspirez lentement par le nez en gonflant le ventre, puis expirez encore plus lentement.',
+        { duration: 120 }),
+    ]
+  },
+  {
+    file: 'callisthenie-militaire', name: 'Callisthénie militaire – circuit',
+    about: 'Un circuit sans matériel inspiré de l’entraînement physique militaire : des mouvements simples, enchaînés, qui font monter le cœur et travaillent tout le corps. '
+      + 'Faites les exercices l’un après l’autre, reposez-vous à la fin du circuit, puis recommencez. Pour des personnes déjà actives : '
+      + 'réduisez les nombres ou faites les pompes sur les genoux au besoin.',
+    program: { name: 'Circuit militaire – 15 minutes', slots: ['morning'], days: [1, 3, 5],
+      description: '- Échauffez-vous d’abord : marche rapide ou sauts lents pendant 2 minutes.\n- La qualité d’abord : ralentissez plutôt que de mal faire un mouvement.\n- Buvez de l’eau et arrêtez si vous êtes étourdi.' },
+    exercises: [
+      ex('sauts-etoile', 'Sauts en étoile', 'standing',
+        { pose: front({ armR: [155, 170], armL: [-155, -170], legR: [18, 18, 90], legL: [-18, -18, -90] }), from: front({}), anchor: 'hip' },
+        'Debout, sautez en écartant les pieds et en montant les bras au-dessus de la tête, puis revenez en sautant. Gardez un rythme régulier ; sans sauter, faites un pas de côté.',
+        { reps: 30, sets: 3, setRest: 30 }),
+      ex('pompes', 'Pompes', 'floor', F.pushUp,
+        'En appui sur les mains et la pointe des pieds, le corps gainé. Descendez la poitrine près du sol, puis poussez. Sur les genoux si le dos se creuse.',
+        { reps: 10, sets: 3, setRest: 30 }),
+      ex('redressements', 'Redressements assis', 'lying',
+        { pose: pose({ torso: -140, head: -150, armR: [40, -130], armL: [38, -132], legR: [128, -15, 90], legL: [126, -15, 90] }), from: F.lieBent, props: ['mat'] },
+        'Couché sur le dos, les genoux pliés, les pieds au sol, les bras croisés sur la poitrine. Montez le haut du corps vers les genoux en expirant, puis redescendez lentement.',
+        { reps: 15, sets: 3, setRest: 30 }),
+      ex('squats', 'Squats', 'standing', F.squat,
+        'Debout, les pieds à la largeur des épaules. Poussez les fesses vers l’arrière comme pour vous asseoir, les genoux dans l’axe des pieds, puis remontez.',
+        { reps: 20, sets: 3, setRest: 30 }),
+      ex('battements', 'Battements de jambes', 'lying',
+        { pose: LIE({ armR: [88, 88], armL: [86, 86], legR: [108, 108, 180], legL: [96, 96, 180] }).pose, props: ['mat'] },
+        'Couché sur le dos, les mains sous les fesses, les jambes tendues un peu au-dessus du sol. Battez des jambes en petits mouvements rapides, le bas du dos collé au sol.',
+        { duration: 30, sets: 3, setRest: 30 }),
+      ex('burpees', 'Burpees', 'floor',
+        { pose: F.pushUp.from, from: pose({ torso: 130, head: 120, armR: [30, 5], armL: [28, 3], legR: [75, -40, 90], legL: [73, -42, 90] }), anchor: 'hands', props: ['mat'] },
+        'Debout, accroupissez-vous et posez les mains au sol, lancez les pieds vers l’arrière en planche, ramenez-les, puis relevez-vous en sautant. Sans saut : reculez un pied à la fois.',
+        { reps: 8, sets: 3, setRest: 45 }),
+      ex('grimpeur', 'Grimpeur', 'floor',
+        { pose: pose({ torso: 104, head: 106, armR: [3, 3], armL: [1, 1], legR: [30, -60, 0], legL: [-76, -76, 0] }), anchor: 'hands', props: ['mat'] },
+        'En appui sur les mains, le corps droit. Ramenez les genoux vers la poitrine l’un après l’autre, en rythme, sans lever les fesses.',
+        { duration: 30, sets: 3, setRest: 30 }),
+      ex('fentes', 'Fentes alternées', 'standing', F.lunge,
+        'Debout, faites un grand pas vers l’arrière et pliez les deux genoux, puis revenez et changez de jambe. Le genou avant reste au-dessus du pied.',
+        { reps: 10, sets: 3, setRest: 30 }, { doseNote: 'par jambe' }),
+    ]
   }
+
 ];
 
 // ---------- What each exercise works (shared/tags.ts) ----------
@@ -247,6 +434,52 @@ const TAGS = {
     genoux: T('lower', 'hipFlexors', 'abs quads', 'hip', 'mobility cardio', 'gait'),
     poitrine: T('upper', 'chest shoulders', 'upperBack', 'shoulder', 'stretch', ''),
     'se-lever': T('full', 'quads', 'calves glutes', 'hip knee ankle', 'cardio', 'gait'),
+  },
+  dos: {
+    'genoux-poitrine': T('core', 'lowerBack glutes', '', 'hip spine', 'stretch', ''),
+    'bascule-bassin': T('core', 'abs', 'lowerBack', 'hip spine', 'mobility strength', 'antiRotation'),
+    pont: T('lower', 'glutes hamstrings', 'lowerBack abs', 'hip', 'strength', 'hinge'),
+    'chat-vache': T('core', 'lowerBack upperBack', 'abs', 'spine', 'mobility', ''),
+    'bird-dog': T('core', 'lowerBack glutes', 'abs shoulders hamstrings', 'shoulder spine hip', 'strength balance', 'antiRotation'),
+    enfant: T('core', 'lowerBack', 'upperBack shoulders glutes', 'spine hip knee', 'stretch breathing', ''),
+    sphinx: T('core', 'lowerBack abs', 'shoulders', 'spine', 'mobility stretch', ''),
+  },
+  'cou-epaules': {
+    menton: T('upper', 'neck', 'upperBack', 'neck', 'mobility strength', ''),
+    'flexion-cou': T('upper', 'neck traps', '', 'neck', 'stretch', ''),
+    trapeze: T('upper', 'traps neck', '', 'neck', 'stretch', ''),
+    omoplates: T('upper', 'upperBack', 'traps shoulders', 'shoulder', 'strength', 'pull'),
+    'ange-mur': T('upper', 'upperBack shoulders', 'traps', 'shoulder spine', 'mobility', ''),
+    porte: T('upper', 'chest shoulders', 'biceps', 'shoulder', 'stretch', ''),
+    'bras-croise': T('upper', 'shoulders', 'upperBack', 'shoulder', 'stretch', ''),
+  },
+  gainage: {
+    'dead-bug': T('core', 'abs', 'obliques hipFlexors shoulders', 'hip shoulder spine', 'strength', 'antiRotation'),
+    'planche-genoux': T('core', 'abs', 'obliques shoulders', 'shoulder spine', 'strength', 'antiRotation'),
+    planche: T('core', 'abs', 'obliques shoulders glutes', 'shoulder spine', 'strength', 'antiRotation'),
+    'planche-cote': T('core', 'obliques', 'abs abductors shoulders', 'shoulder spine hip', 'strength', 'antiRotation'),
+    'pont-marche': T('lower', 'glutes hamstrings', 'abs lowerBack', 'hip', 'strength balance', 'hinge antiRotation'),
+    nageur: T('core', 'lowerBack glutes', 'upperBack shoulders hamstrings', 'spine shoulder hip', 'strength', ''),
+    grimpeur: T('core', 'abs hipFlexors', 'shoulders obliques', 'shoulder hip', 'strength', 'antiRotation'),
+  },
+  'etirements-soir': {
+    ischios: T('lower', 'hamstrings', 'calves', 'hip knee', 'stretch', ''),
+    fessier: T('lower', 'glutes', 'lowerBack', 'hip', 'stretch', ''),
+    psoas: T('lower', 'hipFlexors quads', 'abs', 'hip', 'stretch', 'lunge'),
+    papillon: T('lower', 'adductors', 'lowerBack', 'hip', 'stretch', ''),
+    'flexion-assise': T('lower', 'hamstrings lowerBack', 'calves', 'hip spine', 'stretch', 'hinge'),
+    enfant: T('core', 'lowerBack', 'upperBack shoulders glutes', 'spine hip knee', 'stretch breathing', ''),
+    respiration: T('core', 'abs', '', '', 'breathing', ''),
+  },
+  'callisthenie-militaire': {
+    'sauts-etoile': T('full', 'calves shoulders', 'quads glutes abductors adductors', 'shoulder hip knee ankle', 'cardio', ''),
+    pompes: T('upper', 'chest triceps', 'shoulders abs glutes', 'shoulder elbow wrist', 'strength', 'push antiRotation'),
+    redressements: T('core', 'abs hipFlexors', 'obliques', 'spine hip', 'strength', ''),
+    squats: T('lower', 'quads glutes', 'hamstrings adductors lowerBack', 'hip knee ankle', 'strength', 'squat'),
+    battements: T('core', 'abs hipFlexors', 'quads', 'hip', 'strength', 'antiRotation'),
+    burpees: T('full', 'quads chest', 'glutes triceps shoulders abs', 'shoulder elbow wrist hip knee ankle', 'cardio strength', 'squat push'),
+    grimpeur: T('core', 'abs hipFlexors', 'shoulders obliques quads', 'shoulder hip knee', 'cardio strength', 'antiRotation'),
+    fentes: T('lower', 'quads glutes', 'hamstrings adductors calves', 'hip knee ankle', 'strength balance', 'lunge'),
   },
 };
 for (const b of BANKS) for (const e of b.exercises) if (!TAGS[b.file]?.[e.key]) throw new Error(`No tags for ${b.file}/${e.key}`);

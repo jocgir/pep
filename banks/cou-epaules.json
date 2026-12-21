@@ -1,0 +1,919 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:cou-epaules",
+ "lang": "fr",
+ "bank": {
+  "name": "Cou et épaules",
+  "description": "Pour détendre le cou et les épaules et redresser la posture, surtout après de longues heures assis ou devant un écran. Les mouvements sont lents et petits ; ne forcez jamais une position du cou. Environ 6 minutes.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.",
+  "i18n": {
+   "en": {
+    "name": "Neck and shoulders",
+    "description": "To relax the neck and shoulders and improve posture, especially after long hours sitting or in front of a screen. Movements are slow and small; never force a neck position. About 6 minutes.\n\nThese exercises are general suggestions, not medical advice. Before you start, especially if you have a medical condition, pain, an injury or recent surgery, check with a health professional that they are right for you. Stop if you feel pain, dizziness or unusual breathlessness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Cuello y hombros",
+    "description": "Para relajar el cuello y los hombros y mejorar la postura, sobre todo después de muchas horas sentado o frente a una pantalla. Los movimientos son lentos y pequeños; nunca fuerce una posición del cuello. Unos 6 minutos.\n\nEstos ejercicios son sugerencias generales, no un consejo médico. Antes de empezar, sobre todo si tienes alguna condición médica, dolor, una lesión o una cirugía reciente, consulta con un profesional de la salud para asegurarte de que son adecuados para ti. Detente si sientes dolor, mareo o falta de aire inusual.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Pescoço e ombros",
+    "description": "Para relaxar o pescoço e os ombros e melhorar a postura, especialmente após longas horas sentado ou diante de uma tela. Os movimentos são lentos e pequenos; nunca force uma posição do pescoço. Cerca de 6 minutos.\n\nEstes exercícios são sugestões gerais, não um parecer médico. Antes de começar, sobretudo se você tem alguma condição de saúde, dor, lesão ou cirurgia recente, confirme com um profissional de saúde que eles são adequados para você. Pare se sentir dor, tontura ou falta de ar fora do normal.",
+    "mt": true
+   },
+   "de": {
+    "name": "Nacken und Schultern",
+    "description": "Um Nacken und Schultern zu lockern und die Haltung aufzurichten, besonders nach langen Stunden im Sitzen oder vor dem Bildschirm. Die Bewegungen sind langsam und klein; zwingen Sie den Nacken nie in eine Position. Etwa 6 Minuten.\n\nDiese Übungen sind allgemeine Vorschläge und keine ärztliche Beratung. Vor dem Beginn, besonders wenn du eine Vorerkrankung, Schmerzen, eine Verletzung oder eine kürzliche Operation hast, lass dich von einer Fachperson im Gesundheitswesen bestätigen, dass sie für dich geeignet sind. Hör auf, wenn du Schmerzen, Schwindel oder ungewöhnliche Atemnot spürst.",
+    "mt": true
+   },
+   "it": {
+    "name": "Collo e spalle",
+    "description": "Per rilassare collo e spalle e migliorare la postura, soprattutto dopo lunghe ore da seduti o davanti a uno schermo. I movimenti sono lenti e piccoli; non forzate mai una posizione del collo. Circa 6 minuti.\n\nQuesti esercizi sono suggerimenti generali, non un parere medico. Prima di cominciare, soprattutto se hai una condizione medica, un dolore, un infortunio o un intervento chirurgico recente, verifica con un professionista sanitario che siano adatti a te. Fermati in caso di dolore, capogiro o affanno insolito.",
+    "mt": true
+   },
+   "zh": {
+    "name": "颈部和肩部",
+    "description": "放松颈部和肩部，改善姿势，尤其适合长时间坐着或面对屏幕之后。动作缓慢且幅度小；切勿强迫颈部达到某个姿势。约 6 分钟。\n\n这些练习只是一般性建议，不是医疗意见。开始之前，尤其是如果您患有某种疾病、有疼痛、受过伤或近期做过手术，请先咨询医疗专业人员，确认这些练习适合您。如出现疼痛、头晕或不同寻常的喘不过气，请立即停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "首と肩",
+    "description": "首と肩をほぐし、姿勢を整えるためのストレッチです。長時間座っていたり画面を見続けたあとに特におすすめです。動きはゆっくり小さく行い、首の角度を無理に作らないでください。約6分。\n\nこれらの運動は一般的な提案であり、医学的な助言ではありません。始める前に、特に持病がある場合、痛みやけが、最近の手術がある場合は、医療の専門家に相談して、ご自身に合っているかどうか確かめてください。痛み、めまい、いつもと違う息切れがあれば、すぐに中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Шея и плечи",
+    "description": "Чтобы расслабить шею и плечи и выпрямить осанку, особенно после долгих часов сидения или работы за экраном. Движения медленные и небольшие; никогда не форсируйте положение шеи. Около 6 минут.\n\nЭти упражнения — общие рекомендации, а не медицинская консультация. Прежде чем начать, особенно если у вас есть проблемы со здоровьем, боль, травма или недавняя операция, уточните у медицинского специалиста, подходят ли они вам. Прекратите выполнение при боли, головокружении или необычной одышке.",
+    "mt": true
+   },
+   "ko": {
+    "name": "목과 어깨",
+    "description": "목과 어깨를 풀고 자세를 바로잡기 위한 동작입니다. 특히 오래 앉아 있거나 화면을 본 뒤에 좋습니다. 움직임은 느리고 작게 하고, 목을 억지로 특정 자세로 밀어 넣지 마세요. 약 6분 소요.\n\n이 운동들은 일반적인 제안이며 의학적 조언이 아닙니다. 시작하기 전에, 특히 지병이나 질환이 있거나, 통증, 부상 또는 최근 수술이 있다면, 이 운동이 자신에게 맞는지 의료 전문가와 확인하세요. 통증, 어지럼증 또는 평소와 다른 숨참이 있으면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "गर्दन और कंधे",
+    "description": "गर्दन और कंधों को ढीला करने और मुद्रा सुधारने के लिए, खासकर लंबे समय तक बैठने या स्क्रीन के सामने रहने के बाद। हरकतें धीमी और छोटी हैं; गर्दन की किसी स्थिति को कभी ज़बरदस्ती न करें। लगभग 6 मिनट।\n\nये व्यायाम सामान्य सुझाव हैं, चिकित्सीय सलाह नहीं। शुरू करने से पहले, खासकर यदि आपको कोई स्वास्थ्य समस्या, दर्द, चोट या हाल ही में कोई सर्जरी हुई है, तो किसी स्वास्थ्य पेशेवर से जाँच लें कि ये आपके लिए उपयुक्त हैं या नहीं। दर्द, चक्कर या असामान्य सांस फूलने पर रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Kou ak zepòl",
+    "description": "Pou detann kou ak zepòl yo epi redrese posti a, sitou apre plizyè èdtan chita oswa devan yon ekran. Mouvman yo dousman epi piti ; pa janm fòse yon pozisyon kou. Anviron 6 minit.\n\nEgzèsis sa yo se sijesyon jeneral, se pa yon avi medikal. Anvan ou kòmanse, sitou si ou gen yon kondisyon medikal, yon doulè, yon blesi oswa yon operasyon resan, verifye ak yon pwofesyonèl sante si yo konvni pou ou. Sispann si ou gen doulè, vètij oswa souf kout ki pa nòmal.",
+    "mt": true
+   }
+  }
+ },
+ "exercises": [
+  {
+   "name": "Rentrer le menton",
+   "description": "Assis bien droit, reculez doucement la tête comme pour faire un double menton, le regard à l’horizontale. Tenez, puis relâchez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": 3,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:cou-epaules:menton",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii04Mi40IC0xMjUuMSAxODIuOCAxMzcuMSIgd2lkdGg9IjM2NiIgaGVpZ2h0PSIyNzQiPjxyZWN0IHg9Ii04Mi40IiB5PSItMTI1LjEiIHdpZHRoPSIxODIuOCIgaGVpZ2h0PSIxMzcuMSIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii04Mi40IiB5MT0iMCIgeDI9IjEwMC40IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMCwtMjYuMSAxNi4wLC0yNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE0LjAsLTI2LjEgLTE0LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTQuMCwtMjYuMSAxNC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4wLC0yNi4xIC0yMC4wLC03NC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgMy41LC01My4zIDI2LjAsLTQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMzIuMSAwLjAsLTc4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMzEuMCwtMzIuMSAzMS4wLC0xLjEgNDAuMCwtMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC03OC4xIDQuMywtNTMuNSAyNy4wLC00OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSIxMS41IiBjeT0iLTk4LjAiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgMy41LC01My4zIDI2LjAsLTQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMzIuMSAwLjAsLTc4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMzEuMCwtMzIuMSAzMS4wLC0xLjEgNDAuMCwtMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC03OC4xIDQuMywtNTMuNSAyNy4wLC00OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItMC44IiBjeT0iLTEwMS4xIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "neck"
+    ],
+    "secondary": [
+     "upperBack"
+    ],
+    "joints": [
+     "neck"
+    ],
+    "types": [
+     "mobility",
+     "strength"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Chin tuck",
+     "description": "Sitting up straight, gently pull your head back as if making a double chin, eyes level with the horizon. Hold, then relax.",
+     "mt": true
+    },
+    "es": {
+     "name": "Meter la barbilla",
+     "description": "Sentado bien recto, lleve la cabeza suavemente hacia atrás como si hiciera un doble mentón, con la mirada horizontal. Mantenga y relaje.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Recolher o queixo",
+     "description": "Sentado bem ereto, recue suavemente a cabeça como se fizesse um queixo duplo, com o olhar na horizontal. Segure e relaxe.",
+     "mt": true
+    },
+    "de": {
+     "name": "Kinn einziehen",
+     "description": "Sitzen Sie aufrecht und ziehen Sie den Kopf sanft nach hinten, als ob Sie ein Doppelkinn machen, der Blick waagerecht. Halten, dann lösen.",
+     "mt": true
+    },
+    "it": {
+     "name": "Mento indietro",
+     "description": "Seduti ben dritti, arretrate dolcemente la testa come per fare un doppio mento, lo sguardo orizzontale. Tenete, poi rilassatevi.",
+     "mt": true
+    },
+    "zh": {
+     "name": "收下巴",
+     "description": "坐直，轻轻向后收头，像做双下巴一样，视线保持水平。保持片刻，然后放松。",
+     "mt": true
+    },
+    "ja": {
+     "name": "あごを引く",
+     "description": "背筋を伸ばして座り、二重あごを作るように頭をまっすぐ後ろに引きます。視線は水平に保ってください。保持してから戻します。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Подбородок назад",
+     "description": "Сидя прямо, мягко отведите голову назад, как при создании второго подбородка, взгляд горизонтальный. Задержитесь, затем расслабьтесь.",
+     "mt": true
+    },
+    "ko": {
+     "name": "턱 당기기",
+     "description": "똑바로 앉아 이중턱을 만들 듯 머리를 부드럽게 뒤로 당기세요. 시선은 수평으로 두세요. 잠시 버틴 뒤 힘을 푸세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "ठुड्डी अंदर खींचें",
+     "description": "सीधे बैठें, सिर धीरे से पीछे खींचें जैसे दोहरी ठुड्डी बना रहे हों, नज़र सीधी क्षितिज की ओर। रुकें, फिर ढीला छोड़ें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Rantre menton",
+     "description": "Chita dwat, rkile tèt la dousman tankou pou fè yon doub menton, rega a orizontal. Kenbe, epi lage.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Menton vers la poitrine",
+   "description": "Assis, laissez le menton descendre lentement vers la poitrine jusqu’à sentir l’étirement derrière le cou. Respirez, puis remontez lentement.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "sitting",
+   "videoUrl": null,
+   "reps": 3,
+   "hold": 15,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:cou-epaules:flexion-cou",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii04Mi40IC0xMjUuMSAxODIuOCAxMzcuMSIgd2lkdGg9IjM2NiIgaGVpZ2h0PSIyNzQiPjxyZWN0IHg9Ii04Mi40IiB5PSItMTI1LjEiIHdpZHRoPSIxODIuOCIgaGVpZ2h0PSIxMzcuMSIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii04Mi40IiB5MT0iMCIgeDI9IjEwMC40IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuMCwtMjYuMSAxNi4wLC0yNi4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE0LjAsLTI2LjEgLTE0LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTQuMCwtMjYuMSAxNC4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi4wLC0yNi4xIC0yMC4wLC03NC4xIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgMy41LC01My4zIDI2LjAsLTQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMzIuMSAwLjAsLTc4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMzEuMCwtMzIuMSAzMS4wLC0xLjEgNDAuMCwtMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC03OC4xIDQuMywtNTMuNSAyNy4wLC00OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTAxLjEiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC0zMi4xIDMxLjAsLTMxLjAgMzEuMCwwLjAgNDAuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTc4LjEgMy41LC01My4zIDI2LjAsLTQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtMzIuMSAwLjAsLTc4LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTMyLjEgMzEuMCwtMzIuMSAzMS4wLC0xLjEgNDAuMCwtMS4xIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC03OC4xIDQuMywtNTMuNSAyNy4wLC00OS41IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxOS45IiBjeT0iLTg5LjYiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "neck",
+     "traps"
+    ],
+    "secondary": [],
+    "joints": [
+     "neck"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Chin to chest",
+     "description": "Sitting, slowly lower your chin toward your chest until you feel a stretch at the back of your neck. Breathe, then slowly lift back up.",
+     "mt": true
+    },
+    "es": {
+     "name": "Barbilla hacia el pecho",
+     "description": "Sentado, deje que la barbilla baje lentamente hacia el pecho hasta sentir el estiramiento en la nuca. Respire y suba despacio.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Queixo em direção ao peito",
+     "description": "Sentado, deixe o queixo descer lentamente em direção ao peito até sentir o alongamento atrás do pescoço. Respire e depois suba devagar.",
+     "mt": true
+    },
+    "de": {
+     "name": "Kinn zur Brust",
+     "description": "Im Sitzen das Kinn langsam zur Brust sinken lassen, bis Sie die Dehnung im Nacken spüren. Atmen Sie, dann richten Sie sich langsam wieder auf.",
+     "mt": true
+    },
+    "it": {
+     "name": "Mento verso il petto",
+     "description": "Seduti, lasciate scendere lentamente il mento verso il petto finché sentite lo stiramento dietro al collo. Respirate, poi risalite lentamente.",
+     "mt": true
+    },
+    "zh": {
+     "name": "下巴触胸",
+     "description": "坐姿，缓慢让下巴向胸口下落，直到感到颈后拉伸。呼吸，然后缓慢抬起头。",
+     "mt": true
+    },
+    "ja": {
+     "name": "あごを胸へ",
+     "description": "座ったまま、首の後ろが伸びるのを感じるまで、あごをゆっくり胸のほうへ下げます。息をしてから、ゆっくり戻してください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Подбородок к груди",
+     "description": "Сидя, медленно опустите подбородок к груди, пока не почувствуете растяжение за шеей. Дышите, затем медленно поднимите голову.",
+     "mt": true
+    },
+    "ko": {
+     "name": "턱을 가슴 쪽으로",
+     "description": "앉은 자세에서 목 뒤가 당기는 느낌이 들 때까지 턱을 천천히 가슴 쪽으로 내리세요. 숨을 쉬고, 천천히 다시 올리세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "ठुड्डी छाती की ओर",
+     "description": "बैठे हुए, ठुड्डी धीरे-धीरे छाती की ओर झुकाएं जब तक गर्दन के पीछे खिंचाव महसूस न हो। सांस लें, फिर धीरे-धीरे ऊपर आएं।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Menton desann sou pwatrin",
+     "description": "Chita, kite menton an desann dousman sou pwatrin jouk ou santi tire dèyè kou a. Respire, epi remonte dousman.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Étirement du trapèze",
+   "description": "Debout ou assis, penchez la tête vers une épaule. La main du même côté peut poser un poids léger sur la tête, sans tirer. Tenez, puis changez de côté.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 2,
+   "hold": 20,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:cou-epaules:trapeze",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDguOCAtMTU0LjkgMjIyLjYgMTY2LjkiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTA4LjgiIHk9Ii0xNTQuOSIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ni45IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEwOC44IiB5MT0iMCIgeDI9IjExMy43IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItNy4wLC02MS45IC05LjIsLTMxLjAgLTkuMiwwLjAgLTE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMy45IC0xNi4yLC03OS41IC0xOC42LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTYxLjkgMC4wLC0xMDcuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMS4wLC0xMDMuOSAxMS4wLC0xMDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii03LjAsLTYxLjkgNy4wLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iNy4wLC02MS45IDkuMiwtMzEuMCA5LjIsMC4wIDE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTEuMCwtMTAzLjkgMTYuMiwtNzkuNSAxOC42LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTcuMCwtNjEuOSAtOS4yLC0zMS4wIC05LjIsMC4wIC0xOC4yLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMS4wLC0xMDMuOSAtMTYuMiwtNzkuNSAtMTguNiwtNTYuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC02MS45IDAuMCwtMTA3LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTEuMCwtMTAzLjkgMTEuMCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNy4wLC02MS45IDcuMCwtNjEuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjcuMCwtNjEuOSA5LjIsLTMxLjAgOS4yLDAuMCAxOC4yLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjExLjAsLTEwMy45IDIzLjUsLTEyNS42IDEuOSwtMTMzLjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjExLjUiIGN5PSItMTI3LjgiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "traps",
+     "neck"
+    ],
+    "secondary": [],
+    "joints": [
+     "neck"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Trapezius stretch",
+     "description": "Standing or sitting, tilt your head toward one shoulder. The hand on the same side can rest lightly on your head, without pulling. Hold, then switch sides.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Estiramiento del trapecio",
+     "description": "De pie o sentado, incline la cabeza hacia un hombro. La mano del mismo lado puede apoyarse ligeramente sobre la cabeza, sin tirar. Mantenga y cambie de lado.",
+     "doseNote": "a cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Alongamento do trapézio",
+     "description": "Em pé ou sentado, incline a cabeça em direção a um ombro. A mão do mesmo lado pode apoiar um peso leve sobre a cabeça, sem puxar. Segure e troque de lado.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Dehnung des Trapezmuskels",
+     "description": "Im Stehen oder Sitzen den Kopf zu einer Schulter neigen. Die Hand derselben Seite darf leicht auf dem Kopf liegen, ohne zu ziehen. Halten, dann die Seite wechseln.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Stiramento del trapezio",
+     "description": "In piedi o seduti, inclinate la testa verso una spalla. La mano dello stesso lato può appoggiarsi leggermente sulla testa, senza tirare. Tenete, poi cambiate lato.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "斜方肌拉伸",
+     "description": "站立或坐姿，将头部侧向一侧肩膀。同侧的手可轻轻放在头上施加少许重量，但不要用力拉扯。保持片刻，然后换边。",
+     "doseNote": "每侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "僧帽筋のストレッチ",
+     "description": "立つか座った状態で、頭を片側の肩のほうへ倒します。同じ側の手を頭に軽く添えてもかまいませんが、引っ張らないでください。保持してから反対側を行います。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Растяжка трапеции",
+     "description": "Стоя или сидя, наклоните голову к плечу. Рука с той же стороны может лёгким весом лечь на голову, не потягивая. Задержитесь, затем смените сторону.",
+     "doseNote": "с каждой стороны",
+     "mt": true
+    },
+    "ko": {
+     "name": "승모근 늘리기",
+     "description": "서거나 앉은 채 머리를 한쪽 어깨 쪽으로 기울이세요. 같은 쪽 손을 머리 위에 가볍게 얹을 수 있지만 당기지는 마세요. 잠시 버틴 뒤 반대쪽도 같게 하세요.",
+     "doseNote": "양쪽 각각",
+     "mt": true
+    },
+    "hi": {
+     "name": "ट्रेपेज़ियस खिंचाव",
+     "description": "खड़े या बैठे, सिर एक कंधे की ओर झुकाएं। उसी तरफ का हाथ सिर पर हल्का भार रख सकता है, बिना खींचे। रुकें, फिर दूसरी तरफ करें।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Etirman trapèz la",
+     "description": "Kanpe oswa chita, enkline tèt la sou yon zepòl. Men ki menm bò a ka poze yon ti pwa sou tèt la, san tire. Kenbe, epi chanje bò.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Serrer les omoplates",
+   "description": "Debout, les coudes pliés à 90 degrés devant vous. Reculez les coudes en rapprochant les omoplates, sans monter les épaules. Tenez, puis relâchez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 12,
+   "hold": 3,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:cou-epaules:omoplates",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDAuNCAtMTU1LjAgMjIyLjYgMTY3LjAiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTAwLjQiIHk9Ii0xNTUuMCIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ny4wIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEwMC40IiB5MT0iMCIgeDI9IjEyMi4zIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0yLjIsLTMxLjAgLTIuMiwwLjAgNi44LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIDE0LjMsLTg4LjMgMzcuMywtODcuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAtMS4xLC0xMDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgMC4wLC0zMS4wIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIDE1LjAsLTg4LjggMzguMCwtODguOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iLTEuMSIgY3k9Ii0xMzEuMCIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0yLjIsLTMxLjAgLTIuMiwwLjAgNi44LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIC0xNi4xLC04OC4wIDUuMiwtNzkuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAtMS4xLC0xMDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgMC4wLC0zMS4wIDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIC0xNS40LC04Ny41IDYuMiwtNzkuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTEuMSIgY3k9Ii0xMzEuMCIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "upperBack"
+    ],
+    "secondary": [
+     "traps",
+     "shoulders"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "pull"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Squeeze the shoulder blades",
+     "description": "Standing, elbows bent at 90 degrees in front of you. Pull your elbows back, bringing your shoulder blades together, without raising your shoulders. Hold, then relax.",
+     "mt": true
+    },
+    "es": {
+     "name": "Juntar los omóplatos",
+     "description": "De pie, con los codos doblados a 90 grados delante de usted. Lleve los codos hacia atrás juntando los omóplatos, sin subir los hombros. Mantenga y relaje.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Apertar as escápulas",
+     "description": "Em pé, cotovelos dobrados a 90 graus à sua frente. Recue os cotovelos aproximando as escápulas, sem levantar os ombros. Segure e relaxe.",
+     "mt": true
+    },
+    "de": {
+     "name": "Schulterblätter zusammenziehen",
+     "description": "Im Stehen, die Ellbogen vor sich im 90-Grad-Winkel. Ziehen Sie die Ellbogen nach hinten und die Schulterblätter zusammen, ohne die Schultern hochzuziehen. Halten, dann lösen.",
+     "mt": true
+    },
+    "it": {
+     "name": "Stringere le scapole",
+     "description": "In piedi, con i gomiti piegati a 90 gradi davanti a voi. Portate indietro i gomiti avvicinando le scapole, senza alzare le spalle. Tenete, poi rilassatevi.",
+     "mt": true
+    },
+    "zh": {
+     "name": "夹肩胛骨",
+     "description": "站立，双臂在身前弯曲成 90 度角。向后推动手肘，使肩胛骨靠拢，但不要耸肩。保持片刻，然后放松。",
+     "mt": true
+    },
+    "ja": {
+     "name": "肩甲骨寄せ",
+     "description": "立った状態で、肘を体の前で90度に曲げます。肩を上げずに、肘を後ろへ引いて肩甲骨を寄せます。保持してから力を抜いてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Сведение лопаток",
+     "description": "Стоя, локти согнуты под 90 градусов перед вами. Отведите локти назад, сводя лопатки, не поднимая плечи. Задержитесь, затем расслабьтесь.",
+     "mt": true
+    },
+    "ko": {
+     "name": "견갑골 모으기",
+     "description": "서서 팔꿈치를 앞에서 90도로 구부리세요. 어깨를 올리지 않고 팔꿈치를 뒤로 당겨 견갑골을 가까이 모으세요. 잠시 버틴 뒤 힘을 푸세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "कंधे की हड्डियां सिकोड़ें",
+     "description": "खड़े हों, कोहनियां सामने 90 डिग्री पर मुड़ी हुई। कोहनियां पीछे ले जाएं, कंधे की हड्डियां पास लाते हुए, कंधे ऊपर उठाए बिना। रुकें, फिर ढीला छोड़ें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Sere omoplat yo",
+     "description": "Kanpe, koud yo plye a 90 degre devan ou. Rkile koud yo lè w rapwoche omoplat yo, san leve zepòl yo. Kenbe, epi lage.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Ange au mur",
+   "description": "Le dos, la tête et les fesses contre un mur. Les bras en forme de W contre le mur, glissez-les lentement vers le haut sans les décoller, puis redescendez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": 2,
+   "setRest": 30,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:cou-epaules:ange-mur",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTEuMyAtMTU0LjkgMjIyLjYgMTY2LjkiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTExLjMiIHk9Ii0xNTQuOSIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ni45IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTExMS4zIiB5MT0iMCIgeDI9IjExMS4zIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItNy4wLC02MS45IC05LjIsLTMxLjAgLTkuMiwwLjAgLTE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMy45IC0zNS45LC0xMDYuMSAtMzkuOSwtODMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMC4wLC02MS45IDAuMCwtMTA3LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTEuMCwtMTAzLjkgMTEuMCwtMTAzLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItNy4wLC02MS45IDcuMCwtNjEuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjcuMCwtNjEuOSA5LjIsLTMxLjAgOS4yLDAuMCAxOC4yLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9IjExLjAsLTEwMy45IDM1LjksLTEwNi4xIDM5LjksLTgzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjAuMCIgY3k9Ii0xMzAuOSIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItNy4wLC02MS45IC05LjIsLTMxLjAgLTkuMiwwLjAgLTE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMy45IC0zNC41LC0xMTIuNSAtMzYuNSwtMTM1LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtNjEuOSAwLjAsLTEwNy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMy45IDExLjAsLTEwMy45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTcuMCwtNjEuOSA3LjAsLTYxLjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI3LjAsLTYxLjkgOS4yLC0zMS4wIDkuMiwwLjAgMTguMiwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIxMS4wLC0xMDMuOSAzNC41LC0xMTIuNSAzNi41LC0xMzUuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMC4wIiBjeT0iLTEzMC45IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "upperBack",
+     "shoulders"
+    ],
+    "secondary": [
+     "traps"
+    ],
+    "joints": [
+     "shoulder",
+     "spine"
+    ],
+    "types": [
+     "mobility"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Wall angel",
+     "description": "Back, head and buttocks against a wall. Arms in a W shape against the wall, slide them slowly upward without lifting them off, then lower back down.",
+     "mt": true
+    },
+    "es": {
+     "name": "Ángel en la pared",
+     "description": "Espalda, cabeza y glúteos contra una pared. Brazos en forma de W contra la pared; deslícelos despacio hacia arriba sin despegarlos, y luego baje.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Anjo na parede",
+     "description": "Costas, cabeça e glúteos encostados na parede. Braços em forma de W contra a parede, deslize-os lentamente para cima sem descolá-los, depois desça.",
+     "mt": true
+    },
+    "de": {
+     "name": "Engel an der Wand",
+     "description": "Rücken, Kopf und Gesäß an der Wand. Die Arme in W-Form an der Wand entlang langsam nach oben gleiten lassen, ohne sie abzuheben, dann wieder absenken.",
+     "mt": true
+    },
+    "it": {
+     "name": "Angelo al muro",
+     "description": "Schiena, testa e glutei appoggiati a un muro. Le braccia a forma di W contro il muro, fatele scorrere lentamente verso l'alto senza staccarle, poi scendete.",
+     "mt": true
+    },
+    "zh": {
+     "name": "靠墙天使",
+     "description": "背部、头部和臀部贴紧墙面。双臂呈 W 形贴在墙上，缓慢沿墙向上滑动，手臂始终贴墙，然后放下。",
+     "mt": true
+    },
+    "ja": {
+     "name": "壁の天使",
+     "description": "背中、頭、お尻を壁につけます。腕はWの形にして壁に当て、壁から離さないようにゆっくり上へ滑らせてから下ろします。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Ангел у стены",
+     "description": "Спина, голова и ягодицы прижаты к стене. Руки в форме буквы W прижаты к стене; медленно скользите ими вверх, не отрывая от стены, затем опуститесь.",
+     "mt": true
+    },
+    "ko": {
+     "name": "벽 천사",
+     "description": "등, 머리, 엉덩이를 벽에 붙이세요. 팔은 벽에 W 모양으로 대고, 벽에서 떼지 않은 채 천천히 위로 밀어 올린 뒤 내리세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "दीवार वाला देवदूत",
+     "description": "पीठ, सिर और नितंब दीवार से सटे हों। बाहें W आकार में दीवार पर रखें, धीरे-धीरे ऊपर सरकाएं बिना दीवार से उठाए, फिर नीचे आएं।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Zanj sou mi a",
+     "description": "Do, tèt ak fès kont yon mi. Bra yo nan fòm W kont mi a, glise yo dousman anwo san kite yo, epi desann.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Étirement dans le cadre de porte",
+   "description": "Dans un cadre de porte, les avant-bras appuyés de chaque côté, les coudes à la hauteur des épaules. Avancez d’un petit pas jusqu’à sentir l’étirement de la poitrine.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 3,
+   "hold": 20,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:cou-epaules:porte",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTIuMiAtMTY0LjAgMjM0LjcgMTc2LjAiIHdpZHRoPSI0NjkiIGhlaWdodD0iMzUyIj48cmVjdCB4PSItMTEyLjIiIHk9Ii0xNjQuMCIgd2lkdGg9IjIzNC43IiBoZWlnaHQ9IjE3Ni4wIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTExMi4yIiB5MT0iMCIgeDI9IjEyMi41IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIyNi4zNDI4MzgzNTM2Nzc3ODQiIHk9Ii0xNTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzlhYTdiNCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMC42LC02MC41IC0xOC42LC0zMC41IC0yNC4wLDAuMCAtMTUuMCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNC4yLC0xMDYuMCAyMC43LC0xMDQuMyAyMi4zLC0xMjcuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEwLjYsLTYwLjUgLTQuMiwtMTA2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTAuNiwtNjAuNSAwLjAsLTMxLjMgMC4wLC0wLjMgOS4wLC0wLjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItNC4yLC0xMDYuMCAyMC44LC0xMDUuMiAyMS42LC0xMjguMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iLTEuMCIgY3k9Ii0xMjguOCIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "chest",
+     "shoulders"
+    ],
+    "secondary": [
+     "biceps"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Doorway stretch",
+     "description": "In a doorframe, forearms pressed on each side, elbows at shoulder height. Step forward a small step until you feel a stretch in your chest.",
+     "mt": true
+    },
+    "es": {
+     "name": "Estiramiento en el marco de la puerta",
+     "description": "En un marco de puerta, antebrazos apoyados a cada lado, codos a la altura de los hombros. Avance un pequeño paso hasta sentir el estiramiento del pecho.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Alongamento no batente da porta",
+     "description": "No batente de uma porta, antebraços apoiados de cada lado, cotovelos na altura dos ombros. Avance um pequeno passo até sentir o alongamento do peito.",
+     "mt": true
+    },
+    "de": {
+     "name": "Dehnung im Türrahmen",
+     "description": "Im Türrahmen die Unterarme auf beiden Seiten abstützen, die Ellbogen auf Schulterhöhe. Machen Sie einen kleinen Schritt nach vorn, bis Sie die Dehnung in der Brust spüren.",
+     "mt": true
+    },
+    "it": {
+     "name": "Stiramento nello stipite della porta",
+     "description": "In uno stipite di porta, gli avambracci appoggiati su ciascun lato, i gomiti all'altezza delle spalle. Avanzate di un piccolo passo finché sentite lo stiramento del petto.",
+     "mt": true
+    },
+    "zh": {
+     "name": "门框胸部拉伸",
+     "description": "站在门框中，双前臂分别撑在两侧门框上，手肘与肩同高。向前迈一小步，直到感到胸部拉伸。",
+     "mt": true
+    },
+    "ja": {
+     "name": "ドア枠のストレッチ",
+     "description": "ドア枠の中に立ち、両側の前腕を枠に当てます。肘は肩の高さに置きます。小さく一歩前に進み、胸が伸びるのを感じるところで止めてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Растяжка в дверном проёме",
+     "description": "В дверном проёме предплечья упираются в косяки с обеих сторон, локти на уровне плеч. Сделайте небольшой шаг вперёд, пока не почувствуете растяжение груди.",
+     "mt": true
+    },
+    "ko": {
+     "name": "문틀 가슴 펴기",
+     "description": "문틀에 서서 양쪽에 팔뚝을 대고, 팔꿈치는 어깨 높이에 두세요. 가슴이 늘어나는 느낌이 들 때까지 작은 걸음으로 앞으로 나아가세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "दरवाज़े के फ्रेम में खिंचाव",
+     "description": "दरवाज़े के फ्रेम में, दोनों तरफ अग्रबाहें टिकाएं, कोहनियां कंधों की ऊंचाई पर। एक छोटा कदम आगे बढ़ाएं जब तक छाती में खिंचाव महसूस न हो।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Etirman nan chanbranl pòt la",
+     "description": "Nan yon chanbranl pòt, avan-bra yo pote sou chak bò, koud yo nan wotè zepòl yo. Avanse yon ti pa jouk ou santi tire nan pwatrin nan.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Bras croisé devant",
+   "description": "Amenez un bras tendu devant la poitrine et tenez-le avec l’autre main, au-dessus du coude. Gardez l’épaule basse. Tenez, puis changez de bras.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 2,
+   "hold": 20,
+   "rest": null,
+   "sets": null,
+   "setRest": null,
+   "duration": null,
+   "doseNote": "de chaque côté",
+   "doseTodo": false,
+   "extKey": "pep:cou-epaules:bras-croise",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuMiAtMTU0LjkgMjIyLjYgMTY2LjkiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTIwLjIiIHk9Ii0xNTQuOSIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ni45IiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTEyMC4yIiB5MT0iMCIgeDI9IjEwMi4zIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItNy4wLC02MS45IC05LjIsLTMxLjAgLTkuMiwwLjAgLTE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMy45IC0xNi4yLC03OS41IC0xOC42LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTYxLjkgMC4wLC0xMDcuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMS4wLC0xMDMuOSAxMS4wLC0xMDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii03LjAsLTYxLjkgNy4wLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iNy4wLC02MS45IDkuMiwtMzEuMCA5LjIsMC4wIDE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTEuMCwtMTAzLjkgMTYuMiwtNzkuNSAxOC42LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTcuMCwtNjEuOSAtOS4yLC0zMS4wIC05LjIsMC4wIC0xOC4yLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMS4wLC0xMDMuOSAtMjMuNSwtODIuMyAtMy42LC03MC44IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTYxLjkgMC4wLC0xMDcuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMS4wLC0xMDMuOSAxMS4wLC0xMDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii03LjAsLTYxLjkgNy4wLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNy4wLC02MS45IDkuMiwtMzEuMCA5LjIsMC4wIDE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTEuMCwtMTAzLjkgLTEzLjYsLTk5LjYgLTM2LjUsLTEwMS42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "shoulders"
+    ],
+    "secondary": [
+     "upperBack"
+    ],
+    "joints": [
+     "shoulder"
+    ],
+    "types": [
+     "stretch"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Arm across the chest",
+     "description": "Bring one straight arm across your chest and hold it with your other hand, just above the elbow. Keep your shoulder down. Hold, then switch arms.",
+     "doseNote": "each side",
+     "mt": true
+    },
+    "es": {
+     "name": "Brazo cruzado delante",
+     "description": "Lleve un brazo estirado delante del pecho y sujételo con la otra mano, por encima del codo. Mantenga el hombro bajo. Mantenga y cambie de brazo.",
+     "doseNote": "a cada lado",
+     "mt": true
+    },
+    "pt": {
+     "name": "Braço cruzado à frente",
+     "description": "Leve um braço esticado à frente do peito e segure-o com a outra mão, logo acima do cotovelo. Mantenha o ombro baixo. Segure e troque de braço.",
+     "doseNote": "de cada lado",
+     "mt": true
+    },
+    "de": {
+     "name": "Arm quer vor der Brust",
+     "description": "Führen Sie einen gestreckten Arm quer vor die Brust und halten Sie ihn mit der anderen Hand oberhalb des Ellbogens. Halten Sie die Schulter unten. Halten, dann den Arm wechseln.",
+     "doseNote": "auf jeder Seite",
+     "mt": true
+    },
+    "it": {
+     "name": "Braccio incrociato davanti",
+     "description": "Portate un braccio teso davanti al petto e tenetelo con l'altra mano, sopra il gomito. Tenete la spalla bassa. Tenete, poi cambiate braccio.",
+     "doseNote": "per lato",
+     "mt": true
+    },
+    "zh": {
+     "name": "胸前横臂拉伸",
+     "description": "将一只手臂伸直横放在胸前，用另一只手在肘部上方将其固定。保持肩膀下沉。保持片刻，然后换手臂。",
+     "doseNote": "每侧",
+     "mt": true
+    },
+    "ja": {
+     "name": "胸の前で腕を伸ばす",
+     "description": "片腕を伸ばして胸の前に持ってきて、もう一方の手で肘の上を押さえて保持します。肩は下げたままにしてください。保持してから腕を替えます。",
+     "doseNote": "左右それぞれ",
+     "mt": true
+    },
+    "ru": {
+     "name": "Рука поперёк груди",
+     "description": "Вытяните руку перед грудью и придержите её другой рукой над локтем. Плечо держите опущенным. Задержитесь, затем смените руку.",
+     "doseNote": "с каждой стороны",
+     "mt": true
+    },
+    "ko": {
+     "name": "팔 가로질러 당기기",
+     "description": "한쪽 팔을 쭉 펴서 가슴 앞으로 가져가고, 반대쪽 손으로 팔꿈치 위를 잡으세요. 어깨는 낮게 유지하세요. 잠시 버틴 뒤 팔을 바꾸세요.",
+     "doseNote": "양쪽 각각",
+     "mt": true
+    },
+    "hi": {
+     "name": "सामने हाथ आड़ा",
+     "description": "एक बांह सीधी करके छाती के सामने लाएं और दूसरे हाथ से कोहनी के ऊपर से पकड़ें। कंधा नीचे रखें। रुकें, फिर बांह बदलें।",
+     "doseNote": "हर तरफ",
+     "mt": true
+    },
+    "ht": {
+     "name": "Bra kwaze devan",
+     "description": "Mennen yon bra detann devan pwatrin ou epi kenbe l ak lòt men an, anlè koud la. Kenbe zepòl la ba. Kenbe, epi chanje bra.",
+     "doseNote": "chak bò",
+     "mt": true
+    }
+   }
+  }
+ ],
+ "program": {
+  "name": "Cou et épaules – pause",
+  "description": "- Gardez les épaules basses, loin des oreilles.\n- Bougez le cou lentement, sans faire de grands cercles.\n- Arrêtez si vous sentez un engourdissement ou un étourdissement.",
+  "slots": [
+   "noon"
+  ],
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "positionOrder": [
+   "sitting",
+   "standing"
+  ],
+  "i18n": {
+   "en": {
+    "name": "Neck and shoulders – break",
+    "description": "- Keep your shoulders down, away from your ears.\n- Move your neck slowly, without large circles.\n- Stop if you feel numbness or dizziness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Cuello y hombros – pausa",
+    "description": "- Mantenga los hombros bajos, lejos de las orejas.\n- Mueva el cuello despacio, sin hacer grandes círculos.\n- Pare si nota hormigueo o mareo.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Pescoço e ombros – pausa",
+    "description": "- Mantenha os ombros baixos, longe das orelhas.\n- Movimente o pescoço devagar, sem fazer grandes círculos.\n- Pare se sentir formigamento ou tontura.",
+    "mt": true
+   },
+   "de": {
+    "name": "Nacken und Schultern – Pause",
+    "description": "- Halten Sie die Schultern unten, weit weg von den Ohren.\n- Bewegen Sie den Nacken langsam, ohne große Kreise.\n- Hören Sie auf, wenn Sie ein Taubheitsgefühl oder Schwindel spüren.",
+    "mt": true
+   },
+   "it": {
+    "name": "Collo e spalle – pausa",
+    "description": "- Tenete le spalle basse, lontane dalle orecchie.\n- Muovete il collo lentamente, senza fare grandi cerchi.\n- Fermatevi se sentite formicolio o capogiro.",
+    "mt": true
+   },
+   "zh": {
+    "name": "颈肩放松 – 休息时间",
+    "description": "- 保持肩膀下沉，远离耳朵。\n- 缓慢活动颈部，不要做大幅度的转圈。\n- 如果感到麻木或头晕，请停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "首と肩 – 休憩タイム",
+    "description": "- 肩は下げたまま、耳から遠ざけておきます。\n- 首はゆっくり動かし、大きく回さないでください。\n- しびれやふらつきを感じたら中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Шея и плечи – перерыв",
+    "description": "- Держите плечи опущенными, подальше от ушей.\n- Двигайте шеей медленно, без больших кругов.\n- Остановитесь, если появляется онемение или головокружение.",
+    "mt": true
+   },
+   "ko": {
+    "name": "목과 어깨 – 휴식",
+    "description": "- 어깨는 귀에서 멀리, 낮게 유지하세요.\n- 목은 천천히 움직이고, 큰 원을 그리지 마세요.\n- 저림이나 어지러움이 느껴지면 멈추세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "गर्दन और कंधे – विराम",
+    "description": "- कंधे कानों से दूर, नीचे रखें।\n- गर्दन धीरे घुमाएं, बड़े गोल चक्कर न लगाएं।\n- सुन्नपन या चक्कर महसूस हो तो रुक जाएं।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Kou ak zepòl – poz",
+    "description": "- Kenbe zepòl yo ba, lwen zòrèy yo.\n- Bouje kou a dousman, san fè gwo sèk.\n- Sispann si ou santi yon anbyansman oswa yon vètij.",
+    "mt": true
+   }
+  }
+ }
+}
