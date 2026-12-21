@@ -472,6 +472,18 @@ test('pictures drawn once per person: each account chooses whom it sees; importi
   // Asked again: nothing lacks any more.
   const once = await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [{ ...file.exercises[0], images: [], figures: ['woman', 'man'] }] }, BEN);
   assert.deepEqual(once.missing, {});
+  // A new version of a picture (another hash): named as lacking, then put in the old one's place, which is deleted.
+  const hashOf = d => createHash('sha256').update(Buffer.from(d.split(',')[1], 'base64')).digest('hex');
+  const same = await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [{ ...file.exercises[0], images: [], figures: [{ figure: 'woman', hash: hashOf(PNG) }, { figure: 'man', hash: hashOf(PNG) }] }] }, BEN);
+  assert.deepEqual(same.missing, {});
+  const woman2 = { data: SVG, fit: 'contain', figure: 'woman' };
+  const changed = await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [{ ...file.exercises[0], images: [], figures: [{ figure: 'woman', hash: hashOf(SVG) }, { figure: 'man', hash: hashOf(PNG) }] }] }, BEN);
+  assert.deepEqual(changed.missing, { 'd:1': ['woman'] });
+  const [w2] = await up([woman2], BEN);
+  assert.equal((await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [], addImages: { 'd:1': [w2] } }, BEN)).pictured, 1);
+  assert.deepEqual((await ok('GET', '/banks/' + r.bank, null, BEN)).exercises[0].images.map(i => [i.id === w2 ? 'new' : i.id === w ? 'old' : 'other', i.figure]),
+    [['new', 'woman'], ['other', 'man'], ['other', null]]);
+  assert.equal((await api('GET', '/images/' + w, null, BEN)).status, 404);
   // A copy keeps whom each picture shows.
   await ok('PUT', '/banks/' + r.bank, { shares: [{ kind: 'family', id: 'f-a' }] }, BEN);
   const copy = await ok('POST', '/banks/' + r.bank + '/copy', {}, ANA);

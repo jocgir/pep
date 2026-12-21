@@ -101,11 +101,13 @@ export function sourceLine(img: ImageView): string {
 /** Whom the account wants the pictures to show (its session says), or null: everyone. */
 let wanted: Figure | null = null;
 export const wantFigure = (f: Figure | null): void => { wanted = f; };
-/** An exercise's pictures for the account: those drawn for the other person are left out (unless none would be left). */
+/** An exercise's pictures for the account. When some show a person (a woman, a man), only those are shown: the drawing
+ *  they were made from is there for exercises without them. Of those, the account's choice; both when it has none. */
 export function picturesFor(images: ImageView[]): ImageView[] {
-  if (!wanted) return images;
-  const mine = images.filter(i => !i.figure || i.figure === wanted);
-  return mine.length ? mine : images;
+  const people = images.filter(i => i.figure);
+  if (!people.length) return images;
+  const mine = wanted ? people.filter(i => i.figure === wanted) : people;
+  return mine.length ? mine : people;
 }
 /** An exercise's images, each with its source under it; a placeholder figure when it has none. */
 export function pictures(ex: ExerciseView, all = true): string {
