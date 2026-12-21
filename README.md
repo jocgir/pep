@@ -130,7 +130,7 @@ The tests also run on GitHub for every PR.
 2. `cp wrangler.example.toml wrangler.toml`, put the shared (Potluck's) database id in the `PL` block, keep `COOKIE_DOMAIN`, and set `ACCOUNTS_SECRET` (the same as the other apps'): `npx wrangler pages secret put ACCOUNTS_SECRET`.
 3. `npx wrangler d1 create pep`, and copy its `database_id` into the `DB` block.
 4. `npm run db:remote`.
-5. `npm run deploy`.
+5. `npm run deploy`. It deploys only the latest `main`: it first checks (`scripts/deploy-check.mjs`, also run by `npm run deploy:reminders`) that the branch is `main`, that it is the same commit as `origin/main`, that no tracked file is changed and that the installed packages are those of `package-lock.json`, and stops otherwise.
 6. **Workers & Pages → pep → Custom domains**: add `pep.descaps.ca`.
 7. Reminders (optional): `npm run vapid-keys` makes a key pair. Put the public key in `VAPID_PUBLIC_KEY` in `wrangler.toml` and in `worker/wrangler.toml` (copied from `worker/wrangler.example.toml`, with the same `DB` id). Keep the private key in a password manager, then set it on both: `npx wrangler pages secret put VAPID_PRIVATE_KEY` and `npx wrangler secret put VAPID_PRIVATE_KEY -c worker/wrangler.toml`. Then `npm run deploy` and `npm run deploy:reminders`. Changing the keys later makes every device turn reminders on again.
 
