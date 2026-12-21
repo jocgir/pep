@@ -6,7 +6,7 @@ import { readTags, TAG_GROUPS } from '../shared/tags.ts';
 
 test('tags keep known values only, each once; a main muscle is not also a helping one', () => {
   assert.deepEqual(readTags({ regions: ['lower', 'legs', 'lower'], primary: ['quads'], secondary: ['quads', 'glutes'], joints: ['knee', 7], types: ['strength'], patterns: ['squat'], x: 1 }),
-    { regions: ['lower'], primary: ['quads'], secondary: ['glutes'], joints: ['knee'], types: ['strength'], patterns: ['squat'] });
+    { regions: ['lower'], primary: ['quads'], secondary: ['glutes'], joints: ['knee'], types: ['strength'], patterns: ['squat'], equipment: [] });
   assert.equal(readTags({ regions: ['nope'] }), null);
   assert.equal(readTags('lower'), null);
 });

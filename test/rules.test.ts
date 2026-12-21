@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { addDays, dayKey, doneSlots, dosageValue, effective, emptyDosage, hasOwn, isDay, itemSlots, mergeChecks, readDays, readDosage,
-  readPositionOrder, readSlots, scheduledOn, timerPlan, weekday, type CheckLike } from '../shared/rules.ts';
+  readPositionOrder, readSlots, scheduledOn, timerPlan, weekday, unitOf, fromUnit, inUnit, readRatio, resistance, goalDosage, isGoal, DOSAGE_MAX, type CheckLike } from '../shared/rules.ts';
 
 test('dosage values: whole numbers from 1 to a maximum, from numbers or text', () => {
   assert.equal(dosageValue('reps', '10'), 10);
@@ -69,4 +69,20 @@ test('check-offs merge: for each item, day and slot, the latest wins, wherever i
   const merged = mergeChecks(phone, computer);
   assert.deepEqual([...doneSlots(merged, 'i1', '2026-12-20')], ['noon'], 'morning undone later; noon done later');
   assert.deepEqual([...doneSlots(mergeChecks(computer, phone), 'i1', '2026-12-20')], ['noon']);
+});
+
+test('loads: grams shown in kilograms or pounds by region, to the half unit; a machine ratio; goals', () => {
+  assert.deepEqual([unitOf('en-US'), unitOf('fr-CA'), unitOf('en'), unitOf(null)], ['lb', 'kg', 'kg', 'kg']);
+  assert.equal(fromUnit('50', 'lb'), 22680);
+  assert.equal(inUnit(22680, 'lb'), 50);
+  assert.equal(fromUnit('22,5', 'kg'), 22500);
+  assert.equal(inUnit(22680, 'kg'), 22.5);
+  assert.deepEqual([fromUnit('', 'kg'), fromUnit('-3', 'kg'), fromUnit('abc', 'lb')], [null, null, null]);
+  assert.equal(fromUnit(9999, 'kg'), DOSAGE_MAX.load);
+  assert.deepEqual([readRatio(90), readRatio('80'), readRatio(''), readRatio(5), readRatio(1000)], [90, 80, null, null, null]);
+  assert.equal(resistance(22680, 90), 20412);
+  assert.equal(resistance(22680, null), 22680);
+  const d = goalDosage({ ...emptyDosage(), hold: 5, duration: 30, load: 1000 }, 'strength');
+  assert.deepEqual(d, { reps: 10, hold: null, rest: null, sets: 3, setRest: 90, duration: null, load: 1000 });
+  assert.ok(isGoal('power') && !isGoal('toString'));
 });
