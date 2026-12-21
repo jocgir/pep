@@ -3,6 +3,7 @@
 import type { Access, ExerciseView, ImageView, ItemView } from '../../shared/api.ts';
 import { DOSAGE_FIELDS, effective, hasOwn, type Dosage, type DosageField, type Figure, type Position, type Slot } from '../../shared/rules.ts';
 import { formatList, formatNumber, locale } from 'descaps-common/i18n';
+import { feltText, loadText } from './units.ts';
 import { esc } from './dom.ts';
 import { h, tx, lang } from './lang.ts';
 import { NO_PIC } from './layout.ts';
@@ -24,7 +25,7 @@ const tagName = (g: TagGroup, v: string): string => tx(`tag.${TAG_KEY[g]}.${v}` 
  *  Short (a list row): its type and main muscles only. */
 export function tagChips(t: ExerciseTags | null, short = false): string {
   if (!t) return '';
-  const order: TagGroup[] = short ? ['types', 'primary'] : ['types', 'regions', 'primary', 'secondary', 'joints', 'patterns'];
+  const order: TagGroup[] = short ? ['types', 'primary'] : ['types', 'regions', 'primary', 'secondary', 'joints', 'patterns', 'equipment'];
   const chips = order.flatMap(g => t[g].map(v => `<span class="tg tg-${g}" title="${esc(tx(`tag.group.${g}` as MessageKey))}">${esc(tagName(g, v))}</span>`));
   return chips.length ? `<div class="tags${short ? ' sm' : ''}" aria-label="${esc(tx('tag.title'))}">${chips.join('')}</div>` : '';
 }
@@ -72,18 +73,21 @@ export function daysText(days: number[]): string {
 /** A dosage value as words: « 10 », « 5 s », « 1:30 ». */
 export function doseValue(f: DosageField, v: number): string {
   if (f === 'reps' || f === 'sets') return formatNumber(lang(), v);
+  if (f === 'load') return loadText(v);
   if (f === 'duration' && v >= 60) return tx('dose.minSec', { m: Math.floor(v / 60), s: String(v % 60).padStart(2, '0') });
   return tx('dose.sec', { n: v });
 }
-const chip = (d: Dosage): string => DOSAGE_FIELDS.filter(f => d[f] != null).map(f => `<span>${h(`dose.${f}` as const)} <b>${esc(doseValue(f, d[f]!))}</b></span>`).join('');
+/** The values' chips; on a machine with a ratio, the resistance really felt after the load. */
+const chip = (d: Dosage, ratio: number | null = null): string => DOSAGE_FIELDS.filter(f => d[f] != null).map(f => `<span>${h(`dose.${f}` as const)} <b>${esc(doseValue(f, d[f]!))}</b></span>`
+  + (f === 'load' && feltText(d.load!, ratio) ? `<span>${h('dose.felt')} <b>${esc(feltText(d.load!, ratio)!)}</b></span>` : '')).join('');
 /** The dosage chips of an exercise in a program: « My dosage » and its values when the program has its own; else the
  *  exercise's words (« 5 to 10, twice a day ») or values, and « to be set with your physiotherapist ». */
 export function doseChips(ex: ExerciseView, it: ItemView | null): string {
   const own = it ? hasOwn(it.dosage) : false;
   let inner: string;
-  if (own && it) inner = `<span class="tag">${h('dose.mine')}</span>${chip(effective(ex.dosage, it.dosage))}`;
+  if (own && it) inner = `<span class="tag">${h('dose.mine')}</span>${chip(effective(ex.dosage, it.dosage), ex.ratio)}`;
   // The words, one chip per part (« Repetitions: 5 to 10 · Hold: 5 s »), as on the knee page.
-  else inner = (ex.doseNote ? ex.doseNote.split(/\s+·\s+/).map(x => `<span>${esc(x)}</span>`).join('') : chip(ex.dosage)) + (ex.doseTodo ? `<span class="q">${h('dose.todo')}</span>` : '');
+  else inner = (ex.doseNote ? ex.doseNote.split(/\s+·\s+/).map(x => `<span>${esc(x)}</span>`).join('') : chip(ex.dosage, ex.ratio)) + (ex.doseTodo ? `<span class="q">${h('dose.todo')}</span>` : '');
   if (it?.note) inner += `<span>${esc(it.note)}</span>`;
   return inner ? `<div class="dose">${inner}</div>` : '';
 }

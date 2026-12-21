@@ -14,6 +14,8 @@ import { h, tx, lang } from './lang.ts';
 import { loadProgram, queueCheck, queueDosage, setLastProgram, onSync, pendingCount } from './offline.ts';
 import { doseChips, tagChips, isTodo, pictures, picturesFor, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
 import { openTimer } from './timer.ts';
+import { itemLoads, loadText } from './units.ts';
+import { locale } from 'descaps-common/i18n';
 import { legacyBanner } from './legacy.ts';
 import { dayEstimate } from './duration.ts';
 
@@ -36,6 +38,13 @@ export function dayProgress(p: ProgramView, day: string): { done: number; total:
   return { done, total };
 }
 
+/** The loads used before (the last three days with one, latest first): « Before: 50 lb (Dec 19) · 45 lb (Dec 16) ». */
+function lastLoads(p: ProgramView, it: ItemView, day: string): string {
+  const past = itemLoads(p.checks, it.id).filter(x => x.day < day).slice(0, 3);
+  if (!past.length) return '';
+  const date = (d: string): string => new Date(d + 'T12:00').toLocaleDateString(locale(lang()), { day: 'numeric', month: 'short' });
+  return `<p class="hint loads">${h('load.before')} ${past.map(x => `${esc(loadText(x.load))} (${esc(date(x.day))})`).join(' · ')}</p>`;
+}
 function card(p: ProgramView, ex: ExerciseView, it: ItemView, day: string): string {
   const done = doneSlots(p.checks, it.id, day), slots = itemSlots(p, it);
   const all = slots.every(s => done.has(s));
@@ -48,6 +57,7 @@ function card(p: ProgramView, ex: ExerciseView, it: ItemView, day: string): stri
       ${ex.caption ? `<p class="cap">${esc(ex.caption)}</p>` : ''}
       ${ex.note ? `<p class="cap note">${esc(ex.note)}</p>` : ''}
       ${doseChips(ex, it)}
+      ${lastLoads(p, it, day)}
       ${tagChips(ex.tags ?? null)}
       <button type="button" class="btn go" data-go="${esc(it.id)}">${h('today.timer')}</button>
       ${ex.videoUrl ? `<p><a href="${esc(ex.videoUrl)}" target="_blank" rel="noopener">${h('today.video')}</a></p>` : ''}
@@ -118,7 +128,9 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
   };
   /** Records a box checked or unchecked: in this page, in the device's copy, and to the server (queued offline). */
   const mark = (item: string, slot: Slot, done: boolean): void => {
-    const c: Check = { item, day, slot, done, at: new Date().toISOString() };
+    const it = p.items.find(x => x.id === item), ex = it && p.exercises[it.exerciseId];
+    const load = done && it && ex ? effective(ex.dosage, it.dosage).load : null;
+    const c: Check = { item, day, slot, done, at: new Date().toISOString(), ...(load ? { load } : {}) };
     p = { ...p, checks: [...p.checks.filter(x => !(x.item === item && x.day === day && x.slot === slot)), c] };
     queueCheck(p.id, c);
   };

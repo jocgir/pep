@@ -14,16 +14,16 @@ export const SLOTS = ['morning', 'noon', 'evening'] as const;
 export type Slot = typeof SLOTS[number];
 export const isSlot = (x: unknown): x is Slot => (SLOTS as readonly unknown[]).includes(x);
 
-export const DOSAGE_FIELDS = ['reps', 'hold', 'rest', 'sets', 'setRest', 'duration'] as const;
+export const DOSAGE_FIELDS = ['reps', 'hold', 'rest', 'sets', 'setRest', 'duration', 'load'] as const;
 export type DosageField = typeof DOSAGE_FIELDS[number];
 /** Repetitions, seconds held, seconds of rest between repetitions, sets, seconds of rest between sets, or a duration in
- *  seconds. null: not given. */
+ *  seconds, and the load lifted or pulled (grams: shown in kilograms or pounds, LOAD_UNITS). null: not given. */
 export type Dosage = Record<DosageField, number | null>;
 /** The largest value of each field. */
-export const DOSAGE_MAX: Record<DosageField, number> = { reps: 200, hold: 600, rest: 600, sets: 20, setRest: 900, duration: 7200 };
+export const DOSAGE_MAX: Record<DosageField, number> = { reps: 200, hold: 600, rest: 600, sets: 20, setRest: 900, duration: 7200, load: 500_000 };
 /** When a timer needs a value the exercise does not give. */
 export const DOSAGE_DEFAULT = { rest: 3, setRest: 30 };
-export const emptyDosage = (): Dosage => ({ reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null });
+export const emptyDosage = (): Dosage => ({ reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null, load: null });
 
 /** A dosage value: a whole number from 1 to the field's maximum, from a number or a text, else null. */
 export function dosageValue(field: DosageField, raw: unknown): number | null {
@@ -39,6 +39,43 @@ export function readDosage(raw: unknown): Dosage {
   for (const f of DOSAGE_FIELDS) d[f] = dosageValue(f, o[f]);
   return d;
 }
+// ---------- Loads ----------
+/** How a load is shown: in kilograms, or in pounds (the United States, Liberia, Myanmar). Stored in grams either way. */
+export const LOAD_UNITS = ['kg', 'lb'] as const;
+export type LoadUnit = typeof LOAD_UNITS[number];
+export const isLoadUnit = (x: unknown): x is LoadUnit => (LOAD_UNITS as readonly unknown[]).includes(x);
+const GRAMS: Record<LoadUnit, number> = { kg: 1000, lb: 453.59237 };
+/** The unit of a language tag's region (en-US → lb), else kilograms. */
+export const unitOf = (locale: string | null | undefined): LoadUnit => /-(US|LR|MM)\b/i.test(locale ?? '') ? 'lb' : 'kg';
+/** A load in grams, in the unit, to the half unit (50 lb → 50; 22.5 kg → 22.5). */
+export const inUnit = (grams: number, unit: LoadUnit): number => Math.round(grams / GRAMS[unit] * 2) / 2;
+/** A load typed in the unit (« 22,5 »), in grams, else null. */
+export function fromUnit(raw: unknown, unit: LoadUnit): number | null {
+  if (raw == null || raw === '') return null;
+  const n = typeof raw === 'number' ? raw : Number(String(raw).trim().replace(',', '.'));
+  return isFinite(n) && n > 0 ? Math.min(Math.round(n * GRAMS[unit]), DOSAGE_MAX.load) : null;
+}
+/** A machine's ratio (percent): of the stack's weight, how much the person really moves (a pulley at 90 %). */
+export function readRatio(raw: unknown): number | null {
+  const n = Number(raw);
+  return raw == null || raw === '' || !isFinite(n) || n < 10 || n > 400 ? null : Math.round(n);
+}
+/** The resistance really felt: the load set on the machine, by its ratio. */
+export const resistance = (load: number, ratio: number | null): number => ratio ? Math.round(load * ratio / 100) : load;
+
+// ---------- Goals ----------
+/** A program's dosage for a training goal (strength training): repetitions, sets and seconds of rest between sets.
+ *  Power is for people already trained (intermediate, advanced). The ranges in words are in the catalogs (goal.<key>.hint). */
+export const GOALS = {
+  endurance: { reps: 15, sets: 3, setRest: 30 },
+  strength: { reps: 10, sets: 3, setRest: 90 },
+  power: { reps: 5, sets: 4, setRest: 180 },
+} as const;
+export type Goal = keyof typeof GOALS;
+export const isGoal = (x: unknown): x is Goal => typeof x === 'string' && Object.hasOwn(GOALS, x);
+/** A dosage set for a goal: its values, no time held nor duration; the load kept. */
+export const goalDosage = (d: Dosage, g: Goal): Dosage => ({ ...d, ...GOALS[g], hold: null, rest: null, duration: null });
+
 /** What is done: the program's own value for each field, else the exercise's. */
 export function effective(exercise: Dosage, own: Dosage): Dosage {
   const d = emptyDosage();

@@ -18,7 +18,7 @@ import { t } from './i18n.ts';
 import { forCopy } from './translations.ts';
 import type { BankRow, Body, Env, ExerciseRow, ItemRow, ProgramRow } from './types.ts';
 
-const COLS = 'pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, tags';
+const COLS = 'pos, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, load, ratio, dose_note, dose_todo, ext_key, i18n, tags';
 
 /** What a copy of this bank or program credits: what it credits already, else itself and its author. */
 async function creditOf(env: Env, row: BankRow | ProgramRow, official: boolean, account: string): Promise<string> {
@@ -47,7 +47,7 @@ async function copyExercises(env: Env, account: string, bank: string, rows: Exer
   for (const [old, id] of newImage) stmts.push(env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, figure, created)
     SELECT ?, ?, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, figure, ? FROM images WHERE id=?`).bind(id, account, t0, old));
   for (const [i, r] of rows.entries()) stmts.push(env.DB.prepare(`INSERT INTO exercises (id, bank_id, ${COLS}, created, updated)
-    SELECT ?, ?, ?, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, dose_note, dose_todo, ext_key, i18n, tags, ?, ? FROM exercises WHERE id=?`)
+    SELECT ?, ?, ?, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, load, ratio, dose_note, dose_todo, ext_key, i18n, tags, ?, ? FROM exercises WHERE id=?`)
     .bind(ids.get(r.id), bank, i, t0, t0, r.id));
   const langs = new Set<string | null>();
   for (const r of rows) {
@@ -95,7 +95,7 @@ export async function copyBank(env: Env, req: Request, id: string, b: Body, lang
       items: rows.slice(0, PROGRAM_LIMITS.items).map(r => {
         const it = its?.get(r.id);
         return it ? { exerciseId: ids.get(r.id), active: !!it.active, note: it.note, slots: j(it.slots), days: j(it.days),
-          dosage: { reps: it.reps, hold: it.hold, rest: it.rest, sets: it.sets, setRest: it.set_rest, duration: it.duration } }
+          dosage: { reps: it.reps, hold: it.hold, rest: it.rest, sets: it.sets, setRest: it.set_rest, duration: it.duration, load: it.load } }
           : { exerciseId: ids.get(r.id), active: !its };
       })
     }, null, { parent: src.id, attribution: credit }, { lang: pt.lang, i18n: pt.i18n });
@@ -122,7 +122,7 @@ export async function copyProgram(env: Env, req: Request, id: string, lang: Lang
   const program = await insertProgram(env, account, {
     name: pt.texts.name, description: pt.texts.description, slots: j(src.slots), days: j(src.days), positionOrder: j(src.position_order), positionsOff: j(src.positions_off),
     items: items.map(it => ({ exerciseId: ids.get(it.exercise_id), active: !!it.active, note: it.note, slots: j(it.slots), days: j(it.days),
-      dosage: { reps: it.reps, hold: it.hold, rest: it.rest, sets: it.sets, setRest: it.set_rest, duration: it.duration } }))
+      dosage: { reps: it.reps, hold: it.hold, rest: it.rest, sets: it.sets, setRest: it.set_rest, duration: it.duration, load: it.load } }))
   }, null, { parent: src.id, attribution: credit }, { lang: pt.lang, i18n: pt.i18n });
   return json({ bank, program } satisfies Copied);
 }

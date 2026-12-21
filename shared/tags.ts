@@ -7,6 +7,8 @@ export const MUSCLES = ['neck', 'chest', 'upperBack', 'traps', 'shoulders', 'bic
   'glutes', 'hipFlexors', 'adductors', 'abductors', 'quads', 'hamstrings', 'calves', 'tibialis'] as const;
 export const JOINTS = ['neck', 'shoulder', 'elbow', 'wrist', 'spine', 'hip', 'knee', 'ankle'] as const;
 export const TYPES = ['strength', 'mobility', 'stretch', 'balance', 'cardio', 'breathing'] as const;
+/** What it needs: nothing, or things found at home, or a machine (a pulley, a home gym with several stations). */
+export const EQUIPMENT = ['none', 'mat', 'chair', 'wall', 'band', 'dumbbells', 'kettlebell', 'bench', 'pullUpBar', 'cable', 'homeGym'] as const;
 export const PATTERNS = ['push', 'pull', 'squat', 'hinge', 'lunge', 'rotation', 'antiRotation', 'gait'] as const;
 
 export type Region = typeof REGIONS[number];
@@ -14,6 +16,7 @@ export type Muscle = typeof MUSCLES[number];
 export type Joint = typeof JOINTS[number];
 export type ExerciseType = typeof TYPES[number];
 export type Pattern = typeof PATTERNS[number];
+export type Equipment = typeof EQUIPMENT[number];
 
 /** An exercise's tags. Muscles: mainly worked (primary), and helping (secondary). */
 export interface ExerciseTags {
@@ -23,10 +26,11 @@ export interface ExerciseTags {
   joints: Joint[];
   types: ExerciseType[];
   patterns: Pattern[];
+  equipment: Equipment[];
 }
-export const TAG_GROUPS = { regions: REGIONS, primary: MUSCLES, secondary: MUSCLES, joints: JOINTS, types: TYPES, patterns: PATTERNS } as const;
+export const TAG_GROUPS = { regions: REGIONS, primary: MUSCLES, secondary: MUSCLES, joints: JOINTS, types: TYPES, patterns: PATTERNS, equipment: EQUIPMENT } as const;
 /** The catalog prefix of each group's values (primary and secondary muscles share theirs). */
-export const TAG_KEY = { regions: 'region', primary: 'muscle', secondary: 'muscle', joints: 'joint', types: 'type', patterns: 'pattern' } as const;
+export const TAG_KEY = { regions: 'region', primary: 'muscle', secondary: 'muscle', joints: 'joint', types: 'type', patterns: 'pattern', equipment: 'equipment' } as const;
 
 /** Tags from untrusted input: known values only, each once (a muscle primary wins over secondary). Null when empty. */
 export function readTags(raw: unknown): ExerciseTags | null {
@@ -36,6 +40,6 @@ export function readTags(raw: unknown): ExerciseTags | null {
     Array.isArray(o[k]) ? [...new Set((o[k] as unknown[]).filter((x): x is T => (allowed as readonly unknown[]).includes(x)))] : [];
   const primary = pick('primary', MUSCLES);
   const t: ExerciseTags = { regions: pick('regions', REGIONS), primary, secondary: pick('secondary', MUSCLES).filter(m => !primary.includes(m)),
-    joints: pick('joints', JOINTS), types: pick('types', TYPES), patterns: pick('patterns', PATTERNS) };
+    joints: pick('joints', JOINTS), types: pick('types', TYPES), patterns: pick('patterns', PATTERNS), equipment: pick('equipment', EQUIPMENT) };
   return Object.values(t).some(v => v.length) ? t : null;
 }

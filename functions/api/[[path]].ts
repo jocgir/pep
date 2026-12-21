@@ -19,7 +19,7 @@ import { sessionView, saveLang, savePrefs } from '../../server/account.ts';
 import { authRoute, accountRoute } from '../../server/auth.ts';
 import { homeView, createBank, bankView, updateBank, deleteBank, createExercise, exerciseView, updateExercise, deleteExercise,
   createImage, updateImage, serveImage } from '../../server/library.ts';
-import { createProgram, programView, updateProgram, updateItem, deleteProgram, saveChecks } from '../../server/programs.ts';
+import { createProgram, programView, updateProgram, updateItem, deleteProgram, saveChecks, loadHistory } from '../../server/programs.ts';
 import { importBank } from '../../server/importer.ts';
 import { copyBank, copyProgram } from '../../server/copies.ts';
 import { shareOptions, groupsView, setResultShare } from '../../server/sharing.ts';
@@ -55,6 +55,7 @@ on('PUT', '/banks/:id', (env, req, b, { id }) => updateBank(env, req, id!, b));
 on('DELETE', '/banks/:id', (env, req, b, { id }) => deleteBank(env, req, id!));
 on('POST', '/banks/:id/exercises', (env, req, b, { id }) => createExercise(env, req, id!, b));
 on('GET', '/exercises/:id', (env, req, b, { id }, lang) => exerciseView(env, req, id!, lang));
+on('GET', '/exercises/:id/loads', (env, req, b, { id }) => loadHistory(env, req, id!));
 on('PUT', '/exercises/:id', (env, req, b, { id }) => updateExercise(env, req, id!, b));
 on('DELETE', '/exercises/:id', (env, req, b, { id }) => deleteExercise(env, req, id!));
 // An image as a data URL: 400 KB of bytes is about 540,000 characters.

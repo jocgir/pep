@@ -10,7 +10,9 @@
 // A program shared with the account is shown read only (its exercises, their dosage, when they are done), to copy.
 // Every change is saved at once (PUT /api/programs/:id with the settings and all the items, in order).
 import type { BankSummary, BankView, ExerciseView, HomeView, ItemView, ProgramView, SessionView } from '../../shared/api.ts';
-import { DOSAGE_FIELDS, POSITIONS, SLOTS, dosageValue, effective, hasOwn, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
+import { DOSAGE_FIELDS, GOALS, POSITIONS, SLOTS, dosageValue, effective, emptyDosage, goalDosage, hasOwn, isGoal, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
+import { loadInput, readLoad, unit } from './units.ts';
+const GOAL_KEYS = Object.keys(GOALS) as (keyof typeof GOALS)[];
 import { $, $$, app, esc, oops, toast } from './dom.ts';
 import { api } from './api.ts';
 import { top, footer, fatal, title } from './layout.ts';
@@ -93,9 +95,14 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
       ${posOn(pos) ? its.map(it => `<div class="it" data-key="${esc(it.exerciseId)}">${mv(ex(it).name)}${thumb(ex(it))}${nm(ex(it))}</div>`).join('') : ''}
     </div>`; }).join('')}</div>${ps.length ? '' : `<p class="empty">${h('config.empty')}</p>`}`; };
 
+  /** A dosage field of an item: its own value, the exercise's as placeholder; a load in the person's unit. */
+  const doseInput = (f: DosageField, it: ItemView, e: ExerciseView): string => f === 'load'
+    ? `<label>${h('config.field.load', { unit: unit() })}<input type="number" inputmode="decimal" min="0" step="any" data-f="load" value="${loadInput(it.dosage.load)}" placeholder="${e.dosage.load != null ? esc(loadInput(e.dosage.load)) : '–'}"></label>`
+    : `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-f="${f}" value="${it.dosage[f] ?? ''}" placeholder="${e.dosage[f] != null ? esc(String(e.dosage[f])) : '–'}"></label>`;
   const dos = (): string => { const its = used().filter(posOn).flatMap(pos => byPos(pos).filter(i => i.active)); return `<p class="intro">${h('config.dosIntro')}</p>
     ${its.map(it => { const e = ex(it); return `<div class="grp"><div class="dzRow" data-item="${esc(it.exerciseId)}"><div class="it">${thumb(e)}${nm(e)}<small class="tag" data-est title="${h('duration.exercise')}">${esc(exEst(it))}</small></div>
-      <div class="dz">${DOSAGE_FIELDS.map(f => `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-f="${f}" value="${it.dosage[f] ?? ''}" placeholder="${e.dosage[f] != null ? esc(String(e.dosage[f])) : '–'}"></label>`).join('')}
+      <div class="dz">${DOSAGE_FIELDS.map(f => doseInput(f, it, e)).join('')}
+        <label>${h('goal.title')}<select data-goal><option value="">–</option>${GOAL_KEYS.map(g => `<option value="${g}">${h(`goal.${g}` as const)}</option>`).join('')}</select></label>
         <label class="wide">${h('config.note')}<input type="text" maxlength="200" data-f="note" value="${esc(it.note ?? '')}" placeholder="${h('config.notePlaceholder')}"></label>
         ${hasOwn(it.dosage) ? `<button type="button" class="link" data-reset="${esc(it.exerciseId)}">${h('config.resetDose')}</button>` : ''}</div>
       ${e.doseNote || e.doseTodo ? `<p class="hint">${esc(e.doseNote ?? '')}${e.doseTodo ? ' ' + h('dose.todo') : ''}</p>` : ''}
@@ -180,9 +187,15 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
       try { await api('DELETE', '/programs/' + encodeURIComponent(p.id)); forgetProgram(p.id); toast(tx('config.deleted')); go('programs'); } catch (err) { oops(err); }
     }
   };
-  const newItem = (exerciseId: string): ItemView => ({ id: '', exerciseId, active: true, dosage: { reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null }, note: null, slots: null, days: null });
+  const newItem = (exerciseId: string): ItemView => ({ id: '', exerciseId, active: true, dosage: emptyDosage(), note: null, slots: null, days: null });
   app.onchange = e => {
     const i = e.target as HTMLInputElement, d = i.dataset;
+    // A goal: its repetitions, sets and rest between sets become the item's own (the select then shows none again).
+    if (d.goal !== undefined) {
+      const row = i.closest<HTMLElement>('.dzRow')!, it = p.items.find(x => x.exerciseId === row.dataset.item)!;
+      if (isGoal(i.value)) { it.dosage = goalDosage(it.dosage, i.value); save(); drawBody(`.dzRow[data-item="${CSS.escape(it.exerciseId)}"] [data-goal]`); toast(tx(`goal.${i.value}.hint` as const)); }
+      return;
+    }
     if (d.pos) { const pos = d.pos as Position; p.positionsOff = i.checked ? p.positionsOff.filter(x => x !== pos) : [...new Set([...p.positionsOff, pos])]; save(); drawBody(`[data-pos="${pos}"]`); return; }
     if (d.on) { const it = p.items.find(x => x.exerciseId === d.on); if (it) { it.active = i.checked; save(); drawBody(`[data-on="${CSS.escape(it.exerciseId)}"]`); } return; }
     if (d.add) {
@@ -223,6 +236,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
     const f = i.dataset.f; if (!f) return;
     const row = i.closest<HTMLElement>('.dzRow')!, it = p.items.find(x => x.exerciseId === row.dataset.item)!;
     if (f === 'note') it.note = i.value.trim() || null;
+    else if (f === 'load') { if (i.value !== '' && readLoad(i.value) == null) return; it.dosage.load = readLoad(i.value); }
     else {
       if (i.value !== '' && dosageValue(f as DosageField, i.value) == null) return;
       it.dosage[f as DosageField] = dosageValue(f as DosageField, i.value);

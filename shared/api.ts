@@ -1,5 +1,5 @@
 // The API's response and request types, shared by the server (which produces them) and the page (which reads them).
-import type { Dosage, Figure, Position, Slot } from './rules.ts';
+import type { Dosage, Figure, LoadUnit, Position, Slot } from './rules.ts';
 import type { ExerciseTags } from './tags.ts';
 export type { ExerciseTags } from './tags.ts';
 export type { Dosage, Position, Slot } from './rules.ts';
@@ -28,6 +28,8 @@ export interface SessionView {
   editor: boolean;
   /** Whom the account wants the exercises' pictures to show (null: everyone). */
   figure: Figure | null;
+  /** The unit the account wants loads in (null: its language's region). */
+  unit: LoadUnit | null;
 }
 
 /** Whom a copy credits: the bank or program it was copied from, its author, and whether it was a « Banque Pep ». */
@@ -93,6 +95,8 @@ export interface ImageInput {
 export interface ExerciseInput extends Partial<Dosage> {
   /** What it works (a bank file's exercises; no screen sets them yet). */
   tags?: ExerciseTags | null;
+  /** A machine's ratio, percent of the stack's weight really moved (a pulley at 90 %); null: 100 %. */
+  ratio?: number | null;
   name: string;
   description?: string | null;
   warning?: string | null;
@@ -125,6 +129,8 @@ export interface ExerciseView {
   extKey: string | null;
   /** What it works, if tagged. */
   tags: ExerciseTags | null;
+  /** A machine's ratio, percent of the stack's weight really moved; null: none. */
+  ratio: number | null;
   /** To its owner, when shown translated (GET /exercises/:id): the texts as written, for the editor. */
   original?: Original;
   /** GET /api/exercises/:id only: the reader owns it, and may change it. */
@@ -174,7 +180,11 @@ export interface ProgramSettings {
   positionsOff: Position[];
 }
 /** A check-off: an exercise of the program (item) done or undone in a slot of a day (local date, YYYY-MM-DD). */
-export interface Check { item: string; day: string; slot: Slot; done: boolean; at: string }
+/** `load`: the load used (grams), kept with a box checked. */
+export interface Check { item: string; day: string; slot: Slot; done: boolean; at: string; load?: number | null }
+/** GET /api/exercises/:id/loads: for each day the exercise was done with a load, the heaviest (grams), latest first. */
+export interface LoadPoint { day: string; load: number }
+export interface LoadHistory { loads: LoadPoint[] }
 /** GET /api/programs/:id: what the daily view and the settings need, kept by the page to work offline. */
 export interface ProgramView extends ProgramSettings, Access {
   id: string;

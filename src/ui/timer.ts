@@ -7,6 +7,7 @@
 // + and − change the dosage before starting; the change is saved as the program's own dosage (onChange). The screen
 // stays on while it runs (Wake Lock), and it works offline: nothing here needs the network.
 import { timerPlan, type Dosage, type DosageField, DOSAGE_MAX } from '../../shared/rules.ts';
+import { loadStep, loadText } from './units.ts';
 import { PACE } from '../../shared/duration.ts';
 import { $, esc } from './dom.ts';
 import { h, tx } from './lang.ts';
@@ -72,9 +73,10 @@ export function openTimer(o: TimerOptions): void {
   /** The values + and − change, for this kind of dosage. */
   const fields = (): DosageField[] => {
     const f: DosageField[] = plan.mode === 'hold' ? ['hold', 'rest', 'reps', 'sets'] : plan.mode === 'duration' ? ['duration', 'sets'] : ['reps', 'sets'];
-    return plan.sets > 1 ? [...f, 'setRest'] : f;
+    return [...(plan.sets > 1 ? [...f, 'setRest' as const] : f), ...(d.load != null ? ['load' as const] : [])];
   };
   const shown = (f: DosageField): string => {
+    if (f === 'load') return loadText(d.load!);
     const v = f === 'setRest' ? plan.setRest : f === 'duration' ? plan.duration : plan[f as 'hold' | 'rest' | 'reps' | 'sets'];
     return f === 'reps' || f === 'sets' ? formatNumber(lang(), v) : f === 'duration' ? clock(v) : tx('timer.seconds', { n: v });
   };
@@ -164,8 +166,8 @@ export function openTimer(o: TimerOptions): void {
   $('#tmSet', el).addEventListener('click', e => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button[data-f]');
     if (!b) return;
-    const f = b.dataset.f as DosageField, step = (STEP[f] ?? 1) * (f === 'duration' && plan.duration >= 120 ? 3 : 1);
-    const cur = f === 'setRest' ? plan.setRest : f === 'duration' ? plan.duration : plan[f as 'hold' | 'rest' | 'reps' | 'sets'];
+    const f = b.dataset.f as DosageField, step = f === 'load' ? loadStep() : (STEP[f] ?? 1) * (f === 'duration' && plan.duration >= 120 ? 3 : 1);
+    const cur = f === 'load' ? d.load! : f === 'setRest' ? plan.setRest : f === 'duration' ? plan.duration : plan[f as 'hold' | 'rest' | 'reps' | 'sets'];
     const v = Math.max(1, Math.min(DOSAGE_MAX[f], cur + Number(b.dataset.d) * step));
     d[f] = v; plan = timerPlan(d);
     o.onChange(f, v);
