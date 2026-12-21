@@ -27,7 +27,7 @@ Pep est un logiciel libre ([AGPL-3.0](LICENSE)) : vous pouvez l’héberger vous
 
 ## Comptes : communs à toutes les applis de descaps.ca
 
-Pep utilise les comptes communs de descaps.ca ([descaps-common](https://github.com/jocgir/descaps-common)), comme [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon) et [Popote](https://github.com/jocgir/popote) : un compte et une session pour toutes les applis. La connexion (`#signin`) et « Mon compte » (`#account`) sont le formulaire et la page de descaps-common, dessinés dans le cadre de Pep (`mountSignIn`, `mountAccountPage`). Le serveur monte les gestionnaires de descaps-common sous `/api/auth` et `/api/account` (`server/auth.ts`), qui n’envoient leurs codes que dans l’apparence de Pep. Le menu du compte liste les autres applis (`descapsApps`, où Pep a sa propre entrée depuis descaps-common 1.6.0).
+Pep utilise les comptes communs de descaps.ca ([descaps-common](https://github.com/jocgir/descaps-common)), comme [Potluck](https://github.com/jocgir/potluck), [Pigeon](https://github.com/jocgir/pigeon) et [Popote](https://github.com/jocgir/popote) : un compte et une session pour toutes les applis. La connexion (`#signin`) et « Mon compte » (`#account`) sont le formulaire et la page de descaps-common, dessinés dans le cadre de Pep (`mountSignIn`, `mountAccountPage`). Le serveur monte les gestionnaires de descaps-common sous `/api/auth` et `/api/account` (`server/auth.ts`), qui n’envoient leurs codes que dans l’apparence de Pep. Le logo ouvre les autres applis de descaps.ca, pour tout le monde (le sélecteur d’applis de descaps-common ; l’accueil de Pep en premier).
 
 Ce qu’il faut :
 

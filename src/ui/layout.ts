@@ -2,9 +2,9 @@
 // and the error page.
 import { app, esc } from './dom.ts';
 import { langPicker } from 'descaps-common/ui';
+import { appSwitcher } from 'descaps-common/ui/apps';
 import { h, tx, lang } from './lang.ts';
-import { known, isOffline } from './session.ts';
-import { appList } from './apps.ts';
+import { isOffline } from './session.ts';
 
 /** The big drawing: someone stretching, arms up, next to a timer ring. */
 export const art = (): string => `<svg viewBox="0 0 280 230" role="img" aria-label="${h('layout.art')}">
@@ -24,11 +24,12 @@ const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" heigh
 export const NO_PIC = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M12 10l-5 3M12 10l5 3M12 15l-3 6M12 15l3 6"/></svg>`;
 /** The language menu: every language with its flag, named in itself (descaps-common/ui; main.ts handles the choice). */
 const langMenu = (): string => langPicker(lang(), { label: tx('layout.language'), className: 'lang' });
-/** The top bar, with links or buttons on the right and, on the welcome page, the hero below it. */
+/** The top bar: the logo, which opens the other apps of descaps.ca (descaps-common/ui/apps; Pep's home first), links or
+ *  buttons on the right and, on the welcome page, the hero below it. */
 export const top = (inner = '', hero = ''): string =>
-  `<header class="top"><nav class="nav"><a class="brand" href="#">${LOGO}${h('layout.appName')}</a>${inner}${langMenu()}</nav>${hero}</header>`;
-/** The footer: the health notice; signed out, the other apps of descaps.ca too, discreetly (signed in, the account menu does). */
-export const footer = (): string => `<footer><p class="health">${h('health.short')}</p>${h('layout.footer')}${known()?.signedIn ? '' : appList(false)}</footer>`;
+  `<header class="top"><nav class="nav">${appSwitcher('pep', { lang: lang(), logo: LOGO + h('layout.appName'), home: '#', className: 'brand' })}${inner}${langMenu()}</nav>${hero}</header>`;
+/** The footer: the health notice. */
+export const footer = (): string => `<footer><p class="health">${h('health.short')}</p>${h('layout.footer')}</footer>`;
 /** The banner shown offline. */
 export const offlineBanner = (): string => isOffline() ? `<p class="offline" role="status">${h('offline.banner')}</p>` : '';
 export function fatal(msg: string, inner = ''): void {

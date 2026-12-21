@@ -9,6 +9,7 @@ import { app } from './dom.ts';
 import { setRouter, redraw } from './nav.ts';
 import { langOf } from 'descaps-common/i18n';
 import { bindLangPickers } from 'descaps-common/ui';
+import { bindAppSwitchers } from 'descaps-common/ui/apps';
 import { lang, setLang, useLang, tx } from './lang.ts';
 import { api } from './api.ts';
 import { getSession, known, loginUrl } from './session.ts';
@@ -56,9 +57,11 @@ async function route(): Promise<void> {
 setRouter(() => { void route(); });
 addEventListener('hashchange', () => { void route(); });
 const describe = (): void => { document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description')); };
+enableDrag();
+// The logo's menu of the other apps of descaps.ca.
+bindAppSwitchers();
 // The language menu of the top bar: the page is drawn again in the chosen language (the API answers in it too).
 // Signed in, the choice is kept on the account too, so it follows the person to their other devices and apps.
-enableDrag();
 bindLangPickers(async l => {
   await setLang(l);
   // The account keeps the language (fr for fr-FR); the region stays this domain's cookie.
