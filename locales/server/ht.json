@@ -43,5 +43,6 @@
   "reminder.noDay": "Chwazi omwen yon jou.",
   "reminder.badProgram": "Pwogram sa a pa egziste, oswa li pa pou ou.",
   "reminder.ruleNotFound": "Rapèl sa a pa egziste.",
-  "reminder.tooManyRules": "Ou rive nan limit {max, number} rapèl yo."
+  "reminder.tooManyRules": "Ou rive nan limit {max, number} rapèl yo.",
+  "prefs.bad": "Chwa sa a pa valab."
 }

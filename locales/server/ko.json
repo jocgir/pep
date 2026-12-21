@@ -43,5 +43,6 @@
   "reminder.noDay": "하루 이상 선택하세요.",
   "reminder.badProgram": "이 프로그램이 없거나 본인의 것이 아닙니다.",
   "reminder.ruleNotFound": "이 알림이 없습니다.",
-  "reminder.tooManyRules": "알림은 최대 {max, number}개까지입니다."
+  "reminder.tooManyRules": "알림은 최대 {max, number}개까지입니다.",
+  "prefs.bad": "이 선택은 유효하지 않습니다."
 }

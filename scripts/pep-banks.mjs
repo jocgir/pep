@@ -4,19 +4,22 @@
 //   node scripts/pep-banks.mjs            → banks/*.json
 //   node scripts/pep-banks.mjs --sheet F  → also an SVG sheet of every drawing, to look at them at once
 //   node scripts/pep-banks.mjs --check    → fails if a translation is missing or does not match its French text
+//   node scripts/pep-banks.mjs --kit D B  → also, for bank B, each pose as an OpenPose skeleton and a prompt, in D (KIT.md)
 // The texts are written in French here. banks/i18n/fr.json lists them (written by this script), and banks/i18n/<lang>.json
 // holds their machine translations, made from it with a small model (see the README); each bank file carries them
 // (i18n, marked mt), so the app shows a Banque Pep in its reader's language.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { figure, pose } from './figures.mjs';
+import { figure, pose, skeleton } from './figures.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HEALTH = 'Ces exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une '
   + 'condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils '
   + 'vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.';
 const SOURCE = { kind: 'own', title: null, publisher: null, url: null, note: 'Dessin original fait pour Pep.' };
+// A picture drawn from that drawing by a local image model (scripts/kit-draw.mjs), once per person: banks/images/<bank>/<key>-<figure>.jpg.
+const AI_SOURCE = { kind: 'own', title: null, publisher: null, url: null, note: 'Image générée localement (Draw Things, FLUX.3 [klein]) à partir d’un dessin original fait pour Pep.' };
 const DOSE = { reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null };
 
 // ---------- Poses ----------
@@ -520,6 +523,11 @@ const i18n = fields => Object.fromEntries(Object.entries(tr).map(([lang, d]) => 
 
 // ---------- Files ----------
 const svgData = f => 'data:image/svg+xml;base64,' + Buffer.from(figure(f)).toString('base64');
+/** The pictures of an exercise drawn once per person, if there are: a woman, then a man; the drawing follows them. */
+const drawn = (bank, key) => ['woman', 'man'].flatMap(figure => {
+  const p = join(root, 'banks', 'images', bank, `${key}-${figure}.jpg`);
+  return existsSync(p) ? [{ data: 'data:image/jpeg;base64,' + readFileSync(p).toString('base64'), fit: 'contain', source: AI_SOURCE, figure }] : [];
+});
 const sheet = [];
 mkdirSync(join(root, 'banks'), { recursive: true });
 for (const b of BANKS) {
@@ -527,7 +535,7 @@ for (const b of BANKS) {
     sheet.push([`${b.file}/${e.key}`, figure(e.fig)]);
     return { name: e.name, description: e.text, warning: null, caption: null, note: null, source: null, position: e.position, videoUrl: null,
       ...DOSE, ...e.dose, doseNote: e.doseNote ?? null, doseTodo: false, extKey: `pep:${b.file}:${e.key}`,
-      images: [{ data: svgData(e.fig), fit: 'contain', source: SOURCE }],
+      images: [...drawn(b.file, e.key), { data: svgData(e.fig), fit: 'contain', source: SOURCE }],
       tags: TAGS[b.file][e.key],
       i18n: i18n({ name: `${b.file}.${e.key}.name`, description: `${b.file}.${e.key}.text`, ...(e.doseNote ? { doseNote: `${b.file}.${e.key}.doseNote` } : {}) }) };
   });
@@ -538,6 +546,50 @@ for (const b of BANKS) {
   const file = { format: 'pep-bank/1', origin: `pep:${b.file}`, lang: 'fr',
     bank: { name: b.name, description: `${b.about}\n\n${HEALTH}`, i18n: i18n({ name: `${b.file}.name`, description: [`${b.file}.about`, 'health'] }) }, exercises, program };
   writeFileSync(join(root, 'banks', b.file + '.json'), JSON.stringify(file, null, 1) + '\n');
+}
+
+// ---------- A kit to draw a bank with a local image model ----------
+// Each exercise's drawing, given to a model that edits from a reference image (FLUX.3 [klein] in Draw Things), with one
+// prompt: redraw this stick figure in the same pose, the same person and style for every picture, then what the exercise
+// shows. Also its pose as an OpenPose skeleton, for a model with a pose control. In English: image models follow it best.
+// The people drawn: each exercise is drawn once for each, with the same clothes so a bank looks the same throughout.
+const PEOPLE = {
+  'femme-50': { who: 'a fit woman in her fifties with short grey hair, wearing a teal t-shirt and navy leggings, barefoot', her: 'her' },
+  'homme-50': { who: 'a fit man in his fifties with short salt-and-pepper hair and a short grey beard, wearing a teal t-shirt and navy jogging pants, barefoot', her: 'his' },
+};
+const prompt = (look, p) => 'Redraw the stick figure from the reference image as a polished flat vector illustration in the style of a health app, '
+  + 'keeping exactly the same pose, the same side view and the same position. The person is ' + p.who + ', ' + look.replace(/\{her\}/g, p.her) + '. '
+  + 'Plain very light grey background, soft shadow, clean lines, gentle colours. No text.';
+const LOOKS = {
+  dos: {
+    'genoux-poitrine': 'lying on {her} back on a pink yoga mat, hugging both knees to {her} chest, head resting on the mat, relaxed',
+    'bascule-bassin': 'lying on {her} back on a pink yoga mat, knees bent, feet flat, arms along {her} body, lower back pressed to the mat',
+    pont: 'doing a glute bridge on a pink yoga mat: shoulders and head on the mat, knees bent, feet flat, hips lifted high so {her} shoulders, hips and knees form one straight line, arms resting on the mat beside {her} body',
+    'chat-vache': 'on hands and knees on a pink yoga mat, back rounded upward like a cat, chin tucked, hands under shoulders, knees under hips',
+    'bird-dog': 'on hands and knees on a pink yoga mat, one arm reaching straight forward and the opposite leg straight back, flat back',
+    enfant: 'child pose: kneeling on a pink yoga mat, sitting back on {her} heels, torso folded over {her} thighs, forehead down, arms stretched forward on the mat',
+    sphinx: 'sphinx pose: lying on {her} belly on a pink yoga mat, propped on {her} forearms, elbows under shoulders, chest lifted, legs long',
+  },
+};
+const ki = process.argv.indexOf('--kit');
+if (ki > 0) {
+  const dir = process.argv[ki + 1], b = BANKS.find(x => x.file === process.argv[ki + 2]);
+  if (!b || !LOOKS[b.file]) throw new Error('--kit DIR BANK: a bank with prompts (' + Object.keys(LOOKS).join(', ') + ')');
+  mkdirSync(dir, { recursive: true });
+  const md = [`# ${b.name}`, '', 'Put the drawing (`-dessin.png`) on the canvas, then paste its prompt.', ''];
+  const jobs = [];
+  b.exercises.forEach((e, i) => {
+    const n = String(i + 1).padStart(2, '0') + '-' + e.key;
+    writeFileSync(join(dir, n + '-pose.svg'), skeleton(e.fig));
+    writeFileSync(join(dir, n + '-dessin.svg'), figure(e.fig).replace(/ width="\d+" height="\d+">/, ' width="1024" height="1024">'));
+    md.push(`## ${i + 1}. ${e.name}`, '', `Drawing: \`${n}-dessin.png\` · skeleton: \`${n}-pose.png\``, '');
+    for (const [who, p] of Object.entries(PEOPLE)) {
+      md.push(`**${who}**`, '', '```', prompt(LOOKS[b.file][e.key], p), '```', '');
+      jobs.push({ exercise: n, person: who, image: n + '-dessin.png', prompt: prompt(LOOKS[b.file][e.key], p) });
+    }
+  });
+  writeFileSync(join(dir, 'PROMPTS.md'), md.join('\n'));
+  writeFileSync(join(dir, 'jobs.json'), JSON.stringify(jobs, null, 1) + '\n');
 }
 
 const at = process.argv.indexOf('--sheet');

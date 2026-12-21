@@ -368,5 +368,12 @@
   "reminders.allPrograms": "Tout pwogram mwen yo",
   "reminders.days": "Jou",
   "reminders.delete": "Efase rapèl sa a",
-  "reminders.noDay": "Kenbe omwen yon jou, oswa efase rapèl la."
+  "reminders.noDay": "Kenbe omwen yon jou, oswa efase rapèl la.",
+  "prefs.figure.title": "Imaj egzèsis yo",
+  "prefs.figure.hint": "Gen egzèsis ki gen de imaj, youn ak yon fanm, youn ak yon gason. Kilès ou vle wè?",
+  "prefs.figure.woman": "Yon fanm",
+  "prefs.figure.man": "Yon gason",
+  "prefs.figure.both": "Toude",
+  "prefs.saved": "Chwa a anrejistre.",
+  "import.pictured": "{n, plural, one {# imaj ajoute} other {# imaj ajoute}} nan egzèsis yo."
 }

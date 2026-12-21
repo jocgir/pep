@@ -32,10 +32,26 @@ export function viewImport(s: SessionView): void {
       const btn = $<HTMLButtonElement>('#go'), bar = $<HTMLProgressElement>('#bar');
       btn.disabled = true; bar.hidden = false;
       try {
-        // Imported already? Then nothing is sent again (the server brings the file's tags to that bank).
-        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: f.exercises.map(e => ({ ...e, images: [] })) });
+        // Imported already? Then only what the bank lacks is sent: the server brings the file's tags to it, and says which of
+        // its pictures drawn once per person (a woman, a man) its exercises lack; those are sent, then put on them.
+        const figures = (e: (typeof f.exercises)[number]): string[] => (e.images ?? []).flatMap(i => typeof i === 'object' && i.figure ? [i.figure] : []);
+        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: f.exercises.map(e => ({ ...e, images: [], figures: figures(e) })) });
         if (had.bank) {
-          toast(had.tagged ? tx('import.tagged', { n: had.tagged }) : tx('import.existing'));
+          let pictured = 0;
+          if (had.missing && Object.keys(had.missing).length) {
+            const addImages: Record<string, string[]> = {};
+            for (const e of f.exercises) {
+              const lack = e.extKey ? had.missing[e.extKey] : undefined;
+              if (!lack || !e.extKey) continue;
+              for (const img of e.images ?? []) {
+                if (typeof img !== 'object' || !img.figure || !lack.includes(img.figure)) continue;
+                (addImages[e.extKey] ??= []).push((await api<{ id: string }>('POST', '/images', img)).id);
+                bar.value++;
+              }
+            }
+            pictured = (await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: [], addImages })).pictured ?? 0;
+          }
+          toast([had.tagged ? tx('import.tagged', { n: had.tagged }) : '', pictured ? tx('import.pictured', { n: pictured }) : ''].filter(Boolean).join(' ') || tx('import.existing'));
           go(had.program ? 'today=' + had.program : 'bank=' + had.bank);
           return;
         }

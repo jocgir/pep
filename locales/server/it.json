@@ -43,5 +43,6 @@
   "reminder.noDay": "Scegli almeno un giorno.",
   "reminder.badProgram": "Questo programma non esiste o non è tuo.",
   "reminder.ruleNotFound": "Questo promemoria non esiste.",
-  "reminder.tooManyRules": "Hai raggiunto il limite di {max, number} promemoria."
+  "reminder.tooManyRules": "Hai raggiunto il limite di {max, number} promemoria.",
+  "prefs.bad": "Questa scelta non è valida."
 }

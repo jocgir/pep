@@ -5,6 +5,11 @@ export const POSITIONS = ['lying', 'sitting', 'standing', 'floor', 'other'] as c
 export type Position = typeof POSITIONS[number];
 export const isPosition = (x: unknown): x is Position => (POSITIONS as readonly unknown[]).includes(x);
 
+/** Whom a picture shows, for the pictures drawn once per person; also whom an account wants to see. */
+export const FIGURES = ['woman', 'man'] as const;
+export type Figure = typeof FIGURES[number];
+export const isFigure = (x: unknown): x is Figure => (FIGURES as readonly unknown[]).includes(x);
+
 export const SLOTS = ['morning', 'noon', 'evening'] as const;
 export type Slot = typeof SLOTS[number];
 export const isSlot = (x: unknown): x is Slot => (SLOTS as readonly unknown[]).includes(x);

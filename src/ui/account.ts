@@ -3,12 +3,15 @@
 // descaps-common's; its API is the server's /api/account (accountApi). An old account without any address is sent here
 // first (session.ts): the page says so itself and asks for one. A change of language draws it again (main.ts).
 import { mountAccountPage, type AccountPageClasses } from 'descaps-common/ui/account';
-import { app, toast } from './dom.ts';
+import { app, toast, esc, oops } from './dom.ts';
 import { api } from './api.ts';
 import { top, footer, fatal } from './layout.ts';
 import { getSession, navLinks, forget, loginUrl } from './session.ts';
 import { go } from './nav.ts';
-import { lang, tx } from './lang.ts';
+import { lang, tx, h } from './lang.ts';
+import { wantFigure } from './show.ts';
+import { isFigure, type Figure } from '../../shared/rules.ts';
+import type { SessionView } from '../../shared/api.ts';
 
 /** Pep's classes for the parts of descaps-common's pages (« My account », the sign-in form; public/style.css). */
 export const CLASSES: Partial<AccountPageClasses> = {
@@ -27,6 +30,14 @@ async function changed(): Promise<void> {
   if (typeof s === 'object' && bar && location.hash.startsWith('#account')) bar.outerHTML = top(navLinks(s, 'account'));
 }
 
+/** Pep's own choices, under « My account »: whom the exercises' pictures show. */
+function prefs(s: SessionView): string {
+  const opt = (v: Figure | null, label: string): string =>
+    `<label class="row" style="gap:8px"><input type="radio" name="figure" value="${esc(v ?? '')}"${(s.figure ?? null) === v ? ' checked' : ''} style="width:20px;height:20px">${label}</label>`;
+  return `<section class="card mt" id="prefs"><h2>${h('prefs.figure.title')}</h2><p class="hint">${h('prefs.figure.hint')}</p>
+    <div class="row" style="gap:18px">${opt('woman', h('prefs.figure.woman'))}${opt('man', h('prefs.figure.man'))}${opt(null, h('prefs.figure.both'))}</div></section>`;
+}
+
 export async function viewAccount(): Promise<void> {
   const s = await getSession();
   if (s === 'away') return;
@@ -34,8 +45,13 @@ export async function viewAccount(): Promise<void> {
   if (!s.signedIn) { go(loginUrl().slice(1)); return; }
   mounted?.destroy();
   mounted = null;
-  app.innerHTML = top(navLinks(s, 'account')) + `<main class="wrap narrow" id="accountPage"></main>${footer()}`;
+  app.innerHTML = top(navLinks(s, 'account')) + `<main class="wrap narrow"><div id="accountPage"></div>${prefs(s)}</main>${footer()}`;
   const el = document.getElementById('accountPage')!;
+  document.getElementById('prefs')!.addEventListener('change', async e => {
+    const v = (e.target as HTMLInputElement).value, figure: Figure | null = isFigure(v) ? v : null;
+    try { await api('PUT', '/prefs', { figure }); wantFigure(figure); forget(); toast(tx('prefs.saved')); }
+    catch (err) { oops(err); }
+  });
   let first = true;
   try {
     mounted = await mountAccountPage(el, {

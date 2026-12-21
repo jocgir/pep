@@ -202,7 +202,7 @@ test('importing a bank file: its exercises, images and program; the same file tw
   assert.deepEqual(p.positionOrder.slice(0, 2), ['sitting', 'lying']);
   assert.equal(p.exercises[p.items[0].exerciseId].images[0].source.publisher, 'Physio Exemple');
   const again = await ok('POST', '/import', file, ANA);
-  assert.deepEqual(again, { bank: r.bank, program: r.program, existing: true, tagged: 0 });
+  assert.deepEqual(again, { bank: r.bank, program: r.program, existing: true, tagged: 0, missing: {}, pictured: 0 });
   assert.equal((await api('POST', '/import', { format: 'other' }, ANA)).body.code, 'import.badFile');
   assert.equal((await api('POST', '/import', { ...file, origin: 'autre', exercises: [{ name: '' }] }, ANA)).body.code, 'import.badFile');
 });
@@ -441,6 +441,43 @@ test('exercise tags: from a file, kept by edits and copies; importing the file a
   assert.deepEqual([again.bank, again.existing, again.tagged], [r.bank, true, 2]);
   b = await ok('GET', `/banks/${r.bank}`, null, BEN);
   assert.deepEqual([b.exercises[1].name, b.exercises[1].tags.patterns], ['Pont', ['hinge']]);
+});
+
+test('pictures drawn once per person: each account chooses whom it sees; importing the file again brings those its exercises lack', async () => {
+  // The choice is the account's, kept by Pep: nobody at first, then a woman, then everyone again.
+  assert.equal((await ok('GET', '/session', null, BEN)).figure, null);
+  await ok('PUT', '/prefs', { figure: 'woman' }, BEN);
+  assert.equal((await ok('GET', '/session', null, BEN)).figure, 'woman');
+  assert.equal((await ok('GET', '/session', null, EVE)).figure, null);
+  assert.equal((await api('PUT', '/prefs', { figure: 'robot' }, BEN)).body.code, 'prefs.bad');
+  assert.equal((await api('PUT', '/prefs', { figure: 'man' })).status, 401);
+  // A file imported before its pictures existed: only the drawing.
+  const drawing = { data: SVG, fit: 'contain' };
+  const file = { format: 'pep-bank/1', origin: 'test-figures', bank: { name: 'Dos illustré' }, program: null,
+    exercises: [{ name: 'Pont', extKey: 'd:1', images: [drawing] }, { name: 'Sphinx', extKey: 'd:2', images: [drawing] }] };
+  const up = async (imgs, who) => Promise.all(imgs.map(async i => (await ok('POST', '/images', i, who)).id));
+  const r = await ok('POST', '/import', { ...file, exercises: await Promise.all(file.exercises.map(async e => ({ ...e, images: await up(e.images, BEN) }))) }, BEN);
+  // The same file, now with a woman and a man on the first exercise: asked with the figures it has, the answer names those lacking.
+  const woman = { data: PNG, fit: 'contain', figure: 'woman' }, man = { data: PNG, fit: 'contain', figure: 'man' };
+  const asked = await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [{ ...file.exercises[0], images: [], figures: ['woman', 'man'] }, { ...file.exercises[1], images: [], figures: [] }] }, BEN);
+  assert.deepEqual([asked.bank, asked.missing, asked.pictured], [r.bank, { 'd:1': ['woman', 'man'] }, 0]);
+  const [w, m] = await up([woman, man], BEN);
+  // Another account's image, or an image showing nobody, is not taken.
+  const [other] = await up([man], EVE), [plain] = await up([drawing], BEN);
+  const added = await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [], addImages: { 'd:1': [other, plain, w, m], 'd:9': [w] } }, BEN);
+  assert.equal(added.pictured, 2);
+  const b = await ok('GET', '/banks/' + r.bank, null, BEN);
+  assert.deepEqual(b.exercises[0].images.map(i => i.figure), ['woman', 'man', null], 'the pictures first, in the file’s order, then the drawing');
+  assert.deepEqual(b.exercises[1].images.map(i => i.figure), [null]);
+  // Asked again: nothing lacks any more.
+  const once = await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [{ ...file.exercises[0], images: [], figures: ['woman', 'man'] }] }, BEN);
+  assert.deepEqual(once.missing, {});
+  // A copy keeps whom each picture shows.
+  await ok('PUT', '/banks/' + r.bank, { shares: [{ kind: 'family', id: 'f-a' }] }, BEN);
+  const copy = await ok('POST', '/banks/' + r.bank + '/copy', {}, ANA);
+  assert.deepEqual((await ok('GET', '/banks/' + copy.bank, null, ANA)).exercises[0].images.map(i => i.figure), ['woman', 'man', null]);
+  await ok('PUT', '/prefs', { figure: null }, BEN);
+  assert.equal((await ok('GET', '/session', null, BEN)).figure, null);
 });
 
 test('reminders: a device turns them on with its subscription, renews and turns them off; nobody else sees them', async () => {

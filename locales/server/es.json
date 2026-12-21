@@ -43,5 +43,6 @@
   "reminder.noDay": "Elija al menos un día.",
   "reminder.badProgram": "Este programa no existe o no es suyo.",
   "reminder.ruleNotFound": "Este recordatorio no existe.",
-  "reminder.tooManyRules": "Ha alcanzado el límite de {max, number} recordatorios."
+  "reminder.tooManyRules": "Ha alcanzado el límite de {max, number} recordatorios.",
+  "prefs.bad": "Esta opción no es válida."
 }

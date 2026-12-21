@@ -368,5 +368,12 @@
   "reminders.allPrograms": "Alle meine Programme",
   "reminders.days": "Tage",
   "reminders.delete": "Diese Erinnerung löschen",
-  "reminders.noDay": "Behalten Sie mindestens einen Tag oder löschen Sie die Erinnerung."
+  "reminders.noDay": "Behalten Sie mindestens einen Tag oder löschen Sie die Erinnerung.",
+  "prefs.figure.title": "Bilder der Übungen",
+  "prefs.figure.hint": "Manche Übungen sind zweimal bebildert, mit einer Frau und mit einem Mann. Welche möchten Sie sehen?",
+  "prefs.figure.woman": "Eine Frau",
+  "prefs.figure.man": "Ein Mann",
+  "prefs.figure.both": "Beide",
+  "prefs.saved": "Auswahl gespeichert.",
+  "import.pictured": "{n, plural, one {# Bild} other {# Bilder}} zu den Übungen hinzugefügt."
 }

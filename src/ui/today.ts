@@ -11,7 +11,7 @@ import { top, footer, fatal, title, offlineBanner } from './layout.ts';
 import { navLinks } from './session.ts';
 import { h, tx, lang } from './lang.ts';
 import { loadProgram, queueCheck, queueDosage, setLastProgram, onSync, pendingCount } from './offline.ts';
-import { doseChips, tagChips, isTodo, pictures, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
+import { doseChips, tagChips, isTodo, pictures, picturesFor, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
 import { openTimer } from './timer.ts';
 import { legacyBanner } from './legacy.ts';
 
@@ -77,7 +77,7 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
   // Online, every picture of the chosen exercises is fetched once, so the service worker keeps them for a day without
   // network (the page itself only loads the ones scrolled to).
   if (!loaded.offline) {
-    const urls = new Set(p.items.filter(it => it.active).flatMap(it => p.exercises[it.exerciseId]?.images.map(i => i.url) ?? []));
+    const urls = new Set(p.items.filter(it => it.active).flatMap(it => picturesFor(p.exercises[it.exerciseId]?.images ?? []).map(i => i.url)));
     setTimeout(() => { for (const u of urls) fetch(u).catch(() => {}); }, 1500);
   }
   let day = dayKey(new Date());

@@ -368,5 +368,12 @@
   "reminders.allPrograms": "मेरे सभी कार्यक्रम",
   "reminders.days": "दिन",
   "reminders.delete": "यह रिमाइंडर हटाएँ",
-  "reminders.noDay": "कम से कम एक दिन रखें, या रिमाइंडर हटा दें।"
+  "reminders.noDay": "कम से कम एक दिन रखें, या रिमाइंडर हटा दें।",
+  "prefs.figure.title": "व्यायाम के चित्र",
+  "prefs.figure.hint": "कुछ व्यायाम दो बार चित्रित हैं, एक महिला और एक पुरुष द्वारा। आप कौन से देखना चाहेंगे?",
+  "prefs.figure.woman": "एक महिला",
+  "prefs.figure.man": "एक पुरुष",
+  "prefs.figure.both": "दोनों",
+  "prefs.saved": "विकल्प सहेजा गया।",
+  "import.pictured": "व्यायामों में {n, plural, one {# चित्र जोड़ा गया} other {# चित्र जोड़े गए}}।"
 }

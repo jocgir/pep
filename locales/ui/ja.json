@@ -368,5 +368,12 @@
   "reminders.allPrograms": "すべてのプログラム",
   "reminders.days": "曜日",
   "reminders.delete": "このリマインダーを削除",
-  "reminders.noDay": "少なくとも1日は残すか、リマインダーを削除してください。"
+  "reminders.noDay": "少なくとも1日は残すか、リマインダーを削除してください。",
+  "prefs.figure.title": "エクササイズのイラスト",
+  "prefs.figure.hint": "一部のエクササイズは、女性と男性の2通りで描かれています。どちらを表示しますか？",
+  "prefs.figure.woman": "女性",
+  "prefs.figure.man": "男性",
+  "prefs.figure.both": "両方",
+  "prefs.saved": "選択を保存しました。",
+  "import.pictured": "エクササイズに画像を {n, number} 枚追加しました。"
 }

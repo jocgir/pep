@@ -15,7 +15,7 @@ import { json, fail, HttpError } from '../../server/util.ts';
 import { pickLang, Refusal } from 'descaps-common';
 import { t } from '../../server/i18n.ts';
 import type { ErrorResponse } from '../../shared/api.ts';
-import { sessionView, saveLang } from '../../server/account.ts';
+import { sessionView, saveLang, savePrefs } from '../../server/account.ts';
 import { authRoute, accountRoute } from '../../server/auth.ts';
 import { homeView, createBank, bankView, updateBank, deleteBank, createExercise, exerciseView, updateExercise, deleteExercise,
   createImage, updateImage, serveImage } from '../../server/library.ts';
@@ -38,6 +38,7 @@ const MAX_JSON = 200_000;
 
 on('GET', '/session', (env, req, b, p, lang) => sessionView(env, req, lang));
 on('PUT', '/lang', (env, req, b) => saveLang(env, req, b));
+on('PUT', '/prefs', (env, req, b) => savePrefs(env, req, b));
 // Signing up, in and out (descaps-common): any path under /auth, its handler answers its own routes (404 otherwise).
 const auth: Handler = (env, req, b, p, lang) => authRoute(env, req, new URL(req.url).pathname.replace(/^\/api\/auth/, ''), b, lang);
 on('POST', '/auth(?:/.*)?', auth);

@@ -43,5 +43,6 @@
   "reminder.noDay": "Wählen Sie mindestens einen Tag.",
   "reminder.badProgram": "Dieses Programm existiert nicht oder gehört nicht Ihnen.",
   "reminder.ruleNotFound": "Diese Erinnerung existiert nicht.",
-  "reminder.tooManyRules": "Sie haben das Maximum von {max, number} Erinnerungen erreicht."
+  "reminder.tooManyRules": "Sie haben das Maximum von {max, number} Erinnerungen erreicht.",
+  "prefs.bad": "Diese Auswahl ist ungültig."
 }

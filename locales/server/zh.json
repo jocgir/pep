@@ -43,5 +43,6 @@
   "reminder.noDay": "请至少选择一天。",
   "reminder.badProgram": "此计划不存在，或不属于您。",
   "reminder.ruleNotFound": "此提醒不存在。",
-  "reminder.tooManyRules": "您已达到 {max, number} 个提醒的上限。"
+  "reminder.tooManyRules": "您已达到 {max, number} 个提醒的上限。",
+  "prefs.bad": "此选项无效。"
 }
