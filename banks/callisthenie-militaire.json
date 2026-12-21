@@ -1,0 +1,1065 @@
+{
+ "format": "pep-bank/1",
+ "origin": "pep:callisthenie-militaire",
+ "lang": "fr",
+ "bank": {
+  "name": "Callisthénie militaire – circuit",
+  "description": "Un circuit sans matériel inspiré de l’entraînement physique militaire : des mouvements simples, enchaînés, qui font monter le cœur et travaillent tout le corps. Faites les exercices l’un après l’autre, reposez-vous à la fin du circuit, puis recommencez. Pour des personnes déjà actives : réduisez les nombres ou faites les pompes sur les genoux au besoin.\n\nCes exercices sont des suggestions générales, pas un avis médical. Avant de commencer, surtout si vous avez une condition médicale, une douleur, une blessure ou une chirurgie récente, vérifiez avec un professionnel de la santé qu’ils vous conviennent. Arrêtez en cas de douleur, d’étourdissement ou d’essoufflement inhabituel.",
+  "i18n": {
+   "en": {
+    "name": "Military calisthenics – circuit",
+    "description": "A no-equipment circuit inspired by military physical training: simple, linked movements that raise your heart rate and work the whole body. Do the exercises one after another, rest at the end of the circuit, then repeat. For people already active: reduce the counts or do knee push-ups if needed.\n\nThese exercises are general suggestions, not medical advice. Before you start, especially if you have a medical condition, pain, an injury or recent surgery, check with a health professional that they are right for you. Stop if you feel pain, dizziness or unusual breathlessness.",
+    "mt": true
+   },
+   "es": {
+    "name": "Calistenia militar – circuito",
+    "description": "Un circuito sin material inspirado en el entrenamiento físico militar: movimientos sencillos, encadenados, que aceleran el corazón y trabajan todo el cuerpo. Haga los ejercicios uno tras otro, descanse al final del circuito y luego repita. Para personas que ya están activas: reduzca las repeticiones o haga las flexiones de rodillas si hace falta.\n\nEstos ejercicios son sugerencias generales, no un consejo médico. Antes de empezar, sobre todo si tienes alguna condición médica, dolor, una lesión o una cirugía reciente, consulta con un profesional de la salud para asegurarte de que son adecuados para ti. Detente si sientes dolor, mareo o falta de aire inusual.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Calistenia militar – circuito",
+    "description": "Um circuito sem equipamento inspirado no treinamento físico militar: movimentos simples, encadeados, que aceleram o coração e trabalham o corpo todo. Faça os exercícios um após o outro, descanse ao final do circuito e recomece. Para quem já é ativo: reduza as repetições ou faça flexões de joelhos se necessário.\n\nEstes exercícios são sugestões gerais, não um parecer médico. Antes de começar, sobretudo se você tem alguma condição de saúde, dor, lesão ou cirurgia recente, confirme com um profissional de saúde que eles são adequados para você. Pare se sentir dor, tontura ou falta de ar fora do normal.",
+    "mt": true
+   },
+   "de": {
+    "name": "Militärische Calisthenics – Zirkel",
+    "description": "Ein Zirkel ohne Geräte, inspiriert vom militärischen Fitnesstraining: einfache, aneinandergereihte Bewegungen, die den Puls erhöhen und den ganzen Körper trainieren. Machen Sie die Übungen nacheinander, ruhen Sie sich am Ende des Zirkels aus und beginnen Sie dann erneut. Für bereits aktive Personen: Reduzieren Sie bei Bedarf die Wiederholungen oder machen Sie Liegestütze auf den Knien.\n\nDiese Übungen sind allgemeine Vorschläge und keine ärztliche Beratung. Vor dem Beginn, besonders wenn du eine Vorerkrankung, Schmerzen, eine Verletzung oder eine kürzliche Operation hast, lass dich von einer Fachperson im Gesundheitswesen bestätigen, dass sie für dich geeignet sind. Hör auf, wenn du Schmerzen, Schwindel oder ungewöhnliche Atemnot spürst.",
+    "mt": true
+   },
+   "it": {
+    "name": "Calisthenics militare – circuito",
+    "description": "Un circuito senza attrezzi ispirato all'allenamento fisico militare: movimenti semplici, concatenati, che fanno salire il battito e lavorano tutto il corpo. Fate gli esercizi uno dopo l'altro, riposatevi alla fine del circuito, poi ricominciate. Per chi è già attivo: riducete le ripetizioni o fate le flessioni sulle ginocchia se serve.\n\nQuesti esercizi sono suggerimenti generali, non un parere medico. Prima di cominciare, soprattutto se hai una condizione medica, un dolore, un infortunio o un intervento chirurgico recente, verifica con un professionista sanitario che siano adatti a te. Fermati in caso di dolore, capogiro o affanno insolito.",
+    "mt": true
+   },
+   "zh": {
+    "name": "军事体能 – 循环训练",
+    "description": "一套无需器械的循环训练，灵感来自军事体能训练：简单的动作连续进行，提升心率，锻炼全身。依次完成各个动作，循环结束后休息，然后重新开始。对于已经有运动基础的人：如有需要，可减少次数，或将俯卧撑改为跪姿俯卧撑。\n\n这些练习只是一般性建议，不是医疗意见。开始之前，尤其是如果您患有某种疾病、有疼痛、受过伤或近期做过手术，请先咨询医疗专业人员，确认这些练习适合您。如出现疼痛、头晕或不同寻常的喘不过气，请立即停止。",
+    "mt": true
+   },
+   "ja": {
+    "name": "軍隊式自重トレーニング – サーキット",
+    "description": "軍の体力トレーニングにヒントを得た、器具なしのサーキットです。シンプルな動きをつなげて心拍を上げ、全身を鍛えます。種目を一つずつ続けて行い、サーキットの最後に休憩してから繰り返してください。すでに運動習慣のある方は、必要に応じて回数を減らすか、腕立てを膝をついて行ってください。\n\nこれらの運動は一般的な提案であり、医学的な助言ではありません。始める前に、特に持病がある場合、痛みやけが、最近の手術がある場合は、医療の専門家に相談して、ご自身に合っているかどうか確かめてください。痛み、めまい、いつもと違う息切れがあれば、すぐに中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Военная калистеника – круговая тренировка",
+    "description": "Круговая тренировка без инвентаря по мотивам военной физподготовки: простые движения, выполняемые подряд, которые разгоняют сердце и работают над всем телом. Выполняйте упражнения одно за другим, отдыхайте в конце круга, затем повторите. Для тех, кто уже занимается: при необходимости уменьшайте количество повторов или делайте отжимания с колен.\n\nЭти упражнения — общие рекомендации, а не медицинская консультация. Прежде чем начать, особенно если у вас есть проблемы со здоровьем, боль, травма или недавняя операция, уточните у медицинского специалиста, подходят ли они вам. Прекратите выполнение при боли, головокружении или необычной одышке.",
+    "mt": true
+   },
+   "ko": {
+    "name": "군대식 맨몸 운동 – 서킷",
+    "description": "군대 체력 훈련에서 영감을 받은 기구 없는 서킷입니다. 단순한 동작들을 이어서 심장을 빠르게 하고 온몸을 단련합니다. 동작을 차례로 하고, 서킷이 끝나면 쉰 뒤 다시 반복하세요. 이미 활동적인 사람이라면 필요에 따라 횟수를 줄이거나 팔굽혀펴기를 무릎을 대고 하세요.\n\n이 운동들은 일반적인 제안이며 의학적 조언이 아닙니다. 시작하기 전에, 특히 지병이나 질환이 있거나, 통증, 부상 또는 최근 수술이 있다면, 이 운동이 자신에게 맞는지 의료 전문가와 확인하세요. 통증, 어지럼증 또는 평소와 다른 숨참이 있으면 중단하세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "सैन्य कैलिस्थेनिक्स – सर्किट",
+    "description": "बिना उपकरण का सर्किट, सैन्य शारीरिक प्रशिक्षण से प्रेरित: सरल, एक के बाद एक जुड़ी हरकतें जो दिल की धड़कन बढ़ाती हैं और पूरे शरीर को काम देती हैं। व्यायाम एक के बाद एक करें, सर्किट के अंत में आराम करें, फिर दोहराएं। जो लोग पहले से सक्रिय हैं: ज़रूरत हो तो संख्या कम करें या पुश-अप घुटनों पर करें।\n\nये व्यायाम सामान्य सुझाव हैं, चिकित्सीय सलाह नहीं। शुरू करने से पहले, खासकर यदि आपको कोई स्वास्थ्य समस्या, दर्द, चोट या हाल ही में कोई सर्जरी हुई है, तो किसी स्वास्थ्य पेशेवर से जाँच लें कि ये आपके लिए उपयुक्त हैं या नहीं। दर्द, चक्कर या असामान्य सांस फूलने पर रुक जाएँ।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Kalisteni militè – sikwi",
+    "description": "Yon sikwi san ekipman ki enspire antrènman fizik militè a : mouvman senp, ki vin youn apre lòt, ki fè kè a bat vit epi travay tout kò a. Fè egzèsis yo youn apre lòt, repoze w nan fen sikwi a, epi rkòmanse. Pou moun ki deja aktif : diminye nonm yo oswa fè pompe sou ginou si sa nesesè.\n\nEgzèsis sa yo se sijesyon jeneral, se pa yon avi medikal. Anvan ou kòmanse, sitou si ou gen yon kondisyon medikal, yon doulè, yon blesi oswa yon operasyon resan, verifye ak yon pwofesyonèl sante si yo konvni pou ou. Sispann si ou gen doulè, vètij oswa souf kout ki pa nòmal.",
+    "mt": true
+   }
+  }
+ },
+ "exercises": [
+  {
+   "name": "Sauts en étoile",
+   "description": "Debout, sautez en écartant les pieds et en montant les bras au-dessus de la tête, puis revenez en sautant. Gardez un rythme régulier ; sans sauter, faites un pas de côté.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 30,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 30,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:sauts-etoile",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMTQuOCAtMTYwLjMgMjI5LjcgMTcyLjMiIHdpZHRoPSI0NTkiIGhlaWdodD0iMzQ1Ij48cmVjdCB4PSItMTE0LjgiIHk9Ii0xNjAuMyIgd2lkdGg9IjIyOS43IiBoZWlnaHQ9IjE3Mi4zIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTExNC44IiB5MT0iMCIgeDI9IjExNC44IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItNy4wLC02MS45IC05LjIsLTMxLjAgLTkuMiwwLjAgLTE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMy45IC0xNi4yLC03OS41IC0xOC42LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSIwLjAsLTYxLjkgMC4wLC0xMDcuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMS4wLC0xMDMuOSAxMS4wLC0xMDMuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii03LjAsLTYxLjkgNy4wLC02MS45IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iNy4wLC02MS45IDkuMiwtMzEuMCA5LjIsMC4wIDE4LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTEuMCwtMTAzLjkgMTYuMiwtNzkuNSAxOC42LC01Ni42IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTMwLjkiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTcuMCwtNTkuMCAtMTYuNiwtMjkuNSAtMjYuMiwwLjAgLTM1LjIsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMS4wIC0yMS42LC0xMjMuNiAtMjUuNiwtMTQ2LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjAuMCwtNTkuMCAwLjAsLTEwNS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTExLjAsLTEwMS4wIDExLjAsLTEwMS4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTcuMCwtNTkuMCA3LjAsLTU5LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSI3LjAsLTU5LjAgMTYuNiwtMjkuNSAyNi4yLDAuMCAzNS4yLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjExLjAsLTEwMS4wIDIxLjYsLTEyMy42IDI1LjYsLTE0Ni4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIwLjAiIGN5PSItMTI4LjAiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "full"
+    ],
+    "primary": [
+     "calves",
+     "shoulders"
+    ],
+    "secondary": [
+     "quads",
+     "glutes",
+     "abductors",
+     "adductors"
+    ],
+    "joints": [
+     "shoulder",
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "cardio"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Star jumps",
+     "description": "Standing, jump while spreading your feet and raising your arms overhead, then jump back in. Keep a steady rhythm; without jumping, step out to the side instead.",
+     "mt": true
+    },
+    "es": {
+     "name": "Saltos en estrella",
+     "description": "De pie, salte separando los pies y subiendo los brazos por encima de la cabeza, y luego vuelva saltando. Mantenga un ritmo regular; sin saltar, dé un paso lateral.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Saltos estrela",
+     "description": "Em pé, salte afastando os pés e levantando os braços acima da cabeça, depois volte saltando. Mantenha um ritmo regular; sem saltar, dê um passo para o lado.",
+     "mt": true
+    },
+    "de": {
+     "name": "Sternsprünge",
+     "description": "Im Stehen springen Sie, spreizen die Füße und heben die Arme über den Kopf, dann springen Sie zurück. Halten Sie einen gleichmäßigen Rhythmus; ohne zu springen, machen Sie einen seitlichen Schritt.",
+     "mt": true
+    },
+    "it": {
+     "name": "Jumping jack",
+     "description": "In piedi, saltate allargando i piedi e alzando le braccia sopra la testa, poi tornate saltando. Mantenete un ritmo regolare; senza saltare, fate un passo laterale.",
+     "mt": true
+    },
+    "zh": {
+     "name": "开合跳",
+     "description": "站立，跳起时双脚分开、双臂举过头顶，然后跳回原位。保持稳定节奏；如不跳，可向侧边迈一步。",
+     "mt": true
+    },
+    "ja": {
+     "name": "スタージャンプ",
+     "description": "立った状態から、ジャンプして脚を開き、腕を頭の上に上げます。そのあとジャンプして戻ります。一定のリズムを保ち、ジャンプが難しければ横に一歩踏み出してください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Прыжки «звёздочка»",
+     "description": "Стоя, прыгайте, разводя ноги в стороны и поднимая руки над головой, затем прыжком вернитесь. Держите ровный ритм; если без прыжков, сделайте шаг в сторону.",
+     "mt": true
+    },
+    "ko": {
+     "name": "별 점프",
+     "description": "서서 발을 벌리며 점프하고, 동시에 팔을 머리 위로 올리세요. 다시 점프하며 원래 자세로 돌아오세요. 일정한 리듬을 유지하고, 점프가 힘들면 옆으로 한 발씩 내디디세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "स्टार जंप",
+     "description": "खड़े हों, छलांग लगाते हुए पैर फैलाएं और बाहें सिर के ऊपर ले जाएं, फिर छलांग लगाकर वापस आएं। लय नियमित रखें; छलांग न लगा सकें तो बगल में एक कदम रखें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Sote etwal",
+     "description": "Kanpe, sote ak pye yo louvri epi leve bra yo anlè tèt la, epi tounen ap sote. Kenbe yon rit regilye ; san sote, fè yon pa sou kote.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Pompes",
+   "description": "En appui sur les mains et la pointe des pieds, le corps gainé. Descendez la poitrine près du sol, puis poussez. Sur les genoux si le dos se creuse.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 30,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:pompes",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuMyAtODIuOSAxNTguMSA5NC45IiB3aWR0aD0iMzE2IiBoZWlnaHQ9IjE5MCI+PHJlY3QgeD0iLTEyMC4zIiB5PSItODIuOSIgd2lkdGg9IjE1OC4xIiBoZWlnaHQ9Ijk0LjkiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTIwLjMiIHkxPSIwIiB4Mj0iMzcuOCIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTExNy44MDE3OTg1NTEzODc0OSIgeT0iLTIiIHdpZHRoPSIxNTMuNTk5NTI5NzQzMzcwMzciIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItNDYuNywtMzUuMyAtNzYuNSwtMjYuOCAtMTA2LjMsLTE4LjIgLTEwNi4zLC05LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMi41LC00OC4wIC0yLjEsLTIzLjAgLTEuNywwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ni43LC0zNS4zIC0yLjUsLTQ4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItNDYuNywtMzUuMyAtNzYuNSwtMjYuOCAtMTA2LjMsLTE4LjIgLTEwNi4zLC05LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMi41LC00OC4wIC0xLjIsLTIzLjAgMC4wLC0wLjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjE5LjQiIGN5PSItNTUuMSIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItNDQuNCwtMzIuOSAtNzUuMSwtMjguNiAtMTA1LjgsLTI0LjMgLTEwNS44LC0xNS4zIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMS4xLC0zOS4zIC0xMy45LC0xOS40IC0xLjQsLTAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ0LjQsLTMyLjkgMS4xLC0zOS4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ0LjQsLTMyLjkgLTc1LjEsLTI4LjYgLTEwNS44LC0yNC4zIC0xMDUuOCwtMTUuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjEuMSwtMzkuMyAtMTMuMiwtMTguOCAwLjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyMy44IiBjeT0iLTQzLjMiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "upper"
+    ],
+    "primary": [
+     "chest",
+     "triceps"
+    ],
+    "secondary": [
+     "shoulders",
+     "abs",
+     "glutes"
+    ],
+    "joints": [
+     "shoulder",
+     "elbow",
+     "wrist"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "push",
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Push-ups",
+     "description": "Supported on your hands and toes, body braced. Lower your chest close to the floor, then push up. Go on your knees if your back sags.",
+     "mt": true
+    },
+    "es": {
+     "name": "Flexiones",
+     "description": "Apoyado en las manos y las puntas de los pies, con el cuerpo firme. Baje el pecho cerca del suelo y luego empuje. De rodillas si la espalda se hunde.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Flexões",
+     "description": "Apoiado nas mãos e na ponta dos pés, com o corpo contraído. Desça o peito perto do chão e depois empurre. Apoie os joelhos se a lombar afundar.",
+     "mt": true
+    },
+    "de": {
+     "name": "Liegestütze",
+     "description": "Im Stütz auf den Händen und Zehenspitzen, der Körper angespannt. Senken Sie die Brust nah zum Boden und drücken Sie sich hoch. Auf den Knien, wenn der Rücken durchhängt.",
+     "mt": true
+    },
+    "it": {
+     "name": "Flessioni",
+     "description": "Appoggiati sulle mani e sulla punta dei piedi, il corpo contratto. Scendete con il petto vicino al pavimento, poi spingete. Sulle ginocchia se la schiena si incava.",
+     "mt": true
+    },
+    "zh": {
+     "name": "俯卧撑",
+     "description": "双手和脚尖撑地，身体保持收紧、平直。将胸部缓慢靠近地面，然后撑起。如果下背部开始塌陷，改为跪姿。",
+     "mt": true
+    },
+    "ja": {
+     "name": "腕立て伏せ",
+     "description": "手とつま先で体を支え、体をまっすぐに保ちます。胸を床の近くまで下ろしてから押し上げます。腰が反る場合は、ひざをついて行ってください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Отжимания",
+     "description": "Упор на ладони и носки, тело напряжено в линию. Опустите грудь близко к полу, затем отожмитесь. Если спина прогибается, делайте с колен.",
+     "mt": true
+    },
+    "ko": {
+     "name": "팔굽혀펴기",
+     "description": "손과 발끝으로 몸을 받치고 몸을 곧게 세우세요. 가슴을 바닥 가까이 내린 뒤 밀어 올리세요. 허리가 꺼지면 무릎을 대고 하세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "पुश-अप",
+     "description": "हाथों और पंजों के सिरों पर, शरीर कसा हुआ। छाती को ज़मीन के पास ले जाएं, फिर ऊपर धकेलें। कमर मुड़े तो घुटनों पर करें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Pompe",
+     "description": "Pote sou men yo ak pwent pye yo, kò a kenbe fèm. Desann pwatrin nan toupre tè a, epi pouse. Sou ginou si ba do a kreze.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Redressements assis",
+   "description": "Couché sur le dos, les genoux pliés, les pieds au sol, les bras croisés sur la poitrine. Montez le haut du corps vers les genoux en expirant, puis redescendez lentement.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "lying",
+   "videoUrl": null,
+   "reps": 15,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 30,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:redressements",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDYuMSAtOTAuOSAxMzcuMiAxMDIuOSIgd2lkdGg9IjI3NCIgaGVpZ2h0PSIyMDYiPjxyZWN0IHg9Ii0xMDYuMSIgeT0iLTkwLjkiIHdpZHRoPSIxMzcuMiIgaGVpZ2h0PSIxMDIuOSIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii0xMDYuMSIgeTE9IjAiIHgyPSIzMS4xIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSItNjkuNDczMTczMDA5MjExMDUiIHk9Ii0yIiB3aWR0aD0iOTEuMTI0MzY2NDczMDI2MDQiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItMTUuNywtMTAuOSA4LjcsLTI5LjkgMC43LDAuMCA5LjcsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTYxLjcsLTEwLjkgLTM2LjksLTguMiAtMTMuOSwtOC4yIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTUuNywtMTAuOSAtNjEuNywtMTAuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNS43LC0xMC45IDguMCwtMzAuOCAwLjAsLTAuOCA5LjAsLTAuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii02MS43LC0xMC45IC0zNi44LC05LjEgLTEzLjgsLTkuOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PGNpcmNsZSBjeD0iLTg0LjciIGN5PSItMTAuOSIgcj0iMTAiIGZpbGw9IiNmZjdhM2QiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTYuNCwtMTEuNyA4LjcsLTI5LjkgMC43LDAuMCA5LjcsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ2LjAsLTQ3LjAgLTMwLjYsLTI3LjMgLTQ3LjcsLTQyLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xNi40LC0xMS43IC00Ni4wLC00Ny4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE2LjQsLTExLjcgOC4wLC0zMC44IDAuMCwtMC45IDkuMCwtMC45IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ2LjAsLTQ3LjAgLTI5LjksLTI3LjggLTQ3LjUsLTQyLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii01Ny41IiBjeT0iLTY2LjkiIHI9IjEwIiBmaWxsPSIjMTIzNTViIi8+PC9zdmc+",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs",
+     "hipFlexors"
+    ],
+    "secondary": [
+     "obliques"
+    ],
+    "joints": [
+     "spine",
+     "hip"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": []
+   },
+   "i18n": {
+    "en": {
+     "name": "Sit-ups",
+     "description": "Lying on your back, knees bent, feet on the floor, arms crossed over your chest. Lift your upper body toward your knees while breathing out, then lower slowly.",
+     "mt": true
+    },
+    "es": {
+     "name": "Abdominales sentado",
+     "description": "Tumbado boca arriba, con las rodillas dobladas, los pies en el suelo y los brazos cruzados sobre el pecho. Suba la parte superior del cuerpo hacia las rodillas espirando, y luego baje despacio.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Abdominais sentado",
+     "description": "Deitado de costas, joelhos dobrados, pés no chão e braços cruzados sobre o peito. Suba a parte superior do corpo em direção aos joelhos expirando e depois desça devagar.",
+     "mt": true
+    },
+    "de": {
+     "name": "Sit-ups",
+     "description": "Auf dem Rücken liegend, die Knie angewinkelt, die Füße auf dem Boden, die Arme vor der Brust verschränkt. Heben Sie den Oberkörper beim Ausatmen zu den Knien und senken Sie ihn dann langsam wieder ab.",
+     "mt": true
+    },
+    "it": {
+     "name": "Addominali da seduti",
+     "description": "Sdraiati sulla schiena, con le ginocchia piegate, i piedi a terra, le braccia incrociate sul petto. Sollevate la parte alta del corpo verso le ginocchia espirando, poi scendete lentamente.",
+     "mt": true
+    },
+    "zh": {
+     "name": "仰卧起坐",
+     "description": "仰卧，双膝弯曲，双脚平放在地面，双臂交叉放在胸前。呼气时将上身向膝盖方向卷起，然后缓慢放下。",
+     "mt": true
+    },
+    "ja": {
+     "name": "上体起こし",
+     "description": "仰向けでひざを曲げ、足裏を床につけ、腕を胸の前で組みます。息を吐きながら上体をひざのほうへ起こし、ゆっくり戻してください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Подъёмы корпуса сидя",
+     "description": "Лёжа на спине, колени согнуты, стопы на полу, руки скрещены на груди. Поднимите верхнюю часть туловища к коленям на выдохе, затем медленно опуститесь.",
+     "mt": true
+    },
+    "ko": {
+     "name": "앉았다 일어나기",
+     "description": "등을 대고 누워 무릎을 구부리고, 발은 바닥에 두세요. 팔은 가슴 위에 교차하세요. 숨을 내쉬며 상체를 무릎 쪽으로 들어 올리고, 천천히 다시 내려오세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "बैठकर उठक-बैठक",
+     "description": "पीठ के बल लेटें, घुटने मुड़े, पैर ज़मीन पर, बाहें छाती पर बंधी। सांस छोड़ते हुए ऊपरी शरीर घुटनों की ओर उठाएं, फिर धीरे-धीरे नीचे आएं।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Leve chita",
+     "description": "Kouche sou do, ginou yo plye, pye yo atè, bra yo kwaze sou pwatrin. Leve pati anwo kò a vè ginou yo pandan w ap expire, epi desann dousman.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Squats",
+   "description": "Debout, les pieds à la largeur des épaules. Poussez les fesses vers l’arrière comme pour vous asseoir, les genoux dans l’axe des pieds, puis remontez.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 20,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 30,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:squats",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii05Mi43IC0xNTUuMCAyMjIuNiAxNjcuMCIgd2lkdGg9IjQ0NSIgaGVpZ2h0PSIzMzQiPjxyZWN0IHg9Ii05Mi43IiB5PSItMTU1LjAiIHdpZHRoPSIyMjIuNiIgaGVpZ2h0PSIxNjcuMCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii05Mi43IiB5MT0iMCIgeDI9IjEzMC4wIiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0yLjIsLTMxLjAgLTIuMiwwLjAgNi44LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY3YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTEwOC4wIDIzLjksLTEwNy4xIDQ2LjksLTEwNi4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0xLjEsLTEwOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgMjMuOSwtMTA4LjAgNDYuOSwtMTA4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9Ii0xLjEiIGN5PSItMTMxLjAiIHI9IjEwIiBmaWxsPSIjZmY3YTNkIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTE4LjUsLTQwLjQgMTAuMiwtMjguNyAtMS40LDAuMCA3LjYsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iNy45LC03OC4wIDMyLjgsLTc3LjIgNTUuOCwtNzYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE4LjUsLTQwLjQgNy45LC03OC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTE4LjUsLTQwLjQgMTAuNiwtMjkuOCAwLjAsLTAuNiA5LjAsLTAuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjcuOSwtNzguMCAzMi45LC03OC4wIDU1LjksLTc4LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjIxLjAiIGN5PSItOTYuOSIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "quads",
+     "glutes"
+    ],
+    "secondary": [
+     "hamstrings",
+     "adductors",
+     "lowerBack"
+    ],
+    "joints": [
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "squat"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Squats",
+     "description": "Standing, feet shoulder-width apart. Push your buttocks back as if sitting down, knees in line with your toes, then stand back up.",
+     "mt": true
+    },
+    "es": {
+     "name": "Sentadillas",
+     "description": "De pie, con los pies a la anchura de los hombros. Lleve los glúteos hacia atrás como si fuera a sentarse, con las rodillas alineadas con los pies, y luego suba.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Agachamentos",
+     "description": "Em pé, pés na largura dos ombros. Empurre os glúteos para trás como se fosse sentar, com os joelhos alinhados aos pés, depois suba.",
+     "mt": true
+    },
+    "de": {
+     "name": "Kniebeugen",
+     "description": "Im Stehen, die Füße schulterbreit. Schieben Sie das Gesäß nach hinten, als ob Sie sich setzen, die Knie in Linie mit den Füßen, dann richten Sie sich wieder auf.",
+     "mt": true
+    },
+    "it": {
+     "name": "Squat",
+     "description": "In piedi, con i piedi alla larghezza delle spalle. Spingete i glutei indietro come per sedervi, le ginocchia in linea con i piedi, poi risalite.",
+     "mt": true
+    },
+    "zh": {
+     "name": "深蹲",
+     "description": "站立，双脚与肩同宽。臀部向后推出，像要坐下一样，膝盖与脚尖方向一致，然后站起。",
+     "mt": true
+    },
+    "ja": {
+     "name": "スクワット",
+     "description": "肩幅に足を開いて立ちます。椅子に座るように、お尻を後ろに押し出します。ひざはつま先と同じ向きに保ち、そのあと立ち上がってください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Приседания",
+     "description": "Стоя, ноги на ширине плеч. Отведите таз назад, как будто садитесь, колени по направлению стоп, затем встаньте.",
+     "mt": true
+    },
+    "ko": {
+     "name": "스쿼트",
+     "description": "서서 발을 어깨너비로 벌리세요. 앉으려는 것처럼 엉덩이를 뒤로 빼고, 무릎은 발끝과 같은 방향을 향하게 하세요. 그다음 다시 일어나세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "स्क्वाट",
+     "description": "खड़े हों, पैर कंधों की चौड़ाई पर। नितंब पीछे धकेलें जैसे कुर्सी पर बैठ रहे हों, घुटने पंजों की दिशा में रखें, फिर ऊपर आएं।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Squat",
+     "description": "Kanpe, pye yo nan lajè zepòl yo. Pouse fès yo dèyè tankou pou chita, ginou yo nan menm aks ak pye yo, epi remonte.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Battements de jambes",
+   "description": "Couché sur le dos, les mains sous les fesses, les jambes tendues un peu au-dessus du sol. Battez des jambes en petits mouvements rapides, le bas du dos collé au sol.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "lying",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 30,
+   "duration": 30,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:battements",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDIuMCAtODMuMiAxNTguNyA5NS4yIiB3aWR0aD0iMzE3IiBoZWlnaHQ9IjE5MCI+PHJlY3QgeD0iLTE0Mi4wIiB5PSItODMuMiIgd2lkdGg9IjE1OC43IiBoZWlnaHQ9Ijk1LjIiIHJ4PSIxMCIgZmlsbD0iI2Y0ZjdmYSIvPjxsaW5lIHgxPSItMTQyLjAiIHkxPSIwIiB4Mj0iMTYuNyIgeTI9IjAiIHN0cm9rZT0iIzlhYTdiNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iLTEzOS45NjU1MDQwMTAyOTk1MyIgeT0iLTIiIHdpZHRoPSIxNTQuNjYwMzU3NTEyODMyOTUiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiNmZmQyYmQiLz48cG9seWxpbmUgcG9pbnRzPSItNTkuMCwtMTAuMCAtMjguMSwtMTMuMiAyLjcsLTE2LjUgMi43LC0yNS41IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTEwNS4wLC0xMC4wIC04MC4wLC04LjMgLTU3LjEsLTYuNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTU5LjAsLTEwLjAgLTEwNS4wLC0xMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTU5LjAsLTEwLjAgLTI5LjUsLTE5LjYgMC4wLC0yOS4yIDAuMCwtMzguMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0xMDUuMCwtMTAuMCAtODAuMCwtOS4xIC01Ny4wLC04LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyMzU1YiIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ii0xMjguMCIgY3k9Ii0xMC4wIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs",
+     "hipFlexors"
+    ],
+    "secondary": [
+     "quads"
+    ],
+    "joints": [
+     "hip"
+    ],
+    "types": [
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Flutter kicks",
+     "description": "Lying on your back, hands under your buttocks, legs straight and slightly above the floor. Flutter your legs in small, quick movements, lower back pressed to the floor.",
+     "mt": true
+    },
+    "es": {
+     "name": "Patadas de piernas",
+     "description": "Tumbado boca arriba, con las manos bajo los glúteos y las piernas estiradas un poco por encima del suelo. Bata las piernas con movimientos pequeños y rápidos, con la zona lumbar pegada al suelo.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Batimentos de pernas",
+     "description": "Deitado de costas, mãos sob os glúteos, pernas estendidas um pouco acima do chão. Bata as pernas em pequenos movimentos rápidos, com a lombar colada ao chão.",
+     "mt": true
+    },
+    "de": {
+     "name": "Beinschlagen",
+     "description": "Auf dem Rücken liegend, die Hände unter dem Gesäß, die gestreckten Beine etwas über dem Boden. Schlagen Sie mit den Beinen in kleinen, schnellen Bewegungen, der untere Rücken bleibt am Boden.",
+     "mt": true
+    },
+    "it": {
+     "name": "Battute di gambe",
+     "description": "Sdraiati sulla schiena, le mani sotto i glutei, le gambe tese appena sopra il pavimento. Battete le gambe con piccoli movimenti rapidi, la zona lombare appoggiata a terra.",
+     "mt": true
+    },
+    "zh": {
+     "name": "腿部摆动",
+     "description": "仰卧，双手放在臀部下方，双腿伸直并稍离地面。做小幅度、快速的腿部摆动，下背部保持贴地。",
+     "mt": true
+    },
+    "ja": {
+     "name": "脚の小刻みキック",
+     "description": "仰向けになり、手をお尻の下に入れ、脚を伸ばして床から少し浮かせます。腰を床につけたまま、小さく速く脚をバタバタ動かしてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Махи ногами",
+     "description": "Лёжа на спине, руки под ягодицами, ноги вытянуты чуть над полом. Делайте быстрые небольшие махи ногами, поясница прижата к полу.",
+     "mt": true
+    },
+    "ko": {
+     "name": "다리 차기",
+     "description": "등을 대고 누워 손을 엉덩이 아래에 넣으세요. 다리를 쭉 펴고 바닥에서 살짝 띄우세요. 허리 아래쪽을 바닥에 붙인 채 작고 빠르게 다리를 위아래로 차세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "पैर पटकना",
+     "description": "पीठ के बल लेटें, हाथ नितंबों के नीचे, पैर सीधे और ज़मीन से थोड़ा ऊपर। छोटी, तेज़ हरकतों में पैर हिलाएं, कमर का निचला हिस्सा ज़मीन से चिपका रहे।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Frape janm yo",
+     "description": "Kouche sou do, men yo anba fès yo, janm yo lonje yon ti kras anwo atè a. Frape janm yo ak ti mouvman rapid, ba do a kole sou tè a.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Burpees",
+   "description": "Debout, accroupissez-vous et posez les mains au sol, lancez les pieds vers l’arrière en planche, ramenez-les, puis relevez-vous en sautant. Sans saut : reculez un pied à la fois.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": 8,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 45,
+   "duration": null,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:burpees",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjAuMyAtOTcuMiAxNTMuNyAxMDkuMiIgd2lkdGg9IjMwNyIgaGVpZ2h0PSIyMTgiPjxyZWN0IHg9Ii0xMjAuMyIgeT0iLTk3LjIiIHdpZHRoPSIxNTMuNyIgaGVpZ2h0PSIxMDkuMiIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii0xMjAuMyIgeTE9IjAiIHgyPSIzMy40IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSItMTE4LjMyODM4OTA2MDk5OTc0IiB5PSItMiIgd2lkdGg9IjE0OS42OTA1NjMwMzYxMjY5NyIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iI2ZmZDJiZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00OS43LC0zMi4xIC0yMC4xLC0yMy4wIC00MC44LDAuMCAtMzEuOCwwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMTQuNSwtNjEuNyAtMi44LC0zOS42IC0xLjYsLTE2LjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii00OS43LC0zMi4xIC0xNC41LC02MS43IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTQ5LjcsLTMyLjEgLTE5LjgsLTI0LjEgLTM5LjcsLTAuMyAtMzAuNywtMC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTE0LjUsLTYxLjcgLTIuMCwtNDAuMCAwLjAsLTE3LjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmN2EzZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC40NSIvPjxjaXJjbGUgY3g9IjUuNCIgY3k9Ii03My4yIiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ni43LC0zNS4zIC03Ni41LC0yNi44IC0xMDYuMywtMTguMiAtMTA2LjMsLTkuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjUsLTQ4LjAgLTIuMSwtMjMuMCAtMS43LDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ2LjcsLTM1LjMgLTIuNSwtNDguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ni43LC0zNS4zIC03Ni41LC0yNi44IC0xMDYuMywtMTguMiAtMTA2LjMsLTkuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yLjUsLTQ4LjAgLTEuMiwtMjMuMCAwLjAsLTAuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTkuNCIgY3k9Ii01NS4xIiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "full"
+    ],
+    "primary": [
+     "quads",
+     "chest"
+    ],
+    "secondary": [
+     "glutes",
+     "triceps",
+     "shoulders",
+     "abs"
+    ],
+    "joints": [
+     "shoulder",
+     "elbow",
+     "wrist",
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "cardio",
+     "strength"
+    ],
+    "patterns": [
+     "squat",
+     "push"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Burpees",
+     "description": "Standing, squat down and place your hands on the floor, kick your feet back into a plank, bring them back in, then jump up. Without jumping: step back one foot at a time.",
+     "mt": true
+    },
+    "es": {
+     "name": "Burpees",
+     "description": "De pie, agáchese y apoye las manos en el suelo, lance los pies hacia atrás en plancha, vuelva a acercarlos y luego levántese saltando. Sin salto: dé un paso atrás con un pie cada vez.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Burpees",
+     "description": "Em pé, agache-se e apoie as mãos no chão, jogue os pés para trás em prancha, traga-os de volta e levante-se saltando. Sem salto: recue um pé de cada vez.",
+     "mt": true
+    },
+    "de": {
+     "name": "Burpees",
+     "description": "Im Stehen in die Hocke gehen und die Hände auf den Boden setzen, die Füße nach hinten in die Plank werfen, zurückführen und dann mit einem Sprung aufstehen. Ohne Sprung: einen Fuß nach dem anderen nach hinten setzen.",
+     "mt": true
+    },
+    "it": {
+     "name": "Burpees",
+     "description": "In piedi, accovacciatevi e appoggiate le mani a terra, portate indietro i piedi in plancia, riportateli, poi alzatevi saltando. Senza salto: arretrate un piede alla volta.",
+     "mt": true
+    },
+    "zh": {
+     "name": "波比跳",
+     "description": "站立，下蹲并双手撑地，双脚向后跳成平板支撑姿势，再收回双脚，然后跳起站立。不跳的版本：一次后退一只脚。",
+     "mt": true
+    },
+    "ja": {
+     "name": "バーピー",
+     "description": "立った状態からしゃがんで両手を床につけ、足を後ろに蹴り出してプランクの姿勢になります。足を引き戻し、ジャンプして立ち上がります。ジャンプなしでやる場合は、片足ずつ後ろに下げてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Бёрпи",
+     "description": "Стоя, присядьте и поставьте руки на пол, выбросьте ноги назад в планку, верните их, затем выпрыгните вверх. Без прыжка: отступайте по одной ноге.",
+     "mt": true
+    },
+    "ko": {
+     "name": "버피",
+     "description": "서서 쪼그려 앉은 뒤 손을 바닥에 짚으세요. 발을 뒤로 뻗어 플랭크 자세를 만들고, 다시 발을 당긴 뒤 점프하며 일어나세요. 점프 없이 하려면 발을 한 번에 하나씩 뒤로 빼세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "बर्पी",
+     "description": "खड़े हों, बैठकर हाथ ज़मीन पर रखें, पैर पीछे फेंककर प्लैंक में जाएं, वापस लाएं, फिर छलांग लगाकर उठें। बिना छलांग के: एक-एक पैर पीछे करें।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Burpees",
+     "description": "Kanpe, kadòkrase epi poze men yo atè, voye pye yo dèyè nan pozisyon planch, mennen yo tounen, epi leve w ap sote. San sote : rkile yon pye a la fwa.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Grimpeur",
+   "description": "En appui sur les mains, le corps droit. Ramenez les genoux vers la poitrine l’un après l’autre, en rythme, sans lever les fesses.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "floor",
+   "videoUrl": null,
+   "reps": null,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 30,
+   "duration": 30,
+   "doseNote": null,
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:grimpeur",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjEuMyAtOTIuOCAxNTQuOSAxMDQuOCIgd2lkdGg9IjMxMCIgaGVpZ2h0PSIyMTAiPjxyZWN0IHg9Ii0xMjEuMyIgeT0iLTkyLjgiIHdpZHRoPSIxNTQuOSIgaGVpZ2h0PSIxMDQuOCIgcng9IjEwIiBmaWxsPSIjZjRmN2ZhIi8+PGxpbmUgeDE9Ii0xMjEuMyIgeTE9IjAiIHgyPSIzMy42IiB5Mj0iMCIgc3Ryb2tlPSIjOWFhN2I0IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSItMTE5LjMwNDA2NDMzNzQ2ODkzIiB5PSItMiIgd2lkdGg9IjE1MC45MDA5NTc0NDQzODg5NSIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iI2ZmZDJiZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ny4xLC01MS4zIC03Ny4yLC00My44IC0xMDcuMywtMzYuMyAtMTA3LjMsLTI3LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cG9seWxpbmUgcG9pbnRzPSItMi41LC02Mi41IC0yLjEsLTM3LjUgLTEuNywtMTQuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ5M2JkIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTQ3LjEsLTUxLjMgLTIuNSwtNjIuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii00Ny4xLC01MS4zIC0zMS42LC0yNC41IC01OC41LC05LjAgLTU4LjUsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTIuNSwtNjIuNSAtMS4yLC0zNy41IDAuMCwtMTQuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjYuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTkuNiIgY3k9Ii02OC44IiByPSIxMCIgZmlsbD0iIzEyMzU1YiIvPjwvc3ZnPg==",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "core"
+    ],
+    "primary": [
+     "abs",
+     "hipFlexors"
+    ],
+    "secondary": [
+     "shoulders",
+     "obliques",
+     "quads"
+    ],
+    "joints": [
+     "shoulder",
+     "hip",
+     "knee"
+    ],
+    "types": [
+     "cardio",
+     "strength"
+    ],
+    "patterns": [
+     "antiRotation"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Mountain climbers",
+     "description": "Supported on your hands, body straight. Bring your knees toward your chest one after the other, in rhythm, without lifting your hips.",
+     "mt": true
+    },
+    "es": {
+     "name": "Escalador",
+     "description": "Apoyado en las manos, con el cuerpo recto. Lleve las rodillas hacia el pecho una tras otra, con ritmo, sin levantar los glúteos.",
+     "mt": true
+    },
+    "pt": {
+     "name": "Escalador",
+     "description": "Apoiado nas mãos, corpo reto. Traga os joelhos ao peito alternadamente, em ritmo, sem levantar os glúteos.",
+     "mt": true
+    },
+    "de": {
+     "name": "Bergsteiger",
+     "description": "Auf den Händen abgestützt, der Körper gerade. Ziehen Sie die Knie abwechselnd im Rhythmus zur Brust, ohne das Gesäß anzuheben.",
+     "mt": true
+    },
+    "it": {
+     "name": "Scalatore",
+     "description": "Appoggiati sulle mani, il corpo dritto. Portate le ginocchia verso il petto una alla volta, a ritmo, senza alzare i glutei.",
+     "mt": true
+    },
+    "zh": {
+     "name": "登山者",
+     "description": "双手撑地，身体保持平直。节奏稳定地将双膝交替收向胸部，不要抬高臀部。",
+     "mt": true
+    },
+    "ja": {
+     "name": "クライマー",
+     "description": "手で体を支え、体をまっすぐに保ちます。お尻を上げずに、片方ずつリズムよくひざを胸へ引き寄せてください。",
+     "mt": true
+    },
+    "ru": {
+     "name": "Альпинист",
+     "description": "Упор на руки, тело прямое. Поочерёдно подтягивайте колени к груди, в ритме, не поднимая ягодицы.",
+     "mt": true
+    },
+    "ko": {
+     "name": "등산가",
+     "description": "손으로 몸을 받치고 몸을 곧게 세우세요. 무릎을 번갈아 가슴 쪽으로 리듬 있게 당기세요. 엉덩이는 들지 마세요.",
+     "mt": true
+    },
+    "hi": {
+     "name": "पर्वतारोही",
+     "description": "हाथों पर टिके, शरीर सीधा। बारी-बारी से घुटने छाती की ओर लाएं, लय में, नितंब ऊपर उठाए बिना।",
+     "mt": true
+    },
+    "ht": {
+     "name": "Grenpe",
+     "description": "Pote sou men yo, kò a dwat. Mennen ginou yo vè pwatrin youn apre lòt, nan rit, san leve fès yo.",
+     "mt": true
+    }
+   }
+  },
+  {
+   "name": "Fentes alternées",
+   "description": "Debout, faites un grand pas vers l’arrière et pliez les deux genoux, puis revenez et changez de jambe. Le genou avant reste au-dessus du pied.",
+   "warning": null,
+   "caption": null,
+   "note": null,
+   "source": null,
+   "position": "standing",
+   "videoUrl": null,
+   "reps": 10,
+   "hold": null,
+   "rest": null,
+   "sets": 3,
+   "setRest": 30,
+   "duration": null,
+   "doseNote": "par jambe",
+   "doseTodo": false,
+   "extKey": "pep:callisthenie-militaire:fentes",
+   "images": [
+    {
+     "data": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xNDQuMCAtMTU1LjAgMjIyLjYgMTY3LjAiIHdpZHRoPSI0NDUiIGhlaWdodD0iMzM0Ij48cmVjdCB4PSItMTQ0LjAiIHk9Ii0xNTUuMCIgd2lkdGg9IjIyMi42IiBoZWlnaHQ9IjE2Ny4wIiByeD0iMTAiIGZpbGw9IiNmNGY3ZmEiLz48bGluZSB4MT0iLTE0NC4wIiB5MT0iMCIgeDI9Ijc4LjciIHkyPSIwIiBzdHJva2U9IiM5YWE3YjQiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5bGluZSBwb2ludHM9Ii0xLjEsLTYyLjAgLTIuMiwtMzEuMCAtMi4yLDAuMCA2LjgsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgLTEuMSwtODMuMCAtMS4xLC02MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48cG9seWxpbmUgcG9pbnRzPSItMS4xLC02Mi4wIC0xLjEsLTEwOC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtNjIuMCAwLjAsLTMxLjAgMC4wLDAuMCA5LjAsMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIwLjQ1Ii8+PHBvbHlsaW5lIHBvaW50cz0iLTEuMSwtMTA4LjAgLTEuMSwtODMuMCAtMS4xLC02MC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuNDUiLz48Y2lyY2xlIGN4PSItMS4xIiBjeT0iLTEzMS4wIiByPSIxMCIgZmlsbD0iI2ZmN2EzZCIgb3BhY2l0eT0iMC40NSIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNy44LC0zNi4zIC0zNC4zLC01LjkgLTY1LjMsLTUuOSAtNzQuMywtNS45IiBmaWxsPSJub25lIiBzdHJva2U9IiM2ZDkzYmQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTI3LjgsLTgyLjMgLTI3LjgsLTU3LjMgLTI3LjgsLTM0LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzZkOTNiZCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNy44LC0zNi4zIC0yNy44LC04Mi4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iLTI3LjgsLTM2LjMgMi43LC0zMC45IDAuMCwwLjAgOS4wLDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTIzNTViIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ii0yNy44LC04Mi4zIC0yNy44LC01Ny4zIC0yNy44LC0zNC4zIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjM1NWIiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSItMjcuOCIgY3k9Ii0xMDUuMyIgcj0iMTAiIGZpbGw9IiMxMjM1NWIiLz48L3N2Zz4=",
+     "fit": "contain",
+     "source": {
+      "kind": "own",
+      "title": null,
+      "publisher": null,
+      "url": null,
+      "note": "Dessin original fait pour Pep."
+     }
+    }
+   ],
+   "tags": {
+    "regions": [
+     "lower"
+    ],
+    "primary": [
+     "quads",
+     "glutes"
+    ],
+    "secondary": [
+     "hamstrings",
+     "adductors",
+     "calves"
+    ],
+    "joints": [
+     "hip",
+     "knee",
+     "ankle"
+    ],
+    "types": [
+     "strength",
+     "balance"
+    ],
+    "patterns": [
+     "lunge"
+    ]
+   },
+   "i18n": {
+    "en": {
+     "name": "Alternating lunges",
+     "description": "Standing, take a big step back and bend both knees, then return and switch legs. The front knee stays above the foot.",
+     "doseNote": "per leg",
+     "mt": true
+    },
+    "es": {
+     "name": "Zancadas alternas",
+     "description": "De pie, dé un paso largo hacia atrás y doble las dos rodillas; luego vuelva y cambie de pierna. La rodilla delantera se queda encima del pie.",
+     "doseNote": "por pierna",
+     "mt": true
+    },
+    "pt": {
+     "name": "Afundos alternados",
+     "description": "Em pé, dê um passo grande para trás e dobre os dois joelhos; depois volte e troque de perna. O joelho da frente permanece sobre o pé.",
+     "doseNote": "por perna",
+     "mt": true
+    },
+    "de": {
+     "name": "Wechselausfallschritte",
+     "description": "Im Stehen einen großen Schritt nach hinten machen und beide Knie beugen, dann zurückkehren und das Bein wechseln. Das vordere Knie bleibt über dem Fuß.",
+     "doseNote": "pro Bein",
+     "mt": true
+    },
+    "it": {
+     "name": "Affondi alternati",
+     "description": "In piedi, fate un ampio passo indietro e piegate entrambe le ginocchia, poi tornate e cambiate gamba. Il ginocchio anteriore resta sopra il piede.",
+     "doseNote": "per gamba",
+     "mt": true
+    },
+    "zh": {
+     "name": "交替弓步",
+     "description": "站立，向后大迈一步，双膝弯曲，然后收回并换腿。前膝保持在脚踝正上方。",
+     "doseNote": "每条腿",
+     "mt": true
+    },
+    "ja": {
+     "name": "ランジ（交互）",
+     "description": "立った状態から大きく一歩後ろに下がり、両ひざを曲げます。そのあと戻って脚を替えます。前ひざは足首の真上に置いてください。",
+     "doseNote": "脚ごとに",
+     "mt": true
+    },
+    "ru": {
+     "name": "Выпады попеременно",
+     "description": "Стоя, сделайте большой шаг назад и согните оба колена, затем вернитесь и смените ногу. Переднее колено остаётся над стопой.",
+     "doseNote": "на каждую ногу",
+     "mt": true
+    },
+    "ko": {
+     "name": "번갈아 런지",
+     "description": "서서 한 발을 크게 뒤로 내딛고 두 무릎을 구부리세요. 그다음 돌아와 다리를 바꾸세요. 앞 무릎은 발 위에 오게 합니다.",
+     "doseNote": "다리 각각",
+     "mt": true
+    },
+    "hi": {
+     "name": "बारी-बारी से लंज",
+     "description": "खड़े हों, एक बड़ा कदम पीछे लें और दोनों घुटने मोड़ें, फिर वापस आएं और पैर बदलें। आगे वाला घुटना पंजे के ऊपर रहे।",
+     "doseNote": "हर पैर के लिए",
+     "mt": true
+    },
+    "ht": {
+     "name": "Fant altène",
+     "description": "Kanpe, fè yon gwo pa dèyè epi plye de ginou yo, epi tounen epi chanje janm. Ginou devan an rete anwo pye a.",
+     "doseNote": "chak janm",
+     "mt": true
+    }
+   }
+  }
+ ],
+ "program": {
+  "name": "Circuit militaire – 15 minutes",
+  "description": "- Échauffez-vous d’abord : marche rapide ou sauts lents pendant 2 minutes.\n- La qualité d’abord : ralentissez plutôt que de mal faire un mouvement.\n- Buvez de l’eau et arrêtez si vous êtes étourdi.",
+  "slots": [
+   "morning"
+  ],
+  "days": [
+   1,
+   3,
+   5
+  ],
+  "positionOrder": [
+   "standing",
+   "floor",
+   "lying"
+  ],
+  "i18n": {
+   "en": {
+    "name": "Military circuit – 15 minutes",
+    "description": "- Warm up first: brisk walking or slow jumps for 2 minutes.\n- Quality first: slow down rather than doing a movement badly.\n- Drink water and stop if you feel dizzy.",
+    "mt": true
+   },
+   "es": {
+    "name": "Circuito militar – 15 minutos",
+    "description": "- Caliéntese primero: marcha rápida o saltos suaves durante 2 minutos.\n- La calidad primero: vaya más despacio antes que hacer mal un movimiento.\n- Beba agua y pare si se marea.",
+    "mt": true
+   },
+   "pt": {
+    "name": "Circuito militar – 15 minutos",
+    "description": "- Aqueça-se primeiro: caminhada rápida ou saltos leves por 2 minutos.\n- Qualidade antes de tudo: desacelere em vez de executar mal um movimento.\n- Beba água e pare se sentir tontura.",
+    "mt": true
+   },
+   "de": {
+    "name": "Militär-Zirkel – 15 Minuten",
+    "description": "- Wärmen Sie sich zuerst auf: zügiges Gehen oder langsames Springen für 2 Minuten.\n- Qualität zuerst: Verlangsamen Sie lieber, als eine Bewegung falsch auszuführen.\n- Trinken Sie Wasser und hören Sie auf, wenn Ihnen schwindelig wird.",
+    "mt": true
+   },
+   "it": {
+    "name": "Circuito militare – 15 minuti",
+    "description": "- Riscaldatevi prima: camminata veloce o salti lenti per 2 minuti.\n- La qualità prima di tutto: rallentate piuttosto che eseguire male un movimento.\n- Bevete acqua e fermatevi se vi sentite storditi.",
+    "mt": true
+   },
+   "zh": {
+    "name": "军事循环训练 – 15 分钟",
+    "description": "- 先热身：快走或慢速跳跃 2 分钟。\n- 动作质量优先：宁可放慢速度，也不要做错动作。\n- 多喝水，如果感到头晕就停下来。",
+    "mt": true
+   },
+   "ja": {
+    "name": "軍隊式サーキット – 15分",
+    "description": "- まずウォームアップを。速歩やゆっくりしたジャンプを2分行ってください。\n- まずは正しいフォームを。間違った動きをするくらいなら、ゆっくり行ってください。\n- 水分をとり、めまいがしたら中止してください。",
+    "mt": true
+   },
+   "ru": {
+    "name": "Военная тренировка – 15 минут",
+    "description": "- Сначала разомнитесь: быстрая ходьба или медленные прыжки 2 минуты.\n- Сначала качество: лучше замедлиться, чем выполнять движение неправильно.\n- Пейте воду и остановитесь, если почувствуете головокружение.",
+    "mt": true
+   },
+   "ko": {
+    "name": "군대식 서킷 – 15분",
+    "description": "- 먼저 준비운동을 하세요. 2분 동안 빠르게 걷거나 천천히 점프하세요.\n- 정확성이 먼저입니다. 동작을 잘못하느니 천천히 하세요.\n- 물을 마시고, 어지러우면 멈추세요.",
+    "mt": true
+   },
+   "hi": {
+    "name": "सैन्य सर्किट – 15 मिनट",
+    "description": "- पहले गर्म हों: 2 मिनट तेज़ चलना या धीमी छलांगें।\n- गुणवत्ता पहले: गलत हरकत करने के बजाय धीमे हो जाएं।\n- पानी पिएं और चक्कर आए तो रुक जाएं।",
+    "mt": true
+   },
+   "ht": {
+    "name": "Sikwi militè – 15 minit",
+    "description": "- Chofe w anvan : mache vit oswa somèt dousman pandan 2 minit.\n- Kalite a dabò : ralanti olye fè yon mouvman mal.\n- Bwè dlo epi sispann si ou vètij.",
+    "mt": true
+   }
+  }
+ }
+}
