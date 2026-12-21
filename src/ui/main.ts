@@ -16,6 +16,7 @@ import { getSession, known, loginUrl } from './session.ts';
 import { fatal } from './layout.ts';
 import { enableDrag } from './drag.ts';
 import { wantFigure } from './show.ts';
+import { checkVersion, isStale } from './update.ts';
 import { viewHome, viewPrograms, viewBanks } from './home.ts';
 import { viewToday } from './today.ts';
 import { viewProgram } from './program.ts';
@@ -29,6 +30,9 @@ import { viewReminders } from './reminders.ts';
 import { sync } from './offline.ts';
 
 async function route(): Promise<void> {
+  // A newer Pep was deployed since this page was loaded: the new view comes with it.
+  if (isStale()) { location.reload(); return; }
+  void checkVersion();
   const q = new URLSearchParams(location.hash.slice(1));
   scrollTo(0, 0);
   // Each view sets its own handlers on #app.

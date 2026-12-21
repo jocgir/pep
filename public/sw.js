@@ -3,6 +3,7 @@
 // - The app's files (app.js, style.css, the language chunks, the icon, the fonts): the copy kept, refreshed in the
 //   background; app.js and style.css have their version in their address (?v=…), so a deploy is a new address.
 // - Exercise images (/api/images/:id): their id is their version, so a copy kept is good for ever.
+// - The page asking which version is deployed (/?version, update.ts): never kept.
 // - The rest of the API is never kept here: the page keeps the day's data itself, and queues check-offs (offline.ts).
 // Reminders (Web Push, server/reminders.ts): a push shows its notification; touching it opens the day it names.
 const CACHE = 'pep-v1';
@@ -31,6 +32,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // The page asking which version is deployed (update.ts): always the network.
+  if (url.origin === location.origin && url.pathname === '/' && url.searchParams.has('version')) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(res => keep(new Request('/'), res)).catch(async () => (await caches.match('/')) || Response.error()));
     return;
