@@ -2,7 +2,8 @@
 // position in the program's order, each with its pictures and their source, its dosage, the timer and a box per slot
 // of the day (Morning, Noon, Evening), as on the knee page. The boxes are the account's, kept on the server: checked
 // on the phone, they are checked on the computer too. Offline, the copy kept on this device is shown and check-offs
-// are queued (offline.ts); they are sent when the network comes back.
+// are queued (offline.ts); they are sent when the network comes back. Under the date, how long each slot's session
+// takes (shared/duration.ts), updated when the timer changes a dosage.
 import type { Check, ExerciseView, ItemView, ProgramView, SessionView } from '../../shared/api.ts';
 import { addDays, dayKey, doneSlots, effective, itemSlots, scheduledOn, type DosageField, type Slot } from '../../shared/rules.ts';
 import { formatDate } from 'descaps-common/i18n';
@@ -14,6 +15,7 @@ import { loadProgram, queueCheck, queueDosage, setLastProgram, onSync, pendingCo
 import { doseChips, tagChips, isTodo, pictures, picturesFor, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
 import { openTimer } from './timer.ts';
 import { legacyBanner } from './legacy.ts';
+import { dayEstimate } from './duration.ts';
 
 const HEALTH_OK = 'pep:health-ok';
 
@@ -92,6 +94,7 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
       : !groups.length ? `<p class="empty">${h('today.restDay', { days: daysText(p.days) })}</p>` : '';
     app.innerHTML = top(navLinks(s, 'today')) + `<main class="wrap">${offlineBanner()}<div id="pending"></div>${health}<div id="legacy"></div>
       <div class="dayhead"><h1>${esc(p.name)}</h1><div>${esc(date)}</div>
+        <div id="est" title="${h('duration.hint')}">${esc(dayEstimate(p, day))}</div>
         <div class="today"><div class="prog" aria-hidden="true"><i style="width:${total ? 100 * done / total : 0}%"></i></div>
         <b id="count">${h('today.count', { n: done, total })}</b>
         <button type="button" class="btn sm line" id="reset"${done ? '' : ' disabled'}>${h('today.uncheck')}</button>
@@ -167,6 +170,7 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
         if (old) old.outerHTML = html; else sec?.querySelector('.go')?.insertAdjacentHTML('beforebegin', html);
         sec?.classList.toggle('todo', isTodo(ex, now));
         it.dosage = own;
+        const est = document.getElementById('est'); if (est) est.textContent = dayEstimate(p, day);
       },
       onDone: () => {
         // The next box of the day not checked yet gets checked, as on the knee page.

@@ -60,4 +60,6 @@ test('params are replaced, counts pick the right form', () => {
   assert.equal(fr('import.holds', { exercises: 20, images: 20, program: 'yes' }), '20 exercices, 20 images, et un programme.');
   assert.match(en('import.holds', { exercises: 1, images: 0, program: 'no' }), /^1 exercise\b/);
   assert.match(t('fr', 'bank.tooMany', { max: 100 }), /100 banques/);
+  assert.equal(fr('duration.slot', { slot: 'Matin', d: fr('duration.range', { min: 8, max: 12 }) }), 'Matin ≈ 8 à 12 min');
+  assert.equal(en('duration.perWeek', { d: en('duration.hours', { h: 1, m: 5 }) }), '≈ 1 h 5 min a week');
 });
