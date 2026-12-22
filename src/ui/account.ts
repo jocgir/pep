@@ -17,8 +17,15 @@ import type { SessionView } from '../../shared/api.ts';
 
 /** Pep's classes for the parts of descaps-common's pages (« My account », the sign-in form; public/style.css). */
 export const CLASSES: Partial<AccountPageClasses> = {
-  section: 'card mt', button: 'btn', secondary: 'btn ghost', small: 'btn sm ghost',
-  label: 'f', hint: 'hint', error: 'err', notice: 'notice', tag: 'tag'
+  section: 'card mt',
+  button: 'btn',
+  secondary: 'btn ghost',
+  small: 'btn sm ghost',
+  label: 'f',
+  hint: 'hint',
+  error: 'err',
+  notice: 'notice',
+  tag: 'tag',
 };
 
 /** The page mounted last: taken away before the page is drawn again (another visit, a change of language). */
@@ -36,7 +43,9 @@ async function changed(): Promise<void> {
  *  each person, a column for each age). */
 function prefs(s: SessionView): string {
   const now = s.persona ?? DEFAULT_PERSONA;
-  const cell = (p: Persona): string => `<label class="persona"><input type="radio" name="persona" value="${esc(p)}"${now === p ? ' checked' : ''}>
+  const cell = (
+    p: Persona,
+  ): string => `<label class="persona"><input type="radio" name="persona" value="${esc(p)}"${now === p ? ' checked' : ''}>
     <span>${h(`persona.${p.split('-')[1]}` as MessageKey)}</span></label>`;
   const unitOpt = (v: LoadUnit | null, label: string): string =>
     `<label class="row" style="gap:8px"><input type="radio" name="unit" value="${esc(v ?? '')}"${(s.unit ?? null) === v ? ' checked' : ''} style="width:20px;height:20px">${label}</label>`;
@@ -49,20 +58,36 @@ function prefs(s: SessionView): string {
 export async function viewAccount(): Promise<void> {
   const s = await getSession();
   if (s === 'away') return;
-  if (s === 'down') { fatal(tx('common.serverDown')); return; }
-  if (!s.signedIn) { go(loginUrl().slice(1)); return; }
+  if (s === 'down') {
+    fatal(tx('common.serverDown'));
+    return;
+  }
+  if (!s.signedIn) {
+    go(loginUrl().slice(1));
+    return;
+  }
   mounted?.destroy();
   mounted = null;
   app.innerHTML = top(navLinks(s, 'account')) + `<main class="wrap narrow"><div id="accountPage"></div>${prefs(s)}</main>${footer()}`;
   const el = document.getElementById('accountPage')!;
   document.getElementById('prefs')!.addEventListener('change', async e => {
-    const i = e.target as HTMLInputElement, v = i.value;
+    const i = e.target as HTMLInputElement,
+      v = i.value;
     try {
-      if (i.name === 'unit') { const u: LoadUnit | null = isLoadUnit(v) ? v : null; await api('PUT', '/prefs', { unit: u }); wantUnit(u); }
-      else { const persona: Persona | null = isPersona(v) ? v : null; await api('PUT', '/prefs', { persona }); wantPersona(persona); }
-      forget(); toast(tx('prefs.saved'));
+      if (i.name === 'unit') {
+        const u: LoadUnit | null = isLoadUnit(v) ? v : null;
+        await api('PUT', '/prefs', { unit: u });
+        wantUnit(u);
+      } else {
+        const persona: Persona | null = isPersona(v) ? v : null;
+        await api('PUT', '/prefs', { persona });
+        wantPersona(persona);
+      }
+      forget();
+      toast(tx('prefs.saved'));
+    } catch (err) {
+      oops(err);
     }
-    catch (err) { oops(err); }
   });
   let first = true;
   try {
@@ -74,9 +99,18 @@ export async function viewAccount(): Promise<void> {
       request: (method, url, body) => api(method, url.replace(/^\/api/, ''), body),
       // Pep's toast; a refusal shown nowhere else comes in red.
       notify: (text: string, error?: boolean) => toast(text, error ? 6000 : 4000, error),
-      onChange: () => { if (first) first = false; else void changed(); },
-      onSignedOut: () => { forget(); go(''); }
+      onChange: () => {
+        if (first) first = false;
+        else void changed();
+      },
+      onSignedOut: () => {
+        forget();
+        go('');
+      },
     });
-  } catch (e) { fatal((e as Error).message, navLinks(s)); return; }
+  } catch (e) {
+    fatal((e as Error).message, navLinks(s));
+    return;
+  }
   document.title = `${el.querySelector('h1')?.textContent || tx('nav.account')} · ${tx('layout.appName')}`;
 }

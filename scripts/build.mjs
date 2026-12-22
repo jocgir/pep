@@ -15,7 +15,11 @@ cpSync(src, out, { recursive: true });
 // Local test files (public/dev-only/, git-ignored) are never deployed.
 rmSync(new URL('dev-only/', out), { recursive: true, force: true });
 
-const hash = file => createHash('sha256').update(readFileSync(new URL(file, src))).digest('hex').slice(0, 10);
+const hash = file =>
+  createHash('sha256')
+    .update(readFileSync(new URL(file, src)))
+    .digest('hex')
+    .slice(0, 10);
 let html = readFileSync(new URL('index.html', out), 'utf8');
 for (const file of ['app.js', 'style.css']) {
   const ref = `"/${file}"`;

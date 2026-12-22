@@ -10,7 +10,8 @@ const Request = class extends globalThis.Request { constructor(u, o) { super(typ
 `;
 const source = browser + readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 const answer = type => new Response('x', { status: 200, headers: { 'Content-Type': type } });
-const html = () => answer('text/html; charset=utf-8'), js = () => answer('application/javascript');
+const html = () => answer('text/html; charset=utf-8'),
+  js = () => answer('application/javascript');
 const CHUNK = '/chunks/en-ABC.js';
 const typeOf = r => r.headers.get('Content-Type');
 
@@ -20,8 +21,8 @@ test('a page in place of a script is never kept', async () => {
   assert.deepEqual(sw.puts, []);
 });
 
-test('the browser\'s cache holds the page: the script is asked for again around it, and kept', async () => {
-  const sw = loadServiceWorker(source, { fetch: req => req.cache === 'reload' ? js() : html() });
+test("the browser's cache holds the page: the script is asked for again around it, and kept", async () => {
+  const sw = loadServiceWorker(source, { fetch: req => (req.cache === 'reload' ? js() : html()) });
   assert.equal(typeOf((await sw.fetch(CHUNK)).response), 'application/javascript');
   assert.equal(sw.puts.length, 1);
 });

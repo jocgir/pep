@@ -21,48 +21,71 @@ export const LOOKS = {
   ventre: `lying face down on {her} belly ${MAT}, legs long, forehead resting on {her} stacked hands, relaxed`,
 
   // ---------- Body weight ----------
-  'pompes-1': 'doing a push-up against a plain light wall: standing one big step from the wall, body straight from heels to head and leaning in, elbows bent, hands flat on the wall at shoulder height, chest close to the wall',
-  'pompes-1-depart': 'standing one big step from a plain light wall, body straight from heels to head and leaning slightly forward, arms straight, hands flat on the wall at shoulder height',
-  'pompes-2': 'doing an incline push-up with {her} hands on the edge of a kitchen counter, body straight and inclined from heels to head, elbows bent, chest lowered toward the counter edge',
+  'pompes-1':
+    'doing a push-up against a plain light wall: standing one big step from the wall, body straight from heels to head and leaning in, elbows bent, hands flat on the wall at shoulder height, chest close to the wall',
+  'pompes-1-depart':
+    'standing one big step from a plain light wall, body straight from heels to head and leaning slightly forward, arms straight, hands flat on the wall at shoulder height',
+  'pompes-2':
+    'doing an incline push-up with {her} hands on the edge of a kitchen counter, body straight and inclined from heels to head, elbows bent, chest lowered toward the counter edge',
   'pompes-3': `doing a knee push-up ${MAT}: on hands and knees with hands a little wider than shoulders, body straight from knees to head, chest lowered toward the mat, elbows bent`,
   'pompes-4': `at the bottom of a full push-up ${MAT}: on hands and toes, body straight like a plank, elbows bent, chest just above the mat`,
   'pompes-4-depart': `in a high plank ${MAT}: on straight arms and toes, hands under shoulders, body straight from heels to head`,
-  squat: 'doing a bodyweight squat, standing with feet shoulder-width apart, hips pushed back and down as if sitting on a chair, knees over the toes, back straight, arms reaching forward for balance',
+  squat:
+    'doing a bodyweight squat, standing with feet shoulder-width apart, hips pushed back and down as if sitting on a chair, knees over the toes, back straight, arms reaching forward for balance',
   'squat-depart': 'standing tall with feet shoulder-width apart, arms stretched straight forward at shoulder height, ready to squat',
   planche: `holding a forearm plank ${MAT}: on forearms and toes, elbows under shoulders, body straight from heels to head, looking at the mat`,
-  fente: 'doing a reverse lunge: one foot forward with the front knee bent above the ankle, the other leg stepped far back with its knee bent close to the floor, torso upright, hands on {her} hips',
-  'fente-depart': 'standing upright and still, seen from the side, both legs straight and close together, both feet flat side by side, hands on {her} hips',
+  fente:
+    'doing a reverse lunge: one foot forward with the front knee bent above the ankle, the other leg stepped far back with its knee bent close to the floor, torso upright, hands on {her} hips',
+  'fente-depart':
+    'standing upright and still, seen from the side, both legs straight and close together, both feet flat side by side, hands on {her} hips',
 
   // ---------- Morning mobility ----------
-  'bras-ciel': 'standing tall, seen from the front, both arms raised overhead with palms facing each other, shoulders relaxed, feet hip-width apart',
+  'bras-ciel':
+    'standing tall, seen from the front, both arms raised overhead with palms facing each other, shoulders relaxed, feet hip-width apart',
   'bras-ciel-depart': 'standing tall, seen from the front, arms relaxed along {her} body, feet hip-width apart',
-  'cercles-epaules': 'standing tall, seen from the front, both arms stretched straight out to the sides at shoulder height, making small circles, shoulders low',
+  'cercles-epaules':
+    'standing tall, seen from the front, both arms stretched straight out to the sides at shoulder height, making small circles, shoulders low',
   'cercles-epaules-depart': 'standing tall, seen from the front, arms relaxed along {her} body, feet hip-width apart',
-  'flexion-laterale': 'standing, seen from the front, feet hip-width apart, one arm raised over {her} head and bending gently sideways to the opposite side, the other hand resting on {her} thigh',
-  'flexion-laterale-depart': 'standing tall, seen from the front, one arm raised straight overhead, the other along {her} body, feet hip-width apart',
-  hanches: 'standing, seen from the front, feet wider than hips, hands on {her} hips, pelvis shifted to one side as part of a slow hip circle, knees soft',
+  'flexion-laterale':
+    'standing, seen from the front, feet hip-width apart, one arm raised over {her} head and bending gently sideways to the opposite side, the other hand resting on {her} thigh',
+  'flexion-laterale-depart':
+    'standing tall, seen from the front, one arm raised straight overhead, the other along {her} body, feet hip-width apart',
+  hanches:
+    'standing, seen from the front, feet wider than hips, hands on {her} hips, pelvis shifted to one side as part of a slow hip circle, knees soft',
   'flexion-avant': 'standing with knees slightly bent, back rounded forward, head and arms hanging down relaxed toward the floor',
   'flexion-avant-depart': 'standing tall, knees soft, arms relaxed along {her} body, looking ahead',
-  'mollet-mur': 'doing a calf stretch facing a plain light wall: hands on the wall, front leg bent, back leg straight behind with the heel on the floor, leaning toward the wall',
+  'mollet-mur':
+    'doing a calf stretch facing a plain light wall: hands on the wall, front leg bent, back leg straight behind with the heel on the floor, leaning toward the wall',
 
   // ---------- Tai chi and qi gong ----------
-  arbre: 'standing, seen from the front, both feet flat on the floor and shoulder-width apart, both knees slightly bent, elbows out to the sides below the shoulders, forearms horizontal, both arms forming a round circle in front of the chest, the backs of the hands toward the viewer, the fingertips almost touching, empty hands, shoulders relaxed, calm face',
-  'soulever-ciel': 'doing the qi gong move lifting the sky: standing tall, feet shoulder-width apart, both arms raised straight overhead with palms facing up toward the sky',
-  'soulever-ciel-depart': 'standing, feet shoulder-width apart, knees soft, hands in front of the belly with palms facing up, fingers pointing toward each other',
-  'ouvrir-fermer': 'standing, seen from the front, knees soft, both arms open wide to the sides at chest height, elbows soft, the palms facing each other far apart, wider than the shoulders, empty hands, nothing between them',
+  arbre:
+    'standing, seen from the front, both feet flat on the floor and shoulder-width apart, both knees slightly bent, elbows out to the sides below the shoulders, forearms horizontal, both arms forming a round circle in front of the chest, the backs of the hands toward the viewer, the fingertips almost touching, empty hands, shoulders relaxed, calm face',
+  'soulever-ciel':
+    'doing the qi gong move lifting the sky: standing tall, feet shoulder-width apart, both arms raised straight overhead with palms facing up toward the sky',
+  'soulever-ciel-depart':
+    'standing, feet shoulder-width apart, knees soft, hands in front of the belly with palms facing up, fingers pointing toward each other',
+  'ouvrir-fermer':
+    'standing, seen from the front, knees soft, both arms open wide to the sides at chest height, elbows soft, the palms facing each other far apart, wider than the shoulders, empty hands, nothing between them',
   'ouvrir-fermer-depart': 'standing, knees soft, hands in front of the chest, palms facing each other close together',
-  pousser: 'doing the tai chi push: one foot forward, weight shifted onto the front leg with the knee bent, both arms extended forward at chest height with palms pushing gently away',
-  'pousser-depart': 'standing in a tai chi stance with one foot forward, weight on the back leg, hands raised near the shoulders with palms facing forward',
+  pousser:
+    'doing the tai chi push: one foot forward, weight shifted onto the front leg with the knee bent, both arms extended forward at chest height with palms pushing gently away',
+  'pousser-depart':
+    'standing in a tai chi stance with one foot forward, weight on the back leg, hands raised near the shoulders with palms facing forward',
   balancer: 'standing with knees soft, both arms together swinging back behind {her} body, both hands behind the hips, relaxed upper body',
-  'balancer-depart': 'standing with knees soft, both arms together swinging forward, parallel, both hands in front of {her} at chest height, relaxed upper body',
-  transfert: 'standing, seen from the front, feet wider than hips, the whole body shifted sideways over one bent leg, the other leg almost straight out to the side, hands resting in front of the belly, looking at the horizon',
+  'balancer-depart':
+    'standing with knees soft, both arms together swinging forward, parallel, both hands in front of {her} at chest height, relaxed upper body',
+  transfert:
+    'standing, seen from the front, feet wider than hips, the whole body shifted sideways over one bent leg, the other leg almost straight out to the side, hands resting in front of the belly, looking at the horizon',
   fermeture: 'standing calmly, feet hip-width apart, both hands resting one on top of the other on the lower belly, eyes gently closed',
 
   // ---------- Balance ----------
-  'assis-debout': 'standing up from a simple wooden chair, halfway: leaning forward, hips just lifted off the seat, feet flat, arms reaching forward for balance',
+  'assis-debout':
+    'standing up from a simple wooden chair, halfway: leaning forward, hips just lifted off the seat, feet flat, arms reaching forward for balance',
   'assis-debout-depart': 'sitting upright on a simple wooden chair, feet flat on the floor, hands on {her} thighs',
-  'une-jambe': 'standing on one leg facing a kitchen counter, one hand resting on the counter for support, the other foot lifted off the floor with the knee bent',
-  tandem: 'standing next to a kitchen counter with one foot placed directly in front of the other, heel touching toes as if on a line, one hand lightly on the counter',
+  'une-jambe':
+    'standing on one leg facing a kitchen counter, one hand resting on the counter for support, the other foot lifted off the floor with the knee bent',
+  tandem:
+    'standing next to a kitchen counter with one foot placed directly in front of the other, heel touching toes as if on a line, one hand lightly on the counter',
   pointes: 'standing up on tiptoes facing a kitchen counter, heels lifted high, hands resting on the counter',
   'pointes-depart': 'standing tall facing a kitchen counter, feet flat, hands resting on the counter',
   talons: 'standing on {her} heels facing a kitchen counter, toes lifted off the floor, hands resting on the counter',
@@ -73,28 +96,40 @@ export const LOOKS = {
 
   // ---------- Desk breaks ----------
   cou: 'sitting upright on a simple wooden chair, seen from the front, head tilted gently so one ear moves toward the shoulder, shoulders relaxed and level, hands on {her} thighs',
-  epaules: 'sitting upright on a simple wooden chair, seen from the front, both shoulders raised high toward the ears, arms along {her} body',
+  epaules:
+    'sitting upright on a simple wooden chair, seen from the front, both shoulders raised high toward the ears, arms along {her} body',
   'epaules-depart': 'sitting upright on a simple wooden chair, seen from the front, shoulders relaxed and low, arms along {her} body',
-  'dos-assis': 'sitting tall on the edge of a simple wooden chair, fingers interlaced and arms stretched overhead with palms facing the ceiling',
+  'dos-assis':
+    'sitting tall on the edge of a simple wooden chair, fingers interlaced and arms stretched overhead with palms facing the ceiling',
   'dos-assis-depart': 'sitting tall on the edge of a simple wooden chair, fingers interlaced in {her} lap',
-  'bras-avant': 'sitting on a simple wooden chair, fingers interlaced and arms pushed far forward at chest height, upper back rounded, chin tucked',
-  genoux: 'sitting upright on a simple wooden chair, one knee lifted as if marching, the other foot flat on the floor, hands resting on the seat',
-  poitrine: 'standing tall, hands clasped behind {her} back, arms drawn slightly away from the back, chest open, shoulder blades squeezed together',
+  'bras-avant':
+    'sitting on a simple wooden chair, fingers interlaced and arms pushed far forward at chest height, upper back rounded, chin tucked',
+  genoux:
+    'sitting upright on a simple wooden chair, one knee lifted as if marching, the other foot flat on the floor, hands resting on the seat',
+  poitrine:
+    'standing tall, hands clasped behind {her} back, arms drawn slightly away from the back, chest open, shoulder blades squeezed together',
   'poitrine-depart': 'standing tall, hands clasped loosely behind {her} back, arms relaxed',
   'se-lever': 'walking briskly, mid-stride, holding a glass of water in one hand, relaxed and smiling',
 
   // ---------- Neck and shoulders ----------
-  menton: 'sitting upright on a simple wooden chair, head drawn straight back into a gentle double chin, eyes looking straight ahead, shoulders relaxed',
-  'menton-depart': 'sitting on a simple wooden chair with {her} head poking forward, chin pushed ahead of the chest, eyes looking straight ahead',
-  'flexion-cou': 'sitting upright on a simple wooden chair, chin lowered toward the chest, back of the neck gently stretched, hands on {her} thighs',
+  menton:
+    'sitting upright on a simple wooden chair, head drawn straight back into a gentle double chin, eyes looking straight ahead, shoulders relaxed',
+  'menton-depart':
+    'sitting on a simple wooden chair with {her} head poking forward, chin pushed ahead of the chest, eyes looking straight ahead',
+  'flexion-cou':
+    'sitting upright on a simple wooden chair, chin lowered toward the chest, back of the neck gently stretched, hands on {her} thighs',
   'flexion-cou-depart': 'sitting upright on a simple wooden chair, head level, looking straight ahead, hands on {her} thighs',
-  trapeze: 'standing, seen from the front, head tilted toward one shoulder, the hand on that side resting lightly on top of the head, the other arm relaxed along the body',
+  trapeze:
+    'standing, seen from the front, head tilted toward one shoulder, the hand on that side resting lightly on top of the head, the other arm relaxed along the body',
   'trapeze-depart': 'standing tall, seen from the front, head level, arms relaxed along {her} body',
   omoplates: 'standing tall, elbows bent at 90 degrees and drawn back behind the body, shoulder blades squeezed together, shoulders low',
   'omoplates-depart': 'standing tall, elbows bent at 90 degrees in front of {her}, forearms pointing forward',
-  'ange-mur': 'standing with back, head and buttocks against a plain light wall, arms slid up the wall overhead in a wide V shape, elbows slightly bent',
-  'ange-mur-depart': 'standing with back, head and buttocks against a plain light wall, arms against the wall in a W shape, elbows bent at shoulder height',
-  porte: 'standing in a doorway, forearms resting on both sides of the door frame with elbows at shoulder height, one small step forward, chest stretched open',
+  'ange-mur':
+    'standing with back, head and buttocks against a plain light wall, arms slid up the wall overhead in a wide V shape, elbows slightly bent',
+  'ange-mur-depart':
+    'standing with back, head and buttocks against a plain light wall, arms against the wall in a W shape, elbows bent at shoulder height',
+  porte:
+    'standing in a doorway, forearms resting on both sides of the door frame with elbows at shoulder height, one small step forward, chest stretched open',
   'bras-croise': 'standing, one straight arm brought across the chest and held above the elbow by the other hand, shoulder kept low',
   'bras-croise-depart': 'standing tall, arms relaxed along {her} body',
 
@@ -123,12 +158,14 @@ export const LOOKS = {
   'pompes-depart': `in a high plank ${MAT}: on straight arms and toes, hands under shoulders, body straight from heels to head`,
   redressements: `doing a sit-up ${MAT}: knees bent, feet flat, arms crossed over the chest, upper body curled up toward the knees`,
   'redressements-depart': `lying on {her} back ${MAT}, knees bent, feet flat, arms crossed over the chest`,
-  squats: 'doing a bodyweight squat, feet shoulder-width apart, hips pushed back and down, knees over the toes, back straight, arms reaching forward for balance',
+  squats:
+    'doing a bodyweight squat, feet shoulder-width apart, hips pushed back and down, knees over the toes, back straight, arms reaching forward for balance',
   'squats-depart': 'standing tall with feet shoulder-width apart, arms stretched straight forward at shoulder height',
   battements: `lying on {her} back ${MAT}, hands tucked under the buttocks, both legs straight and lifted a little off the mat, one slightly higher than the other in a flutter kick`,
   burpees: `in a high plank ${MAT} during a burpee, on straight arms and toes, body straight`,
   'burpees-depart': `crouching low in a squat ${MAT} with both hands on the mat in front of the feet, about to jump the feet back`,
   'grimpeur-rapide': `in a high plank ${MAT} on straight arms and toes, one knee driven quickly toward the chest, the other leg straight back`,
-  fentes: 'doing a reverse lunge: one foot forward with the front knee bent above the ankle, the other leg stepped far back with its knee close to the floor, torso upright, arms along {her} body',
+  fentes:
+    'doing a reverse lunge: one foot forward with the front knee bent above the ankle, the other leg stepped far back with its knee close to the floor, torso upright, arms along {her} body',
   'fentes-depart': 'standing tall with feet together, arms along {her} body, ready to step back into a lunge',
 };

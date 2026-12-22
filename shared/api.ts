@@ -4,8 +4,13 @@ import type { ExerciseTags } from './tags.ts';
 export type { ExerciseTags } from './tags.ts';
 export type { Dosage, Position, Slot } from './rules.ts';
 
-export interface Ok { ok: true }
-export interface ErrorResponse { error: string; code: string }
+export interface Ok {
+  ok: true;
+}
+export interface ErrorResponse {
+  error: string;
+  code: string;
+}
 
 /** GET /api/session: who is signed in, and where to sign in. */
 export interface SessionView {
@@ -33,15 +38,31 @@ export interface SessionView {
 }
 
 /** Whom a copy credits: the bank or program it was copied from, its author, and whether it was a « Banque Pep ». */
-export interface Attribution { name: string; author: string | null; official: boolean }
+export interface Attribution {
+  name: string;
+  author: string | null;
+  official: boolean;
+}
 /** A group, or a sub-group of a group (Potluck calls them families), a bank or a program is shared with. */
 export type ShareKind = 'group' | 'family';
 /** A share as the owner sends it. */
-export interface ShareTarget { kind: ShareKind; id: string }
+export interface ShareTarget {
+  kind: ShareKind;
+  id: string;
+}
 /** A share as the page shows it: its name and its group's; `id` for the owner only (the picker). */
-export interface ShareView { kind: ShareKind; name: string; group: string; id?: string }
+export interface ShareView {
+  kind: ShareKind;
+  name: string;
+  group: string;
+  id?: string;
+}
 /** GET /api/share-options: the account's groups, each with its sub-groups. */
-export interface ShareGroup { id: string; name: string; families: { id: string; name: string }[] }
+export interface ShareGroup {
+  id: string;
+  name: string;
+  families: { id: string; name: string }[];
+}
 /** How a bank or a program reaches the reader. */
 export interface Access {
   /** The reader owns it: they may change it. Otherwise it is read only, and may be copied. */
@@ -143,16 +164,33 @@ export interface ExerciseView {
 }
 
 export interface BankSummary {
-  id: string; name: string; description: string | null; count: number; updated: string;
+  id: string;
+  name: string;
+  description: string | null;
+  count: number;
+  updated: string;
   /** A « Banque Pep ». */
   official?: boolean;
   /** For a bank shared with the reader: its owner's name, and the groups it is shared in. */
-  author?: string | null; sharedIn?: string[];
+  author?: string | null;
+  sharedIn?: string[];
 }
-export interface BankView extends Access { id: string; name: string; description: string | null; origin: string | null; exercises: ExerciseView[] }
+export interface BankView extends Access {
+  id: string;
+  name: string;
+  description: string | null;
+  origin: string | null;
+  exercises: ExerciseView[];
+}
 /** PUT /api/banks/:id: its name and notes; `order`, its exercises' ids; `shares`, whom it is shared with (all of them);
  *  `official`, a « Banque Pep » (editors only). */
-export interface BankInput { name: string; description?: string | null; order?: string[]; shares?: ShareTarget[]; official?: boolean }
+export interface BankInput {
+  name: string;
+  description?: string | null;
+  order?: string[];
+  shares?: ShareTarget[];
+  official?: boolean;
+}
 
 /** An exercise in a program. `dosage` holds the program's own values only (null: the exercise's). */
 export interface ItemView {
@@ -175,7 +213,15 @@ export interface ItemInput {
   slots?: Slot[] | null;
   days?: number[] | null;
 }
-export interface ProgramSummary { id: string; name: string; description: string | null; count: number; updated: string; author?: string | null; sharedIn?: string[] }
+export interface ProgramSummary {
+  id: string;
+  name: string;
+  description: string | null;
+  count: number;
+  updated: string;
+  author?: string | null;
+  sharedIn?: string[];
+}
 export interface ProgramSettings {
   name: string;
   description: string | null;
@@ -186,10 +232,22 @@ export interface ProgramSettings {
 }
 /** A check-off: an exercise of the program (item) done or undone in a slot of a day (local date, YYYY-MM-DD). */
 /** `load`: the load used (grams), kept with a box checked. */
-export interface Check { item: string; day: string; slot: Slot; done: boolean; at: string; load?: number | null }
+export interface Check {
+  item: string;
+  day: string;
+  slot: Slot;
+  done: boolean;
+  at: string;
+  load?: number | null;
+}
 /** GET /api/exercises/:id/loads: for each day the exercise was done with a load, the heaviest (grams), latest first. */
-export interface LoadPoint { day: string; load: number }
-export interface LoadHistory { loads: LoadPoint[] }
+export interface LoadPoint {
+  day: string;
+  load: number;
+}
+export interface LoadHistory {
+  loads: LoadPoint[];
+}
 /** GET /api/programs/:id: what the daily view and the settings need, kept by the page to work offline. */
 export interface ProgramView extends ProgramSettings, Access {
   id: string;
@@ -202,7 +260,10 @@ export interface ProgramView extends ProgramSettings, Access {
   updated: string;
 }
 /** PUT /api/programs/:id: its settings and, when given, all its items in order. */
-export interface ProgramInput extends Partial<ProgramSettings> { items?: ItemInput[]; shares?: ShareTarget[] }
+export interface ProgramInput extends Partial<ProgramSettings> {
+  items?: ItemInput[];
+  shares?: ShareTarget[];
+}
 
 /** GET /api/home: the account's banks and programs, the « Banques Pep », and what its groups share with it. */
 export interface HomeView {
@@ -213,10 +274,17 @@ export interface HomeView {
 }
 
 /** POST /api/banks/:id/copy and /api/programs/:id/copy: what was made (a bank, and a program when asked or copied). */
-export interface Copied { bank: string; program: string | null }
+export interface Copied {
+  bank: string;
+  program: string | null;
+}
 
 /** One day of someone's results: boxes ticked, out of the boxes planned (morning, noon, evening of each exercise). */
-export interface DayResult { day: string; done: number; planned: number }
+export interface DayResult {
+  day: string;
+  done: number;
+  planned: number;
+}
 /** GET /api/groups: the account's groups, whether it shows its results to each, and the results of the members who do. */
 export interface GroupResults {
   id: string;
@@ -227,7 +295,9 @@ export interface GroupResults {
 }
 
 /** POST /api/checks: check-offs made on this device, maybe offline. */
-export interface ChecksInput { ops: Check[] }
+export interface ChecksInput {
+  ops: Check[];
+}
 
 /**
  * POST /api/import: a bank file (format pep-bank/1), its images already sent one by one (POST /api/images) and
@@ -243,16 +313,34 @@ export interface BankFile {
   program?: (Partial<ProgramSettings> & { active?: string[]; i18n?: Translations }) | null;
 }
 /** Texts as written (by field: name, description…) and their language. */
-export interface Original { lang: string; texts: Record<string, string | null> }
+export interface Original {
+  lang: string;
+  texts: Record<string, string | null>;
+}
 /** The same texts in other languages, by language: { en: { name, description, mt: true } }; mt: machine-translated. */
 export type Translations = Record<string, Record<string, string | boolean>>;
-export interface Imported { bank: string | null; program: string | null; existing?: boolean; /** Exercises already there whose tags the file brought. */ tagged?: number;
-  /** Imported already: the file's pictures drawn once per person that its exercises lack or have in another version, by exercise key: their keys (pictureKey), to send. */ missing?: Record<string, string[]>;
-  /** Pictures the file brought to the exercises already there. */ pictured?: number }
-export interface Created { id: string }
+export interface Imported {
+  bank: string | null;
+  program: string | null;
+  existing?: boolean /** Exercises already there whose tags the file brought. */;
+  tagged?: number;
+  /** Imported already: the file's pictures drawn once per person that its exercises lack or have in another version, by exercise key: their keys (pictureKey), to send. */ missing?: Record<
+    string,
+    string[]
+  >;
+  /** Pictures the file brought to the exercises already there. */ pictured?: number;
+}
+export interface Created {
+  id: string;
+}
 
 /** A reminder of the account: its time (HH:MM, a quarter hour), its days (0 = Sunday … 6), its program (null: all). */
-export interface ReminderView { id: string; time: string; days: number[]; program: string | null }
+export interface ReminderView {
+  id: string;
+  time: string;
+  days: number[];
+  program: string | null;
+}
 /** POST /api/reminders/status: whether the server sends reminders (its VAPID keys are set), the key a browser subscribes
  *  with, this device's settings when it has reminders on, the account's reminders and its programs (to pick from). */
 export interface ReminderStatus {

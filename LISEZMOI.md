@@ -113,7 +113,10 @@ Puis dans Pep : **Banques → Importer une banque d’un fichier**, et choisisse
 ```bash
 npm test
 npm run typecheck
+npm run lint
 ```
+
+`npm run lint` vérifie le style du code et les erreurs courantes avec [Biome](https://biomejs.dev) (`biome.json`) ; `npm run format` corrige ce qui peut l'être.
 
 - `test/duration.test.ts` : la durée d’un exercice pour chaque sorte de dosage, d’un côté ou des deux, d’une séance avec ses transitions (plus longues quand la position change), et des moments d’un programme sur un jour et sur une semaine.
 - `test/rules.test.ts` : les dosages et leurs limites, le plan de la minuterie, jours et semaines, les exercices du jour, la fusion des cases de deux appareils.
@@ -144,4 +147,4 @@ Les tests roulent aussi sur GitHub pour chaque PR.
 
 ## Contribuer
 
-Faites une copie (fork), une branche, puis une PR ; `npm test` et `npm run typecheck` doivent passer. N’ajoutez jamais de vraies données (noms, courriels, informations de santé) ni d’images tirées de documents au dépôt : `test/` n’utilise que des données inventées. Un nouveau texte reçoit une clé dans chaque catalogue de son côté, le français d’abord.
+Faites une copie (fork), une branche, puis une PR ; `npm test`, `npm run typecheck` et `npm run lint` doivent passer. N’ajoutez jamais de vraies données (noms, courriels, informations de santé) ni d’images tirées de documents au dépôt : `test/` n’utilise que des données inventées. Un nouveau texte reçoit une clé dans chaque catalogue de son côté, le français d’abord.

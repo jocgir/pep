@@ -9,15 +9,22 @@ import { slotName } from './show.ts';
 export function durationText(sec: number): string {
   if (sec < 58) return tx('duration.seconds', { n: Math.max(5, Math.round(sec / 5) * 5) });
   if (sec < 180) {
-    const q = Math.round(sec / 15) * 15, m = Math.floor(q / 60), s = q % 60;
+    const q = Math.round(sec / 15) * 15,
+      m = Math.floor(q / 60),
+      s = q % 60;
     return s ? tx('duration.minSec', { m, s }) : tx('duration.minutes', { n: m });
   }
   const min = Math.round(sec / 60);
-  return min < 60 ? tx('duration.minutes', { n: min }) : min % 60 ? tx('duration.hours', { h: Math.floor(min / 60), m: min % 60 }) : tx('duration.wholeHours', { h: min / 60 });
+  return min < 60
+    ? tx('duration.minutes', { n: min })
+    : min % 60
+      ? tx('duration.hours', { h: Math.floor(min / 60), m: min % 60 })
+      : tx('duration.wholeHours', { h: min / 60 });
 }
 /** A range of sessions: one estimate when the rounded minutes agree, else « ≈ 8 à 12 min » (under an hour). */
 function rangeText(min: number, max: number): string {
-  const a = Math.round(min / 60), b = Math.round(max / 60);
+  const a = Math.round(min / 60),
+    b = Math.round(max / 60);
   return a !== b && a >= 1 && b < 60 ? tx('duration.range', { min: a, max: b }) : durationText(max);
 }
 const joinSlots = (parts: [Slot, string][]): string => parts.map(([sl, d]) => tx('duration.slot', { slot: slotName(sl), d })).join(' · ');

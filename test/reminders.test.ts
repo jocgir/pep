@@ -2,8 +2,23 @@
 // per device, and only for programs with exercises of that day still to check off. Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { REMINDER_STEP, REMINDER_WINDOW, TIME_CHOICES, leftToday, localClock, readReminderTime, readTime, readTimezone, reminderFor, reminderUrl,
-  rulesDue, snapTime, timeText, type ReminderProgram, type ReminderRule } from '../shared/reminders.ts';
+import {
+  REMINDER_STEP,
+  REMINDER_WINDOW,
+  TIME_CHOICES,
+  leftToday,
+  localClock,
+  readReminderTime,
+  readTime,
+  readTimezone,
+  reminderFor,
+  reminderUrl,
+  rulesDue,
+  snapTime,
+  timeText,
+  type ReminderProgram,
+  type ReminderRule,
+} from '../shared/reminders.ts';
 import type { CheckLike } from '../shared/rules.ts';
 
 test('times: HH:MM read and written; a reminder’s time is a quarter hour, the times the Worker runs at', () => {
@@ -41,8 +56,15 @@ const mtl = (day: string, hhmm: string): Date => {
   const [h, m] = hhmm.split(':').map(Number);
   return new Date(Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8, 10)), h! + 5, m!));
 };
-const EVERY = [0, 1, 2, 3, 4, 5, 6], WEEK = [1, 2, 3, 4, 5], WEEKEND = [0, 6];
-const rule = (id: string, hhmm: string, days = EVERY, program: string | null = null): ReminderRule => ({ id, time: readTime(hhmm)!, days, program });
+const EVERY = [0, 1, 2, 3, 4, 5, 6],
+  WEEK = [1, 2, 3, 4, 5],
+  WEEKEND = [0, 6];
+const rule = (id: string, hhmm: string, days = EVERY, program: string | null = null): ReminderRule => ({
+  id,
+  time: readTime(hhmm)!,
+  days,
+  program,
+});
 const ids = (d: ReturnType<typeof rulesDue>) => d?.rules.map(r => r.id) ?? [];
 
 test('a reminder is due from its time, for the window, on its days, once a day per device', () => {
@@ -55,7 +77,11 @@ test('a reminder is due from its time, for the window, on its days, once a day p
   assert.equal(rulesDue(rules, tz, {}, mtl('2026-12-21', '09:00')), null, 'the weekend one, on a Monday');
   assert.deepEqual(ids(rulesDue(rules, tz, {}, mtl('2026-12-26', '09:00'))), ['weekend']);
   assert.equal(rulesDue(rules, tz, {}, mtl('2026-12-26', '07:30')), null, 'the weekday one, on a Saturday');
-  assert.deepEqual(ids(rulesDue(rules, tz, {}, mtl('2026-12-21', '16:45'))), ['eve'], 'a quarter-hour time, at the Worker’s run of that quarter hour');
+  assert.deepEqual(
+    ids(rulesDue(rules, tz, {}, mtl('2026-12-21', '16:45'))),
+    ['eve'],
+    'a quarter-hour time, at the Worker’s run of that quarter hour',
+  );
   // Considered already today for this device: not again; tomorrow, yes.
   assert.equal(rulesDue(rules, tz, { week: '2026-12-21' }, mtl('2026-12-21', '07:45')), null);
   assert.deepEqual(ids(rulesDue(rules, tz, { week: '2026-12-21' }, mtl('2026-12-22', '07:45'))), ['week']);
@@ -64,7 +90,8 @@ test('a reminder is due from its time, for the window, on its days, once a day p
 });
 
 test('each device has its own timezone', () => {
-  const rules = [rule('r', '08:00')], at = new Date('2026-12-21T13:00:00Z');
+  const rules = [rule('r', '08:00')],
+    at = new Date('2026-12-21T13:00:00Z');
   assert.deepEqual(ids(rulesDue(rules, 'America/Toronto', {}, at)), ['r'], 'Montréal: 8:00');
   assert.equal(rulesDue(rules, 'Europe/Paris', {}, at), null, 'Paris: 14:00');
   assert.deepEqual(ids(rulesDue(rules, 'Europe/Paris', {}, new Date('2026-12-21T07:00:00Z'))), ['r'], 'Paris: 8:00');
@@ -75,19 +102,31 @@ test('each device has its own timezone', () => {
 
 // A program done in the morning and the evening, on weekdays.
 const program = (over: Partial<ReminderProgram> = {}): ReminderProgram => ({
-  id: 'p1', name: 'Genou', slots: ['morning', 'evening'], days: WEEK, positionsOff: [],
+  id: 'p1',
+  name: 'Genou',
+  slots: ['morning', 'evening'],
+  days: WEEK,
+  positionsOff: [],
   items: [
     { id: 'a', active: true, slots: null, days: null, position: 'lying' },
     { id: 'b', active: true, slots: ['evening'], days: null, position: 'sitting' },
     { id: 'c', active: true, slots: null, days: [6], position: 'standing' },
-    { id: 'd', active: false, slots: null, days: null, position: 'lying' }
+    { id: 'd', active: false, slots: null, days: null, position: 'lying' },
   ],
-  ...over
+  ...over,
 });
-const check = (item: string, day: string, slot: CheckLike['slot'], done = true): CheckLike => ({ item, day, slot, done, at: '2026-12-21T12:00:00Z' });
+const check = (item: string, day: string, slot: CheckLike['slot'], done = true): CheckLike => ({
+  item,
+  day,
+  slot,
+  done,
+  at: '2026-12-21T12:00:00Z',
+});
 
 test('the boxes left in a day: each exercise shown that day, in each of its slots, not checked off', () => {
-  const p = program(), mon = '2026-12-21', sat = '2026-12-26';
+  const p = program(),
+    mon = '2026-12-21',
+    sat = '2026-12-26';
   assert.equal(leftToday(p, [], mon), 3, 'a morning and evening, b evening; c is Saturday, d not chosen');
   assert.equal(leftToday(p, [], sat), 2, 'c has its own day');
   assert.equal(leftToday(p, [], '2026-12-27'), 0, 'Sunday');
@@ -100,18 +139,36 @@ test('the boxes left in a day: each exercise shown that day, in each of its slot
 
 test('a notification is about the programs of the reminders due, with boxes left, and leads to the right day', () => {
   const mon = '2026-12-21';
-  const shoulder = program({ id: 'p2', name: 'Épaule', slots: ['noon'], days: EVERY, items: [{ id: 'x', active: true, slots: null, days: null, position: 'standing' }] });
+  const shoulder = program({
+    id: 'p2',
+    name: 'Épaule',
+    slots: ['noon'],
+    days: EVERY,
+    items: [{ id: 'x', active: true, slots: null, days: null, position: 'standing' }],
+  });
   const both = [program(), shoulder];
   const r = reminderFor(both, [], mon, [rule('all', '08:00')])!;
-  assert.deepEqual(r, { day: mon, programs: [{ id: 'p1', name: 'Genou', left: 3 }, { id: 'p2', name: 'Épaule', left: 1 }] });
+  assert.deepEqual(r, {
+    day: mon,
+    programs: [
+      { id: 'p1', name: 'Genou', left: 3 },
+      { id: 'p2', name: 'Épaule', left: 1 },
+    ],
+  });
   assert.equal(reminderUrl(r), '/');
   // A reminder about one program speaks only of it.
   const one = reminderFor(both, [], mon, [rule('sh', '12:00', EVERY, 'p2')])!;
-  assert.deepEqual(one.programs.map(p => p.id), ['p2']);
+  assert.deepEqual(
+    one.programs.map(p => p.id),
+    ['p2'],
+  );
   assert.equal(reminderUrl(one), '/#today=p2');
   assert.equal(reminderFor(both, [check('x', mon, 'noon')], mon, [rule('sh', '12:00', EVERY, 'p2')]), null, 'its program is done: nothing');
   // Two reminders due together, about two programs: one notification for both.
-  assert.deepEqual(reminderFor(both, [], mon, [rule('k', '08:00', EVERY, 'p1'), rule('sh', '08:00', EVERY, 'p2')])!.programs.map(p => p.id), ['p1', 'p2']);
+  assert.deepEqual(
+    reminderFor(both, [], mon, [rule('k', '08:00', EVERY, 'p1'), rule('sh', '08:00', EVERY, 'p2')])!.programs.map(p => p.id),
+    ['p1', 'p2'],
+  );
   assert.equal(reminderFor(both, [], '2026-12-27', [rule('k', '08:00', EVERY, 'p1')]), null, 'Sunday: the knee program rests');
   assert.equal(reminderFor([], [], mon, [rule('all', '08:00')]), null);
 });

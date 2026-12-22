@@ -2,8 +2,34 @@
 // Run: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, dayKey, doneSlots, dosageValue, effective, emptyDosage, hasOwn, isDay, itemSlots, mergeChecks, readDays, readDosage,
-  readPositionOrder, readSlots, scheduledOn, timerPlan, weekday, unitOf, fromUnit, inUnit, readRatio, resistance, goalDosage, isGoal, DOSAGE_MAX, type CheckLike } from '../shared/rules.ts';
+import {
+  addDays,
+  dayKey,
+  doneSlots,
+  dosageValue,
+  effective,
+  emptyDosage,
+  hasOwn,
+  isDay,
+  itemSlots,
+  mergeChecks,
+  readDays,
+  readDosage,
+  readPositionOrder,
+  readSlots,
+  scheduledOn,
+  timerPlan,
+  weekday,
+  unitOf,
+  fromUnit,
+  inUnit,
+  readRatio,
+  resistance,
+  goalDosage,
+  isGoal,
+  DOSAGE_MAX,
+  type CheckLike,
+} from '../shared/rules.ts';
 
 test('dosage values: whole numbers from 1 to a maximum, from numbers or text', () => {
   assert.equal(dosageValue('reps', '10'), 10);
@@ -17,15 +43,32 @@ test('dosage values: whole numbers from 1 to a maximum, from numbers or text', (
 });
 
 test("the program's own values win over the exercise's, field by field", () => {
-  const ex = { ...emptyDosage(), reps: 10, hold: 5 }, own = { ...emptyDosage(), hold: 8, sets: 2 };
+  const ex = { ...emptyDosage(), reps: 10, hold: 5 },
+    own = { ...emptyDosage(), hold: 8, sets: 2 };
   assert.deepEqual(effective(ex, own), { ...emptyDosage(), reps: 10, hold: 8, sets: 2 });
   assert.equal(hasOwn(own), true);
   assert.equal(hasOwn(emptyDosage()), false);
 });
 
 test("the timer's plan: held repetitions, a duration, or counted repetitions", () => {
-  assert.deepEqual(timerPlan({ ...emptyDosage(), reps: 10, hold: 5 }), { mode: 'hold', reps: 10, hold: 5, rest: 3, sets: 1, setRest: 30, duration: 0 });
-  assert.deepEqual(timerPlan({ ...emptyDosage(), duration: 45, sets: 3, setRest: 20 }), { mode: 'duration', reps: 1, hold: 0, rest: 3, sets: 3, setRest: 20, duration: 45 });
+  assert.deepEqual(timerPlan({ ...emptyDosage(), reps: 10, hold: 5 }), {
+    mode: 'hold',
+    reps: 10,
+    hold: 5,
+    rest: 3,
+    sets: 1,
+    setRest: 30,
+    duration: 0,
+  });
+  assert.deepEqual(timerPlan({ ...emptyDosage(), duration: 45, sets: 3, setRest: 20 }), {
+    mode: 'duration',
+    reps: 1,
+    hold: 0,
+    rest: 3,
+    sets: 3,
+    setRest: 20,
+    duration: 45,
+  });
   assert.equal(timerPlan({ ...emptyDosage(), reps: 12, sets: 3 }).mode, 'count');
   assert.equal(timerPlan(emptyDosage()).reps, 10, 'nothing given: 10 counted repetitions');
   assert.equal(timerPlan({ ...emptyDosage(), hold: 5, duration: 60 }).mode, 'hold', 'a hold wins over a duration');
@@ -42,13 +85,13 @@ test('days: local keys, weekdays, moving across months and years', () => {
   assert.equal(isDay('hier'), false);
 });
 
-test('scheduling: the item is done on its days (or the program\'s), in its slots (within the program\'s)', () => {
+test("scheduling: the item is done on its days (or the program's), in its slots (within the program's)", () => {
   const p = { slots: ['morning', 'evening'] as const, days: [1, 3, 5] };
   const prog = { slots: [...p.slots], days: p.days };
   const it = { active: true, slots: null, days: null };
   assert.deepEqual(itemSlots(prog, it), ['morning', 'evening']);
   assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon', 'evening'] }), ['evening'], 'noon is not a slot of the program');
-  assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon'] }), ['morning', 'evening'], 'none left: the program\'s');
+  assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon'] }), ['morning', 'evening'], "none left: the program's");
   assert.equal(scheduledOn(prog, it, '2026-12-21'), true, 'Monday');
   assert.equal(scheduledOn(prog, it, '2026-12-20'), false, 'Sunday');
   assert.equal(scheduledOn(prog, { ...it, days: [0] }, '2026-12-20'), true, 'its own days');

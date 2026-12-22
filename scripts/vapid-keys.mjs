@@ -8,5 +8,7 @@ const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
 const raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
 const b64u = b => Buffer.from(b).toString('base64url');
 const out = `VAPID_PUBLIC_KEY=${b64u(raw)}\nVAPID_PRIVATE_KEY=${jwk.d}\n`;
-if (process.argv[2]) { writeFileSync(process.argv[2], out, { mode: 0o600 }); console.log(`Keys written to ${process.argv[2]}`); }
-else process.stdout.write(out);
+if (process.argv[2]) {
+  writeFileSync(process.argv[2], out, { mode: 0o600 });
+  console.log(`Keys written to ${process.argv[2]}`);
+} else process.stdout.write(out);
