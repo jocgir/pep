@@ -36,7 +36,8 @@ export const LOOKS = {
   planche: `holding a forearm plank ${MAT}: on forearms and toes, elbows under shoulders, body straight from heels to head, looking at the mat`,
   fente:
     'doing a reverse lunge: one foot forward with the front knee bent above the ankle, the other leg stepped far back with its knee bent close to the floor, torso upright, hands on {her} hips',
-  'fente-depart': 'standing tall with feet together, hands on {her} hips, ready to step back into a lunge',
+  'fente-depart':
+    'standing upright and still, seen from the side, both legs straight and close together, both feet flat side by side, hands on {her} hips',
 
   // ---------- Morning mobility ----------
   'bras-ciel':
@@ -58,21 +59,23 @@ export const LOOKS = {
 
   // ---------- Tai chi and qi gong ----------
   arbre:
-    'standing in the qi gong tree posture, feet shoulder-width apart, knees slightly bent, arms rounded in front of the chest as if hugging a large ball, shoulders relaxed, calm face',
+    'standing, seen from the front, both feet flat on the floor and shoulder-width apart, both knees slightly bent, elbows out to the sides below the shoulders, forearms horizontal, both arms forming a round circle in front of the chest, the backs of the hands toward the viewer, the fingertips almost touching, empty hands, shoulders relaxed, calm face',
   'soulever-ciel':
     'doing the qi gong move lifting the sky: standing tall, feet shoulder-width apart, both arms raised straight overhead with palms facing up toward the sky',
   'soulever-ciel-depart':
     'standing, feet shoulder-width apart, knees soft, hands in front of the belly with palms facing up, fingers pointing toward each other',
-  'ouvrir-fermer': 'standing, knees soft, hands in front of the chest, palms facing each other wide apart as if holding a large balloon',
+  'ouvrir-fermer':
+    'standing, seen from the front, knees soft, both arms open wide to the sides at chest height, elbows soft, the palms facing each other far apart, wider than the shoulders, empty hands, nothing between them',
   'ouvrir-fermer-depart': 'standing, knees soft, hands in front of the chest, palms facing each other close together',
   pousser:
     'doing the tai chi push: one foot forward, weight shifted onto the front leg with the knee bent, both arms extended forward at chest height with palms pushing gently away',
   'pousser-depart':
     'standing in a tai chi stance with one foot forward, weight on the back leg, hands raised near the shoulders with palms facing forward',
-  balancer: 'standing with knees soft, both arms swinging back behind {her}, relaxed upper body',
-  'balancer-depart': 'standing with knees soft, both arms swinging forward to shoulder height, relaxed upper body',
+  balancer: 'standing with knees soft, both arms together swinging back behind {her} body, both hands behind the hips, relaxed upper body',
+  'balancer-depart':
+    'standing with knees soft, both arms together swinging forward, parallel, both hands in front of {her} at chest height, relaxed upper body',
   transfert:
-    'standing, seen from the front, feet wider than hips, knees bent, weight shifted onto one leg, hands resting in front of the belly, looking at the horizon',
+    'standing, seen from the front, feet wider than hips, the whole body shifted sideways over one bent leg, the other leg almost straight out to the side, hands resting in front of the belly, looking at the horizon',
   fermeture: 'standing calmly, feet hip-width apart, both hands resting one on top of the other on the lower belly, eyes gently closed',
 
   // ---------- Balance ----------

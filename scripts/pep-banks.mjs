@@ -302,7 +302,7 @@ const BANKS = [
         'arbre',
         'Posture de l’arbre',
         'standing',
-        { pose: pose({ torso: 178, armR: [75, 120], armL: [72, 118], legR: [18, -12, 90], legL: [16, -12, 90] }) },
+        { pose: front({ armR: [58, -96], armL: [-58, 96], legR: [12, -8, 90], legL: [-12, 8, -90] }) },
         'Debout, les pieds à la largeur des épaules, les genoux légèrement pliés. Arrondissez les bras devant la poitrine comme pour tenir un gros ballon. Restez immobile, respirez par le ventre, relâchez les épaules.',
         { duration: 120 },
       ),
@@ -342,8 +342,8 @@ const BANKS = [
         'Balancer les bras',
         'standing',
         {
-          pose: pose({ armR: [70, 80], armL: [-50, -45], legR: [10, -5, 90], legL: [-8, -5, 90] }),
-          from: pose({ armR: [-50, -45], armL: [70, 80], legR: [10, -5, 90], legL: [-8, -5, 90] }),
+          pose: pose({ armR: [-45, -40], armL: [-38, -32], legR: [10, -5, 90], legL: [8, -7, 90] }),
+          from: pose({ armR: [65, 75], armL: [72, 82], legR: [10, -5, 90], legL: [8, -7, 90] }),
         },
         'Debout, les genoux souples. Laissez les bras se balancer librement d’avant en arrière, portés par un léger mouvement des genoux. Le haut du corps reste détendu.',
         { duration: 60 },
@@ -1133,6 +1133,8 @@ const STEPS = {
   'bird-dog': { steps: ['quatre-pattes', 'bird-dog'] },
   enfant: { steps: ['a-genoux', 'enfant'] },
   sphinx: { steps: ['ventre', 'sphinx'] },
+  // From one leg to the other.
+  transfert: { steps: ['transfert'], sides: true },
   // The same positions as elsewhere, drawn once.
   'callisthenie-militaire:squats': { steps: ['squat-depart', 'squat'] },
   'callisthenie-militaire:pompes': { steps: ['pompes-4-depart', 'pompes-4'] },
