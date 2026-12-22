@@ -585,6 +585,7 @@ for (const b of BANKS) {
 // shows. Also its pose as an OpenPose skeleton, for a model with a pose control. In English: image models follow it best.
 const prompt = (look, p, front) => 'Redraw the stick figure from the reference image as a polished flat vector illustration in the style of a health app, '
   + `keeping exactly the same pose, the same ${front ? 'front' : 'side'} view and the same position. The person is ` + p.who + ', ' + look.replace(/\{her\}/g, p.her) + '. '
+  + 'Natural human proportions: arms of normal length, exactly two arms and two legs, hands and feet resting flat on the mat wherever they touch it, nothing floating. '
   + 'Plain very light grey background, soft shadow, clean lines, gentle colours. No text.';
 // The steps that are no exercise's own position: their drawing (what the person does is in LOOKS, scripts/pep-looks.mjs).
 const SHOTS = {
