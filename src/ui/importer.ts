@@ -8,6 +8,7 @@ import { api } from './api.ts';
 import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
+import { patiently } from './retry.ts';
 import { h, tx } from './lang.ts';
 import { pictureKey } from '../../shared/rules.ts';
 
@@ -16,6 +17,10 @@ async function sha256(data: string): Promise<string> {
   const bytes = Uint8Array.from(atob(data.slice(data.indexOf(',') + 1).replace(/\s/g, '')), c => c.charCodeAt(0));
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
 }
+
+/** Sends an image and gives its id. One refused by a busy server is sent again: a copy too many is harmless, as the server
+ *  removes the images no exercise shows. */
+const sendImage = async (img: ImageInput): Promise<string> => (await patiently(() => api<{ id: string }>('POST', '/images', img))).id;
 
 export function viewImport(s: SessionView): void {
   if (isOffline()) {
@@ -52,6 +57,7 @@ export function viewImport(s: SessionView): void {
       const btn = $<HTMLButtonElement>('#go'),
         bar = $<HTMLProgressElement>('#bar');
       btn.disabled = true;
+      bar.value = 0;
       bar.hidden = false;
       try {
         // Imported already? Then only what the bank lacks is sent: the server brings the file's tags to it, and says which of
@@ -77,7 +83,7 @@ export function viewImport(s: SessionView): void {
               if (!lack || !e.extKey) continue;
               for (const img of e.images ?? []) {
                 if (typeof img !== 'object' || !img.persona || !lack.includes(pictureKey(img))) continue;
-                (addImages[e.extKey] ??= []).push((await api<{ id: string }>('POST', '/images', img)).id);
+                (addImages[e.extKey] ??= []).push(await sendImage(img));
                 bar.value++;
               }
             }
@@ -96,7 +102,7 @@ export function viewImport(s: SessionView): void {
           const ids: string[] = [];
           for (const img of e.images ?? []) {
             if (typeof img === 'string') continue;
-            ids.push((await api<{ id: string }>('POST', '/images', img)).id);
+            ids.push(await sendImage(img));
             bar.value++;
           }
           exercises.push({ ...e, images: ids });
