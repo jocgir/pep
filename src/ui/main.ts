@@ -1,5 +1,6 @@
 // Entry point: reads the address's hash and draws the matching view.
 //   (empty) the day of the last program (signed in), else the welcome page · #today=<program> a program's day
+//   (&try=1: a trial, any day, nothing kept)
 //   #programs the programs · #program=<id>[&tab=sel|ord|dos|set|add] configuring one
 //   #banks the banks · #bank=<id> a bank · #exercise=<id> / #newexercise=<bank> writing an exercise · #import a bank file
 //   #signin[&back=…] signing in or up · #account the account's addresses, password, language and images
@@ -62,7 +63,7 @@ async function route(): Promise<void> {
     bank = q.get('bank'),
     exercise = q.get('exercise'),
     newEx = q.get('newexercise');
-  if (today) return viewToday(s, today);
+  if (today) return viewToday(s, today, q.has('try'));
   if (program) return viewProgram(s, program, q.get('tab'));
   if (bank) return viewBank(s, bank);
   if (exercise) return viewExercise(s, exercise, null);
