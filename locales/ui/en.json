@@ -161,7 +161,7 @@
   "config.notePlaceholder": "e.g. red band",
   "config.resetDose": "Default values",
   "config.when": "When",
-  "config.whenHint": "By default, the exercise is done at the program's times and on its days. Uncheck to do it less often.",
+  "config.whenHint": "By default, the exercise is done at the program's times and on its days. Check or uncheck to change this exercise only.",
   "config.name": "Program name",
   "config.notes": "Don't forget",
   "config.notesHint": "Shown below the day's exercises. A line that starts with “-” becomes a list item.",

@@ -161,7 +161,7 @@
   "config.notePlaceholder": "例如：红色弹力带",
   "config.resetDose": "恢复初始值",
   "config.when": "时间",
-  "config.whenHint": "默认情况下，动作会在计划设定的时段和日期进行。取消勾选可减少练习频率。",
+  "config.whenHint": "默认情况下，动作会在计划设定的时段和日期进行。勾选或取消勾选只会更改这个动作。",
   "config.name": "计划名称",
   "config.notes": "注意事项",
   "config.notesHint": "显示在当天动作的下方。以“-”开头的行会变成列表项。",

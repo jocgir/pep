@@ -161,7 +161,7 @@
   "config.notePlaceholder": "es. banda rossa",
   "config.resetDose": "Valori iniziali",
   "config.when": "Quando",
-  "config.whenHint": "Di base, l'esercizio si fa nei momenti e nei giorni del programma. Deseleziona per farlo meno spesso.",
+  "config.whenHint": "Di base, l'esercizio si fa nei momenti e nei giorni del programma. Seleziona o deseleziona per cambiare solo questo esercizio.",
   "config.name": "Nome del programma",
   "config.notes": "Da non dimenticare",
   "config.notesHint": "Mostrato sotto gli esercizi della giornata. Una riga che inizia con «-» diventa un punto elenco.",

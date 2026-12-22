@@ -161,7 +161,7 @@
   "config.notePlaceholder": "z. B. rotes Band",
   "config.resetDose": "Ausgangswerte",
   "config.when": "Wann",
-  "config.whenHint": "Standardmäßig wird die Übung zu den Tageszeiten und an den Tagen des Programms gemacht. Entferne den Haken, um sie seltener zu machen.",
+  "config.whenHint": "Standardmäßig wird die Übung zu den Tageszeiten und an den Tagen des Programms gemacht. Setze oder entferne Haken, um nur diese Übung zu ändern.",
   "config.name": "Name des Programms",
   "config.notes": "Nicht vergessen",
   "config.notesHint": "Wird unter den Übungen des Tages angezeigt. Eine Zeile, die mit „-“ beginnt, wird zu einem Listenpunkt.",

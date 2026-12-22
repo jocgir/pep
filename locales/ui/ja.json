@@ -161,7 +161,7 @@
   "config.notePlaceholder": "例：赤いバンド",
   "config.resetDose": "初期値に戻す",
   "config.when": "実施日時",
-  "config.whenHint": "初期設定では、運動はプログラムの時間帯と曜日に行います。頻度を減らすには、チェックを外してください。",
+  "config.whenHint": "初期設定では、運動はプログラムの時間帯と曜日に行います。チェックを付け外しすると、この運動だけを変更できます。",
   "config.name": "プログラム名",
   "config.notes": "忘れずに",
   "config.notesHint": "その日の運動の下に表示されます。「-」で始まる行は箇条書きになります。",
