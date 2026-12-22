@@ -18,7 +18,8 @@ import { localize, originalOf, readI18n, textsChanged } from './translations.ts'
 import { readTags } from '../shared/tags.ts';
 
 /** Limits: enough for any real use, small enough to keep one account from filling the database. */
-export const LIMITS = { banks: 100, exercisesPerBank: 300, images: 2000, imageBytes: 400_000 };
+/** imagesPerExercise: one picture for each persona, step and side (9 × 3 × 2), and a few others; under D1's 100 parameters. */
+export const LIMITS = { banks: 100, exercisesPerBank: 300, images: 2000, imagesPerExercise: 60, imageBytes: 400_000 };
 export const IMAGE_BASE = '/api/images';
 export const imageUrl = (id: string): string => `${IMAGE_BASE}/${id}`;
 
@@ -222,9 +223,9 @@ export function readExercise(b: Body) {
     dosage: d, ratio: readRatio(b.ratio), doseNote: clip(b.doseNote, 300), doseTodo: b.doseTodo === true, extKey: clip(b.extKey, 80)
   };
 }
-/** The image ids given that are the account's, in order, at most 8. */
+/** The image ids given that are the account's, in order, at most LIMITS.imagesPerExercise. */
 async function ownImages(env: Env, owner: string, raw: unknown): Promise<string[]> {
-  const ids = Array.isArray(raw) ? [...new Set(raw.map(String))].slice(0, 8) : [];
+  const ids = Array.isArray(raw) ? [...new Set(raw.map(String))].slice(0, LIMITS.imagesPerExercise) : [];
   if (!ids.length) return [];
   const mine = new Set((await env.DB.prepare(`SELECT id FROM images WHERE owner=? AND id IN (${placeholders(ids.length)})`).bind(owner, ...ids).all<{ id: string }>()).results.map(r => r.id));
   return ids.filter(id => mine.has(id));
