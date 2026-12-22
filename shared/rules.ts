@@ -5,10 +5,28 @@ export const POSITIONS = ['lying', 'sitting', 'standing', 'floor', 'other'] as c
 export type Position = typeof POSITIONS[number];
 export const isPosition = (x: unknown): x is Position => (POSITIONS as readonly unknown[]).includes(x);
 
-/** Whom a picture shows, for the pictures drawn once per person; also whom an account wants to see. */
-export const FIGURES = ['woman', 'man'] as const;
-export type Figure = typeof FIGURES[number];
-export const isFigure = (x: unknown): x is Figure => (FIGURES as readonly unknown[]).includes(x);
+/** The people the Banques Pep's pictures are drawn with (« personas »): a woman, a man or an androgynous person, each young,
+ *  adult or senior, always in the same clothes (scripts/pep-banks.mjs). Each account picks the one it sees. */
+export const GENDERS = ['woman', 'man', 'neutral'] as const;
+export const AGES = ['young', 'adult', 'senior'] as const;
+export const PERSONAS = GENDERS.flatMap(g => AGES.map(a => `${g}-${a}` as const));
+export type Persona = typeof PERSONAS[number];
+export const isPersona = (x: unknown): x is Persona => (PERSONAS as readonly unknown[]).includes(x);
+/** Whom an account sees when it chose nobody. */
+export const DEFAULT_PERSONA: Persona = 'neutral-adult';
+/** The personas to show in place of one an exercise has no picture of: the same person at another age (adult first),
+ *  then the same age for another person, then the others. */
+export function personaOrder(p: Persona): Persona[] {
+  const [g, a] = p.split('-') as [string, string];
+  const near = (x: Persona): number => { const [xg, xa] = x.split('-'); return x === p ? 0 : xg === g ? (xa === 'adult' ? 1 : 2) : xa === a ? 3 : 4; };
+  return [...PERSONAS].sort((x, y) => near(x) - near(y));
+}
+/** A picture's step in its exercise's sequence (1 to 9), or null. */
+export const readStep = (x: unknown): number | null => (Number.isInteger(x) && (x as number) >= 1 && (x as number) <= 9 ? x as number : null);
+/** The side a picture shows (1, or 2 for the other side), or null. */
+export const readSide = (x: unknown): 1 | 2 | null => (x === 1 || x === 2 ? x : null);
+/** What tells a picture drawn once per person from the others of its exercise: whom, which step, which side. */
+export const pictureKey = (p: { persona?: unknown; step?: unknown; side?: unknown }): string => `${p.persona}|${readStep(p.step) ?? ''}|${readSide(p.side) ?? ''}`;
 
 export const SLOTS = ['morning', 'noon', 'evening'] as const;
 export type Slot = typeof SLOTS[number];

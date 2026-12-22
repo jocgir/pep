@@ -9,8 +9,9 @@ import { top, footer, fatal } from './layout.ts';
 import { getSession, navLinks, forget, loginUrl } from './session.ts';
 import { go } from './nav.ts';
 import { lang, tx, h } from './lang.ts';
-import { wantFigure } from './show.ts';
-import { isFigure, isLoadUnit, unitOf, type Figure, type LoadUnit } from '../../shared/rules.ts';
+import { wantPersona } from './show.ts';
+import { AGES, DEFAULT_PERSONA, GENDERS, isPersona, isLoadUnit, unitOf, type Persona, type LoadUnit } from '../../shared/rules.ts';
+import type { MessageKey } from './lang.ts';
 import { wantUnit } from './units.ts';
 import type { SessionView } from '../../shared/api.ts';
 
@@ -31,14 +32,16 @@ async function changed(): Promise<void> {
   if (typeof s === 'object' && bar && location.hash.startsWith('#account')) bar.outerHTML = top(navLinks(s, 'account'));
 }
 
-/** Pep's own choices, under « My account »: whom the exercises' pictures show. */
+/** Pep's own choices, under « My account »: whom the exercises' pictures show, one of the personas (a table: a row for
+ *  each person, a column for each age). */
 function prefs(s: SessionView): string {
-  const opt = (v: Figure | null, label: string): string =>
-    `<label class="row" style="gap:8px"><input type="radio" name="figure" value="${esc(v ?? '')}"${(s.figure ?? null) === v ? ' checked' : ''} style="width:20px;height:20px">${label}</label>`;
+  const now = s.persona ?? DEFAULT_PERSONA;
+  const cell = (p: Persona): string => `<label class="persona"><input type="radio" name="persona" value="${esc(p)}"${now === p ? ' checked' : ''}>
+    <span>${h(`persona.${p.split('-')[1]}` as MessageKey)}</span></label>`;
   const unitOpt = (v: LoadUnit | null, label: string): string =>
     `<label class="row" style="gap:8px"><input type="radio" name="unit" value="${esc(v ?? '')}"${(s.unit ?? null) === v ? ' checked' : ''} style="width:20px;height:20px">${label}</label>`;
-  return `<section class="card mt" id="prefs"><h2>${h('prefs.figure.title')}</h2><p class="hint">${h('prefs.figure.hint')}</p>
-    <div class="row" style="gap:18px">${opt('woman', h('prefs.figure.woman'))}${opt('man', h('prefs.figure.man'))}${opt(null, h('prefs.figure.both'))}</div>
+  return `<section class="card mt" id="prefs"><h2>${h('persona.title')}</h2><p class="hint">${h('persona.hint')}</p>
+    <div class="personas">${GENDERS.map(g => `<div class="personaRow"><b>${h(`persona.${g}` as MessageKey)}</b>${AGES.map(a => cell(`${g}-${a}`)).join('')}</div>`).join('')}</div>
     <h2 class="mt">${h('prefs.unit.title')}</h2><p class="hint">${h('prefs.unit.hint')}</p>
     <div class="row" style="gap:18px">${unitOpt('kg', h('prefs.unit.kg'))}${unitOpt('lb', h('prefs.unit.lb'))}${unitOpt(null, h('prefs.unit.auto', { unit: unitOf(navigator.language) }))}</div></section>`;
 }
@@ -56,7 +59,7 @@ export async function viewAccount(): Promise<void> {
     const i = e.target as HTMLInputElement, v = i.value;
     try {
       if (i.name === 'unit') { const u: LoadUnit | null = isLoadUnit(v) ? v : null; await api('PUT', '/prefs', { unit: u }); wantUnit(u); }
-      else { const figure: Figure | null = isFigure(v) ? v : null; await api('PUT', '/prefs', { figure }); wantFigure(figure); }
+      else { const persona: Persona | null = isPersona(v) ? v : null; await api('PUT', '/prefs', { persona }); wantPersona(persona); }
       forget(); toast(tx('prefs.saved'));
     }
     catch (err) { oops(err); }

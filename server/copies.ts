@@ -44,8 +44,8 @@ async function copyExercises(env: Env, account: string, bank: string, rows: Exer
   if ((n ?? 0) + images.length > LIMITS.images) fail(403, 'image.tooMany', { max: LIMITS.images });
   const newImage = new Map(images.map(id => [id, rid(16)]));
   // The bytes are copied in the database: nothing goes through this request.
-  for (const [old, id] of newImage) stmts.push(env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, figure, created)
-    SELECT ?, ?, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, figure, ? FROM images WHERE id=?`).bind(id, account, t0, old));
+  for (const [old, id] of newImage) stmts.push(env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, persona, step, side, created)
+    SELECT ?, ?, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, persona, step, side, ? FROM images WHERE id=?`).bind(id, account, t0, old));
   for (const [i, r] of rows.entries()) stmts.push(env.DB.prepare(`INSERT INTO exercises (id, bank_id, ${COLS}, created, updated)
     SELECT ?, ?, ?, name, description, warning, caption, note, source, position, video_url, reps, hold, rest, sets, set_rest, duration, load, ratio, dose_note, dose_todo, ext_key, i18n, tags, ?, ? FROM exercises WHERE id=?`)
     .bind(ids.get(r.id), bank, i, t0, t0, r.id));

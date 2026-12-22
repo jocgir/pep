@@ -9,7 +9,7 @@
 import type { BankSummary, BankView, ExerciseView, HomeView, ImageSource, ImageView } from '../shared/api.ts';
 import type { Lang } from 'descaps-common';
 import { locale } from 'descaps-common/i18n';
-import { POSITIONS, isPosition, isFigure, readDosage, readRatio, type Dosage } from '../shared/rules.ts';
+import { POSITIONS, isPosition, isPersona, readStep, readSide, readDosage, readRatio, type Dosage } from '../shared/rules.ts';
 import { json, fail, clip, rid, now, safeUrl, placeholders, parseJson } from './util.ts';
 import { needAccount, isEditor } from './account.ts';
 import { reach, readBank as readableBank, accessOf, chosenShares, shareStmts, unshareStmt, sharedLists } from './sharing.ts';
@@ -44,9 +44,10 @@ export function readSource(raw: unknown): ImageSource {
 const sourceOf = (r: ImageRow): ImageSource => ({ kind: r.source_kind === 'external' ? 'external' : 'own', title: r.source_title,
   publisher: r.source_publisher, url: r.source_url, note: r.source_note });
 const imageView = (r: ImageRow): ImageView => ({ id: r.id, url: imageUrl(r.id), fit: r.fit === 'contain' ? 'contain' : 'cover', source: sourceOf(r),
-  rightsConfirmed: !!r.public_rights_confirmed_at, figure: isFigure(r.figure) ? r.figure : null });
+  rightsConfirmed: !!r.public_rights_confirmed_at, persona: isPersona(r.persona) ? r.persona : null,
+  step: isPersona(r.persona) ? readStep(r.step) : null, side: isPersona(r.persona) ? readSide(r.side) : null });
 
-/** POST /api/images: { data: a data URL, fit?, source?, figure? } → { id }. The type is read from the bytes. */
+/** POST /api/images: { data: a data URL, fit?, source?, persona?, step?, side? } → { id }. The type is read from the bytes. */
 export async function createImage(env: Env, req: Request, b: Body): Promise<Response> {
   const owner = await needAccount(env, req);
   return json({ id: await saveImage(env, owner, b) });
@@ -62,9 +63,9 @@ export async function saveImage(env: Env, owner: string, b: Body): Promise<strin
   const n = await env.DB.prepare('SELECT COUNT(*) n FROM images WHERE owner=?').bind(owner).first<number>('n');
   if ((n ?? 0) >= LIMITS.images) fail(403, 'image.tooMany', { max: LIMITS.images });
   const s = readSource(b.source), id = rid(16);
-  await env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, figure, created)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, owner, type, bytes, b.fit === 'contain' ? 'contain' : 'cover', s.kind, s.title, s.publisher, s.url, s.note,
-    isFigure(b.figure) ? b.figure : null, now()).run();
+  await env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, persona, step, side, created)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(id, owner, type, bytes, b.fit === 'contain' ? 'contain' : 'cover', s.kind, s.title, s.publisher, s.url, s.note,
+    isPersona(b.persona) ? b.persona : null, isPersona(b.persona) ? readStep(b.step) : null, isPersona(b.persona) ? readSide(b.side) : null, now()).run();
   return id;
 }
 /** PUT /api/images/:id: its fit and source (the owner only). `confirmRights: true` records that the owner confirms
@@ -196,7 +197,7 @@ export async function exerciseViews(env: Env, rows: ExerciseRow[]): Promise<Exer
   // D1 takes at most 100 bound values per statement.
   for (let i = 0; i < rows.length; i += 90) {
     const ids = rows.slice(i, i + 90).map(r => r.id);
-    const r = await env.DB.prepare(`SELECT x.exercise_id, i.id, i.owner, i.type, i.fit, i.source_kind, i.source_title, i.source_publisher, i.source_url, i.source_note, i.public_rights_confirmed_at, i.figure
+    const r = await env.DB.prepare(`SELECT x.exercise_id, i.id, i.owner, i.type, i.fit, i.source_kind, i.source_title, i.source_publisher, i.source_url, i.source_note, i.public_rights_confirmed_at, i.persona, i.step, i.side
       FROM exercise_images x JOIN images i ON i.id=x.image_id WHERE x.exercise_id IN (${placeholders(ids.length)}) ORDER BY x.pos`).bind(...ids).all<ImageRow & { exercise_id: string }>();
     for (const row of r.results) imgs.set(row.exercise_id, [...(imgs.get(row.exercise_id) || []), imageView(row)]);
   }

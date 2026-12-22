@@ -1,7 +1,7 @@
 // How exercises are shown, in every view: their images with their source, their dosage as chips, thumbnails, the
 // names of positions, slots and days.
 import type { Access, ExerciseView, ImageView, ItemView } from '../../shared/api.ts';
-import { DOSAGE_FIELDS, effective, hasOwn, type Dosage, type DosageField, type Figure, type Position, type Slot } from '../../shared/rules.ts';
+import { DEFAULT_PERSONA, personaOrder, DOSAGE_FIELDS, effective, hasOwn, type Dosage, type DosageField, type Persona, type Position, type Slot } from '../../shared/rules.ts';
 import { formatList, formatNumber, locale } from 'descaps-common/i18n';
 import { feltText, loadText } from './units.ts';
 import { esc } from './dom.ts';
@@ -103,29 +103,76 @@ export function sourceLine(img: ImageView): string {
   return h('source.external', { what: what || tx('source.unknown') }) + link + (s.note ? ' · ' + esc(s.note) : '');
 }
 /** Whom the account wants the pictures to show (its session says), or null: everyone. */
-let wanted: Figure | null = null;
-export const wantFigure = (f: Figure | null): void => { wanted = f; };
-/** An exercise's pictures for the account. When some show a person (a woman, a man), only those are shown: the drawing
- *  they were made from is there for exercises without them. Of those, the account's choice; both when it has none. */
+let wanted: Persona = DEFAULT_PERSONA;
+export const wantPersona = (p: Persona | null): void => { wanted = p ?? DEFAULT_PERSONA; };
+/** An exercise's pictures for the account. When some show a persona, only those of one persona are shown: the one the
+ *  account chose, else the nearest one there is (personaOrder); the drawing they were made from is never shown then. In
+ *  order: the first side's steps, then the other side's. */
 export function picturesFor(images: ImageView[]): ImageView[] {
-  const people = images.filter(i => i.figure);
+  const people = images.filter(i => i.persona);
   if (!people.length) return images;
-  const mine = wanted ? people.filter(i => i.figure === wanted) : people;
-  return mine.length ? mine : people;
+  const who = personaOrder(wanted).find(p => people.some(i => i.persona === p));
+  return people.filter(i => i.persona === who).map((img, i) => ({ img, i }))
+    .sort((a, b) => (a.img.side ?? 1) - (b.img.side ?? 1) || (a.img.step ?? 0) - (b.img.step ?? 0) || a.i - b.i).map(x => x.img);
 }
-/** An exercise's images, each with its source under it; a placeholder figure when it has none. */
+/** What a picture of a sequence shows: its step (the start, the end, or its number) and, when there are two, its side. */
+function stepLabel(img: ImageView, all: ImageView[]): string {
+  const steps = Math.max(...all.filter(i => (i.side ?? 1) === (img.side ?? 1)).map(i => i.step ?? 0));
+  const step = !img.step || steps < 2 ? '' : steps === 2 ? tx(img.step === 1 ? 'pic.start' : 'pic.end') : tx('pic.step', { n: img.step });
+  const side = all.some(i => i.side === 2) ? tx(img.side === 2 ? 'pic.side2' : 'pic.side1') : '';
+  return [step, side].filter(Boolean).join(' · ');
+}
+const figureHtml = (ex: ExerciseView, img: ImageView): string => `<figure><div class="pic"><img class="${img.fit === 'contain' ? 'fit' : ''}" src="${esc(img.url)}" alt="${esc(ex.name)}" loading="lazy"></div>
+    <figcaption>${sourceLine(img)}</figcaption></figure>`;
+/** A person's pictures of an exercise done in steps or on each side: one frame at a time, in turn (a touch shows the
+ *  next and stops it), its step and side named on it; side by side for those who prefer less motion (style.css). */
+function sequence(ex: ExerciseView, imgs: ImageView[]): string {
+  if (imgs.length < 2) return imgs.map(img => figureHtml(ex, img)).join('');
+  const labels = imgs.map(img => stepLabel(img, imgs));
+  return `<figure><div class="pic seq" role="button" tabindex="0" aria-label="${esc(tx('pic.next'))}">${imgs.map((img, i) =>
+    `<img class="${img.fit === 'contain' ? 'fit' : ''}${i ? '' : ' on'}" src="${esc(img.url)}" alt="${esc(ex.name + (labels[i] ? ' – ' + labels[i] : ''))}" data-label="${esc(labels[i])}" loading="lazy">`).join('')}
+    <span class="seqLabel">${esc(labels[0])}</span></div><figcaption>${sourceLine(imgs[0]!)}</figcaption></figure>`;
+}
+/** An exercise's images, each with its source under it; a placeholder persona when it has none. A persona's pictures
+ *  of several steps or sides make one sequence. */
 export function pictures(ex: ExerciseView, all = true): string {
   const imgs = picturesFor(ex.images);
   if (!imgs.length) return `<div class="pic none">${NO_PIC}</div>`;
-  return `<div class="pics">${(all ? imgs : imgs.slice(0, 1)).map(img => `<figure><div class="pic"><img class="${img.fit === 'contain' ? 'fit' : ''}" src="${esc(img.url)}" alt="${esc(ex.name)}" loading="lazy"></div>
-    <figcaption>${sourceLine(img)}</figcaption></figure>`).join('')}</div>`;
+  if (imgs.some(i => i.step || i.side)) return `<div class="pics">${sequence(ex, imgs)}</div>`;
+  return `<div class="pics">${(all ? imgs : imgs.slice(0, 1)).map(img => figureHtml(ex, img)).join('')}</div>`;
 }
-/** A small picture for lists (its source is shown on the exercise itself). */
+/** A small picture for lists (its source is shown on the exercise itself): for a sequence, the position reached. */
 export function thumb(ex: ExerciseView): string {
-  const img = picturesFor(ex.images)[0];
+  const imgs = picturesFor(ex.images), first = imgs.filter(i => i.side !== 2);
+  const img = imgs.some(i => i.step) ? first[first.length - 1] ?? imgs[0] : imgs[0];
   return img ? `<span class="th"><img class="${img.fit === 'contain' ? '' : 'ph'}" src="${esc(img.url)}" alt="" loading="lazy"></span>`
     : `<span class="th none">${NO_PIC}</span>`;
 }
+
+// The sequences turn by themselves, every few seconds (not when the page is hidden, nor for those who prefer less motion);
+// a touch (or Enter) shows the next picture and stops that one.
+const SEQ_MS = 2000;
+function nextFrame(s: Element): void {
+  const imgs = [...s.querySelectorAll<HTMLImageElement>('img')], i = imgs.findIndex(x => x.classList.contains('on'));
+  imgs[i]?.classList.remove('on');
+  const n = imgs[(i + 1) % imgs.length]!;
+  n.classList.add('on');
+  const label = s.querySelector('.seqLabel');
+  if (label) label.textContent = n.dataset.label ?? '';
+}
+setInterval(() => {
+  if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.seq:not(.held)').forEach(nextFrame);
+}, SEQ_MS);
+const touch = (e: Event): void => {
+  const s = (e.target as Element | null)?.closest?.('.seq');
+  if (!s || (e instanceof KeyboardEvent && e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault();
+  s.classList.add('held');
+  nextFrame(s);
+};
+document.addEventListener('click', touch);
+document.addEventListener('keydown', touch);
 
 /** A program's or a bank's notes: paragraphs, and lines starting with « - » as a list. */
 export function notes(text: string): string {

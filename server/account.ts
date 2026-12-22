@@ -5,7 +5,7 @@
 import type { SessionView } from '../shared/api.ts';
 import { appImageIds, imageUrl, isLang, needsEmail, sessionAccount, sessionCookies, setAccountLang, type Lang, type SessionAccount } from 'descaps-common';
 import { json, fail, now } from './util.ts';
-import { isFigure, isLoadUnit, type Figure, type LoadUnit } from '../shared/rules.ts';
+import { isPersona, isLoadUnit, type Persona, type LoadUnit } from '../shared/rules.ts';
 import { IMAGE_BASE } from './auth.ts';
 import type { Body, Env } from './types.ts';
 
@@ -29,7 +29,7 @@ export const accountsOn = (env: Env): boolean => !!(env.PL && env.ACCOUNTS_SECRE
 /** GET /api/session */
 export async function sessionView(env: Env, req: Request, _lang: Lang): Promise<Response> {
   const out: SessionView = { enabled: accountsOn(env), site: env.PEP_URL || null, signedIn: false, email: null, lang: null,
-    password: false, needsEmail: false, image: null, account: null, editor: false, figure: null, unit: null };
+    password: false, needsEmail: false, image: null, account: null, editor: false, persona: null, unit: null };
   const a = await signedIn(env, req);
   if (!a || !env.PL) return json(out);
   out.signedIn = true;
@@ -40,7 +40,7 @@ export async function sessionView(env: Env, req: Request, _lang: Lang): Promise<
   out.password = a.password;
   out.needsEmail = await needsEmail(env.PL, a.id);
   const prefs = await prefsOf(env, a.id);
-  out.figure = prefs.figure;
+  out.persona = prefs.persona;
   out.unit = prefs.unit;
   const image = (await appImageIds(env.PL, [a.id], 'pep'))[a.id];
   out.image = image ? imageUrl(IMAGE_BASE, image) : null;
@@ -49,20 +49,20 @@ export async function sessionView(env: Env, req: Request, _lang: Lang): Promise<
   if (a.refresh) for (const c of sessionCookies(req, a.token, env.COOKIE_DOMAIN)) r.headers.append('set-cookie', c);
   return r;
 }
-/** The account's choices: whom the exercises' pictures show (null: everyone), and the unit of loads (null: by language). */
-export async function prefsOf(env: Env, account: string): Promise<{ figure: Figure | null; unit: LoadUnit | null }> {
-  const r = await env.DB.prepare('SELECT figure, unit FROM account_prefs WHERE account=?').bind(account).first<{ figure: string | null; unit: string | null }>();
-  return { figure: isFigure(r?.figure) ? r.figure : null, unit: isLoadUnit(r?.unit) ? r.unit : null };
+/** The account's choices: the persona the exercises' pictures show (null: the default one, shared/rules.ts), and the unit of loads (null: by language). */
+export async function prefsOf(env: Env, account: string): Promise<{ persona: Persona | null; unit: LoadUnit | null }> {
+  const r = await env.DB.prepare('SELECT persona, unit FROM account_prefs WHERE account=?').bind(account).first<{ persona: string | null; unit: string | null }>();
+  return { persona: isPersona(r?.persona) ? r.persona : null, unit: isLoadUnit(r?.unit) ? r.unit : null };
 }
-/** PUT /api/prefs: { figure?: 'woman' | 'man' | null, unit?: 'kg' | 'lb' | null }, the account's choices; one left out is kept. */
+/** PUT /api/prefs: { persona?: one of PERSONAS or null for the default, unit?: 'kg' | 'lb' | null }, the account's choices; one left out is kept. */
 export async function savePrefs(env: Env, req: Request, b: Body): Promise<Response> {
   const a = await needAccount(env, req);
   const cur = await prefsOf(env, a);
-  if (b.figure !== undefined && b.figure !== null && !isFigure(b.figure)) fail(400, 'prefs.bad');
+  if (b.persona !== undefined && b.persona !== null && !isPersona(b.persona)) fail(400, 'prefs.bad');
   if (b.unit !== undefined && b.unit !== null && !isLoadUnit(b.unit)) fail(400, 'prefs.bad');
-  const p = { figure: b.figure === undefined ? cur.figure : b.figure as Figure | null, unit: b.unit === undefined ? cur.unit : b.unit as LoadUnit | null };
-  await env.DB.prepare(`INSERT INTO account_prefs (account, figure, unit, updated) VALUES (?,?,?,?)
-    ON CONFLICT(account) DO UPDATE SET figure=excluded.figure, unit=excluded.unit, updated=excluded.updated`).bind(a, p.figure, p.unit, now()).run();
+  const p = { persona: b.persona === undefined ? cur.persona : b.persona as Persona | null, unit: b.unit === undefined ? cur.unit : b.unit as LoadUnit | null };
+  await env.DB.prepare(`INSERT INTO account_prefs (account, persona, unit, updated) VALUES (?,?,?,?)
+    ON CONFLICT(account) DO UPDATE SET persona=excluded.persona, unit=excluded.unit, updated=excluded.updated`).bind(a, p.persona, p.unit, now()).run();
   return json(p);
 }
 /** PUT /api/lang: keeps the language chosen on the account, so it follows the person to their other devices and apps. */
