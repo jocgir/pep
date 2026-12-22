@@ -14,10 +14,22 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
+/** A page in place of a file: Cloudflare Pages answers a path it does not know with index.html and a 200, so a script
+ *  asked for while a deploy spreads can come back as HTML. It is never kept, nor used if an older worker kept it. */
+const isWrongFile = (req, res) => {
+  const url = new URL(req.url);
+  return url.origin === self.location.origin && /\.(?!html$)[a-z0-9]+$/i.test(url.pathname) && /\btext\/html\b/i.test(res.headers.get('Content-Type') || '');
+};
+/** A file from the network; around the browser's own cache when that one holds a page in its place. */
+const getFile = async req => {
+  const res = await fetch(req);
+  return isWrongFile(req, res) ? fetch(new Request(req.url, { cache: 'reload' })) : res;
+};
+
 /** Keeps a response, replacing older versions of the same file (same path, another ?v=). */
 async function keep(req, res) {
   // The fonts' stylesheet comes opaque (no CORS): kept too.
-  if (!res || (!res.ok && res.type !== 'opaque')) return res;
+  if (!res || (!res.ok && res.type !== 'opaque') || isWrongFile(req, res)) return res;
   const c = await caches.open(CACHE);
   const url = new URL(req.url);
   if (url.origin === location.origin && url.search) {
@@ -43,9 +55,9 @@ self.addEventListener('fetch', e => {
   const own = url.origin === location.origin;
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!own && !fonts) return;
-  const fresh = fetch(req).then(res => keep(req, res));
+  const fresh = getFile(req).then(res => keep(req, res));
   e.waitUntil(fresh.catch(() => {}));
-  e.respondWith(caches.match(req).then(hit => hit || fresh));
+  e.respondWith(caches.match(req).then(hit => hit && !isWrongFile(req, hit) ? hit : fresh));
 });
 
 // A reminder: { title, body, url, tag } (server/reminders.ts), encrypted for this browser; its push service decrypts it here.
