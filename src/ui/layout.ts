@@ -4,6 +4,7 @@ import { app, esc } from './dom.ts';
 import { langPicker } from 'descaps-common/ui';
 import { appSwitcher } from 'descaps-common/ui/apps';
 import { h, tx, lang } from './lang.ts';
+import { accountSlot } from './session.ts';
 import { isOffline } from './session.ts';
 
 /** The big drawing: someone stretching, arms up, next to a timer ring. */
@@ -27,7 +28,7 @@ const langMenu = (): string => langPicker(lang(), { label: tx('layout.language')
 /** The top bar: the logo, which opens the other apps of descaps.ca (descaps-common/ui/apps; Pep's home first), links or
  *  buttons on the right and, on the welcome page, the hero below it. */
 export const top = (inner = '', hero = ''): string =>
-  `<header class="top"><nav class="nav">${appSwitcher('pep', { lang: lang(), logo: LOGO + h('layout.appName'), home: '#', className: 'brand' })}${inner}${langMenu()}</nav>${hero}</header>`;
+  `<header class="top"><nav class="nav">${appSwitcher('pep', { lang: lang(), logo: LOGO + h('layout.appName'), home: '#', className: 'brand' })}${inner}${langMenu()}${accountSlot()}</nav>${hero}</header>`;
 /** The footer: the health notice. */
 export const footer = (): string => `<footer><p class="health">${h('health.short')}</p>${h('layout.footer')}</footer>`;
 /** The banner shown offline. */
