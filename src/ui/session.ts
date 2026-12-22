@@ -4,6 +4,7 @@
 // descaps.ca is valid here too.
 // Offline, the last session read on this device is used (kept in localStorage), so the day's exercises, the timer
 // and check-offs still work; the page says it is offline.
+import { signOut } from 'descaps-common/ui/signin';
 import type { SessionView } from '../../shared/api.ts';
 import { api } from './api.ts';
 import { app, esc } from './dom.ts';
@@ -64,7 +65,7 @@ export const forget = (): void => { session = null; };
  *  This device forgets its copy of the session and of the programs, and stops getting the account's reminders. */
 export async function signOutNow(): Promise<void> {
   await pushOff();
-  await api('POST', '/auth/signout', {}).catch(() => {});
+  await signOut('/api/auth');
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('pep:')) localStorage.removeItem(k); } catch {}
   session = null;
   go('');
