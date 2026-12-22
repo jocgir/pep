@@ -8,7 +8,7 @@
 // pictures, then their ids (`addImages`): a new version takes the old one's place, a missing one goes first, and one
 // the file no longer has leaves (morePictures). Nothing else changes.
 import type { Imported } from '../shared/api.ts';
-import { json, fail, clip, rid } from './util.ts';
+import { json, fail, clip, rid, placeholders } from './util.ts';
 import { needAccount } from './account.ts';
 import { insertBank, exerciseStmts, LIMITS } from './library.ts';
 import { insertProgram } from './programs.ts';
@@ -110,12 +110,21 @@ async function morePictures(env: Env, owner: string, bank: string, b: Body): Pro
   if (!b.addImages || typeof b.addImages !== 'object') return { missing, pictured: 0 };
   let pictured = 0;
   const stmts: D1PreparedStatement[] = [], dropped: string[] = [];
-  for (const [key, ids] of Object.entries(b.addImages as Record<string, unknown>)) {
-    const x = byKey.get(key);
-    if (!x || !Array.isArray(ids)) continue;
+  const adds = Object.entries(b.addImages as Record<string, unknown>).flatMap(([key, ids]) => byKey.has(key) && Array.isArray(ids)
+    ? [{ key, ids: ids.filter((v): v is string => typeof v === 'string').slice(0, LIMITS.imagesPerExercise) }] : []);
+  // Read together: a bank brings hundreds of pictures, and a request may make only so many queries.
+  const sent = new Map<string, { persona: string | null; step: number | null; side: number | null }>();
+  const all = [...new Set(adds.flatMap(a => a.ids))];
+  for (let i = 0; i < all.length; i += 90) {
+    const part = all.slice(i, i + 90);
+    for (const r of (await env.DB.prepare(`SELECT id, persona, step, side FROM images WHERE owner=? AND id IN (${placeholders(part.length)})`).bind(owner, ...part)
+      .all<{ id: string; persona: string | null; step: number | null; side: number | null }>()).results) sent.set(r.id, r);
+  }
+  for (const { key, ids } of adds) {
+    const x = byKey.get(key)!;
     const take: string[] = [], done = new Set<string>();
-    for (const id of ids.filter((v): v is string => typeof v === 'string').slice(0, 40)) {
-      const r = await env.DB.prepare('SELECT persona, step, side FROM images WHERE id=? AND owner=?').bind(id, owner).first<{ persona: string | null; step: number | null; side: number | null }>();
+    for (const id of ids) {
+      const r = sent.get(id);
       if (!r || !isPersona(r.persona)) continue;
       const k = pictureKey(r);
       if (done.has(k)) continue;

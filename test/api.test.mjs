@@ -537,6 +537,25 @@ test('pictures drawn once per person: each account chooses whom it sees; importi
   assert.equal((await ok('GET', '/session', null, BEN)).persona, null);
 });
 
+test('a whole set of pictures (every persona, step and side) survives a first import, an edit and a second import', async () => {
+  const people = ['woman', 'man', 'neutral'].flatMap(g => ['young', 'adult', 'senior'].map(a => `${g}-${a}`));
+  const svg = text => 'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"><text>${text}</text></svg>`).toString('base64');
+  const set = v => people.flatMap(persona => [1, 2].flatMap(side => [1, 2].map(step => ({ data: svg(`${v}${persona}${step}${side}`), fit: 'contain', persona, step, side }))));
+  const up = list => Promise.all(list.map(async i => (await ok('POST', '/images', i, BEN)).id));
+  const file = { format: 'pep-bank/1', origin: 'test-whole-set', bank: { name: 'Toutes les images' } };
+  const keys = ['w:1', 'w:2', 'w:3'], first = await up([...set('a'), { data: svg('drawing'), fit: 'contain' }]);
+  const r = await ok('POST', '/import', { ...file, exercises: keys.map((extKey, i) => ({ name: extKey, extKey, images: i ? [] : first })) }, BEN);
+  const read = async () => (await ok('GET', '/banks/' + r.bank, null, BEN)).exercises;
+  const [e] = await read();
+  assert.deepEqual(e.images.map(i => i.id), first, 'the first import keeps all 37');
+  await ok('PUT', '/exercises/' + e.id, { ...e, ...e.dosage, name: 'Autre nom', images: e.images.map(i => i.id) }, BEN);
+  assert.equal((await read())[0].images.length, 37, 'so does an edit');
+  // More pictures than one query may name (100).
+  const addImages = Object.fromEntries(await Promise.all(keys.map(async k => [k, await up(set('b' + k))])));
+  assert.equal((await ok('POST', '/import', { ...file, onlyIfImported: true, exercises: [], addImages }, BEN)).pictured, 108);
+  assert.deepEqual((await read()).map(x => x.images.length), [37, 36, 36]);
+});
+
 test('reminders: a device turns them on with its subscription, renews and turns them off; nobody else sees them', async () => {
   // A browser's subscription to a push service (made-up endpoint, real keys).
   const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
