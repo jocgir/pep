@@ -4,13 +4,14 @@
 // descaps.ca is valid here too.
 // Offline, the last session read on this device is used (kept in localStorage), so the day's exercises, the timer
 // and check-offs still work; the page says it is offline.
+import { accountMenu } from 'descaps-common/ui/account-menu';
 import { signOut } from 'descaps-common/ui/signin';
 import type { SessionView } from '../../shared/api.ts';
 import { api } from './api.ts';
 import { app, esc } from './dom.ts';
 import { go } from './nav.ts';
 import { pushOff } from './push.ts';
-import { h, lang, choose, useLang } from './lang.ts';
+import { h, tx, lang, choose, useLang } from './lang.ts';
 
 const KEEP = 'pep:session';
 let session: SessionView | null = null;
@@ -71,30 +72,28 @@ export async function signOutNow(): Promise<void> {
   go('');
 }
 // Every « Sign out » (the account menu's, the account page's): one handler.
-// The account menu closes on a click elsewhere.
 app.addEventListener('click', e => {
   const t = e.target as Element;
-  for (const m of document.querySelectorAll<HTMLDetailsElement>('details.menu[open]')) if (!m.contains(t)) m.open = false;
   if (!t.closest('[data-signout]')) return;
   e.preventDefault();
   signOutNow();
 });
 
-/** The account menu of the top bar: the account's image for Pep (if any), who is signed in, My account, Reminders, Sign out. */
-function accountMenu(s: SessionView, on: boolean): string {
-  const face = s.image ? `<img class="face" src="${esc(s.image)}" alt="" width="28" height="28">` : '';
-  return `<details class="menu"><summary class="l${on ? ' on' : ''}${face ? ' has-face' : ''}" aria-label="${h('nav.accountMenu')}">${face}${h('nav.account')}</summary>
-    <div class="pop">${s.email ? `<p class="who">${esc(s.email)}</p>` : ''}
-    <a class="mi" href="#account"${on && location.hash.startsWith('#account') ? ' aria-current="page"' : ''}>${h('nav.account')}</a>
-    <a class="mi" href="#reminders"${location.hash.startsWith('#reminders') ? ' aria-current="page"' : ''}>${h('nav.reminders')}</a>
-    <button class="mi" type="button" data-signout>${h('nav.signOut')}</button></div></details>`;
+/** The account's menu, last in the top bar (descaps-common/ui/account-menu, the same in every app): My account,
+ *  Reminders, Sign out. Nothing signed out or offline. */
+export function accountSlot(): string {
+  if (!session?.signedIn || offline) return '';
+  return accountMenu({
+    lang: lang(), image: session.image, email: session.email,
+    account: { href: '#account', current: location.hash.startsWith('#account') },
+    items: [{ label: tx('nav.reminders'), href: '#reminders', current: location.hash.startsWith('#reminders') }],
+  });
 }
 
 export type Here = 'today' | 'programs' | 'banks' | 'groups' | 'account' | '';
-/** The top bar's links: today, programs, banks, groups and the account menu; or signing in. */
+/** The top bar's links: today, programs, banks and groups; or signing in. (The account menu: accountSlot().) */
 export function navLinks(s: SessionView | null, here: Here = ''): string {
   const a = (href: string, key: Parameters<typeof h>[0], on: boolean) => `<a class="l${on ? ' on' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${h(key)}</a>`;
-  if (s?.signedIn) return a('#', 'nav.today', here === 'today') + a('#programs', 'nav.programs', here === 'programs') + a('#banks', 'nav.banks', here === 'banks') + a('#groups', 'nav.groups', here === 'groups')
-    + (offline ? '' : accountMenu(s, here === 'account'));
+  if (s?.signedIn) return a('#', 'nav.today', here === 'today') + a('#programs', 'nav.programs', here === 'programs') + a('#banks', 'nav.banks', here === 'banks') + a('#groups', 'nav.groups', here === 'groups');
   return s?.enabled ? `<a class="btn sm" href="${esc(loginUrl())}">${h('nav.login')}</a>` : '';
 }
