@@ -1273,7 +1273,7 @@ function toDraw() {
         const had = out.get(name);
         if (had?.fig && JSON.stringify(had.fig) !== JSON.stringify(fig))
           problems.push(`picture ${name}: different drawings (${had.uses[0]}, ${b.file}:${e.key})`);
-        if (!had || !had.fig) out.set(name, { fig, look: LOOKS[name], uses: [...(had?.uses ?? [])] });
+        if (!had?.fig) out.set(name, { fig, look: LOOKS[name], uses: [...(had?.uses ?? [])] });
         out.get(name).uses.push(`${b.file}:${e.key}`);
       }
     }

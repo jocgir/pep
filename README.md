@@ -113,7 +113,10 @@ Then in Pep: **Banks → Import a bank from a file**, and choose `export/genou.j
 ```bash
 npm test
 npm run typecheck
+npm run lint
 ```
+
+`npm run lint` checks the code's style and common mistakes with [Biome](https://biomejs.dev) (`biome.json`); `npm run format` fixes what it can.
 
 - `test/rules.test.ts`: dosages and their limits, the timer's plan, days and weeks, which exercises are due, merging ticks from two devices.
 - `test/duration.test.ts`: how long an exercise takes for each kind of dosage, on one side or both, a session with its transitions (longer when the position changes), and a program's moments on a day and over a week.
@@ -144,4 +147,4 @@ The tests also run on GitHub for every PR.
 
 ## Contributing
 
-Fork, branch, then open a PR; `npm test` and `npm run typecheck` must pass. Never add real data (names, emails, health information) or pictures from documents to the repository: `test/` uses only made-up data. A new text gets a key in every catalog of its side, French first.
+Fork, branch, then open a PR; `npm test`, `npm run typecheck` and `npm run lint` must pass. Never add real data (names, emails, health information) or pictures from documents to the repository: `test/` uses only made-up data. A new text gets a key in every catalog of its side, French first.

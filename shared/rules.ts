@@ -60,7 +60,7 @@ export const emptyDosage = (): Dosage => ({ reps: null, hold: null, rest: null, 
 export function dosageValue(field: DosageField, raw: unknown): number | null {
   if (raw == null || raw === '') return null;
   const n = typeof raw === 'number' ? raw : Number(String(raw).trim().replace(',', '.'));
-  if (!isFinite(n) || n < 1) return null;
+  if (!Number.isFinite(n) || n < 1) return null;
   return Math.min(Math.round(n), DOSAGE_MAX[field]);
 }
 /** A dosage from untrusted input: each field checked, the others null. */
@@ -84,12 +84,12 @@ export const inUnit = (grams: number, unit: LoadUnit): number => Math.round((gra
 export function fromUnit(raw: unknown, unit: LoadUnit): number | null {
   if (raw == null || raw === '') return null;
   const n = typeof raw === 'number' ? raw : Number(String(raw).trim().replace(',', '.'));
-  return isFinite(n) && n > 0 ? Math.min(Math.round(n * GRAMS[unit]), DOSAGE_MAX.load) : null;
+  return Number.isFinite(n) && n > 0 ? Math.min(Math.round(n * GRAMS[unit]), DOSAGE_MAX.load) : null;
 }
 /** A machine's ratio (percent): of the stack's weight, how much the person really moves (a pulley at 90 %). */
 export function readRatio(raw: unknown): number | null {
   const n = Number(raw);
-  return raw == null || raw === '' || !isFinite(n) || n < 10 || n > 400 ? null : Math.round(n);
+  return raw == null || raw === '' || !Number.isFinite(n) || n < 10 || n > 400 ? null : Math.round(n);
 }
 /** The resistance really felt: the load set on the machine, by its ratio. */
 export const resistance = (load: number, ratio: number | null): number => (ratio ? Math.round((load * ratio) / 100) : load);

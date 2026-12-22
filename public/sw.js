@@ -101,7 +101,7 @@ self.addEventListener('push', e => {
 // Touching it: Pep's window, if one is open, goes to the day; else a new one opens there.
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || '/', location.origin).href;
+  const url = new URL(e.notification.data?.url || '/', location.origin).href;
   e.waitUntil(
     (async () => {
       const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
@@ -126,7 +126,7 @@ self.addEventListener('pushsubscriptionchange', e => {
   e.waitUntil(
     (async () => {
       const old = e.oldSubscription,
-        key = old && old.options && old.options.applicationServerKey;
+        key = old?.options?.applicationServerKey;
       const sub =
         e.newSubscription ||
         (key ? await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }) : null);

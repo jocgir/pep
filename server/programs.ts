@@ -307,7 +307,7 @@ export async function saveChecks(env: Env, req: Request, b: Body): Promise<Respo
         isDay(o.day) &&
         isSlot(o.slot) &&
         typeof o.at === 'string' &&
-        !isNaN(Date.parse(o.at as string)) &&
+        !Number.isNaN(Date.parse(o.at as string)) &&
         // The device's date may be a day off the server's; older check-offs may be synced late.
         (o.day as string) <= addDays(today, 1) &&
         (o.day as string) >= addDays(today, -CHECK_DAYS * 2),
