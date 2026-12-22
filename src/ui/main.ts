@@ -35,16 +35,33 @@ async function route(): Promise<void> {
   scrollTo(0, 0);
   // Each view sets its own handlers on #app.
   app.onclick = app.onchange = app.oninput = null;
-  if (q.has('signin')) { void viewSignIn(); return; }
-  if (q.has('account')) { void viewAccount(); return; }
+  if (q.has('signin')) {
+    void viewSignIn();
+    return;
+  }
+  if (q.has('account')) {
+    void viewAccount();
+    return;
+  }
   const s = await getSession();
   if (s === 'away') return;
-  if (s === 'down') { fatal(tx('common.serverDown')); return; }
-  if (!s.signedIn) { if (location.hash.length > 1) location.replace(loginUrl()); else void viewHome(s); return; }
+  if (s === 'down') {
+    fatal(tx('common.serverDown'));
+    return;
+  }
+  if (!s.signedIn) {
+    if (location.hash.length > 1) location.replace(loginUrl());
+    else void viewHome(s);
+    return;
+  }
   wantPersona(s.persona ?? null);
   wantUnit(s.unit ?? null);
   void sync();
-  const today = q.get('today'), program = q.get('program'), bank = q.get('bank'), exercise = q.get('exercise'), newEx = q.get('newexercise');
+  const today = q.get('today'),
+    program = q.get('program'),
+    bank = q.get('bank'),
+    exercise = q.get('exercise'),
+    newEx = q.get('newexercise');
   if (today) return viewToday(s, today);
   if (program) return viewProgram(s, program, q.get('tab'));
   if (bank) return viewBank(s, bank);
@@ -57,9 +74,15 @@ async function route(): Promise<void> {
   if (q.has('reminders')) return viewReminders(s);
   return viewHome(s);
 }
-setRouter(() => { void route(); });
-addEventListener('hashchange', () => { void route(); });
-const describe = (): void => { document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description')); };
+setRouter(() => {
+  void route();
+});
+addEventListener('hashchange', () => {
+  void route();
+});
+const describe = (): void => {
+  document.querySelector('meta[name="description"]')?.setAttribute('content', tx('layout.description'));
+};
 enableDrag();
 // The logo's menu of the other apps of descaps.ca.
 bindAppSwitchers();

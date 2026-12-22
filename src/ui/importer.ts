@@ -18,8 +18,13 @@ async function sha256(data: string): Promise<string> {
 }
 
 export function viewImport(s: SessionView): void {
-  if (isOffline()) { fatal(tx('offline.needed'), navLinks(s, 'banks')); return; }
-  app.innerHTML = top(navLinks(s, 'banks')) + `<main class="wrap narrow"><h1>${h('import.title')}</h1><p class="hint">${h('import.intro')}</p>
+  if (isOffline()) {
+    fatal(tx('offline.needed'), navLinks(s, 'banks'));
+    return;
+  }
+  app.innerHTML =
+    top(navLinks(s, 'banks')) +
+    `<main class="wrap narrow"><h1>${h('import.title')}</h1><p class="hint">${h('import.intro')}</p>
     <div class="card mt"><label class="btn">${h('import.pick')}<input type="file" id="file" accept="application/json,.json" hidden></label>
     <div id="what"></div></div></main>${footer()}`;
   title(tx('import.title'));
@@ -27,25 +32,40 @@ export function viewImport(s: SessionView): void {
     const file = (ev.target as HTMLInputElement).files?.[0];
     if (!file) return;
     let f: BankFile;
-    try { f = JSON.parse(await file.text()); if (f.format !== 'pep-bank/1' || !Array.isArray(f.exercises) || !f.bank?.name) throw new Error(); }
-    catch { $('#what').innerHTML = `<p class="err">${h('import.bad')}</p>`; return; }
+    try {
+      f = JSON.parse(await file.text());
+      if (f.format !== 'pep-bank/1' || !Array.isArray(f.exercises) || !f.bank?.name) throw new Error();
+    } catch {
+      $('#what').innerHTML = `<p class="err">${h('import.bad')}</p>`;
+      return;
+    }
     const imgs = f.exercises.reduce((n, e) => n + (e.images?.length ?? 0), 0);
-    const ext = f.exercises.flatMap(e => e.images ?? []).filter(i => typeof i === 'object' && (i as ImageInput).source?.kind === 'external').length;
-    $('#what').innerHTML = `<h2 class="mt">${esc(f.bank.name)}</h2>${f.bank.description ? `<p class="hint">${esc(f.bank.description)}</p>` : ''}
+    const ext = f.exercises
+      .flatMap(e => e.images ?? [])
+      .filter(i => typeof i === 'object' && (i as ImageInput).source?.kind === 'external').length;
+    $('#what').innerHTML =
+      `<h2 class="mt">${esc(f.bank.name)}</h2>${f.bank.description ? `<p class="hint">${esc(f.bank.description)}</p>` : ''}
       <p>${h('import.holds', { exercises: f.exercises.length, images: imgs, program: f.program ? 'yes' : 'no' })}</p>
       ${ext ? `<p class="hint">${h('import.sources', { n: ext })}</p>` : ''}
       <button type="button" class="btn big mt" id="go">${h('import.go')}</button><progress id="bar" value="0" max="${imgs + 1}" hidden></progress>`;
     $('#go').addEventListener('click', async () => {
-      const btn = $<HTMLButtonElement>('#go'), bar = $<HTMLProgressElement>('#bar');
-      btn.disabled = true; bar.hidden = false;
+      const btn = $<HTMLButtonElement>('#go'),
+        bar = $<HTMLProgressElement>('#bar');
+      btn.disabled = true;
+      bar.hidden = false;
       try {
         // Imported already? Then only what the bank lacks is sent: the server brings the file's tags to it, and says which of
         // its pictures drawn once per person (a woman, a man; maybe a step of a sequence, a side) its exercises lack or have
         // in another version (told by each picture's hash); those are sent, then put on them, and those the file no longer
         // has are taken away.
-        const pictures = async (e: (typeof f.exercises)[number]): Promise<{ persona: string; step: number | null; side: number | null; hash: string }[]> =>
-          Promise.all((e.images ?? []).flatMap(i => typeof i === 'object' && i.persona ? [i] : [])
-            .map(async i => ({ persona: i.persona!, step: i.step ?? null, side: i.side ?? null, hash: await sha256(i.data) })));
+        const pictures = async (
+          e: (typeof f.exercises)[number],
+        ): Promise<{ persona: string; step: number | null; side: number | null; hash: string }[]> =>
+          Promise.all(
+            (e.images ?? [])
+              .flatMap(i => (typeof i === 'object' && i.persona ? [i] : []))
+              .map(async i => ({ persona: i.persona!, step: i.step ?? null, side: i.side ?? null, hash: await sha256(i.data) })),
+          );
         const asked = await Promise.all(f.exercises.map(async e => ({ ...e, images: [], pictures: await pictures(e) })));
         const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: asked });
         if (had.bank) {
@@ -63,7 +83,11 @@ export function viewImport(s: SessionView): void {
             }
             pictured = (await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: asked, addImages })).pictured ?? 0;
           }
-          toast([had.tagged ? tx('import.tagged', { n: had.tagged }) : '', pictured ? tx('import.pictured', { n: pictured }) : ''].filter(Boolean).join(' ') || tx('import.existing'));
+          toast(
+            [had.tagged ? tx('import.tagged', { n: had.tagged }) : '', pictured ? tx('import.pictured', { n: pictured }) : '']
+              .filter(Boolean)
+              .join(' ') || tx('import.existing'),
+          );
           go(had.program ? 'today=' + had.program : 'bank=' + had.bank);
           return;
         }
@@ -81,7 +105,10 @@ export function viewImport(s: SessionView): void {
         bar.value = bar.max;
         toast(r.existing ? tx('import.existing') : tx('import.done'));
         go(r.program ? 'today=' + r.program : 'bank=' + r.bank);
-      } catch (err) { oops(err); btn.disabled = false; }
+      } catch (err) {
+        oops(err);
+        btn.disabled = false;
+      }
     });
   });
 }

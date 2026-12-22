@@ -15,7 +15,13 @@ const PREFIX = 'genou:';
 const GROUPS: Record<string, Position> = { couche: 'lying', assis: 'sitting', debout: 'standing' };
 const SLOTS: Record<string, 'morning' | 'noon' | 'evening'> = { Matin: 'morning', Midi: 'noon', Soir: 'evening' };
 
-const read = (k: string): unknown => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+const read = (k: string): unknown => {
+  try {
+    return JSON.parse(localStorage.getItem(k) || 'null');
+  } catch {
+    return null;
+  }
+};
 
 /** What the old page left on this device. */
 export interface Legacy {
@@ -28,7 +34,11 @@ export interface Legacy {
 }
 export function readLegacy(): Legacy | null {
   let keys: string[];
-  try { keys = Object.keys(localStorage).filter(k => k.startsWith('ex-genou-')); } catch { return null; }
+  try {
+    keys = Object.keys(localStorage).filter(k => k.startsWith('ex-genou-'));
+  } catch {
+    return null;
+  }
   if (!keys.length) return null;
   const days: Legacy['days'] = {};
   for (const k of keys) {
@@ -38,18 +48,31 @@ export function readLegacy(): Legacy | null {
     const v = read(k);
     if (v && typeof v === 'object') days[day] = Object.keys(v).filter(x => (v as Record<string, unknown>)[x]);
   }
-  const on = read('ex-genou-actifs'), off = read('ex-genou-groupes-off'), order = read('ex-genou-ordre') as Legacy['order'] | null, dz = read('ex-genou-dosage');
+  const on = read('ex-genou-actifs'),
+    off = read('ex-genou-groupes-off'),
+    order = read('ex-genou-ordre') as Legacy['order'] | null,
+    dz = read('ex-genou-dosage');
   return {
     on: Array.isArray(on) ? on.map(String) : null,
     groupsOff: Array.isArray(off) ? off.map(String) : [],
     order: { g: Array.isArray(order?.g) ? order.g : [], i: order?.i && typeof order.i === 'object' ? order.i : {} },
-    dosage: dz && typeof dz === 'object' ? dz as Legacy['dosage'] : {},
-    days
+    dosage: dz && typeof dz === 'object' ? (dz as Legacy['dosage']) : {},
+    days,
   };
 }
 /** The old settings are on this device and were neither taken nor declined. */
-export const legacyWaiting = (): boolean => { try { return !localStorage.getItem(DONE) && !!readLegacy(); } catch { return false; } };
-const settle = (): void => { try { localStorage.setItem(DONE, new Date().toISOString()); } catch {} };
+export const legacyWaiting = (): boolean => {
+  try {
+    return !localStorage.getItem(DONE) && !!readLegacy();
+  } catch {
+    return false;
+  }
+};
+const settle = (): void => {
+  try {
+    localStorage.setItem(DONE, new Date().toISOString());
+  } catch {}
+};
 
 /** The program's items with the old page's choices, order, dosage and notes; and its positions. */
 export function applyLegacy(p: ProgramView, old: Legacy): { items: ItemInput[]; positionOrder: Position[]; positionsOff: Position[] } {
@@ -60,24 +83,47 @@ export function applyLegacy(p: ProgramView, old: Legacy): { items: ItemInput[]; 
   const rank = (exId: string): number => {
     const k = keyOf(exId);
     if (!k) return 1e6;
-    for (const list of Object.values(old.order.i)) { const i = Array.isArray(list) ? list.indexOf(k) : -1; if (i >= 0) return i; }
+    for (const list of Object.values(old.order.i)) {
+      const i = Array.isArray(list) ? list.indexOf(k) : -1;
+      if (i >= 0) return i;
+    }
     return 1e3;
   };
   // A stable sort: exercises the old page did not order keep their place.
-  const items = p.items.map((it, i) => ({ it, i })).sort((a, b) => rank(a.it.exerciseId) - rank(b.it.exerciseId) || a.i - b.i).map(({ it }) => {
-    const k = keyOf(it.exerciseId);
-    const base: ItemInput = { id: it.id, exerciseId: it.exerciseId, active: it.active, dosage: it.dosage, note: it.note, slots: it.slots, days: it.days };
-    if (!k) return base;
-    const dz = old.dosage[k] || {};
-    const note = [dz.pd ? tx('legacy.perDay', { n: dz.pd }) : '', dz.note || ''].filter(Boolean).join(' · ') || it.note;
-    return { ...base, active: old.on ? old.on.includes(k) : it.active,
-      dosage: { ...it.dosage, ...(dz.reps ? { reps: dz.reps } : {}), ...(dz.hold ? { hold: dz.hold } : {}), ...(dz.rest ? { rest: dz.rest } : {}) }, note };
-  });
+  const items = p.items
+    .map((it, i) => ({ it, i }))
+    .sort((a, b) => rank(a.it.exerciseId) - rank(b.it.exerciseId) || a.i - b.i)
+    .map(({ it }) => {
+      const k = keyOf(it.exerciseId);
+      const base: ItemInput = {
+        id: it.id,
+        exerciseId: it.exerciseId,
+        active: it.active,
+        dosage: it.dosage,
+        note: it.note,
+        slots: it.slots,
+        days: it.days,
+      };
+      if (!k) return base;
+      const dz = old.dosage[k] || {};
+      const note = [dz.pd ? tx('legacy.perDay', { n: dz.pd }) : '', dz.note || ''].filter(Boolean).join(' · ') || it.note;
+      return {
+        ...base,
+        active: old.on ? old.on.includes(k) : it.active,
+        dosage: {
+          ...it.dosage,
+          ...(dz.reps ? { reps: dz.reps } : {}),
+          ...(dz.hold ? { hold: dz.hold } : {}),
+          ...(dz.rest ? { rest: dz.rest } : {}),
+        },
+        note,
+      };
+    });
   const order = old.order.g.map(g => GROUPS[g]).filter((x): x is Position => !!x);
   return {
     items,
     positionOrder: [...new Set([...order, ...p.positionOrder])],
-    positionsOff: old.groupsOff.map(g => GROUPS[g]).filter((x): x is Position => !!x)
+    positionsOff: old.groupsOff.map(g => GROUPS[g]).filter((x): x is Position => !!x),
   };
 }
 
@@ -86,10 +132,14 @@ export async function legacyBanner(el: HTMLElement | null, p: ProgramView, done:
   if (!el || !legacyWaiting()) return;
   if (!Object.values(p.exercises).some(e => e.extKey?.startsWith(PREFIX))) return;
   const old = readLegacy()!;
-  const chosen = old.on?.length ?? 0, boxes = Object.values(old.days).reduce((n, d) => n + d.length, 0);
+  const chosen = old.on?.length ?? 0,
+    boxes = Object.values(old.days).reduce((n, d) => n + d.length, 0);
   el.innerHTML = `<div class="notice"><p style="margin:0 0 10px">${h('legacy.offer', { chosen, boxes })}</p>
     <div class="row"><button type="button" class="btn sm" id="legacyYes">${h('legacy.yes')}</button><button type="button" class="btn sm ghost" id="legacyNo">${h('legacy.no')}</button></div></div>`;
-  el.querySelector('#legacyNo')!.addEventListener('click', () => { settle(); el.innerHTML = ''; });
+  el.querySelector('#legacyNo')!.addEventListener('click', () => {
+    settle();
+    el.innerHTML = '';
+  });
   el.querySelector('#legacyYes')!.addEventListener('click', async () => {
     try {
       const a = applyLegacy(p, old);
@@ -100,13 +150,16 @@ export async function legacyBanner(el: HTMLElement | null, p: ProgramView, done:
       for (const [day, list] of Object.entries(old.days)) {
         if (day < since) continue;
         for (const k of list) {
-          const m = k.match(/^(.+)-(Matin|Midi|Soir)$/), item = m && items.get(m[1]!);
+          const m = k.match(/^(.+)-(Matin|Midi|Soir)$/),
+            item = m && items.get(m[1]!);
           if (item) queueCheck(p.id, { item, day, slot: SLOTS[m[2]!]!, done: true, at: new Date(day + 'T12:00:00').toISOString() });
         }
       }
       settle();
       toast(tx('legacy.done'));
       done();
-    } catch (e) { oops(e); }
+    } catch (e) {
+      oops(e);
+    }
   });
 }

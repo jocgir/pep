@@ -14,17 +14,24 @@ import type { Original } from '../shared/api.ts';
 const FIELDS = {
   bank: { name: 120, description: 2000 },
   program: { name: 120, description: 2000 },
-  exercise: { name: 160, description: 4000, warning: 600, caption: 600, note: 600, doseNote: 300 }
+  exercise: { name: 160, description: 4000, warning: 600, caption: 600, note: 600, doseNote: 300 },
 } as const;
 export type TextKind = keyof typeof FIELDS;
 type Texts = Record<string, string | boolean>;
 type I18n = Partial<Record<Lang, Texts>>;
 /** A field's column (doseNote is dose_note). */
-const col = (f: string): string => f === 'doseNote' ? 'dose_note' : f;
+const col = (f: string): string => (f === 'doseNote' ? 'dose_note' : f);
 const isLang = (x: unknown): x is Lang => (LANGS as readonly unknown[]).includes(x);
-export const langOf = (x: unknown): Lang | null => isLang(x) ? x : null;
+export const langOf = (x: unknown): Lang | null => (isLang(x) ? x : null);
 
-const parse = (s: string | null | undefined): I18n => { try { const o = s ? JSON.parse(s) : null; return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+const parse = (s: string | null | undefined): I18n => {
+  try {
+    const o = s ? JSON.parse(s) : null;
+    return o && typeof o === 'object' ? o : {};
+  } catch {
+    return {};
+  }
+};
 
 /** Translations from untrusted input (a bank file): known languages and fields only, clipped. As JSON, or null. */
 export function readI18n(kind: TextKind, raw: unknown, source: Lang | null): string | null {
@@ -37,13 +44,21 @@ export function readI18n(kind: TextKind, raw: unknown, source: Lang | null): str
       const s = (v as Record<string, unknown>)[f];
       if (typeof s === 'string' && s.trim()) t[f] = s.trim().slice(0, max);
     }
-    if (Object.keys(t).length) { if ((v as { mt?: unknown }).mt === true) t.mt = true; out[lang] = t; }
+    if (Object.keys(t).length) {
+      if ((v as { mt?: unknown }).mt === true) t.mt = true;
+      out[lang] = t;
+    }
   }
   return Object.keys(out).length ? JSON.stringify(out) : null;
 }
 
 /** The row with its texts in `lang`, when it has that translation; `machine` when it is a machine translation. */
-export function localize<T extends object>(kind: TextKind, row: T & { i18n?: string | null }, lang: Lang, source: string | null): { row: T; machine: boolean } {
+export function localize<T extends object>(
+  kind: TextKind,
+  row: T & { i18n?: string | null },
+  lang: Lang,
+  source: string | null,
+): { row: T; machine: boolean } {
   if (source === lang) return { row, machine: false };
   const t = parse(row.i18n)[lang];
   if (!t) return { row, machine: false };
@@ -61,14 +76,19 @@ export function originalOf(kind: TextKind, row: object, shown: object, source: s
 
 /** A copy's texts in the reader's language: its columns, its translations (the source texts among them) and its
  *  language. Without that translation, the texts as they are. */
-export function forCopy(kind: TextKind, r: object, reader: Lang, source: string | null):
-  { texts: Record<string, string | null>; i18n: string | null; lang: string | null } {
+export function forCopy(
+  kind: TextKind,
+  r: object,
+  reader: Lang,
+  source: string | null,
+): { texts: Record<string, string | null>; i18n: string | null; lang: string | null } {
   const row = r as Record<string, unknown> & { i18n?: string | null };
   const fields = Object.keys(FIELDS[kind]);
   const own = Object.fromEntries(fields.map(f => [col(f), (row[col(f)] as string | null) ?? null]));
-  const all = parse(row.i18n), t = source === reader ? undefined : all[reader];
+  const all = parse(row.i18n),
+    t = source === reader ? undefined : all[reader];
   if (!t) return { texts: own, i18n: row.i18n ?? null, lang: source };
-  const texts = Object.fromEntries(fields.map(f => [col(f), typeof t[f] === 'string' ? t[f] as string : own[col(f)]!]));
+  const texts = Object.fromEntries(fields.map(f => [col(f), typeof t[f] === 'string' ? (t[f] as string) : own[col(f)]!]));
   delete all[reader];
   if (isLang(source)) {
     const src: Texts = {};
@@ -80,6 +100,7 @@ export function forCopy(kind: TextKind, r: object, reader: Lang, source: string 
 
 /** Whether an owner's change touches the translated texts (then the row's translations go). */
 export function textsChanged(kind: TextKind, cur: object, next: object): boolean {
-  const c = cur as Record<string, unknown>, n = next as Record<string, unknown>;
+  const c = cur as Record<string, unknown>,
+    n = next as Record<string, unknown>;
   return Object.keys(FIELDS[kind]).some(f => (c[col(f)] ?? null) !== (n[f] ?? null));
 }

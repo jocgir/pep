@@ -16,9 +16,13 @@ test('the server and UI catalogs are complete and consistent in every language',
 function sample(text: string, into: Record<string, unknown> = {}): Record<string, unknown> {
   const walk = (els: MessageFormatElement[]): void => {
     for (const el of els) {
-      if (el.type === TYPE.tag) { into[el.value] = (chunks: string[]) => chunks.join(''); walk(el.children); }
-      else if (el.type === TYPE.plural || el.type === TYPE.select) { into[el.value] = 2; for (const o of Object.values(el.options)) walk(o.value); }
-      else if (el.type !== TYPE.literal && el.type !== TYPE.pound) into[el.value] = 2;
+      if (el.type === TYPE.tag) {
+        into[el.value] = (chunks: string[]) => chunks.join('');
+        walk(el.children);
+      } else if (el.type === TYPE.plural || el.type === TYPE.select) {
+        into[el.value] = 2;
+        for (const o of Object.values(el.options)) walk(o.value);
+      } else if (el.type !== TYPE.literal && el.type !== TYPE.pound) into[el.value] = 2;
     }
   };
   walk(parse(text));
@@ -40,20 +44,34 @@ test('every message formats in every language (no argument left, no stray ICU qu
 
 test('the catalogs are translated: only names and numbers may stay as in French', () => {
   // The tag vocabulary is left out: anatomy and sports words are often the same (Biceps, Squat, Cardio).
-  const same = (lang: string) => Object.entries(UI_CATALOGS.fr).filter(([k, v]) => !k.startsWith('tag.') && (UI_CATALOGS as Record<string, Record<string, string>>)[lang]![k] === v && /[a-zé]{4}/i.test(v.replace(/\{[^}]*\}/g, '')));
-  for (const lang of LANGS.filter(l => l !== 'fr')) assert.ok(same(lang).length < 6, `${lang}: ${same(lang).map(([k]) => k).join(', ')}`);
+  const same = (lang: string) =>
+    Object.entries(UI_CATALOGS.fr).filter(
+      ([k, v]) =>
+        !k.startsWith('tag.') &&
+        (UI_CATALOGS as Record<string, Record<string, string>>)[lang]![k] === v &&
+        /[a-zé]{4}/i.test(v.replace(/\{[^}]*\}/g, '')),
+    );
+  for (const lang of LANGS.filter(l => l !== 'fr'))
+    assert.ok(
+      same(lang).length < 6,
+      `${lang}: ${same(lang)
+        .map(([k]) => k)
+        .join(', ')}`,
+    );
 });
 
 test('the app is Pep in every language; Popote is Pie outside French', () => {
   for (const lang of LANGS) {
     assert.equal(uiText(lang)('layout.appName'), 'Pep', lang);
     assert.equal(t(lang, 'mail.appName'), 'Pep', lang);
-    if (lang !== 'fr') for (const [key, text] of Object.entries(UI_CATALOGS[lang])) assert.ok(!/\bPopote\b/.test(text), `${lang} ${key} names Popote`);
+    if (lang !== 'fr')
+      for (const [key, text] of Object.entries(UI_CATALOGS[lang])) assert.ok(!/\bPopote\b/.test(text), `${lang} ${key} names Popote`);
   }
 });
 
 test('params are replaced, counts pick the right form', () => {
-  const fr = uiText('fr'), en = uiText('en');
+  const fr = uiText('fr'),
+    en = uiText('en');
   assert.equal(fr('today.count', { n: 1, total: 1 }), "Aujourd'hui : 1 sur 1 séance cochée");
   assert.equal(fr('today.count', { n: 2, total: 6 }), "Aujourd'hui : 2 sur 6 séances cochées");
   assert.equal(fr('programs.count', { n: 0 }), 'Aucun exercice choisi');
