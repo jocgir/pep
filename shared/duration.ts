@@ -3,7 +3,7 @@
 // count: moving in and out of a hold, the pace of counted repetitions, switching sides, and going from one exercise
 // (and position) to the next. Every guess is in PACE, in seconds.
 import type { ProgramView } from './api.ts';
-import { addDays, effective, itemSlots, scheduledOn, timerPlan, type Dosage, type Position, type Slot } from './rules.ts';
+import { SLOTS, addDays, effective, itemSlots, scheduledOn, timerPlan, type Dosage, type Position, type Slot } from './rules.ts';
 
 export const PACE = {
   /** The timer's « get ready » before an exercise starts. */
@@ -67,7 +67,7 @@ export function slotSteps(p: Estimable, day: string, slot: Slot): SessionStep[] 
 /** Seconds for each slot of the program on a day (0: nothing to do then). */
 export function daySeconds(p: Estimable, day: string): Record<Slot, number> {
   const out = { morning: 0, noon: 0, evening: 0 } as Record<Slot, number>;
-  for (const sl of p.slots) out[sl] = sessionSeconds(slotSteps(p, day, sl));
+  for (const sl of SLOTS) out[sl] = sessionSeconds(slotSteps(p, day, sl));
   return out;
 }
 /** For the week starting on a day: each slot's shortest and longest session (on the days it has one), and the total. */

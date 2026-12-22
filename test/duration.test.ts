@@ -99,4 +99,6 @@ test("a program's slots: the exercises of that day and slot, in the day's order,
   assert.deepEqual(week.slots.morning, { min: day.morning, max: day.morning });
   assert.equal(week.slots.noon, undefined);
   assert.equal(week.total, 3 * (day.morning + day.evening), 'three days a week');
+  const own = { ...p, items: p.items.map((it, i) => (i ? it : { ...it, slots: ['noon' as const] })) };
+  assert.ok(daySeconds(own, monday).noon > 0, 'an exercise done at noon counts, though the program has no noon');
 });

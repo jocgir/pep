@@ -167,10 +167,9 @@ export interface ProgramSchedule {
   slots: Slot[];
   days: number[];
 }
-/** The slots an item is done in: its own (within the program's), else the program's. */
+/** The slots an item is done in: its own (any of the day's, even one that is not the program's), else the program's. */
 export function itemSlots(p: ProgramSchedule, it: Schedulable): Slot[] {
-  const own = it.slots?.filter(s => p.slots.includes(s));
-  return SLOTS.filter(s => (own?.length ? own : p.slots).includes(s));
+  return SLOTS.filter(s => (it.slots?.length ? it.slots : p.slots).includes(s));
 }
 /** The item is done on that day: chosen, and the day of the week is one of its days (its own, else the program's). */
 export function scheduledOn(p: ProgramSchedule, it: Schedulable, day: string): boolean {

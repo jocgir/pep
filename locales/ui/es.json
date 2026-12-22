@@ -161,7 +161,7 @@
   "config.notePlaceholder": "p. ej. banda roja",
   "config.resetDose": "Valores iniciales",
   "config.when": "Cuándo",
-  "config.whenHint": "De forma predeterminada, el ejercicio se hace en los momentos y días del programa. Desmarca para hacerlo con menos frecuencia.",
+  "config.whenHint": "De forma predeterminada, el ejercicio se hace en los momentos y días del programa. Marca o desmarca para cambiar solo este ejercicio.",
   "config.name": "Nombre del programa",
   "config.notes": "No lo olvides",
   "config.notesHint": "Se muestra debajo de los ejercicios del día. Una línea que empieza con «-» se convierte en un punto de lista.",

@@ -161,7 +161,7 @@
   "config.notePlaceholder": "ex.: faixa vermelha",
   "config.resetDose": "Valores iniciais",
   "config.when": "Quando",
-  "config.whenHint": "Por padrão, o exercício é feito nos momentos e nos dias do programa. Desmarque para fazê-lo com menos frequência.",
+  "config.whenHint": "Por padrão, o exercício é feito nos momentos e nos dias do programa. Marque ou desmarque para mudar só este exercício.",
   "config.name": "Nome do programa",
   "config.notes": "Não esqueça",
   "config.notesHint": "Exibido abaixo dos exercícios do dia. Uma linha que começa com “-” vira um item de lista.",

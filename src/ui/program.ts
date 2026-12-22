@@ -189,7 +189,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
         <p class="hint">${h('config.whenHint')}</p>
         ${picks(
           'islot',
-          p.slots.map(sl => [sl, slotName(sl)]),
+          SLOTS.map(sl => [sl, slotName(sl)]),
           it.slots ?? p.slots,
         )}
         <div class="mt">${picks('iday', dayOpts(), (it.days ?? p.days).map(String))}</div></details>
@@ -403,7 +403,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
         const on = $$<HTMLInputElement>('[data-islot]', row)
           .filter(x => x.checked)
           .map(x => x.dataset.islot as Slot);
-        it.slots = !on.length || on.length === p.slots.length ? null : on;
+        it.slots = !on.length || (on.length === p.slots.length && on.every(x => p.slots.includes(x))) ? null : on;
         if (!on.length) i.checked = true;
       } else {
         const on = $$<HTMLInputElement>('[data-iday]', row)

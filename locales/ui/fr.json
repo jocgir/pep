@@ -161,7 +161,7 @@
   "config.notePlaceholder": "ex. bande rouge",
   "config.resetDose": "Valeurs de départ",
   "config.when": "Quand",
-  "config.whenHint": "Par défaut, l'exercice se fait aux moments et aux jours du programme. Décochez pour le faire moins souvent.",
+  "config.whenHint": "Par défaut, l'exercice se fait aux moments et aux jours du programme. Cochez ou décochez pour changer cet exercice seulement.",
   "config.name": "Nom du programme",
   "config.notes": "À ne pas oublier",
   "config.notesHint": "Affiché sous les exercices de la journée. Une ligne qui commence par « - » devient un point de liste.",

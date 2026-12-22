@@ -85,13 +85,13 @@ test('days: local keys, weekdays, moving across months and years', () => {
   assert.equal(isDay('hier'), false);
 });
 
-test("scheduling: the item is done on its days (or the program's), in its slots (within the program's)", () => {
+test("scheduling: the item is done on its days (or the program's), in its slots (or the program's)", () => {
   const p = { slots: ['morning', 'evening'] as const, days: [1, 3, 5] };
   const prog = { slots: [...p.slots], days: p.days };
   const it = { active: true, slots: null, days: null };
   assert.deepEqual(itemSlots(prog, it), ['morning', 'evening']);
-  assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon', 'evening'] }), ['evening'], 'noon is not a slot of the program');
-  assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon'] }), ['morning', 'evening'], "none left: the program's");
+  assert.deepEqual(itemSlots(prog, { ...it, slots: ['noon', 'evening'] }), ['noon', 'evening'], 'its own, even one the program has not');
+  assert.deepEqual(itemSlots(prog, { ...it, slots: [] }), ['morning', 'evening'], "none of its own: the program's");
   assert.equal(scheduledOn(prog, it, '2026-12-21'), true, 'Monday');
   assert.equal(scheduledOn(prog, it, '2026-12-20'), false, 'Sunday');
   assert.equal(scheduledOn(prog, { ...it, days: [0] }, '2026-12-20'), true, 'its own days');
