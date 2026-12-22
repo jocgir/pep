@@ -14,21 +14,33 @@ const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
 if (branch !== 'main') problems.push(`the branch is « ${branch} », not main: git switch main && git pull --ff-only`);
 else {
   git('fetch', '--quiet', 'origin', 'main');
-  const here = git('rev-parse', 'HEAD'), there = git('rev-parse', 'origin/main');
+  const here = git('rev-parse', 'HEAD'),
+    there = git('rev-parse', 'origin/main');
   if (here !== there) {
-    const behind = git('rev-list', '--count', 'HEAD..origin/main'), ahead = git('rev-list', '--count', 'origin/main..HEAD');
-    problems.push(`main is not origin/main (${behind} commit(s) behind, ${ahead} ahead): git pull --ff-only, and merge local commits through a PR`);
+    const behind = git('rev-list', '--count', 'HEAD..origin/main'),
+      ahead = git('rev-list', '--count', 'origin/main..HEAD');
+    problems.push(
+      `main is not origin/main (${behind} commit(s) behind, ${ahead} ahead): git pull --ff-only, and merge local commits through a PR`,
+    );
   }
 }
 const changed = git('status', '--porcelain', '--untracked-files=no');
-if (changed) problems.push(`tracked files are changed:\n${changed.split('\n').map(l => '    ' + l).join('\n')}`);
+if (changed)
+  problems.push(
+    `tracked files are changed:\n${changed
+      .split('\n')
+      .map(l => '    ' + l)
+      .join('\n')}`,
+  );
 
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'));
 const root = lock.packages?.[''] ?? {};
 for (const name of Object.keys({ ...root.dependencies, ...root.devDependencies })) {
-  const want = lock.packages?.[`node_modules/${name}`]?.version, file = join('node_modules', name, 'package.json');
+  const want = lock.packages?.[`node_modules/${name}`]?.version,
+    file = join('node_modules', name, 'package.json');
   const have = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).version : null;
-  if (want && have !== want) problems.push(`${name}: ${have ? have + ' is installed' : 'not installed'}, package-lock.json wants ${want}: npm ci`);
+  if (want && have !== want)
+    problems.push(`${name}: ${have ? have + ' is installed' : 'not installed'}, package-lock.json wants ${want}: npm ci`);
 }
 
 if (problems.length) {

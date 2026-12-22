@@ -28,32 +28,93 @@ export interface Env {
 export type Body = Record<string, unknown>;
 
 export interface BankRow {
-  id: string; owner: string; name: string; description: string | null; visibility: string;
-  origin: string | null; parent: string | null; attribution: string | null; created: string; updated: string;
-  lang: string | null; i18n: string | null;
+  id: string;
+  owner: string;
+  name: string;
+  description: string | null;
+  visibility: string;
+  origin: string | null;
+  parent: string | null;
+  attribution: string | null;
+  created: string;
+  updated: string;
+  lang: string | null;
+  i18n: string | null;
 }
 export interface ExerciseRow {
-  id: string; bank_id: string; pos: number; name: string; description: string | null; warning: string | null;
-  caption: string | null; note: string | null; source: string | null; position: string; video_url: string | null;
-  reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
-  duration: number | null; load: number | null; ratio: number | null; dose_note: string | null; dose_todo: number; ext_key: string | null;
-  created: string; updated: string; i18n: string | null; tags: string | null;
+  id: string;
+  bank_id: string;
+  pos: number;
+  name: string;
+  description: string | null;
+  warning: string | null;
+  caption: string | null;
+  note: string | null;
+  source: string | null;
+  position: string;
+  video_url: string | null;
+  reps: number | null;
+  hold: number | null;
+  rest: number | null;
+  sets: number | null;
+  set_rest: number | null;
+  duration: number | null;
+  load: number | null;
+  ratio: number | null;
+  dose_note: string | null;
+  dose_todo: number;
+  ext_key: string | null;
+  created: string;
+  updated: string;
+  i18n: string | null;
+  tags: string | null;
 }
 export interface ImageRow {
-  id: string; owner: string; type: string; fit: string; source_kind: string; source_title: string | null;
-  source_publisher: string | null; source_url: string | null; source_note: string | null;
+  id: string;
+  owner: string;
+  type: string;
+  fit: string;
+  source_kind: string;
+  source_title: string | null;
+  source_publisher: string | null;
+  source_url: string | null;
+  source_note: string | null;
   public_rights_confirmed_at?: string | null;
   persona?: string | null;
   step?: number | null;
   side?: number | null;
 }
 export interface ProgramRow {
-  id: string; owner: string; name: string; description: string | null; slots: string; days: string;
-  position_order: string; positions_off: string; origin: string | null; parent: string | null; attribution: string | null;
-  created: string; updated: string; lang: string | null; i18n: string | null;
+  id: string;
+  owner: string;
+  name: string;
+  description: string | null;
+  slots: string;
+  days: string;
+  position_order: string;
+  positions_off: string;
+  origin: string | null;
+  parent: string | null;
+  attribution: string | null;
+  created: string;
+  updated: string;
+  lang: string | null;
+  i18n: string | null;
 }
 export interface ItemRow {
-  id: string; program_id: string; exercise_id: string; pos: number; active: number;
-  reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
-  duration: number | null; load: number | null; note: string | null; slots: string | null; days: string | null;
+  id: string;
+  program_id: string;
+  exercise_id: string;
+  pos: number;
+  active: number;
+  reps: number | null;
+  hold: number | null;
+  rest: number | null;
+  sets: number | null;
+  set_rest: number | null;
+  duration: number | null;
+  load: number | null;
+  note: string | null;
+  slots: string | null;
+  days: string | null;
 }

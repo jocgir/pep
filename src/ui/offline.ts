@@ -12,8 +12,19 @@ import { api } from './api.ts';
 import { known } from './session.ts';
 
 const key = (what: string): string => `pep:${known()?.account || 'anon'}:${what}`;
-const read = <T>(k: string, d: T): T => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v as T; } catch { return d; } };
-const write = (k: string, v: unknown): void => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const read = <T>(k: string, d: T): T => {
+  try {
+    const v = JSON.parse(localStorage.getItem(k) || 'null');
+    return v == null ? d : (v as T);
+  } catch {
+    return d;
+  }
+};
+const write = (k: string, v: unknown): void => {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {}
+};
 
 /** A program as last read on this device, with the check-offs not yet sent applied. */
 export function keptProgram(id: string): ProgramView | null {
@@ -21,8 +32,14 @@ export function keptProgram(id: string): ProgramView | null {
   if (!p) return null;
   return { ...p, checks: mergeChecks(p.checks, pendingChecks()) };
 }
-export function keepProgram(p: ProgramView): void { write(key('program:' + p.id), p); }
-export function forgetProgram(id: string): void { try { localStorage.removeItem(key('program:' + id)); } catch {} }
+export function keepProgram(p: ProgramView): void {
+  write(key('program:' + p.id), p);
+}
+export function forgetProgram(id: string): void {
+  try {
+    localStorage.removeItem(key('program:' + id));
+  } catch {}
+}
 
 /** The program the day shows by default: the last one opened. */
 export const lastProgram = (): string | null => read<string | null>(key('last'), null);
@@ -36,7 +53,10 @@ export async function loadProgram(id: string): Promise<{ program: ProgramView; o
     keepProgram(p);
     return { program: { ...p, checks: mergeChecks(p.checks, pendingChecks()) }, offline: false };
   } catch (e) {
-    if ((e as { status?: number }).status && (e as { status: number }).status < 500) { forgetProgram(id); throw e; }
+    if ((e as { status?: number }).status && (e as { status: number }).status < 500) {
+      forgetProgram(id);
+      throw e;
+    }
     const p = keptProgram(id);
     return p ? { program: p, offline: true } : null;
   }
@@ -44,7 +64,11 @@ export async function loadProgram(id: string): Promise<{ program: ProgramView; o
 
 // ---------- The queue ----------
 
-interface DosageOp { program: string; item: string; dosage: Dosage }
+interface DosageOp {
+  program: string;
+  item: string;
+  dosage: Dosage;
+}
 const pendingChecks = (): Check[] => read<Check[]>(key('queue:checks'), []);
 const pendingDosage = (): DosageOp[] => read<DosageOp[]>(key('queue:dosage'), []);
 /** How many changes wait to be sent. */
@@ -61,20 +85,27 @@ export function queueCheck(programId: string, c: Check): void {
 export function queueDosage(programId: string, item: string, dosage: Dosage): void {
   write(key('queue:dosage'), [...pendingDosage().filter(o => o.item !== item), { program: programId, item, dosage }]);
   const p = read<ProgramView | null>(key('program:' + programId), null);
-  if (p) keepProgram({ ...p, items: p.items.map(it => it.id === item ? { ...it, dosage } : it) });
+  if (p) keepProgram({ ...p, items: p.items.map(it => (it.id === item ? { ...it, dosage } : it)) });
   void sync();
 }
 
-let syncing: Promise<void> | null = null, again = false;
+let syncing: Promise<void> | null = null,
+  again = false;
 const listeners = new Set<(pending: number) => void>();
 /** Called after each sync with how many changes still wait (to show « offline, 3 to send »). */
-export const onSync = (fn: (pending: number) => void): (() => void) => { listeners.add(fn); return () => listeners.delete(fn); };
+export const onSync = (fn: (pending: number) => void): (() => void) => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
 
 /** Sends what waits. Check-offs go in one request; each is removed from the queue once the server has it. A refusal
  *  (an item deleted since, on another device) drops the change; a network error keeps it for later. */
 export function sync(): Promise<void> {
   // A change queued while a sync runs is sent by another one right after.
-  if (syncing) { again = true; return syncing; }
+  if (syncing) {
+    again = true;
+    return syncing;
+  }
   syncing = (async () => {
     if (!known()?.signedIn) return;
     const checks = pendingChecks();
@@ -83,22 +114,42 @@ export function sync(): Promise<void> {
         await api('POST', '/checks', { ops: checks });
         // Keep only what was queued while the request ran.
         const sent = new Set(checks.map(c => JSON.stringify(c)));
-        write(key('queue:checks'), pendingChecks().filter(c => !sent.has(JSON.stringify(c))));
-      } catch (e) { if (!(e as { status?: number }).status || (e as { status: number }).status >= 500) return; write(key('queue:checks'), []); }
+        write(
+          key('queue:checks'),
+          pendingChecks().filter(c => !sent.has(JSON.stringify(c))),
+        );
+      } catch (e) {
+        if (!(e as { status?: number }).status || (e as { status: number }).status >= 500) return;
+        write(key('queue:checks'), []);
+      }
     }
     for (const op of pendingDosage()) {
-      try { await api('PUT', `/programs/${encodeURIComponent(op.program)}/items/${encodeURIComponent(op.item)}`, { dosage: op.dosage }); }
-      catch (e) { if (!(e as { status?: number }).status || (e as { status: number }).status >= 500) return; }
+      try {
+        await api('PUT', `/programs/${encodeURIComponent(op.program)}/items/${encodeURIComponent(op.item)}`, { dosage: op.dosage });
+      } catch (e) {
+        if (!(e as { status?: number }).status || (e as { status: number }).status >= 500) return;
+      }
       // Sent (or refused): gone from the queue, unless a newer dosage for the same item was queued meanwhile.
       const same = JSON.stringify(op.dosage);
-      write(key('queue:dosage'), pendingDosage().filter(o => !(o.item === op.item && JSON.stringify(o.dosage) === same)));
+      write(
+        key('queue:dosage'),
+        pendingDosage().filter(o => !(o.item === op.item && JSON.stringify(o.dosage) === same)),
+      );
     }
   })().finally(() => {
     syncing = null;
-    if (again) { again = false; void sync(); return; }
+    if (again) {
+      again = false;
+      void sync();
+      return;
+    }
     for (const fn of listeners) fn(pendingCount());
   });
   return syncing;
 }
-addEventListener('online', () => { void sync(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void sync(); });
+addEventListener('online', () => {
+  void sync();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void sync();
+});

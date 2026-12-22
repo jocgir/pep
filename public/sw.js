@@ -8,17 +8,32 @@
 const CACHE = 'pep-v1';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.add('/')).catch(() => {}).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then(c => c.add('/'))
+      .catch(() => {})
+      .then(() => self.skipWaiting()),
+  );
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches
+      .keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
 });
 
 /** A page in place of a file: Cloudflare Pages answers a path it does not know with index.html and a 200, so a script
  *  asked for while a deploy spreads can come back as HTML. It is never kept, nor used if an older worker kept it. */
 const isWrongFile = (req, res) => {
   const url = new URL(req.url);
-  return url.origin === self.location.origin && /\.(?!html$)[a-z0-9]+$/i.test(url.pathname) && /\btext\/html\b/i.test(res.headers.get('Content-Type') || '');
+  return (
+    url.origin === self.location.origin &&
+    /\.(?!html$)[a-z0-9]+$/i.test(url.pathname) &&
+    /\btext\/html\b/i.test(res.headers.get('Content-Type') || '')
+  );
 };
 /** A file from the network; around the browser's own cache when that one holds a page in its place. */
 const getFile = async req => {
@@ -33,7 +48,10 @@ async function keep(req, res) {
   const c = await caches.open(CACHE);
   const url = new URL(req.url);
   if (url.origin === location.origin && url.search) {
-    for (const old of await c.keys()) { const u = new URL(old.url); if (u.pathname === url.pathname && u.search !== url.search) await c.delete(old); }
+    for (const old of await c.keys()) {
+      const u = new URL(old.url);
+      if (u.pathname === url.pathname && u.search !== url.search) await c.delete(old);
+    }
   }
   await c.put(req, res.clone());
   return res;
@@ -44,7 +62,11 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => keep(new Request('/'), res)).catch(async () => (await caches.match('/')) || Response.error()));
+    e.respondWith(
+      fetch(req)
+        .then(res => keep(new Request('/'), res))
+        .catch(async () => (await caches.match('/')) || Response.error()),
+    );
     return;
   }
   if (url.origin === location.origin && url.pathname.startsWith('/api/images/')) {
@@ -57,38 +79,64 @@ self.addEventListener('fetch', e => {
   if (!own && !fonts) return;
   const fresh = getFile(req).then(res => keep(req, res));
   e.waitUntil(fresh.catch(() => {}));
-  e.respondWith(caches.match(req).then(hit => hit && !isWrongFile(req, hit) ? hit : fresh));
+  e.respondWith(caches.match(req).then(hit => (hit && !isWrongFile(req, hit) ? hit : fresh)));
 });
 
 // A reminder: { title, body, url, tag } (server/reminders.ts), encrypted for this browser; its push service decrypts it here.
 self.addEventListener('push', e => {
   let d = {};
-  try { d = e.data ? e.data.json() : {}; } catch {}
-  e.waitUntil(self.registration.showNotification(d.title || 'Pep', {
-    body: d.body || '', tag: d.tag || 'pep', icon: '/icons/icon-192.png', badge: '/icons/icon-192.png', data: { url: d.url || '/' }
-  }));
+  try {
+    d = e.data ? e.data.json() : {};
+  } catch {}
+  e.waitUntil(
+    self.registration.showNotification(d.title || 'Pep', {
+      body: d.body || '',
+      tag: d.tag || 'pep',
+      icon: '/icons/icon-192.png',
+      badge: '/icons/icon-192.png',
+      data: { url: d.url || '/' },
+    }),
+  );
 });
 // Touching it: Pep's window, if one is open, goes to the day; else a new one opens there.
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.url) || '/', location.origin).href;
-  e.waitUntil((async () => {
-    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    const win = wins.find(w => new URL(w.url).origin === location.origin);
-    if (win) {
-      try { const moved = await win.navigate(url); await (moved || win).focus(); return; } catch {}
-      try { await win.focus(); return; } catch {}
-    }
-    await self.clients.openWindow(url);
-  })());
+  e.waitUntil(
+    (async () => {
+      const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      const win = wins.find(w => new URL(w.url).origin === location.origin);
+      if (win) {
+        try {
+          const moved = await win.navigate(url);
+          await (moved || win).focus();
+          return;
+        } catch {}
+        try {
+          await win.focus();
+          return;
+        } catch {}
+      }
+      await self.clients.openWindow(url);
+    })(),
+  );
 });
 // The browser replaced the subscription (expired, renewed): the server moves this device's reminders to the new one.
 self.addEventListener('pushsubscriptionchange', e => {
-  e.waitUntil((async () => {
-    const old = e.oldSubscription, key = old && old.options && old.options.applicationServerKey;
-    const sub = e.newSubscription || (key ? await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }) : null);
-    if (!old || !sub) return;
-    await fetch('/api/reminders/renew', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ oldEndpoint: old.endpoint, subscription: sub.toJSON() }) });
-  })().catch(() => {}));
+  e.waitUntil(
+    (async () => {
+      const old = e.oldSubscription,
+        key = old && old.options && old.options.applicationServerKey;
+      const sub =
+        e.newSubscription ||
+        (key ? await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }) : null);
+      if (!old || !sub) return;
+      await fetch('/api/reminders/renew', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ oldEndpoint: old.endpoint, subscription: sub.toJSON() }),
+      });
+    })().catch(() => {}),
+  );
 });

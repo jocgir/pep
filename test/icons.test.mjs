@@ -4,12 +4,20 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const pub = new URL('../public/', import.meta.url);
-const png = path => { const b = readFileSync(new URL('.' + path, pub)); assert.equal(b.toString('hex', 0, 8), '89504e470d0a1a0a', `${path} is a PNG`); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+const png = path => {
+  const b = readFileSync(new URL('.' + path, pub));
+  assert.equal(b.toString('hex', 0, 8), '89504e470d0a1a0a', `${path} is a PNG`);
+  return [b.readUInt32BE(16), b.readUInt32BE(20)];
+};
 
 test('the manifest lists PNG icons at 192 and 512 px, and a maskable one', () => {
   const m = JSON.parse(readFileSync(new URL('manifest.webmanifest', pub), 'utf8'));
   const by = (size, purpose) => m.icons.find(i => i.sizes === size && i.type === 'image/png' && i.purpose === purpose);
-  for (const [size, purpose] of [['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable']]) {
+  for (const [size, purpose] of [
+    ['192x192', 'any'],
+    ['512x512', 'any'],
+    ['512x512', 'maskable'],
+  ]) {
     const icon = by(size, purpose);
     assert.ok(icon, `${size} ${purpose}`);
     assert.deepEqual(png(icon.src), size.split('x').map(Number));

@@ -6,6 +6,10 @@ import type { Env } from '../server/types.ts';
 
 export default {
   async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(runReminders(env, new Date(controller.scheduledTime)).then(r => { if (r.sent || r.removed) console.log('Reminders:', JSON.stringify(r)); }));
-  }
+    ctx.waitUntil(
+      runReminders(env, new Date(controller.scheduledTime)).then(r => {
+        if (r.sent || r.removed) console.log('Reminders:', JSON.stringify(r));
+      }),
+    );
+  },
 } satisfies ExportedHandler<Env>;

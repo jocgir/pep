@@ -27,7 +27,11 @@ export const loginUrl = (): string => {
 /** The session's cookie is for the shared domain (descaps.ca): on another address (pages.dev), go to Pep's own. */
 const sameDomain = (url: string): boolean => {
   const tail = (x: string) => x.split('.').slice(-2).join('.');
-  try { return tail(new URL(url).hostname) === tail(location.hostname); } catch { return false; }
+  try {
+    return tail(new URL(url).hostname) === tail(location.hostname);
+  } catch {
+    return false;
+  }
 };
 /** Locally (npm run dev), the page stays where it is. */
 const local = (): boolean => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -40,34 +44,49 @@ export async function getSession(): Promise<SessionView | 'down' | 'away'> {
   if (session) return session;
   let s = await api<SessionView>('GET', '/session').catch(() => null);
   if (!s) {
-    try { s = JSON.parse(localStorage.getItem(KEEP) || 'null'); } catch { s = null; }
+    try {
+      s = JSON.parse(localStorage.getItem(KEEP) || 'null');
+    } catch {
+      s = null;
+    }
     if (!s) return 'down';
     offline = true;
   } else {
     offline = false;
-    try { if (s.signedIn) localStorage.setItem(KEEP, JSON.stringify(s)); else localStorage.removeItem(KEEP); } catch {}
+    try {
+      if (s.signedIn) localStorage.setItem(KEEP, JSON.stringify(s));
+      else localStorage.removeItem(KEEP);
+    } catch {}
   }
   if (!offline && s.site && !local() && !sameDomain(s.site) && new URL(s.site).origin !== location.origin) {
-    location.replace(s.site + '/' + location.hash); return 'away';
+    location.replace(s.site + '/' + location.hash);
+    return 'away';
   }
   // Signed in: without a lang cookie, the language chosen on the account (on another device) wins over the browser's.
   if (s.signedIn && choose(s.lang) !== lang()) await useLang(choose(s.lang));
   session = s;
   // An old account without a confirmed address: first, add one (the account page says why).
-  if (!offline && s.signedIn && s.needsEmail && !/^#(account|signin)\b/.test(location.hash)) { location.hash = 'account'; return 'away'; }
+  if (!offline && s.signedIn && s.needsEmail && !/^#(account|signin)\b/.test(location.hash)) {
+    location.hash = 'account';
+    return 'away';
+  }
   return s;
 }
 /** The session already read, if any. */
 export const known = (): SessionView | null => session;
 /** Forgets the session read: the next getSession() asks again (after signing in or out, or a change on the account). */
-export const forget = (): void => { session = null; };
+export const forget = (): void => {
+  session = null;
+};
 
 /** Signs out of every app of descaps.ca (the server removes the cookie for the whole domain and this host), then home.
  *  This device forgets its copy of the session and of the programs, and stops getting the account's reminders. */
 export async function signOutNow(): Promise<void> {
   await pushOff();
   await signOut('/api/auth');
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith('pep:')) localStorage.removeItem(k); } catch {}
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('pep:')) localStorage.removeItem(k);
+  } catch {}
   session = null;
   go('');
 }
@@ -84,7 +103,9 @@ app.addEventListener('click', e => {
 export function accountSlot(): string {
   if (!session?.signedIn || offline) return '';
   return accountMenu({
-    lang: lang(), image: session.image, email: session.email,
+    lang: lang(),
+    image: session.image,
+    email: session.email,
     account: { href: '#account', current: location.hash.startsWith('#account') },
     items: [{ label: tx('nav.reminders'), href: '#reminders', current: location.hash.startsWith('#reminders') }],
   });
@@ -93,7 +114,14 @@ export function accountSlot(): string {
 export type Here = 'today' | 'programs' | 'banks' | 'groups' | 'account' | '';
 /** The top bar's links: today, programs, banks and groups; or signing in. (The account menu: accountSlot().) */
 export function navLinks(s: SessionView | null, here: Here = ''): string {
-  const a = (href: string, key: Parameters<typeof h>[0], on: boolean) => `<a class="l${on ? ' on' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${h(key)}</a>`;
-  if (s?.signedIn) return a('#', 'nav.today', here === 'today') + a('#programs', 'nav.programs', here === 'programs') + a('#banks', 'nav.banks', here === 'banks') + a('#groups', 'nav.groups', here === 'groups');
+  const a = (href: string, key: Parameters<typeof h>[0], on: boolean) =>
+    `<a class="l${on ? ' on' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${h(key)}</a>`;
+  if (s?.signedIn)
+    return (
+      a('#', 'nav.today', here === 'today') +
+      a('#programs', 'nav.programs', here === 'programs') +
+      a('#banks', 'nav.banks', here === 'banks') +
+      a('#groups', 'nav.groups', here === 'groups')
+    );
   return s?.enabled ? `<a class="btn sm" href="${esc(loginUrl())}">${h('nav.login')}</a>` : '';
 }

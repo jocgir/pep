@@ -24,20 +24,30 @@ export const PACE = {
 export function exerciseSeconds(d: Dosage, sides: 1 | 2 = 1): number {
   const p = timerPlan(d);
   const rests = (p.sets - 1) * p.setRest;
-  const work = p.mode === 'duration' ? p.sets * p.duration
-    : p.mode === 'hold' ? p.sets * (p.reps * (p.hold + PACE.holdMove) + (p.reps - 1) * p.rest)
-    : p.sets * p.reps * PACE.countRep;
+  const work =
+    p.mode === 'duration'
+      ? p.sets * p.duration
+      : p.mode === 'hold'
+        ? p.sets * (p.reps * (p.hold + PACE.holdMove) + (p.reps - 1) * p.rest)
+        : p.sets * p.reps * PACE.countRep;
   const one = PACE.lead + work + rests;
   return sides * one + (sides - 1) * PACE.sideSwitch;
 }
 
 /** An exercise of a session, in the order done. */
-export interface SessionStep { position: Position; dosage: Dosage; sides?: 1 | 2 }
+export interface SessionStep {
+  position: Position;
+  dosage: Dosage;
+  sides?: 1 | 2;
+}
 /** Seconds between two exercises: a transition, longer when the position changes. */
 export const transitionSeconds = (from: Position, to: Position): number => PACE.transition + (from === to ? 0 : PACE.positionChange);
 /** Seconds for a session: its exercises, and the transitions between them. */
 export function sessionSeconds(steps: SessionStep[]): number {
-  return steps.reduce((sum, s, i) => sum + exerciseSeconds(s.dosage, s.sides ?? 1) + (i ? transitionSeconds(steps[i - 1]!.position, s.position) : 0), 0);
+  return steps.reduce(
+    (sum, s, i) => sum + exerciseSeconds(s.dosage, s.sides ?? 1) + (i ? transitionSeconds(steps[i - 1]!.position, s.position) : 0),
+    0,
+  );
 }
 
 /** What a program needs for an estimate (a ProgramView has it all). */
@@ -46,8 +56,13 @@ export type Estimable = Pick<ProgramView, 'items' | 'exercises' | 'positionOrder
  *  order, hidden ones left out), each with its dosage (the program's own values over the exercise's). */
 export function slotSteps(p: Estimable, day: string, slot: Slot): SessionStep[] {
   const items = p.items.filter(it => p.exercises[it.exerciseId] && scheduledOn(p, it, day) && itemSlots(p, it).includes(slot));
-  return p.positionOrder.filter(pos => !p.positionsOff.includes(pos)).flatMap(position =>
-    items.filter(it => p.exercises[it.exerciseId]!.position === position).map(it => ({ position, dosage: effective(p.exercises[it.exerciseId]!.dosage, it.dosage) })));
+  return p.positionOrder
+    .filter(pos => !p.positionsOff.includes(pos))
+    .flatMap(position =>
+      items
+        .filter(it => p.exercises[it.exerciseId]!.position === position)
+        .map(it => ({ position, dosage: effective(p.exercises[it.exerciseId]!.dosage, it.dosage) })),
+    );
 }
 /** Seconds for each slot of the program on a day (0: nothing to do then). */
 export function daySeconds(p: Estimable, day: string): Record<Slot, number> {
@@ -69,4 +84,3 @@ export function weekSeconds(p: Estimable, from: string): { slots: Partial<Record
   }
   return { slots, total };
 }
-

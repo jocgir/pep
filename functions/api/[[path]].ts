@@ -17,13 +17,34 @@ import { t } from '../../server/i18n.ts';
 import type { ErrorResponse } from '../../shared/api.ts';
 import { sessionView, saveLang, savePrefs } from '../../server/account.ts';
 import { authRoute, accountRoute } from '../../server/auth.ts';
-import { homeView, createBank, bankView, updateBank, deleteBank, createExercise, exerciseView, updateExercise, deleteExercise,
-  createImage, updateImage, serveImage } from '../../server/library.ts';
+import {
+  homeView,
+  createBank,
+  bankView,
+  updateBank,
+  deleteBank,
+  createExercise,
+  exerciseView,
+  updateExercise,
+  deleteExercise,
+  createImage,
+  updateImage,
+  serveImage,
+} from '../../server/library.ts';
 import { createProgram, programView, updateProgram, updateItem, deleteProgram, saveChecks, loadHistory } from '../../server/programs.ts';
 import { importBank } from '../../server/importer.ts';
 import { copyBank, copyProgram } from '../../server/copies.ts';
 import { shareOptions, groupsView, setResultShare } from '../../server/sharing.ts';
-import { reminderStatus, saveReminders, reminderOff, renewReminders, testReminder, createRule, updateRule, deleteRule } from '../../server/reminders.ts';
+import {
+  reminderStatus,
+  saveReminders,
+  reminderOff,
+  renewReminders,
+  testReminder,
+  createRule,
+  updateRule,
+  deleteRule,
+} from '../../server/reminders.ts';
 import type { Env, Body } from '../../server/types.ts';
 import type { Lang } from 'descaps-common';
 
@@ -44,7 +65,8 @@ const auth: Handler = (env, req, b, p, lang) => authRoute(env, req, new URL(req.
 on('POST', '/auth(?:/.*)?', auth);
 // « My account » (descaps-common): any path under /account, its handler answers its own routes (404 otherwise).
 // An account image added comes as a data URL: up to 70,000 characters.
-const myAccount: Handler = (env, req, b, p, lang) => accountRoute(env, req, new URL(req.url).pathname.replace(/^\/api\/account/, ''), b, lang);
+const myAccount: Handler = (env, req, b, p, lang) =>
+  accountRoute(env, req, new URL(req.url).pathname.replace(/^\/api\/account/, ''), b, lang);
 for (const m of ['GET', 'POST', 'PUT']) on(m, '/account(?:/.*)?', myAccount);
 
 on('GET', '/home', (env, req, b, p, lang) => homeView(env, req, lang));
@@ -98,7 +120,11 @@ export async function onRequest({ request, env, params }: EventContext<Env, 'pat
         if (!(request.headers.get('content-type') || '').startsWith('application/json')) fail(415, 'request.jsonExpected');
         const text = await request.text();
         if (text.length > r.max) fail(413, 'request.tooBig');
-        try { body = text ? JSON.parse(text) : {}; } catch { fail(400, 'request.badJson'); }
+        try {
+          body = text ? JSON.parse(text) : {};
+        } catch {
+          fail(400, 'request.badJson');
+        }
         if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
       }
       const groups = Object.fromEntries(Object.entries(m.groups || {}).map(([k, v]) => [k, decodeURIComponent(v)]));

@@ -32,9 +32,13 @@ export const top = (inner = '', hero = ''): string =>
 /** The footer: the health notice. */
 export const footer = (): string => `<footer><p class="health">${h('health.short')}</p>${h('layout.footer')}</footer>`;
 /** The banner shown offline. */
-export const offlineBanner = (): string => isOffline() ? `<p class="offline" role="status">${h('offline.banner')}</p>` : '';
+export const offlineBanner = (): string => (isOffline() ? `<p class="offline" role="status">${h('offline.banner')}</p>` : '');
 export function fatal(msg: string, inner = ''): void {
-  app.innerHTML = top(inner) + `<main class="wrap narrow"><div class="card center"><h2>${h('layout.oops')}</h2><p>${esc(msg)}</p><a class="btn mt" href="#">${h('layout.backHome')}</a></div></main>${footer()}`;
+  app.innerHTML =
+    top(inner) +
+    `<main class="wrap narrow"><div class="card center"><h2>${h('layout.oops')}</h2><p>${esc(msg)}</p><a class="btn mt" href="#">${h('layout.backHome')}</a></div></main>${footer()}`;
 }
 /** Sets the tab's title: « What · Pep ». */
-export const title = (what?: string): void => { document.title = what ? `${what} · ${tx('layout.appName')}` : tx('layout.appName'); };
+export const title = (what?: string): void => {
+  document.title = what ? `${what} · ${tx('layout.appName')}` : tx('layout.appName');
+};
