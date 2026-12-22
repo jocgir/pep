@@ -36,7 +36,7 @@ export interface ExerciseRow {
   id: string; bank_id: string; pos: number; name: string; description: string | null; warning: string | null;
   caption: string | null; note: string | null; source: string | null; position: string; video_url: string | null;
   reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
-  duration: number | null; dose_note: string | null; dose_todo: number; ext_key: string | null;
+  duration: number | null; load: number | null; ratio: number | null; dose_note: string | null; dose_todo: number; ext_key: string | null;
   created: string; updated: string; i18n: string | null; tags: string | null;
 }
 export interface ImageRow {
@@ -55,5 +55,5 @@ export interface ProgramRow {
 export interface ItemRow {
   id: string; program_id: string; exercise_id: string; pos: number; active: number;
   reps: number | null; hold: number | null; rest: number | null; sets: number | null; set_rest: number | null;
-  duration: number | null; note: string | null; slots: string | null; days: string | null;
+  duration: number | null; load: number | null; note: string | null; slots: string | null; days: string | null;
 }

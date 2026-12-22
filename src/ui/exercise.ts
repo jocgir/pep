@@ -6,6 +6,7 @@
 // with the account is shown read only.
 import type { ExerciseView, ImageSource, ImageView, SessionView } from '../../shared/api.ts';
 import { DOSAGE_FIELDS, POSITIONS, dosageValue, type DosageField } from '../../shared/rules.ts';
+import { loadInput, readLoad, unit } from './units.ts';
 import { $, $$, app, esc, oops, toast } from './dom.ts';
 import { api } from './api.ts';
 import { top, footer, fatal, title } from './layout.ts';
@@ -73,7 +74,11 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
       ${field('note', tx('exercise.note'), e?.note, 'maxlength="600"')}
       ${field('videoUrl', tx('exercise.video'), e?.videoUrl, 'maxlength="600" placeholder="https://"')}
       <fieldset><legend>${h('exercise.dosage')}</legend><p class="hint">${h('exercise.dosageHint')}</p>
-        <div class="dz">${DOSAGE_FIELDS.map(f => `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-dose="${f}" value="${e?.dosage[f] ?? ''}"></label>`).join('')}</div>
+        <div class="dz">${DOSAGE_FIELDS.map(f => f === 'load'
+          ? `<label>${h('config.field.load', { unit: unit() })}<input type="number" inputmode="decimal" min="0" step="any" data-dose="load" value="${loadInput(e?.dosage.load ?? null)}"></label>`
+          : `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-dose="${f}" value="${e?.dosage[f] ?? ''}"></label>`).join('')}
+          <label>${h('exercise.ratio')}<input type="number" inputmode="numeric" min="10" max="400" id="ratio" value="${e?.ratio ?? ''}" placeholder="100"></label></div>
+        <p class="hint">${h('exercise.ratioHint')}</p>
         ${field('doseNote', tx('exercise.doseNote'), e?.doseNote, `maxlength="300" placeholder="${tx('exercise.doseNoteHint')}"`)}
         <label class="row mt" style="gap:8px"><input type="checkbox" id="doseTodo"${e?.doseTodo ? ' checked' : ''} style="width:22px;height:22px">${h('exercise.doseTodo')}</label>
       </fieldset>
@@ -125,9 +130,9 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   $('#exForm').addEventListener('submit', async ev => {
     ev.preventDefault();
     const val = (k: string): string | null => $<HTMLInputElement>('#' + k).value.trim() || null;
-    const dosage = Object.fromEntries(DOSAGE_FIELDS.map(f => [f, dosageValue(f, $<HTMLInputElement>(`[data-dose="${f}"]`).value)])) as Record<DosageField, number | null>;
+    const dosage = Object.fromEntries(DOSAGE_FIELDS.map(f => [f, f === 'load' ? readLoad($<HTMLInputElement>('[data-dose="load"]').value) : dosageValue(f, $<HTMLInputElement>(`[data-dose="${f}"]`).value)])) as Record<DosageField, number | null>;
     const body = { name: val('name'), position: $<HTMLSelectElement>('#position').value, source: val('source'), description: val('description'), warning: val('warning'),
-      caption: val('caption'), note: val('note'), videoUrl: val('videoUrl'), doseNote: val('doseNote'), doseTodo: $<HTMLInputElement>('#doseTodo').checked, ...dosage,
+      caption: val('caption'), note: val('note'), videoUrl: val('videoUrl'), doseNote: val('doseNote'), doseTodo: $<HTMLInputElement>('#doseTodo').checked, ...dosage, ratio: $<HTMLInputElement>('#ratio').value || null,
       images: images.map(i => i.id) };
     try {
       // The images' sources first: they are shown with the exercise.

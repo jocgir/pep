@@ -16,6 +16,7 @@ import { getSession, known, loginUrl } from './session.ts';
 import { fatal } from './layout.ts';
 import { enableDrag } from './drag.ts';
 import { wantPersona } from './show.ts';
+import { wantUnit } from './units.ts';
 import { viewHome, viewPrograms, viewBanks } from './home.ts';
 import { viewToday } from './today.ts';
 import { viewProgram } from './program.ts';
@@ -40,6 +41,7 @@ async function route(): Promise<void> {
   if (s === 'down') { fatal(tx('common.serverDown')); return; }
   if (!s.signedIn) { if (location.hash.length > 1) location.replace(loginUrl()); else void viewHome(s); return; }
   wantPersona(s.persona ?? null);
+  wantUnit(s.unit ?? null);
   void sync();
   const today = q.get('today'), program = q.get('program'), bank = q.get('bank'), exercise = q.get('exercise'), newEx = q.get('newexercise');
   if (today) return viewToday(s, today);

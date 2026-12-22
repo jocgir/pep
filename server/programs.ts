@@ -5,8 +5,8 @@
 // it keeps its item (and so its check-offs), a new one gets an item, one left out loses it. The timer saves one item's
 // dosage (PUT …/items/:id). Check-offs come from the page as a list of operations (done or undone, with the device's
 // time), maybe made offline and sent later: for each item, day and slot, the latest wins.
-import type { Check, ProgramView, ItemView } from '../shared/api.ts';
-import { POSITIONS, SLOTS, isDay, isSlot, readDays, readDosage, readPositionOrder, readSlots, addDays, dayKey, type Dosage, type Position, type Slot } from '../shared/rules.ts';
+import type { Check, LoadHistory, LoadPoint, ProgramView, ItemView } from '../shared/api.ts';
+import { POSITIONS, SLOTS, dosageValue, isDay, isSlot, readDays, readDosage, readPositionOrder, readSlots, addDays, dayKey, type Dosage, type Position, type Slot } from '../shared/rules.ts';
 import { json, fail, clip, rid, now, parseJson, placeholders } from './util.ts';
 import { needAccount } from './account.ts';
 import { reach, readProgram, accessOf, chosenShares, shareStmts, unshareStmt } from './sharing.ts';
@@ -76,12 +76,12 @@ async function itemStmts(env: Env, owner: string, programId: string, raw: unknow
     if (!mine.has(ex) || seen.has(ex)) continue;
     seen.add(ex);
     const d = readDosage(it.dosage), slots = it.slots == null ? null : readSlots(it.slots), days = it.days == null ? null : readDays(it.days);
-    const vals = [pos++, it.active === false ? 0 : 1, d.reps, d.hold, d.rest, d.sets, d.setRest, d.duration, clip(it.note, 200),
+    const vals = [pos++, it.active === false ? 0 : 1, d.reps, d.hold, d.rest, d.sets, d.setRest, d.duration, d.load, clip(it.note, 200),
       slots?.length ? JSON.stringify(slots) : null, days?.length ? JSON.stringify(days) : null];
     const id = current.get(ex);
     stmts.push(id
-      ? env.DB.prepare('UPDATE program_items SET pos=?, active=?, reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=?, note=?, slots=?, days=? WHERE id=?').bind(...vals, id)
-      : env.DB.prepare('INSERT INTO program_items (pos, active, reps, hold, rest, sets, set_rest, duration, note, slots, days, id, program_id, exercise_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(...vals, rid(), programId, ex));
+      ? env.DB.prepare('UPDATE program_items SET pos=?, active=?, reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=?, load=?, note=?, slots=?, days=? WHERE id=?').bind(...vals, id)
+      : env.DB.prepare('INSERT INTO program_items (pos, active, reps, hold, rest, sets, set_rest, duration, load, note, slots, days, id, program_id, exercise_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(...vals, rid(), programId, ex));
   }
   const gone = [...current].filter(([ex]) => !seen.has(ex)).map(([, id]) => id);
   for (const id of gone) stmts.push(env.DB.prepare('DELETE FROM program_items WHERE id=?').bind(id));
@@ -110,8 +110,8 @@ export async function updateItem(env: Env, req: Request, id: string, item: strin
   const owner = await needAccount(env, req);
   await ownProgram(env, owner, id);
   const d = readDosage(b.dosage);
-  const r = await env.DB.prepare('UPDATE program_items SET reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=? WHERE id=? AND program_id=?')
-    .bind(d.reps, d.hold, d.rest, d.sets, d.setRest, d.duration, item, id).run();
+  const r = await env.DB.prepare('UPDATE program_items SET reps=?, hold=?, rest=?, sets=?, set_rest=?, duration=?, load=? WHERE id=? AND program_id=?')
+    .bind(d.reps, d.hold, d.rest, d.sets, d.setRest, d.duration, d.load, item, id).run();
   if (!r.meta.changes) fail(404, 'program.notFound');
   await env.DB.prepare('UPDATE programs SET updated=? WHERE id=?').bind(now(), id).run();
   return json({ ok: true });
@@ -144,12 +144,12 @@ export async function programView(env: Env, req: Request, id: string, lang: Lang
   const exs = exRows.map(r => localize('exercise', r, lang, r.bank_lang).row);
   const original = mine ? originalOf('program', p, pt.row, p.lang) : null;
   const since = addDays(dayKey(new Date()), -CHECK_DAYS - 1);
-  const checks = (await env.DB.prepare(`SELECT c.item_id item, c.day, c.slot, c.done, c.at FROM checks c JOIN program_items i ON i.id=c.item_id
-    WHERE c.account=? AND i.program_id=? AND c.day>=?`).bind(owner, id, since).all<{ item: string; day: string; slot: Slot; done: number; at: string }>()).results;
+  const checks = (await env.DB.prepare(`SELECT c.item_id item, c.day, c.slot, c.done, c.at, c.load FROM checks c JOIN program_items i ON i.id=c.item_id
+    WHERE c.account=? AND i.program_id=? AND c.day>=?`).bind(owner, id, since).all<{ item: string; day: string; slot: Slot; done: number; at: string; load: number | null }>()).results;
   const out: ProgramView = {
     id: p.id, ...settingsOf(pt.row), updated: p.updated, items: items.map(itemView),
     exercises: Object.fromEntries((await exerciseViews(env, exs)).map(e => [e.id, e])),
-    checks: p.owner === owner ? checks.map(c => ({ ...c, done: !!c.done })) : [],
+    checks: p.owner === owner ? checks.map(c => ({ ...c, done: !!c.done, load: c.load ?? null })) : [],
     ...await accessOf(env, 'program', p, owner, at, lang), machine: pt.machine, ...(original ? { original } : {})
   };
   return json(out);
@@ -164,15 +164,27 @@ export async function saveChecks(env: Env, req: Request, b: Body): Promise<Respo
     .filter(o => typeof o.item === 'string' && isDay(o.day) && isSlot(o.slot) && typeof o.at === 'string' && !isNaN(Date.parse(o.at as string))
       // The device's date may be a day off the server's; older check-offs may be synced late.
       && (o.day as string) <= addDays(today, 1) && (o.day as string) >= addDays(today, -CHECK_DAYS * 2))
-    .map(o => ({ item: o.item as string, day: o.day as string, slot: o.slot as Slot, done: o.done === true, at: new Date(o.at as string).toISOString() } satisfies Check));
+    .map(o => ({ item: o.item as string, day: o.day as string, slot: o.slot as Slot, done: o.done === true, at: new Date(o.at as string).toISOString(),
+      load: o.done === true ? dosageValue('load', o.load) : null } satisfies Check));
   if (!ops.length) return json({ ok: true, saved: 0 });
   const items = [...new Set(ops.map(o => o.item))], mine = new Set<string>();
   for (let i = 0; i < items.length; i += 90) {
     const ids = items.slice(i, i + 90);
     for (const r of (await env.DB.prepare(`SELECT i.id FROM program_items i JOIN programs p ON p.id=i.program_id WHERE p.owner=? AND i.id IN (${placeholders(ids.length)})`).bind(owner, ...ids).all<{ id: string }>()).results) mine.add(r.id);
   }
-  const stmts = ops.filter(o => mine.has(o.item)).map(o => env.DB.prepare(`INSERT INTO checks (account, item_id, day, slot, done, at) VALUES (?,?,?,?,?,?)
-    ON CONFLICT (account, item_id, day, slot) DO UPDATE SET done=excluded.done, at=excluded.at WHERE excluded.at >= checks.at`).bind(owner, o.item, o.day, o.slot, o.done ? 1 : 0, o.at));
+  const stmts = ops.filter(o => mine.has(o.item)).map(o => env.DB.prepare(`INSERT INTO checks (account, item_id, day, slot, done, at, load) VALUES (?,?,?,?,?,?,?)
+    ON CONFLICT (account, item_id, day, slot) DO UPDATE SET done=excluded.done, at=excluded.at, load=excluded.load WHERE excluded.at >= checks.at`).bind(owner, o.item, o.day, o.slot, o.done ? 1 : 0, o.at, o.load));
   if (stmts.length) await env.DB.batch(stmts);
   return json({ ok: true, saved: stmts.length });
+}
+
+/** GET /api/exercises/:id/loads: the loads the account used for the exercise, in any of its programs: for each day it
+ *  was done with a load, the heaviest, the latest days first (at most LOAD_DAYS). */
+export const LOAD_DAYS = 30;
+export async function loadHistory(env: Env, req: Request, id: string): Promise<Response> {
+  const owner = await needAccount(env, req);
+  const rows = (await env.DB.prepare(`SELECT c.day, MAX(c.load) load FROM checks c JOIN program_items i ON i.id=c.item_id JOIN programs p ON p.id=i.program_id
+    WHERE c.account=? AND p.owner=? AND i.exercise_id=? AND c.done=1 AND c.load IS NOT NULL GROUP BY c.day ORDER BY c.day DESC LIMIT ?`)
+    .bind(owner, owner, id, LOAD_DAYS).all<LoadPoint>()).results;
+  return json({ loads: rows } satisfies LoadHistory);
 }

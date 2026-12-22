@@ -3,13 +3,16 @@
 //      picks from the account's banks.
 //   2. Order: the positions, then the exercises of each, with ↑ and ↓.
 //   3. Dosage: each chosen exercise's own repetitions, hold, rest, sets, rest between sets or duration (empty: the
-//      exercise's), a note, and when it is done (its own slots and days, or the program's).
+//      exercise's), how long it takes, a note, and when it is done (its own slots and days, or the program's).
 //   4. Settings: the name, notes shown under the day, the slots of the day and the days of the week; whom it is shared
 //      with (members of the account's descaps groups read it and may copy it); deleting.
+// Above the tabs, how long each slot's session takes and the week's total (shared/duration.ts), kept up to date.
 // A program shared with the account is shown read only (its exercises, their dosage, when they are done), to copy.
 // Every change is saved at once (PUT /api/programs/:id with the settings and all the items, in order).
 import type { BankSummary, BankView, ExerciseView, HomeView, ItemView, ProgramView, SessionView } from '../../shared/api.ts';
-import { DOSAGE_FIELDS, POSITIONS, SLOTS, dosageValue, hasOwn, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
+import { DOSAGE_FIELDS, GOALS, POSITIONS, SLOTS, dosageValue, effective, emptyDosage, goalDosage, hasOwn, isGoal, type DosageField, type Position, type Slot } from '../../shared/rules.ts';
+import { loadInput, readLoad, unit } from './units.ts';
+const GOAL_KEYS = Object.keys(GOALS) as (keyof typeof GOALS)[];
 import { $, $$, app, esc, oops, toast } from './dom.ts';
 import { api } from './api.ts';
 import { top, footer, fatal, title } from './layout.ts';
@@ -21,6 +24,8 @@ import { posName, slotName, thumb, dayNames, weekOrder, credit, exerciseCard, da
 import { sharePicker } from './share.ts';
 import { grip, onSort } from './drag.ts';
 import { copyAndOpen } from './bank.ts';
+import { exerciseSeconds } from '../../shared/duration.ts';
+import { durationText, weekEstimate } from './duration.ts';
 
 type Tab = 'sel' | 'ord' | 'dos' | 'set' | 'add';
 const TABS = ['sel', 'ord', 'dos', 'set'] as const;
@@ -43,6 +48,7 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
     items: p.items.map(it => ({ id: it.id, exerciseId: it.exerciseId, active: it.active, dosage: it.dosage, note: it.note, slots: it.slots, days: it.days })) });
   /** Saves now (a switch, a move) or soon (typing). Items added get their id from the server's answer. */
   const save = (soon = false): void => {
+    drawEst();
     clearTimeout(timer);
     const run = (): void => {
       saving = saving.then(async () => {
@@ -69,6 +75,10 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
   const used = (): Position[] => p.positionOrder.filter(pos => byPos(pos).length);
   const picks = (name: string, opts: [string, string][], on: string[]): string =>
     `<div class="picks">${opts.map(([v, l]) => `<label class="pick"><input type="checkbox" data-${name}="${esc(v)}" ${on.includes(v) ? 'checked' : ''}>${esc(l)}</label>`).join('')}</div>`;
+  /** How long each slot's session takes, and the week's total. */
+  const drawEst = (): void => { const t = weekEstimate(p), el = document.getElementById('est'); if (el) el.textContent = t ? tx('duration.estimate', { d: t }) : ''; };
+  /** How long an exercise takes, at the dosage set here. */
+  const exEst = (it: ItemView): string => durationText(exerciseSeconds(effective(ex(it).dosage, it.dosage)));
   const dayOpts = (): [string, string][] => { const n = dayNames('short'); return weekOrder().map(d => [String(d), n[d]!]); };
 
   // ---------- The tabs ----------
@@ -85,9 +95,14 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
       ${posOn(pos) ? its.map(it => `<div class="it" data-key="${esc(it.exerciseId)}">${mv(ex(it).name)}${thumb(ex(it))}${nm(ex(it))}</div>`).join('') : ''}
     </div>`; }).join('')}</div>${ps.length ? '' : `<p class="empty">${h('config.empty')}</p>`}`; };
 
+  /** A dosage field of an item: its own value, the exercise's as placeholder; a load in the person's unit. */
+  const doseInput = (f: DosageField, it: ItemView, e: ExerciseView): string => f === 'load'
+    ? `<label>${h('config.field.load', { unit: unit() })}<input type="number" inputmode="decimal" min="0" step="any" data-f="load" value="${loadInput(it.dosage.load)}" placeholder="${e.dosage.load != null ? esc(loadInput(e.dosage.load)) : '–'}"></label>`
+    : `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-f="${f}" value="${it.dosage[f] ?? ''}" placeholder="${e.dosage[f] != null ? esc(String(e.dosage[f])) : '–'}"></label>`;
   const dos = (): string => { const its = used().filter(posOn).flatMap(pos => byPos(pos).filter(i => i.active)); return `<p class="intro">${h('config.dosIntro')}</p>
-    ${its.map(it => { const e = ex(it); return `<div class="grp"><div class="dzRow" data-item="${esc(it.exerciseId)}"><div class="it">${thumb(e)}${nm(e)}</div>
-      <div class="dz">${DOSAGE_FIELDS.map(f => `<label>${h(`config.field.${f}` as const)}<input type="number" inputmode="numeric" min="1" data-f="${f}" value="${it.dosage[f] ?? ''}" placeholder="${e.dosage[f] != null ? esc(String(e.dosage[f])) : '–'}"></label>`).join('')}
+    ${its.map(it => { const e = ex(it); return `<div class="grp"><div class="dzRow" data-item="${esc(it.exerciseId)}"><div class="it">${thumb(e)}${nm(e)}<small class="tag" data-est title="${h('duration.exercise')}">${esc(exEst(it))}</small></div>
+      <div class="dz">${DOSAGE_FIELDS.map(f => doseInput(f, it, e)).join('')}
+        <label>${h('goal.title')}<select data-goal><option value="">–</option>${GOAL_KEYS.map(g => `<option value="${g}">${h(`goal.${g}` as const)}</option>`).join('')}</select></label>
         <label class="wide">${h('config.note')}<input type="text" maxlength="200" data-f="note" value="${esc(it.note ?? '')}" placeholder="${h('config.notePlaceholder')}"></label>
         ${hasOwn(it.dosage) ? `<button type="button" class="link" data-reset="${esc(it.exerciseId)}">${h('config.resetDose')}</button>` : ''}</div>
       ${e.doseNote || e.doseTodo ? `<p class="hint">${esc(e.doseNote ?? '')}${e.doseTodo ? ' ' + h('dose.todo') : ''}</p>` : ''}
@@ -125,12 +140,14 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
   const BODY: Record<Tab, () => string> = { sel, ord, dos, set, add };
   const drawBody = (focus?: string): void => {
     $('#cfgBody').innerHTML = BODY[tab]();
+    drawEst();
     for (const b of $$('[role=tab]')) b.setAttribute('aria-selected', String(b.dataset.tab === tab || (tab === 'add' && b.dataset.tab === 'sel')));
     if (focus) { const el = $<HTMLElement>(focus); if (el && !(el as HTMLButtonElement).disabled) el.focus(); else $<HTMLElement>(focus.replace(/data-d="(-?1)"/, (_, d) => `data-d="${d === '1' ? '-1' : '1'}"`))?.focus(); }
   };
 
   app.innerHTML = top(navLinks(s, 'programs')) + `<main class="wrap narrow"><div class="row between"><h1 id="ptitle">${esc(p.name)}</h1>
       <a class="btn" href="#today=${esc(p.id)}">${h('config.toDay')}</a></div>${credit(p)}
+    <p class="hint" id="est" title="${h('duration.hint')}"></p>
     <div class="tabs" role="tablist">${TABS.map((t, i) => `<button type="button" role="tab" data-tab="${t}" aria-selected="false">${i + 1}. ${h(`config.tab.${t}` as const)}</button>`).join('')}</div>
     <div id="cfgBody" role="tabpanel"></div></main>${footer()}`;
   title(p.name);
@@ -170,9 +187,15 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
       try { await api('DELETE', '/programs/' + encodeURIComponent(p.id)); forgetProgram(p.id); toast(tx('config.deleted')); go('programs'); } catch (err) { oops(err); }
     }
   };
-  const newItem = (exerciseId: string): ItemView => ({ id: '', exerciseId, active: true, dosage: { reps: null, hold: null, rest: null, sets: null, setRest: null, duration: null }, note: null, slots: null, days: null });
+  const newItem = (exerciseId: string): ItemView => ({ id: '', exerciseId, active: true, dosage: emptyDosage(), note: null, slots: null, days: null });
   app.onchange = e => {
     const i = e.target as HTMLInputElement, d = i.dataset;
+    // A goal: its repetitions, sets and rest between sets become the item's own (the select then shows none again).
+    if (d.goal !== undefined) {
+      const row = i.closest<HTMLElement>('.dzRow')!, it = p.items.find(x => x.exerciseId === row.dataset.item)!;
+      if (isGoal(i.value)) { it.dosage = goalDosage(it.dosage, i.value); save(); drawBody(`.dzRow[data-item="${CSS.escape(it.exerciseId)}"] [data-goal]`); toast(tx(`goal.${i.value}.hint` as const)); }
+      return;
+    }
     if (d.pos) { const pos = d.pos as Position; p.positionsOff = i.checked ? p.positionsOff.filter(x => x !== pos) : [...new Set([...p.positionsOff, pos])]; save(); drawBody(`[data-pos="${pos}"]`); return; }
     if (d.on) { const it = p.items.find(x => x.exerciseId === d.on); if (it) { it.active = i.checked; save(); drawBody(`[data-on="${CSS.escape(it.exerciseId)}"]`); } return; }
     if (d.add) {
@@ -213,10 +236,12 @@ export async function viewProgram(s: SessionView, id: string, tab0: string | nul
     const f = i.dataset.f; if (!f) return;
     const row = i.closest<HTMLElement>('.dzRow')!, it = p.items.find(x => x.exerciseId === row.dataset.item)!;
     if (f === 'note') it.note = i.value.trim() || null;
+    else if (f === 'load') { if (i.value !== '' && readLoad(i.value) == null) return; it.dosage.load = readLoad(i.value); }
     else {
       if (i.value !== '' && dosageValue(f as DosageField, i.value) == null) return;
       it.dosage[f as DosageField] = dosageValue(f as DosageField, i.value);
     }
+    const est = row.querySelector('[data-est]'); if (est) est.textContent = exEst(it);
     if (hasOwn(it.dosage) && !row.querySelector('[data-reset]')) row.querySelector('.dz')!.insertAdjacentHTML('beforeend', `<button type="button" class="link" data-reset="${esc(it.exerciseId)}">${h('config.resetDose')}</button>`);
     save(true);
   };

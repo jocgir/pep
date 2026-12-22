@@ -2,7 +2,8 @@
 // position in the program's order, each with its pictures and their source, its dosage, the timer and a box per slot
 // of the day (Morning, Noon, Evening), as on the knee page. The boxes are the account's, kept on the server: checked
 // on the phone, they are checked on the computer too. Offline, the copy kept on this device is shown and check-offs
-// are queued (offline.ts); they are sent when the network comes back.
+// are queued (offline.ts); they are sent when the network comes back. Under the date, how long each slot's session
+// takes (shared/duration.ts), updated when the timer changes a dosage.
 import type { Check, ExerciseView, ItemView, ProgramView, SessionView } from '../../shared/api.ts';
 import { addDays, dayKey, doneSlots, effective, itemSlots, scheduledOn, type DosageField, type Slot } from '../../shared/rules.ts';
 import { formatDate } from 'descaps-common/i18n';
@@ -13,7 +14,10 @@ import { h, tx, lang } from './lang.ts';
 import { loadProgram, queueCheck, queueDosage, setLastProgram, onSync, pendingCount } from './offline.ts';
 import { doseChips, tagChips, isTodo, pictures, picturesFor, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
 import { openTimer } from './timer.ts';
+import { itemLoads, loadText } from './units.ts';
+import { locale } from 'descaps-common/i18n';
 import { legacyBanner } from './legacy.ts';
+import { dayEstimate } from './duration.ts';
 
 const HEALTH_OK = 'pep:health-ok';
 
@@ -34,6 +38,13 @@ export function dayProgress(p: ProgramView, day: string): { done: number; total:
   return { done, total };
 }
 
+/** The loads used before (the last three days with one, latest first): « Before: 50 lb (Dec 19) · 45 lb (Dec 16) ». */
+function lastLoads(p: ProgramView, it: ItemView, day: string): string {
+  const past = itemLoads(p.checks, it.id).filter(x => x.day < day).slice(0, 3);
+  if (!past.length) return '';
+  const date = (d: string): string => new Date(d + 'T12:00').toLocaleDateString(locale(lang()), { day: 'numeric', month: 'short' });
+  return `<p class="hint loads">${h('load.before')} ${past.map(x => `${esc(loadText(x.load))} (${esc(date(x.day))})`).join(' · ')}</p>`;
+}
 function card(p: ProgramView, ex: ExerciseView, it: ItemView, day: string): string {
   const done = doneSlots(p.checks, it.id, day), slots = itemSlots(p, it);
   const all = slots.every(s => done.has(s));
@@ -46,6 +57,7 @@ function card(p: ProgramView, ex: ExerciseView, it: ItemView, day: string): stri
       ${ex.caption ? `<p class="cap">${esc(ex.caption)}</p>` : ''}
       ${ex.note ? `<p class="cap note">${esc(ex.note)}</p>` : ''}
       ${doseChips(ex, it)}
+      ${lastLoads(p, it, day)}
       ${tagChips(ex.tags ?? null)}
       <button type="button" class="btn go" data-go="${esc(it.id)}">${h('today.timer')}</button>
       ${ex.videoUrl ? `<p><a href="${esc(ex.videoUrl)}" target="_blank" rel="noopener">${h('today.video')}</a></p>` : ''}
@@ -92,6 +104,7 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
       : !groups.length ? `<p class="empty">${h('today.restDay', { days: daysText(p.days) })}</p>` : '';
     app.innerHTML = top(navLinks(s, 'today')) + `<main class="wrap">${offlineBanner()}<div id="pending"></div>${health}<div id="legacy"></div>
       <div class="dayhead"><h1>${esc(p.name)}</h1><div>${esc(date)}</div>
+        <div id="est" title="${h('duration.hint')}">${esc(dayEstimate(p, day))}</div>
         <div class="today"><div class="prog" aria-hidden="true"><i style="width:${total ? 100 * done / total : 0}%"></i></div>
         <b id="count">${h('today.count', { n: done, total })}</b>
         <button type="button" class="btn sm line" id="reset"${done ? '' : ' disabled'}>${h('today.uncheck')}</button>
@@ -115,7 +128,9 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
   };
   /** Records a box checked or unchecked: in this page, in the device's copy, and to the server (queued offline). */
   const mark = (item: string, slot: Slot, done: boolean): void => {
-    const c: Check = { item, day, slot, done, at: new Date().toISOString() };
+    const it = p.items.find(x => x.id === item), ex = it && p.exercises[it.exerciseId];
+    const load = done && it && ex ? effective(ex.dosage, it.dosage).load : null;
+    const c: Check = { item, day, slot, done, at: new Date().toISOString(), ...(load ? { load } : {}) };
     p = { ...p, checks: [...p.checks.filter(x => !(x.item === item && x.day === day && x.slot === slot)), c] };
     queueCheck(p.id, c);
   };
@@ -167,6 +182,7 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
         if (old) old.outerHTML = html; else sec?.querySelector('.go')?.insertAdjacentHTML('beforebegin', html);
         sec?.classList.toggle('todo', isTodo(ex, now));
         it.dosage = own;
+        const est = document.getElementById('est'); if (est) est.textContent = dayEstimate(p, day);
       },
       onDone: () => {
         // The next box of the day not checked yet gets checked, as on the knee page.

@@ -10,8 +10,9 @@ import { getSession, navLinks, forget, loginUrl } from './session.ts';
 import { go } from './nav.ts';
 import { lang, tx, h } from './lang.ts';
 import { wantPersona } from './show.ts';
-import { AGES, DEFAULT_PERSONA, GENDERS, isPersona, type Persona } from '../../shared/rules.ts';
+import { AGES, DEFAULT_PERSONA, GENDERS, isPersona, isLoadUnit, unitOf, type Persona, type LoadUnit } from '../../shared/rules.ts';
 import type { MessageKey } from './lang.ts';
+import { wantUnit } from './units.ts';
 import type { SessionView } from '../../shared/api.ts';
 
 /** Pep's classes for the parts of descaps-common's pages (« My account », the sign-in form; public/style.css). */
@@ -37,8 +38,12 @@ function prefs(s: SessionView): string {
   const now = s.persona ?? DEFAULT_PERSONA;
   const cell = (p: Persona): string => `<label class="persona"><input type="radio" name="persona" value="${esc(p)}"${now === p ? ' checked' : ''}>
     <span>${h(`persona.${p.split('-')[1]}` as MessageKey)}</span></label>`;
+  const unitOpt = (v: LoadUnit | null, label: string): string =>
+    `<label class="row" style="gap:8px"><input type="radio" name="unit" value="${esc(v ?? '')}"${(s.unit ?? null) === v ? ' checked' : ''} style="width:20px;height:20px">${label}</label>`;
   return `<section class="card mt" id="prefs"><h2>${h('persona.title')}</h2><p class="hint">${h('persona.hint')}</p>
-    <div class="personas">${GENDERS.map(g => `<div class="personaRow"><b>${h(`persona.${g}` as MessageKey)}</b>${AGES.map(a => cell(`${g}-${a}`)).join('')}</div>`).join('')}</div></section>`;
+    <div class="personas">${GENDERS.map(g => `<div class="personaRow"><b>${h(`persona.${g}` as MessageKey)}</b>${AGES.map(a => cell(`${g}-${a}`)).join('')}</div>`).join('')}</div>
+    <h2 class="mt">${h('prefs.unit.title')}</h2><p class="hint">${h('prefs.unit.hint')}</p>
+    <div class="row" style="gap:18px">${unitOpt('kg', h('prefs.unit.kg'))}${unitOpt('lb', h('prefs.unit.lb'))}${unitOpt(null, h('prefs.unit.auto', { unit: unitOf(navigator.language) }))}</div></section>`;
 }
 
 export async function viewAccount(): Promise<void> {
@@ -51,8 +56,12 @@ export async function viewAccount(): Promise<void> {
   app.innerHTML = top(navLinks(s, 'account')) + `<main class="wrap narrow"><div id="accountPage"></div>${prefs(s)}</main>${footer()}`;
   const el = document.getElementById('accountPage')!;
   document.getElementById('prefs')!.addEventListener('change', async e => {
-    const v = (e.target as HTMLInputElement).value, persona: Persona | null = isPersona(v) ? v : null;
-    try { await api('PUT', '/prefs', { persona }); wantPersona(persona); forget(); toast(tx('prefs.saved')); }
+    const i = e.target as HTMLInputElement, v = i.value;
+    try {
+      if (i.name === 'unit') { const u: LoadUnit | null = isLoadUnit(v) ? v : null; await api('PUT', '/prefs', { unit: u }); wantUnit(u); }
+      else { const persona: Persona | null = isPersona(v) ? v : null; await api('PUT', '/prefs', { persona }); wantPersona(persona); }
+      forget(); toast(tx('prefs.saved'));
+    }
     catch (err) { oops(err); }
   });
   let first = true;

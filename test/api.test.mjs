@@ -106,7 +106,7 @@ test('a bank and its exercises, with images that carry their source', async () =
   const b = await ok('GET', `/banks/${S.bank}`, null, ANA);
   assert.deepEqual(b.exercises.map(e => e.name), ['Rotation des épaules', 'Planche']);
   const [e1, e2] = b.exercises;
-  assert.deepEqual(e1.dosage, { reps: 10, hold: 5, rest: null, sets: null, setRest: null, duration: null });
+  assert.deepEqual(e1.dosage, { reps: 10, hold: 5, rest: null, sets: null, setRest: null, duration: null, load: null });
   assert.deepEqual(e1.images.map(i => i.id), [S.photo, S.drawing], "another account's image is not attached");
   assert.deepEqual(e1.images[0].source, { kind: 'external', title: 'Guide d’exercices', publisher: 'Clinique Exemple', url: 'https://exemple.test/guide', note: 'recadrée' });
   assert.equal(e1.images[1].source.kind, 'own');
@@ -157,7 +157,7 @@ test('a program: its settings, its items with their own dosage, slots and days',
   assert.deepEqual(p.positionsOff, ['floor']);
   assert.deepEqual(p.items.map(i => i.exerciseId), [S.ex2, S.ex1]);
   assert.equal(p.items[1].id, S.item1, 'the same item');
-  assert.deepEqual(p.items[1].dosage, { reps: 12, hold: null, rest: null, sets: null, setRest: null, duration: null });
+  assert.deepEqual(p.items[1].dosage, { reps: 12, hold: null, rest: null, sets: null, setRest: null, duration: null, load: null });
   assert.deepEqual([p.items[1].note, p.items[1].slots, p.items[1].days], ['lentement', ['morning'], [1]]);
   assert.equal((await api('PUT', `/programs/${S.prog}`, { slots: [] }, ANA)).body.code, 'program.noSlot');
   assert.equal((await api('PUT', `/programs/${S.prog}`, { days: [9] }, ANA)).body.code, 'program.noDay');
@@ -189,6 +189,28 @@ test('check-offs: the latest wins for each item, day and slot, so two devices me
   const bad = await ok('POST', '/checks', { ops: [{ item: S.item1, day, slot: 'morning', done: false, at: new Date().toISOString() }] }, BEN);
   assert.equal(bad.saved, 0);
   assert.equal((await ok('POST', '/checks', { ops: [{ item: S.item1, day: '2026-02-30', slot: 'morning', done: true, at: t(0) }, { item: S.item1, day, slot: 'night', done: true, at: t(0) }] }, ANA)).saved, 0);
+});
+
+test('loads: in grams on the exercise and the item, a machine ratio, kept with each check-off for the history', async () => {
+  // 50 lb on a pulley at 90 %, the program lifts it to 55 lb.
+  await ok('PUT', `/exercises/${S.ex1}`, { name: 'Rotation des épaules', position: 'standing', reps: 10, load: 22680, ratio: 90 }, ANA);
+  let p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  assert.deepEqual([p.exercises[S.ex1].dosage.load, p.exercises[S.ex1].ratio], [22680, 90]);
+  await ok('PUT', `/programs/${S.prog}/items/${S.item1}`, { dosage: { reps: 8, load: 24948 } }, ANA);
+  const day = today(), yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  await ok('POST', '/checks', { ops: [
+    { item: S.item1, day: yesterday, slot: 'morning', done: true, at: new Date(Date.now() - 86_400_000).toISOString(), load: 22680 },
+    { item: S.item1, day, slot: 'evening', done: true, at: new Date().toISOString(), load: 24948 }] }, ANA);
+  p = await ok('GET', `/programs/${S.prog}`, null, ANA);
+  assert.equal(p.items.find(i => i.id === S.item1).dosage.load, 24948);
+  assert.equal(p.checks.find(c => c.item === S.item1 && c.day === day && c.slot === 'evening').load, 24948);
+  assert.deepEqual((await ok('GET', `/exercises/${S.ex1}/loads`, null, ANA)).loads, [{ day, load: 24948 }, { day: yesterday, load: 22680 }]);
+  assert.deepEqual((await ok('GET', `/exercises/${S.ex1}/loads`, null, BEN)).loads, [], 'another account sees none');
+  // A box unchecked keeps no load; a bad ratio is none.
+  await ok('POST', '/checks', { ops: [{ item: S.item1, day, slot: 'evening', done: false, at: new Date().toISOString(), load: 24948 }] }, ANA);
+  assert.deepEqual((await ok('GET', `/exercises/${S.ex1}/loads`, null, ANA)).loads, [{ day: yesterday, load: 22680 }]);
+  await ok('PUT', `/exercises/${S.ex1}`, { name: 'Rotation des épaules', position: 'standing', reps: 10, hold: 5, ratio: 5000 }, ANA);
+  assert.equal((await ok('GET', `/programs/${S.prog}`, null, ANA)).exercises[S.ex1].ratio, null);
 });
 
 test('importing a bank file: its exercises, images and program; the same file twice opens the first import', async () => {
@@ -424,7 +446,7 @@ test('exercise tags: from a file, kept by edits and copies; importing the file a
       { name: 'Pont', extKey: 'j:2', images: [] }] };
   const r = await ok('POST', '/import', file, BEN);
   let b = await ok('GET', `/banks/${r.bank}`, null, BEN);
-  assert.deepEqual(b.exercises[0].tags, { regions: ['lower'], primary: ['quads', 'glutes'], secondary: [], joints: ['knee'], types: ['strength'], patterns: ['squat'] });
+  assert.deepEqual(b.exercises[0].tags, { regions: ['lower'], primary: ['quads', 'glutes'], secondary: [], joints: ['knee'], types: ['strength'], patterns: ['squat'], equipment: [] });
   assert.equal(b.exercises[1].tags, null);
   // The editor does not send tags: saving keeps them.
   await ok('PUT', `/exercises/${b.exercises[0].id}`, { name: 'Mini-squat lent', position: 'standing' }, BEN);
@@ -450,6 +472,11 @@ test('pictures drawn once per person: each account chooses whom it sees; importi
   assert.equal((await ok('GET', '/session', null, BEN)).persona, 'woman-adult');
   assert.equal((await ok('GET', '/session', null, EVE)).persona, null);
   assert.equal((await api('PUT', '/prefs', { persona: 'robot' }, BEN)).body.code, 'prefs.bad');
+  // The unit of loads: kept apart from the persona.
+  await ok('PUT', '/prefs', { unit: 'lb' }, BEN);
+  const s2 = await ok('GET', '/session', null, BEN);
+  assert.deepEqual([s2.persona, s2.unit], ['woman-adult', 'lb']);
+  assert.equal((await api('PUT', '/prefs', { unit: 'stone' }, BEN)).body.code, 'prefs.bad');
   assert.equal((await api('PUT', '/prefs', { persona: 'man-senior' })).status, 401);
   // A file imported before its pictures existed: only the drawing.
   const drawing = { data: SVG, fit: 'contain' };
