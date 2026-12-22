@@ -64,7 +64,7 @@ export const forget = (): void => { session = null; };
  *  This device forgets its copy of the session and of the programs, and stops getting the account's reminders. */
 export async function signOutNow(): Promise<void> {
   await pushOff();
-  await api('POST', '/auth/signout').catch(() => {});
+  await api('POST', '/auth/signout', {}).catch(() => {});
   try { for (const k of Object.keys(localStorage)) if (k.startsWith('pep:')) localStorage.removeItem(k); } catch {}
   session = null;
   go('');
