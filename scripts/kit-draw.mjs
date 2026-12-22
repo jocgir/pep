@@ -21,19 +21,32 @@ const out = join(dir, 'essais');
 mkdirSync(out, { recursive: true });
 console.log(`${jobs.length} jobs × ${tries} tries → ${out}`);
 
+// A network outage (the router restarting, the drawing Mac changing networks) is waited out: the request is sent again
+// every 30 s for up to 15 minutes before the run stops. An HTTP error from Draw Things itself is not retried.
+const RETRY_MS = 30_000, OUTAGE_MS = 15 * 60_000;
+const draw = async (body, file) => {
+  const since = Date.now();
+  for (;;) {
+    try {
+      return await fetch(API + '/sdapi/v1/img2img', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+    } catch (e) {
+      if (Date.now() - since > OUTAGE_MS) { rmSync(file + '.part', { force: true }); throw e; }
+      console.log(`${new Date().toLocaleTimeString()} network error (${e.cause?.code ?? e.message}), retrying in 30 s`);
+      await new Promise(r => setTimeout(r, RETRY_MS));
+    }
+  }
+};
+
 for (const j of jobs) {
   for (let k = 1; k <= tries; k++) {
     const file = join(out, `${j.exercise}-${j.person}-${k}.png`);
     if (existsSync(file) || existsSync(file + '.part')) continue;
     writeFileSync(file + '.part', '');
     const t0 = Date.now();
-    const res = await fetch(API + '/sdapi/v1/img2img', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        prompt: j.prompt, negative_prompt: '', init_images: [readFileSync(join(dir, j.image)).toString('base64')],
-        denoising_strength: strength, width: 1024, height: 1024, steps: 16, cfg_scale: 1, seed: -1, batch_size: 1,
-      }),
-    });
+    const res = await draw(JSON.stringify({
+      prompt: j.prompt, negative_prompt: '', init_images: [readFileSync(join(dir, j.image)).toString('base64')],
+      denoising_strength: strength, width: 1024, height: 1024, steps: 16, cfg_scale: 1, seed: -1, batch_size: 1,
+    }), file);
     if (!res.ok) { rmSync(file + '.part'); throw new Error(`${j.exercise} ${j.person}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`); }
     const body = await res.json();
     const img = body.images?.[0];
