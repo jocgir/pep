@@ -3,7 +3,8 @@
 // of the day (Morning, Noon, Evening), as on the knee page. The boxes are the account's, kept on the server: checked
 // on the phone, they are checked on the computer too. Offline, the copy kept on this device is shown and check-offs
 // are queued (offline.ts); they are sent when the network comes back. Under the date, how long each slot's session
-// takes (shared/duration.ts), updated when the timer changes a dosage.
+// takes (shared/duration.ts), updated when the timer changes a dosage. A trial (trial.ts) shows every chosen exercise,
+// whatever the day, and keeps nothing: neither the boxes nor the timer's dosage leave the page.
 import type { Check, ExerciseView, ItemView, ProgramView, SessionView } from '../../shared/api.ts';
 import { addDays, dayKey, doneSlots, effective, itemSlots, scheduledOn, type DosageField, type Slot } from '../../shared/rules.ts';
 import { formatDate } from 'descaps-common/i18n';
@@ -18,6 +19,7 @@ import { itemLoads, loadText } from './units.ts';
 import { locale } from 'descaps-common/i18n';
 import { legacyBanner } from './legacy.ts';
 import { dayEstimate } from './duration.ts';
+import { trialOf } from './trial.ts';
 
 const HEALTH_OK = 'pep:health-ok';
 
@@ -91,7 +93,11 @@ function week(p: ProgramView, today: string): string {
     .join('')}</div>`;
 }
 
-export async function viewToday(s: SessionView, id: string): Promise<void> {
+/** Which day was opened last: one left for another (or for its trial) must not draw itself again over it. */
+let opened = 0;
+
+export async function viewToday(s: SessionView, id: string, trying = false): Promise<void> {
+  const mine = ++opened;
   let loaded: Awaited<ReturnType<typeof loadProgram>>;
   try {
     loaded = await loadProgram(id);
@@ -108,8 +114,8 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
     location.replace('#program=' + encodeURIComponent(id));
     return;
   }
-  setLastProgram(id);
-  let p = loaded.program;
+  if (!trying) setLastProgram(id);
+  let p = trying ? trialOf(loaded.program, dayKey(new Date())) : loaded.program;
   // Online, every picture of the chosen exercises is fetched once, so the service worker keeps them for a day without
   // network (the page itself only loads the ones scrolled to).
   if (!loaded.offline) {
@@ -131,28 +137,35 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
     const health = localStorage.getItem(HEALTH_OK)
       ? ''
       : `<div class="health-box"><p>${h('health.long')}</p><button type="button" class="btn sm ghost" id="healthOk">${h('health.ok')}</button></div>`;
+    const tryUrl = `#today=${esc(p.id)}&try=1`;
     const empty = !active
       ? `<p class="empty">${h('today.none')}</p><p><a class="btn" href="#program=${esc(p.id)}">${h('today.configure')}</a></p>`
       : !groups.length
-        ? `<p class="empty">${h('today.restDay', { days: daysText(p.days) })}</p>`
+        ? `<p class="empty">${h('today.restDay', { days: daysText(p.days) })}</p><p><a class="btn" href="${tryUrl}">${h('try.start')}</a></p>`
         : '';
     app.innerHTML =
       top(navLinks(s, 'today')) +
-      `<main class="wrap">${offlineBanner()}<div id="pending"></div>${health}<div id="legacy"></div>
+      `<main class="wrap">${offlineBanner()}<div id="pending"></div>${health}${trying ? `<div class="health-box" role="status"><p><b>${h('try.title')}</b> ${h('try.hint')}</p><a class="btn sm ghost" href="#today=${esc(p.id)}">${h('try.quit')}</a></div>` : ''}<div id="legacy"></div>
       <div class="dayhead"><h1>${esc(p.name)}</h1><div>${esc(date)}</div>
         <div id="est" title="${h('duration.hint')}">${esc(dayEstimate(p, day))}</div>
         <div class="today"><div class="prog" aria-hidden="true"><i style="width:${total ? (100 * done) / total : 0}%"></i></div>
         <b id="count">${h('today.count', { n: done, total })}</b>
         <button type="button" class="btn sm line" id="reset"${done ? '' : ' disabled'}>${h('today.uncheck')}</button>
         <a class="btn sm line" href="#program=${esc(p.id)}">${h('today.configure')}</a>
-        <a class="btn sm line" href="#reminders">${h('today.reminders')}</a></div>
-        ${week(p, day)}</div>
+        <a class="btn sm line" href="#reminders">${h('today.reminders')}</a>${
+          trying || !groups.length
+            ? ''
+            : `
+        <a class="btn sm line" href="${tryUrl}">${h('try.start')}</a>`
+        }</div>
+        ${trying ? '' : week(p, day)}</div>
       ${empty}
       ${groups.map(g => `<h2 class="pos">${esc(posName(g.position))} <small>${esc(posHint(g.position))}</small></h2>${g.items.map(it => card(p, p.exercises[it.exerciseId]!, it, day)).join('')}`).join('')}
       ${p.description ? `<div class="tips"><h2>${h('today.notes')}</h2>${notes(p.description)}</div>` : ''}
     </main>${footer()}`;
     title(p.name);
     showPending(pendingCount());
+    if (trying) return;
     void legacyBanner($('#legacy'), p, () => {
       void refresh();
     });
@@ -162,22 +175,24 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
     if (el) el.innerHTML = n ? `<p class="offline" role="status">${h('offline.pending', { n })}</p>` : '';
   };
   const refresh = async (): Promise<void> => {
+    if (trying) return;
     try {
       const r = await loadProgram(id);
-      if (r) {
+      if (r && mine === opened) {
         p = r.program;
         draw();
       }
     } catch {}
   };
-  /** Records a box checked or unchecked: in this page, in the device's copy, and to the server (queued offline). */
+  /** Records a box checked or unchecked: in this page, in the device's copy, and to the server (queued offline). A trial's
+   *  stays in this page. */
   const mark = (item: string, slot: Slot, done: boolean): void => {
     const it = p.items.find(x => x.id === item),
       ex = it && p.exercises[it.exerciseId];
     const load = done && it && ex ? effective(ex.dosage, it.dosage).load : null;
     const c: Check = { item, day, slot, done, at: new Date().toISOString(), ...(load ? { load } : {}) };
     p = { ...p, checks: [...p.checks.filter(x => !(x.item === item && x.day === day && x.slot === slot)), c] };
-    queueCheck(p.id, c);
+    if (!trying) queueCheck(p.id, c);
   };
   const recount = (): void => {
     const { done, total } = dayProgress(p, day);
@@ -242,7 +257,7 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
         // The timer's value becomes the program's own dosage for this exercise.
         const own = { ...it.dosage, [f]: v };
         p = { ...p, items: p.items.map(x => (x.id === it.id ? { ...x, dosage: own } : x)) };
-        queueDosage(p.id, it.id, own);
+        if (!trying) queueDosage(p.id, it.id, own);
         const sec = document.querySelector(`section.ex[data-item="${CSS.escape(it.id)}"]`);
         const now = p.items.find(x => x.id === it.id)!;
         const old = sec?.querySelector('.dose'),
@@ -269,7 +284,7 @@ export async function viewToday(s: SessionView, id: string): Promise<void> {
   };
   // A new day while the page stays open (the phone on the night table): the boxes start empty.
   const onVis = (): void => {
-    if (!document.contains(document.querySelector('.dayhead'))) {
+    if (mine !== opened || !document.contains(document.querySelector('.dayhead'))) {
       document.removeEventListener('visibilitychange', onVis);
       return;
     }
