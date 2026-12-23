@@ -145,6 +145,12 @@ Les tests roulent aussi sur GitHub pour chaque PR.
 - **Étiquettes, la suite** : un écran pour étiqueter ses propres exercices (cases à cocher, ou une silhouette à cliquer), des programmes qui font tourner ce qu’ils travaillent d’un jour à l’autre, un avertissement quand un programme délaisse une région ou un muscle, et des filtres « à éviter si … » (un genou douloureux : aucun exercice qui charge le genou).
 - **V3, la communauté** : des banques que chacun peut publier, signalement et modération. (Son troisième volet, d’autres banques Pep illustrées, est fait : bas du dos, cou et épaules, gainage, étirements du soir, callisthénie militaire.)
 
+## Déploiement automatique
+
+Chaque fusion dans `main` est déployée par GitHub Actions (la tâche `deploy` de `.github/workflows/tests.yml`) une fois les tests réussis. `npm run deploy` fonctionne toujours à la main. Le dépôt a besoin de ces secrets Actions : `CLOUDFLARE_API_TOKEN` (permissions : Cloudflare Pages Edit et D1 Read) et `CLOUDFLARE_ACCOUNT_ID`, plus `WRANGLER_TOML`, le contenu de votre `wrangler.toml` : après avoir modifié ce fichier, lancez `gh secret set WRANGLER_TOML < wrangler.toml`.
+
+Les migrations restent manuelles : une fusion qui en apporte une n’est pas déployée tant qu’elle n’est pas appliquée (`npm run db:remote`) ; relancez ensuite la tâche échouée.
+
 ## Contribuer
 
 Faites une copie (fork), une branche, puis une PR ; `npm test`, `npm run typecheck` et `npm run lint` doivent passer. N’ajoutez jamais de vraies données (noms, courriels, informations de santé) ni d’images tirées de documents au dépôt : `test/` n’utilise que des données inventées. Un nouveau texte reçoit une clé dans chaque catalogue de son côté, le français d’abord.

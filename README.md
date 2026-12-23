@@ -145,6 +145,12 @@ The tests also run on GitHub for every PR.
 - **Tags, next steps**: a tagging screen for one's own exercises (checkboxes, or a body to click), programs that rotate what they work from day to day, a warning when a program leaves a region or a muscle aside, and « avoid if … » filters (a sore knee: no exercise loading the knee).
 - **V3, community**: banks anyone can publish, and reporting and moderation. (Its third part, more illustrated Banques Pep, is done: lower back, neck and shoulders, core, evening stretches, military-style calisthenics.)
 
+## Automatic deploy
+
+Every merge to `main` is deployed by GitHub Actions (the `deploy` job of `.github/workflows/tests.yml`) once the tests pass. `npm run deploy` still works by hand. The repository needs these Actions secrets: `CLOUDFLARE_API_TOKEN` (permissions: Cloudflare Pages Edit and D1 Read) and `CLOUDFLARE_ACCOUNT_ID`, plus `WRANGLER_TOML`, the content of your `wrangler.toml`: after changing that file, run `gh secret set WRANGLER_TOML < wrangler.toml`.
+
+Migrations stay manual: a merge that brings one is not deployed until it is applied (`npm run db:remote`); then run the failed job again.
+
 ## Contributing
 
 Fork, branch, then open a PR; `npm test`, `npm run typecheck` and `npm run lint` must pass. Never add real data (names, emails, health information) or pictures from documents to the repository: `test/` uses only made-up data. A new text gets a key in every catalog of its side, French first.
