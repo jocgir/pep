@@ -10,6 +10,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { addDays } from '../shared/rules.ts';
 
 const PORT = 9101 + Math.floor(Math.random() * 100);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -369,7 +370,7 @@ test('loads: in grams on the exercise and the item, a machine ratio, kept with e
   assert.deepEqual([p.exercises[S.ex1].dosage.load, p.exercises[S.ex1].ratio], [22680, 90]);
   await ok('PUT', `/programs/${S.prog}/items/${S.item1}`, { dosage: { reps: 8, load: 24948 } }, ANA);
   const day = today(),
-    yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    yesterday = addDays(day, -1);
   await ok(
     'POST',
     '/checks',
