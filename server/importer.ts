@@ -133,7 +133,7 @@ async function hashesOf(env: Env, ids: string[]): Promise<Map<string, string>> {
  *  those its exercises lack or have in another version (`missing`, by their key). Then sent the ids of those pictures
  *  (`addImages`: exercise key → image ids of the account), with the same `pictures`: a new version takes the old one's
  *  place, a picture the exercise lacked goes before the others, and a picture of that kind the file no longer has
- *  leaves the exercise. A picture left out is deleted if nothing else shows it. */
+ *  leaves the exercise; one the owner labelled in the editor is left alone. A picture left out is deleted if nothing else shows it. */
 async function morePictures(
   env: Env,
   owner: string,
@@ -145,10 +145,10 @@ async function morePictures(
     ...(b.exercises as Body[]).map(e => clip(e?.extKey, 80)),
     ...(b.addImages && typeof b.addImages === 'object' ? Object.keys(b.addImages) : []),
   ]);
-  const byKey = new Map<string, { id: string; has: Map<string, string>; first: number }>();
+  const byKey = new Map<string, { id: string; has: Map<string, string>; mine: Set<string>; first: number }>();
   for (const part of slices([...named].filter(Boolean), 90)) {
     const rows = (
-      await env.DB.prepare(`SELECT e.id, e.ext_key, i.id image, i.persona, i.step, i.side, x.pos
+      await env.DB.prepare(`SELECT e.id, e.ext_key, i.id image, i.persona, i.step, i.side, i.by_hand, x.pos
       FROM exercises e LEFT JOIN exercise_images x ON x.exercise_id=e.id LEFT JOIN images i ON i.id=x.image_id
       WHERE e.bank_id=? AND e.ext_key IN (${placeholders(part.length)})`)
         .bind(bank, ...part)
@@ -159,12 +159,14 @@ async function morePictures(
           persona: string | null;
           step: number | null;
           side: number | null;
+          by_hand: number | null;
           pos: number | null;
         }>()
     ).results;
     for (const r of rows) {
-      const x = byKey.get(r.ext_key) ?? { id: r.id, has: new Map(), first: 0 };
-      if (isPersona(r.persona) && r.image) x.has.set(pictureKey(r), r.image);
+      const x = byKey.get(r.ext_key) ?? { id: r.id, has: new Map(), mine: new Set(), first: 0 };
+      // One the owner labelled in the editor stays, and the file's own is not sent.
+      if (isPersona(r.persona) && r.image) r.by_hand ? x.mine.add(pictureKey(r)) : x.has.set(pictureKey(r), r.image);
       if (r.pos !== null) x.first = Math.min(x.first, r.pos);
       byKey.set(r.ext_key, x);
     }
@@ -178,9 +180,11 @@ async function morePictures(
   if (!b.addImages || typeof b.addImages !== 'object') {
     const missing: Record<string, string[]> = {};
     for (const [key, want] of files) {
-      const { has } = byKey.get(key)!;
+      const { has, mine } = byKey.get(key)!;
       const hashes = await hashesOf(env, [...new Set(want.flatMap(w => (w.hash ? (has.get(w.key) ?? []) : [])))]);
-      const lack = want.filter(w => !has.has(w.key) || (w.hash && w.hash !== hashes.get(has.get(w.key)!))).map(w => w.key);
+      const lack = want
+        .filter(w => !mine.has(w.key) && (!has.has(w.key) || (w.hash && w.hash !== hashes.get(has.get(w.key)!))))
+        .map(w => w.key);
       if (lack.length) missing[key] = [...new Set(lack)];
     }
     return { missing, pictured: 0 };
@@ -213,7 +217,7 @@ async function morePictures(
       const r = sent.get(id);
       if (!r || !isPersona(r.persona)) continue;
       const k = pictureKey(r);
-      if (done.has(k)) continue;
+      if (done.has(k) || x.mine.has(k)) continue;
       done.add(k);
       const had = x.has.get(k);
       if (had) {

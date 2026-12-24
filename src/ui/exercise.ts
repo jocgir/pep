@@ -1,23 +1,46 @@
 // Writing an exercise (#exercise=<id>, or #newexercise=<bank>): its name, position, where it comes from, how it is
 // done, its default dosage, a video, and its images. Each image says where it comes from: an image of one's own, or a
 // document or site (its title, publisher and address), shown under it everywhere. Images are sent as soon as they are
-// chosen (POST /api/images); their source is saved with the exercise. An editor of Pep also confirms, for an external
+// chosen (POST /api/images); their source is saved with the exercise, and so is whom each shows (a persona, a step, a side):
+// a filter lists only some of them, and the personas without a picture are named. An editor of Pep also confirms, for an external
 // image, having the right to make it public (a « Banque Pep » shows only such images). An exercise of a bank shared
 // with the account is shown read only.
 import type { ExerciseView, ImageSource, ImageView, SessionView } from '../../shared/api.ts';
-import { DOSAGE_FIELDS, POSITIONS, dosageValue, type DosageField } from '../../shared/rules.ts';
+import {
+  AGES,
+  DEFAULT_PERSONA,
+  DOSAGE_FIELDS,
+  GENDERS,
+  PERSONAS,
+  POSITIONS,
+  dosageValue,
+  isPersona,
+  readSide,
+  readStep,
+  type DosageField,
+  type Persona,
+} from '../../shared/rules.ts';
+import { formatList, formatNumber } from 'descaps-common/i18n';
 import { loadInput, readLoad, unit } from './units.ts';
 import { $, $$, app, esc, oops, toast } from './dom.ts';
 import { api } from './api.ts';
 import { top, footer, fatal, title } from './layout.ts';
 import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
-import { h, tx } from './lang.ts';
+import { h, lang, tx, type MessageKey } from './lang.ts';
 import { posName, exerciseCard, tagChips, originalNote } from './show.ts';
 import { prepareImage } from './images.ts';
 import { grip, onSort } from './drag.ts';
+import { personasMissing, showsPicture } from './personas.ts';
 
 const LAST_SOURCE = 'pep:last-source';
+
+const personaName = (p: Persona): string => {
+  const [gender, age] = p.split('-');
+  return `${tx(`persona.${gender}` as MessageKey)} – ${tx(`persona.${age}` as MessageKey)}`;
+};
+const option = (value: string | number, label: string, on: boolean): string =>
+  `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`;
 
 export async function viewExercise(s: SessionView, id: string | null, bankId: string | null): Promise<void> {
   if (isOffline()) {
@@ -58,6 +81,12 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
       <div class="row"><select data-k="fit" aria-label="${h('exercise.fit')}"><option value="cover"${img.fit === 'cover' ? ' selected' : ''}>${h('exercise.fitCover')}</option><option value="contain"${img.fit === 'contain' ? ' selected' : ''}>${h('exercise.fitContain')}</option></select>
         ${grip(tx('config.move', { what: tx('exercise.image') }))}
         <button type="button" class="ib" data-irm aria-label="${h('exercise.removeImage')}">×</button></div>
+      <label class="f">${h('exercise.persona')}</label>
+      <select data-k="persona" aria-label="${h('exercise.persona')}">${option('', tx('exercise.personaNone'), !img.persona)}${PERSONAS.map(p => option(p, personaName(p), img.persona === p)).join('')}</select>
+      <div class="two" data-who${img.persona ? '' : ' hidden'}>
+        <div><label class="f">${h('exercise.step')}</label><select data-k="step" aria-label="${h('exercise.step')}">${option('', tx('exercise.stepNone'), !img.step)}${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => option(n, tx('pic.step', { n }), img.step === n)).join('')}</select></div>
+        <div><label class="f">${h('exercise.side')}</label><select data-k="side" aria-label="${h('exercise.side')}">${option('', tx('exercise.sideNone'), !img.side)}${option(1, tx('pic.side1'), img.side === 1)}${option(2, tx('pic.side2'), img.side === 2)}</select></div>
+      </div>
       <label class="f">${h('exercise.source')}</label>
       <select data-k="kind"><option value="own"${ext ? '' : ' selected'}>${h('exercise.sourceOwn')}</option><option value="external"${ext ? ' selected' : ''}>${h('exercise.sourceExternal')}</option></select>
       <div data-ext${ext ? '' : ' hidden'}>
@@ -69,8 +98,34 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
       ${s.editor ? `<label class="row mt" data-ext${ext ? '' : ' hidden'} style="gap:8px"><input type="checkbox" data-k="rights" ${img.rightsConfirmed ? 'checked' : ''} style="width:22px;height:22px">${h('exercise.rights')}</label>` : ''}
     </div>`;
   };
+  // Which pictures are listed: every one, one gender's, one persona's, or those that show nobody in particular.
+  let filter = 'all';
+  /** The filter's choices, with how many pictures each has (the account's own persona even with none), and the personas still to picture. */
+  const drawWho = (): void => {
+    const mine = s.persona ?? DEFAULT_PERSONA;
+    const choice = (value: string, label: string): string => {
+      const n = images.filter(i => showsPicture(value, i)).length;
+      return n || value === filter || value === mine ? option(value, `${label} (${formatNumber(lang(), n)})`, value === filter) : '';
+    };
+    $('#who').hidden = !images.some(i => i.persona);
+    $('#filter').innerHTML =
+      choice('all', tx('exercise.filterAll')) +
+      GENDERS.map(
+        g =>
+          choice(g, tx(`persona.${g}`)) +
+          AGES.map(a => choice(`${g}-${a}`, personaName(`${g}-${a}`) + (mine === `${g}-${a}` ? ' ★' : ''))).join(''),
+      ).join('') +
+      choice('none', tx('exercise.filterNone'));
+    const missing = personasMissing(images);
+    $('#missing').textContent = missing.length ? tx('exercise.missing', { who: formatList(lang(), missing.map(personaName)) }) : '';
+  };
   const drawImages = (): void => {
     $('#imgs').innerHTML = images.map(imageEditor).join('') || `<p class="empty">${h('exercise.noImage')}</p>`;
+    drawWho();
+    applyFilter();
+  };
+  const applyFilter = (): void => {
+    for (const box of $$('#imgs [data-img]')) box.hidden = !showsPicture(filter, images[Number(box.dataset.img)]!);
   };
   // Dragged into a new order (the keys are the old places); saved with the exercise.
   onSort('images', keys => {
@@ -103,6 +158,8 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
         <label class="row mt" style="gap:8px"><input type="checkbox" id="doseTodo"${e?.doseTodo ? ' checked' : ''} style="width:22px;height:22px">${h('exercise.doseTodo')}</label>
       </fieldset>
       <fieldset><legend>${h('exercise.images')}</legend><p class="hint">${h('exercise.imagesHint')}</p>
+        <div id="who" hidden><label class="f" for="filter">${h('exercise.filter')}</label><select id="filter"></select>
+          <p class="hint">${h('exercise.personaHint')}</p><p class="hint" id="missing"></p></div>
         <div class="imgs" id="imgs" data-sort="images"></div>
         <label class="btn ghost mt">${h('exercise.addImage')}<input type="file" id="file" accept="image/*" multiple hidden></label>
       </fieldset>
@@ -135,7 +192,8 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
           fit: file.type === 'image/svg+xml' ? 'contain' : 'cover',
           source,
           rightsConfirmed: false,
-          persona: null,
+          // Added while only one persona's pictures are listed: it is one of them.
+          persona: isPersona(filter) ? filter : null,
           step: null,
           side: null,
         });
@@ -148,6 +206,11 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
   });
   app.oninput = app.onchange = ev => {
     const t = ev.target as HTMLInputElement | HTMLSelectElement;
+    if (t.id === 'filter') {
+      filter = t.value;
+      applyFilter();
+      return;
+    }
     const box = t.closest<HTMLElement>('[data-img]'),
       k = t.dataset.k;
     if (!box || !k) return;
@@ -155,6 +218,15 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
     if (k === 'fit') {
       img.fit = t.value === 'contain' ? 'contain' : 'cover';
       box.querySelector('.pic img')!.className = img.fit === 'contain' ? 'fit' : '';
+      return;
+    }
+    // Relabelled, a picture stays listed until the filter is changed.
+    if (k === 'persona' || k === 'step' || k === 'side') {
+      if (k === 'persona') img.persona = isPersona(t.value) ? t.value : null;
+      if (k === 'step') img.step = readStep(Number(t.value));
+      if (k === 'side') img.side = readSide(Number(t.value));
+      box.querySelector<HTMLElement>('[data-who]')!.hidden = !img.persona;
+      drawWho();
       return;
     }
     if (k === 'kind') {
@@ -219,6 +291,9 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
         await api('PUT', '/images/' + encodeURIComponent(img.id), {
           fit: img.fit,
           source: img.source,
+          persona: img.persona,
+          step: img.step,
+          side: img.side,
           ...(s.editor && img.source.kind === 'external' ? { confirmRights: !!img.rightsConfirmed } : {}),
         });
       const ext = images.filter(i => i.source.kind === 'external').pop();
@@ -234,5 +309,4 @@ export async function viewExercise(s: SessionView, id: string | null, bankId: st
       $('#err').textContent = (err as Error).message;
     }
   });
-  void $$;
 }

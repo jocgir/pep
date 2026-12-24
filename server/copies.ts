@@ -60,8 +60,8 @@ async function copyExercises(
   // The bytes are copied in the database: nothing goes through this request.
   for (const [old, id] of newImage)
     stmts.push(
-      env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, persona, step, side, created)
-    SELECT ?, ?, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, persona, step, side, ? FROM images WHERE id=?`).bind(
+      env.DB.prepare(`INSERT INTO images (id, owner, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, persona, step, side, by_hand, created)
+    SELECT ?, ?, type, data, fit, source_kind, source_title, source_publisher, source_url, source_note, persona, step, side, by_hand, ? FROM images WHERE id=?`).bind(
         id,
         account,
         t0,

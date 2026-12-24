@@ -108,7 +108,8 @@ export async function saveImage(env: Env, owner: string, b: Body): Promise<strin
     .run();
   return id;
 }
-/** PUT /api/images/:id: its fit and source (the owner only). `confirmRights: true` records that the owner confirms
+/** PUT /api/images/:id: its fit, its source, and whom it shows (persona, step, side; kept when `persona` is left out) (the
+ *  owner only). Changing whom it shows makes it the owner's own choice, which importing the bank again leaves alone. `confirmRights: true` records that the owner confirms
  *  having the right to make this external image public (who and when), which a « Banque Pep » needs; false withdraws
  *  it. A change of source withdraws it too: the confirmation was for the source it had. */
 export async function updateImage(env: Env, req: Request, id: string, b: Body): Promise<Response> {
@@ -131,10 +132,18 @@ export async function updateImage(env: Env, req: Request, id: string, b: Body): 
     by = null;
     at = null;
   }
+  let { persona = null, step = null, side = null, by_hand: hand = 0 } = cur;
+  if (b.persona !== undefined) {
+    if (b.persona !== null && !isPersona(b.persona)) fail(400, 'prefs.bad');
+    const who = b.persona as string | null;
+    const next = { persona: who, step: who ? readStep(b.step) : null, side: who ? readSide(b.side) : null };
+    if (next.persona !== persona || next.step !== step || next.side !== side) hand = 1;
+    ({ persona, step, side } = next);
+  }
   await env.DB.prepare(
-    `UPDATE images SET fit=?, source_kind=?, source_title=?, source_publisher=?, source_url=?, source_note=?, public_rights_confirmed_by=?, public_rights_confirmed_at=? WHERE id=?`,
+    `UPDATE images SET fit=?, source_kind=?, source_title=?, source_publisher=?, source_url=?, source_note=?, public_rights_confirmed_by=?, public_rights_confirmed_at=?, persona=?, step=?, side=?, by_hand=? WHERE id=?`,
   )
-    .bind(b.fit === 'contain' ? 'contain' : 'cover', s.kind, s.title, s.publisher, s.url, s.note, by, at, id)
+    .bind(b.fit === 'contain' ? 'contain' : 'cover', s.kind, s.title, s.publisher, s.url, s.note, by, at, persona, step, side, hand, id)
     .run();
   return json({ ok: true });
 }

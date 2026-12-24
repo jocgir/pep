@@ -1043,6 +1043,46 @@ test('a whole set of pictures (every persona, step and side) survives a first im
   );
 });
 
+test('whom a picture shows is chosen in the editor, and importing the bank again leaves that choice alone', async () => {
+  const svg = text =>
+    'data:image/svg+xml;base64,' + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"><text>${text}</text></svg>`).toString('base64');
+  const up = async i => (await ok('POST', '/images', { fit: 'contain', ...i }, BEN)).id;
+  const mine = await up({ data: svg('my own photo') }),
+    woman = await up({ data: svg('woman'), persona: 'woman-adult' });
+  const file = { format: 'pep-bank/1', origin: 'test-by-hand', bank: { name: 'Mes images' } };
+  const r = await ok('POST', '/import', { ...file, exercises: [{ name: 'E', extKey: 'e:1', images: [mine, woman] }] }, BEN);
+  const seen = async () => (await ok('GET', '/banks/' + r.bank, null, BEN)).exercises[0].images.map(i => [i.id, i.persona, i.step, i.side]);
+  const own = { fit: 'contain', source: { kind: 'own' } };
+  await ok('PUT', '/images/' + mine, { ...own, persona: 'man-adult', step: 2, side: 1 }, BEN);
+  await ok('PUT', '/images/' + mine, own, BEN);
+  assert.deepEqual((await seen())[0], [mine, 'man-adult', 2, 1], 'left out, it is kept');
+  assert.equal((await api('PUT', '/images/' + mine, { ...own, persona: 'robot' }, BEN)).status, 400);
+  assert.equal((await api('PUT', '/images/' + mine, { ...own, persona: null }, ANA)).status, 404, 'the owner only');
+  await ok('PUT', '/images/' + mine, { ...own, persona: 'man-adult' }, BEN);
+  // Sent back as it was, a picture of the file is still the file's.
+  await ok('PUT', '/images/' + woman, { ...own, persona: 'woman-adult', step: null, side: null }, BEN);
+  const ask = pictures => ({ ...file, onlyIfImported: true, exercises: [{ name: 'E', extKey: 'e:1', images: [], pictures }] });
+  // The file has another man-adult: the owner's stays, and the file's is not asked for, nor taken if sent.
+  const both = ask([
+    { persona: 'man-adult', hash: 'a'.repeat(64) },
+    { persona: 'woman-adult', hash: 'b'.repeat(64) },
+  ]);
+  assert.deepEqual((await ok('POST', '/import', both, BEN)).missing, { 'e:1': ['woman-adult||'] });
+  const man2 = await up({ data: svg('man 2'), persona: 'man-adult' }),
+    woman2 = await up({ data: svg('woman 2'), persona: 'woman-adult' });
+  assert.equal((await ok('POST', '/import', { ...both, addImages: { 'e:1': [man2, woman2] } }, BEN)).pictured, 1);
+  assert.deepEqual(await seen(), [
+    [mine, 'man-adult', null, null],
+    [woman2, 'woman-adult', null, null],
+  ]);
+  // The file no longer has one: the owner's stays too.
+  await ok('POST', '/import', { ...ask([{ persona: 'woman-adult', hash: null }]), addImages: {} }, BEN);
+  assert.equal((await seen()).length, 2);
+  // Nobody any more: no step either.
+  await ok('PUT', '/images/' + mine, { ...own, persona: null, step: 2, side: 1 }, BEN);
+  assert.deepEqual((await seen())[0], [mine, null, null, null]);
+});
+
 test('reminders: a device turns them on with its subscription, renews and turns them off; nobody else sees them', async () => {
   // A browser's subscription to a push service (made-up endpoint, real keys).
   const pair = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
