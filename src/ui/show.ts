@@ -185,9 +185,9 @@ const figureHtml = (
     <figcaption>${sourceLine(img)}</figcaption></figure>`;
 /** A person's pictures of an exercise done in steps or on each side: one frame at a time, in turn (a touch shows the
  *  next and stops it), its step and side named on it; side by side for those who prefer less motion (style.css). */
-function sequence(ex: ExerciseView, imgs: ImageView[]): string {
+function sequence(ex: ExerciseView, imgs: ImageView[], all = imgs): string {
   if (imgs.length < 2) return imgs.map(img => figureHtml(ex, img)).join('');
-  const labels = imgs.map(img => stepLabel(img, imgs));
+  const labels = imgs.map(img => stepLabel(img, all));
   return `<figure><div class="pic seq" role="button" tabindex="0" aria-label="${esc(tx('pic.next'))}">${imgs
     .map(
       (img, i) =>
@@ -204,6 +204,15 @@ export function pictures(ex: ExerciseView, all = true): string {
   if (imgs.some(i => i.step || i.side)) return `<div class="pics">${sequence(ex, imgs)}</div>`;
   return `<div class="pics">${(all ? imgs : imgs.slice(0, 1)).map(img => figureHtml(ex, img)).join('')}</div>`;
 }
+/** Some of an exercise's pictures (the timer's, for a phase), out of all those the account sees: one at a time, in turn. */
+export const somePictures = (ex: ExerciseView, imgs: ImageView[], all: ImageView[]): string =>
+  imgs.length ? sequence(ex, imgs.some(i => i.step || i.side) ? imgs : imgs.slice(0, 1), all) : '';
+/** How an exercise is done, in words. */
+export const howTo = (ex: ExerciseView): string =>
+  (ex.description ? `<p>${esc(ex.description)}</p>` : '') +
+  (ex.warning ? `<p class="warn">${esc(ex.warning)}</p>` : '') +
+  (ex.caption ? `<p class="cap">${esc(ex.caption)}</p>` : '') +
+  (ex.note ? `<p class="cap note">${esc(ex.note)}</p>` : '');
 /** A small picture for lists (its source is shown on the exercise itself): for a sequence, the position reached. */
 export function thumb(ex: ExerciseView): string {
   const imgs = picturesFor(ex.images),

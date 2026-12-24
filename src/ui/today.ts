@@ -13,7 +13,20 @@ import { top, footer, fatal, title, offlineBanner } from './layout.ts';
 import { navLinks } from './session.ts';
 import { h, tx, lang } from './lang.ts';
 import { loadProgram, queueCheck, queueDosage, setLastProgram, onSync, pendingCount } from './offline.ts';
-import { doseChips, tagChips, isTodo, pictures, picturesFor, posHint, posName, slotName, notes, dayNames, daysText } from './show.ts';
+import {
+  doseChips,
+  howTo,
+  tagChips,
+  isTodo,
+  pictures,
+  picturesFor,
+  posHint,
+  posName,
+  slotName,
+  notes,
+  dayNames,
+  daysText,
+} from './show.ts';
 import { openTimer } from './timer.ts';
 import { itemLoads, loadText } from './units.ts';
 import { locale } from 'descaps-common/i18n';
@@ -62,10 +75,7 @@ function card(p: ProgramView, ex: ExerciseView, it: ItemView, day: string): stri
     ${pictures(ex)}
     <div>${ex.source ? `<div class="src">${esc(ex.source)}</div>` : ''}
       <h3>${esc(ex.name)}</h3>
-      ${ex.description ? `<p>${esc(ex.description)}</p>` : ''}
-      ${ex.warning ? `<p class="warn">${esc(ex.warning)}</p>` : ''}
-      ${ex.caption ? `<p class="cap">${esc(ex.caption)}</p>` : ''}
-      ${ex.note ? `<p class="cap note">${esc(ex.note)}</p>` : ''}
+      ${howTo(ex)}
       ${doseChips(ex, it)}
       ${lastLoads(p, it, day)}
       ${tagChips(ex.tags ?? null)}
@@ -249,8 +259,13 @@ export async function viewToday(s: SessionView, id: string, trying = false): Pro
     const it = p.items.find(x => x.id === go.dataset.go),
       ex = it && p.exercises[it.exerciseId];
     if (!it || !ex) return;
+    const items = dayGroups(p, day).flatMap(g => g.items),
+      after = items[items.findIndex(x => x.id === it.id) + 1];
     openTimer({
-      name: ex.name,
+      ex,
+      itemNote: it.note,
+      last: lastLoads(p, it, day),
+      next: after ? p.exercises[after.exerciseId]!.name : null,
       dosage: effective(ex.dosage, it.dosage),
       todo: isTodo(ex, it),
       onChange: (f: DosageField, v: number) => {
