@@ -1199,6 +1199,17 @@ a.it:hover {
   margin-top: 8px;
   font-size: 13px;
 }
+.imged[hidden] {
+  display: none;
+}
+.imged .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.imged .two[hidden] {
+  display: none;
+}
 .imged input,
 .imged select {
   min-height: 38px;

@@ -83,6 +83,7 @@ export interface ImageRow {
   persona?: string | null;
   step?: number | null;
   side?: number | null;
+  by_hand?: number;
 }
 export interface ProgramRow {
   id: string;
