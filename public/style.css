@@ -1232,7 +1232,7 @@ progress {
   accent-color: var(--acc);
   margin-top: 12px;
 }
-/* The timer */
+/* The timer (timer.ts): its layout follows what it is for, data-view: before, work, pause (between sets), done. */
 #tm {
   position: fixed;
   inset: 0;
@@ -1241,24 +1241,108 @@ progress {
   color: #fff;
   display: flex;
   flex-direction: column;
+}
+#tm [hidden] {
+  display: none;
+}
+#tm header {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
-  text-align: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
 }
 #tm h2 {
   margin: 0;
-  font-size: 22px;
-  max-width: 30ch;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.tmBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px 16px;
+}
+.tmMain {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tmBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+/* As big as the picture may be with the clock still in sight. */
+#tmPic {
+  width: 100%;
+  max-width: calc(46vh * 4 / 3);
+  margin: 0 auto;
+}
+#tmPic figcaption {
+  color: rgba(255, 255, 255, 0.72);
+}
+#tm:not([data-view="before"]) #tmPic figcaption {
+  display: none;
+}
+#tmHow {
+  font-size: 17px;
+  line-height: 1.5;
+}
+#tmHow p {
+  margin: 0 0 10px;
+}
+#tmHow a {
+  color: inherit;
+}
+#tm .cap,
+#tm .hint {
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 10px;
+}
+#tm .warn {
+  background: #fff3cd;
+  color: #4d3800;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.tmClock {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "ring phase" "ring count";
+  column-gap: 18px;
 }
 #tmPhase {
+  grid-area: phase;
+  align-self: end;
   font-size: 24px;
   font-weight: 700;
-  min-height: 1.3em;
+  line-height: 1.2;
+}
+#tmCount {
+  grid-area: count;
+  align-self: start;
+  font-size: 19px;
+}
+#tmCount span {
+  display: block;
+}
+#tmCount b {
+  font-size: 26px;
 }
 #tmRing {
-  width: min(64vw, 280px);
+  grid-area: ring;
+  width: clamp(120px, 22vh, 220px);
   aspect-ratio: 1;
   border-radius: 50%;
   display: grid;
@@ -1272,24 +1356,47 @@ progress {
   background: var(--band);
   display: grid;
   place-items: center;
-  font-size: clamp(56px, 20vw, 104px);
+  font-size: clamp(48px, 9vh, 88px);
   font-weight: 700;
   line-height: 1;
 }
 #tm.rest #tmRing {
   background: conic-gradient(var(--rest) calc(var(--p, 0) * 1turn), rgba(255, 255, 255, 0.15) 0);
 }
-#tmCount {
-  font-size: 22px;
+/* What each moment leaves out. */
+#tm[data-view="before"] .tmClock,
+#tm[data-view="work"]:not(.help) #tmHow,
+#tm[data-view="work"] :is(#tmSet, #tmLast, #tmNote, #tmNext),
+#tm[data-view="pause"] :is(#tmSet, #tmLast, #tmNote),
+#tm[data-view="before"] #tmNext,
+#tm[data-view="done"] :is(#tmHow, #tmPic, #tmCount) {
+  display: none;
 }
-#tmCount b {
-  font-size: 30px;
+/* Between sets, the time left comes first, and the picture is a reminder. */
+#tm[data-view="pause"] #tmPic {
+  order: 1;
+  max-width: calc(30vh * 4 / 3);
+}
+/* Done: what was checked and what comes next, before the dosage to change. */
+#tm[data-view="done"] :is(#tmSet, #tmLast) {
+  order: 1;
+}
+#tm[data-view="done"] #tmPhase {
+  grid-row: 1 / -1;
+  align-self: center;
+}
+#tmNext,
+#tmNote {
+  font-size: 16px;
+  margin: 0;
+}
+#tmNote {
+  opacity: 0.85;
 }
 .set {
-  display: flex;
-  gap: 14px 18px;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  gap: 8px;
+  max-width: 380px;
 }
 .set div {
   display: flex;
@@ -1297,10 +1404,15 @@ progress {
   gap: 8px;
   font-size: 17px;
 }
+/* The label on one side, its value between − and + on the other. */
+.set div button:first-of-type {
+  margin-left: auto;
+}
 .set output {
   min-width: 3.2em;
   font-size: 22px;
   font-weight: 700;
+  text-align: center;
 }
 #tm button {
   font-size: 17px;
@@ -1312,20 +1424,43 @@ progress {
   color: #fff;
   padding: 0 14px;
 }
+#tm .tmBar button {
+  flex: 0 1 auto;
+  min-height: 54px;
+}
 #tm button.main {
   background: var(--acc);
   color: var(--onacc);
   border: 0;
   font-weight: 700;
-  min-width: 160px;
+  min-width: 110px;
   min-height: 54px;
   font-size: 19px;
 }
-#tmNote {
-  font-size: 15px;
-  opacity: 0.85;
-  max-width: 36ch;
-  margin: 0;
+/* Wide enough, or a phone on its side: the picture beside the rest. */
+@media (min-width: 760px), (orientation: landscape) and (max-height: 520px) {
+  .tmBody {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  #tmPic,
+  #tm[data-view="pause"] #tmPic {
+    order: 0;
+    flex: 1 1 55%;
+    max-width: calc(66vh * 4 / 3);
+    margin: 0;
+  }
+  .tmMain {
+    flex: 1 1 45%;
+  }
+}
+/* On a phone on its side, the whole picture between the title and the buttons. */
+@media (orientation: landscape) and (max-height: 520px) {
+  #tm #tmPic,
+  #tm[data-view="pause"] #tmPic {
+    max-width: calc((100vh - 155px) * 4 / 3);
+  }
 }
 @media (max-width: 760px) {
   .hero {

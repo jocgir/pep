@@ -4,18 +4,30 @@
 //   each set, with a longer rest between sets;
 // - a duration (a plank, a stretch, a qi gong form): a countdown, for each set;
 // - counted repetitions (push-ups): the person taps « +1 », the ring fills; rest between sets is timed.
-// + and − change the dosage before starting; the change is saved as the program's own dosage (onChange). The screen
-// stays on while it runs (Wake Lock), and it works offline: nothing here needs the network.
+// + and − change the dosage before starting; the change is saved as the program's own dosage (onChange).
+// Before starting, it explains the exercise: its pictures, how it is done, the dosage and the loads used before. While
+// it runs, the picture follows the phase (frames.ts), and « How to » pauses and brings the explanation back; during the
+// rest between sets, both are shown with what comes next.
+// The screen stays on while it runs (Wake Lock), and it works offline: nothing here needs the network.
 import { timerPlan, type Dosage, type DosageField, DOSAGE_MAX } from '../../shared/rules.ts';
 import { loadStep, loadText } from './units.ts';
 import { PACE } from '../../shared/duration.ts';
+import type { ExerciseView } from '../../shared/api.ts';
+import { phaseFrames, type Phase } from './frames.ts';
+import { howTo, picturesFor, somePictures } from './show.ts';
 import { $, esc } from './dom.ts';
 import { h, tx } from './lang.ts';
 import { formatNumber } from 'descaps-common/i18n';
 import { lang } from './lang.ts';
 
 export interface TimerOptions {
-  name: string;
+  ex: ExerciseView;
+  /** The program's own note for this exercise. */
+  itemNote: string | null;
+  /** The loads used before, ready to show, or ''. */
+  last: string;
+  /** The day's exercise after this one. */
+  next: string | null;
   /** The dosage done: the program's own values over the exercise's. */
   dosage: Dosage;
   /** The dosage is still to be set with a professional. */
@@ -28,7 +40,17 @@ export interface TimerOptions {
 
 /** The « get ready » countdown: the same one the session's estimate counts. */
 const LEAD = PACE.lead;
-type Phase = 'idle' | 'lead' | 'hold' | 'rest' | 'setrest' | 'run' | 'count' | 'done';
+/** What the screen is for, in each phase: its layout in style.css. */
+const VIEW: Record<Phase, 'before' | 'work' | 'pause' | 'done'> = {
+  idle: 'before',
+  lead: 'work',
+  hold: 'work',
+  rest: 'work',
+  setrest: 'pause',
+  run: 'work',
+  count: 'work',
+  done: 'done',
+};
 const STEP: Partial<Record<DosageField, number>> = { hold: 1, rest: 1, reps: 1, sets: 1, setRest: 5, duration: 5 };
 
 /** Seconds as « 45 » or « 2:05 ». */
@@ -65,7 +87,10 @@ export function openTimer(o: TimerOptions): void {
     t0 = 0,
     dur = 0,
     left = 0,
-    paused = false;
+    paused = false,
+    /** « How to » is open, and it is what paused the timer. */
+    helping = false,
+    held = false;
   let tick: ReturnType<typeof setInterval> | null = null,
     lock: WakeLockSentinel | null = null;
   const back = document.activeElement as HTMLElement | null;
@@ -75,11 +100,18 @@ export function openTimer(o: TimerOptions): void {
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
   el.setAttribute('aria-labelledby', 'tmName');
-  el.innerHTML = `<h2 id="tmName">${esc(o.name)}</h2><div id="tmPhase" aria-live="polite"></div>
-    <div id="tmRing"><div id="tmNum">0</div></div><div id="tmCount"></div><div class="set" id="tmSet"></div>
-    <div class="row" style="justify-content:center"><button type="button" class="main" id="tmGo">${h('timer.start')}</button>
-    <button type="button" id="tmPlus" hidden>${h('timer.plusOne')}</button><button type="button" id="tmClose">${h('timer.close')}</button></div>
-    <p id="tmNote"></p>`;
+  const { ex } = o,
+    imgs = picturesFor(ex.images),
+    how = howTo(ex);
+  el.innerHTML = `<header><h2 id="tmName">${esc(ex.name)}</h2><button type="button" id="tmClose">${h('timer.close')}</button></header>
+    <div class="tmBody"><div id="tmPic"></div><div class="tmMain">
+      <div class="tmClock"><div id="tmPhase" aria-live="polite"></div><div id="tmRing"><div id="tmNum">0</div></div><div id="tmCount"></div></div>
+      <div id="tmHow">${how}${[ex.doseNote, o.itemNote].map(x => (x ? `<p class="cap">${esc(x)}</p>` : '')).join('')}${ex.videoUrl ? `<p><a href="${esc(ex.videoUrl)}" target="_blank" rel="noopener">${h('today.video')}</a></p>` : ''}</div>
+      <div class="set" id="tmSet"></div><div id="tmLast">${o.last}</div><p id="tmNote"></p>
+      ${o.next ? `<p id="tmNext">${h('timer.next', { name: o.next })}</p>` : ''}</div></div>
+    <div class="tmBar"><button type="button" id="tmHelp" aria-expanded="false" aria-controls="tmHow">${h('timer.how')}</button>
+      <button type="button" class="main" id="tmGo">${h('timer.start')}</button><button type="button" id="tmSkip">${h('timer.skip')}</button>
+      <button type="button" class="main" id="tmPlus" hidden>${h('timer.plusOne')}</button></div>`;
   document.body.append(el);
   document.body.style.overflow = 'hidden';
 
@@ -114,8 +146,15 @@ export function openTimer(o: TimerOptions): void {
   };
   const drawCount = (): void => {
     const c = $('#tmCount', el);
-    const sets = plan.sets > 1 ? ' · ' + tx('timer.setOf', { n: Math.min(set + 1, plan.sets), total: plan.sets }) : '';
-    c.innerHTML = plan.mode === 'duration' ? esc(sets.replace(/^ · /, '')) : h('timer.repOf', { n: rep, total: plan.reps }) + esc(sets);
+    if (phase === 'setrest') {
+      c.textContent = tx('timer.nextSet', { n: set + 1, total: plan.sets });
+      return;
+    }
+    const sets = plan.sets > 1 ? tx('timer.setOf', { n: Math.min(set + 1, plan.sets), total: plan.sets }) : '';
+    // While holding, the repetition being done; else those done.
+    const n = phase === 'hold' ? rep + 1 : rep;
+    c.innerHTML =
+      (plan.mode === 'duration' ? '' : `<span>${h('timer.repOf', { n, total: plan.reps })}</span>`) + (sets && `<span>${esc(sets)}</span>`);
   };
   const draw = (): void => {
     drawCount();
@@ -139,6 +178,15 @@ export function openTimer(o: TimerOptions): void {
               : String(plan.reps)
           : clock(left);
   };
+  /** The pictures of the phase; the same ones are left as they are, turning. */
+  let framed = '';
+  const drawPic = (): void => {
+    const now = phaseFrames(imgs, phase),
+      key = now.map(i => i.id).join();
+    if (key === framed) return;
+    framed = key;
+    $('#tmPic', el).innerHTML = somePictures(ex, now, imgs);
+  };
   const setPhase = (ph: Phase, sec: number): void => {
     phase = ph;
     dur = sec;
@@ -146,7 +194,17 @@ export function openTimer(o: TimerOptions): void {
     t0 = Date.now();
     el.classList.toggle('rest', ph === 'rest' || ph === 'lead' || ph === 'setrest');
     $('#tmPhase', el).textContent = LABEL[ph];
-    $('#tmPlus', el).hidden = !(ph === 'count' || ph === 'hold');
+    el.dataset.view = VIEW[ph];
+    if (helping && VIEW[ph] !== 'work') help(false);
+    // With held repetitions, « +1 » keeps its place while it does not apply: the other buttons do not move.
+    const plus = $('#tmPlus', el);
+    plus.hidden = VIEW[ph] !== 'work' || plan.mode === 'duration' || (ph === 'lead' && plan.mode === 'count');
+    plus.style.visibility = ph === 'count' || ph === 'hold' ? '' : 'hidden';
+    plus.classList.toggle('main', ph === 'count');
+    $('#tmGo', el).hidden = ph === 'count';
+    $('#tmSkip', el).hidden = ph !== 'setrest';
+    $('#tmHelp', el).hidden = VIEW[ph] !== 'work' || !how;
+    drawPic();
     draw();
   };
   const getLock = async (): Promise<void> => {
@@ -174,8 +232,6 @@ export function openTimer(o: TimerOptions): void {
     setTimeout(() => beep(990, 300), 200);
     $('#tmNote', el).textContent = o.onDone();
     $('#tmGo', el).textContent = tx('timer.again');
-    $('#tmPlus', el).hidden = true;
-    $('#tmSet', el).hidden = false;
     relLock();
   };
   /** A set is over: the next one after a rest, or the end. */
@@ -233,6 +289,25 @@ export function openTimer(o: TimerOptions): void {
       else setPhase('rest', plan.rest);
     }
   };
+  const pause = (on: boolean): void => {
+    paused = on;
+    if (on) left = dur - (Date.now() - t0) / 1000;
+    else t0 = Date.now() - (dur - left) * 1000;
+    $('#tmGo', el).textContent = tx(on ? 'timer.resume' : 'timer.pause');
+    $('#tmPhase', el).textContent = on ? tx('timer.paused') : LABEL[phase];
+  };
+  /** « How to »: the explanation over the running timer, which waits meanwhile; closed, it goes on if it was going. */
+  const help = (on: boolean): void => {
+    helping = on;
+    el.classList.toggle('help', on);
+    $('#tmHelp', el).setAttribute('aria-expanded', String(on));
+    $('#tmHelp', el).textContent = tx(on ? 'timer.howClose' : 'timer.how');
+    if (phase === 'count') return;
+    if (on) {
+      held = !paused;
+      if (held) pause(true);
+    } else if (held) pause(false);
+  };
   const close = (): void => {
     stop();
     relLock();
@@ -258,7 +333,6 @@ export function openTimer(o: TimerOptions): void {
       rep = 0;
       set = 0;
       paused = false;
-      $('#tmSet', el).hidden = true;
       $('#tmNote', el).textContent = plan.mode === 'count' ? tx('timer.countNote') : tx('timer.running');
       setPhase('lead', LEAD);
       stop();
@@ -268,17 +342,17 @@ export function openTimer(o: TimerOptions): void {
       return;
     }
     if (phase === 'count') return;
-    if (!paused) {
-      paused = true;
-      left = dur - (Date.now() - t0) / 1000;
-      $('#tmGo', el).textContent = tx('timer.resume');
-      $('#tmPhase', el).textContent = tx('timer.paused');
-    } else {
-      paused = false;
-      t0 = Date.now() - (dur - left) * 1000;
-      $('#tmGo', el).textContent = tx('timer.pause');
-      $('#tmPhase', el).textContent = LABEL[phase];
-    }
+    // « Resume » while the explanation is open closes it too.
+    if (helping) {
+      held = true;
+      help(false);
+    } else pause(!paused);
+  });
+  $('#tmHelp', el).addEventListener('click', () => help(!helping));
+  $('#tmSkip', el).addEventListener('click', () => {
+    if (phase !== 'setrest') return;
+    if (paused) pause(false);
+    work();
   });
   $('#tmPlus', el).addEventListener('click', plusOne);
   $('#tmClose', el).addEventListener('click', close);
