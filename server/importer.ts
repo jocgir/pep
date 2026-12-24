@@ -111,6 +111,23 @@ const wanted = (raw: unknown): { key: string; hash: string | null }[] =>
       : [];
   });
 
+/** A list in parts of `size` at most. */
+const slices = <T>(all: T[], size: number): T[][] =>
+  Array.from({ length: Math.ceil(all.length / size) }, (_, i) => all.slice(i * size, (i + 1) * size));
+
+/** The hashes of some pictures, by id. */
+async function hashesOf(env: Env, ids: string[]): Promise<Map<string, string>> {
+  const hashes = new Map<string, string>();
+  for (const part of slices(ids, 9))
+    for (const r of (
+      await env.DB.prepare(`SELECT id, data FROM images WHERE id IN (${placeholders(part.length)})`)
+        .bind(...part)
+        .all<{ id: string; data: ArrayBuffer | number[] }>()
+    ).results)
+      hashes.set(r.id, await sha256(new Uint8Array(r.data)));
+  return hashes;
+}
+
 /** A bank imported already, and its exercises' pictures drawn once per person (a woman, a man; maybe a step of a
  *  sequence, a side). Asked with each exercise's `pictures` (each picture's persona, step, side and hash), the answer names
  *  those its exercises lack or have in another version (`missing`, by their key). Then sent the ids of those pictures
@@ -123,45 +140,51 @@ async function morePictures(
   bank: string,
   b: Body,
 ): Promise<{ missing: Record<string, string[]>; pictured: number }> {
-  const rows = (
-    await env.DB.prepare(`SELECT e.id, e.ext_key, i.id image, i.persona, i.step, i.side, CASE WHEN i.persona IS NOT NULL THEN i.data END data, x.pos
-    FROM exercises e LEFT JOIN exercise_images x ON x.exercise_id=e.id LEFT JOIN images i ON i.id=x.image_id
-    WHERE e.bank_id=? AND e.ext_key IS NOT NULL`)
-      .bind(bank)
-      .all<{
-        id: string;
-        ext_key: string;
-        image: string | null;
-        persona: string | null;
-        step: number | null;
-        side: number | null;
-        data: ArrayBuffer | number[] | null;
-        pos: number | null;
-      }>()
-  ).results;
-  const byKey = new Map<string, { id: string; has: Map<string, { image: string; data: ArrayBuffer | number[] | null }>; first: number }>();
-  for (const r of rows) {
-    const x = byKey.get(r.ext_key) ?? { id: r.id, has: new Map(), first: 0 };
-    if (isPersona(r.persona) && r.image) x.has.set(pictureKey(r), { image: r.image, data: r.data });
-    if (r.pos !== null) x.first = Math.min(x.first, r.pos);
-    byKey.set(r.ext_key, x);
+  // Only the exercises the request names: a bank's pictures weigh megabytes, and reading them all is more than a Worker may do.
+  const named = new Set([
+    ...(b.exercises as Body[]).map(e => clip(e?.extKey, 80)),
+    ...(b.addImages && typeof b.addImages === 'object' ? Object.keys(b.addImages) : []),
+  ]);
+  const byKey = new Map<string, { id: string; has: Map<string, string>; first: number }>();
+  for (const part of slices([...named].filter(Boolean), 90)) {
+    const rows = (
+      await env.DB.prepare(`SELECT e.id, e.ext_key, i.id image, i.persona, i.step, i.side, x.pos
+      FROM exercises e LEFT JOIN exercise_images x ON x.exercise_id=e.id LEFT JOIN images i ON i.id=x.image_id
+      WHERE e.bank_id=? AND e.ext_key IN (${placeholders(part.length)})`)
+        .bind(bank, ...part)
+        .all<{
+          id: string;
+          ext_key: string;
+          image: string | null;
+          persona: string | null;
+          step: number | null;
+          side: number | null;
+          pos: number | null;
+        }>()
+    ).results;
+    for (const r of rows) {
+      const x = byKey.get(r.ext_key) ?? { id: r.id, has: new Map(), first: 0 };
+      if (isPersona(r.persona) && r.image) x.has.set(pictureKey(r), r.image);
+      if (r.pos !== null) x.first = Math.min(x.first, r.pos);
+      byKey.set(r.ext_key, x);
+    }
   }
   const files = new Map<string, { key: string; hash: string | null }[]>();
   for (const e of b.exercises as Body[]) {
     const key = clip(e?.extKey, 80);
     if (key && byKey.has(key) && Array.isArray(e?.pictures)) files.set(key, wanted(e.pictures));
   }
-  const missing: Record<string, string[]> = {};
-  for (const [key, want] of files) {
-    const x = byKey.get(key)!,
-      lack: string[] = [];
-    for (const w of want) {
-      const had = x.has.get(w.key);
-      if (!had || (w.hash && had.data && w.hash !== (await sha256(new Uint8Array(had.data))))) lack.push(w.key);
+  // Only asked: compare the pictures, whose bytes are read a few at a time. Once they are sent, there is nothing to compare.
+  if (!b.addImages || typeof b.addImages !== 'object') {
+    const missing: Record<string, string[]> = {};
+    for (const [key, want] of files) {
+      const { has } = byKey.get(key)!;
+      const hashes = await hashesOf(env, [...new Set(want.flatMap(w => (w.hash ? (has.get(w.key) ?? []) : [])))]);
+      const lack = want.filter(w => !has.has(w.key) || (w.hash && w.hash !== hashes.get(has.get(w.key)!))).map(w => w.key);
+      if (lack.length) missing[key] = [...new Set(lack)];
     }
-    if (lack.length) missing[key] = [...new Set(lack)];
+    return { missing, pictured: 0 };
   }
-  if (!b.addImages || typeof b.addImages !== 'object') return { missing, pictured: 0 };
   let pictured = 0;
   const stmts: D1PreparedStatement[] = [],
     dropped: string[] = [];
@@ -195,10 +218,10 @@ async function morePictures(
       const had = x.has.get(k);
       if (had) {
         // In its place.
-        stmts.push(env.DB.prepare('UPDATE exercise_images SET image_id=? WHERE exercise_id=? AND image_id=?').bind(id, x.id, had.image));
-        dropped.push(had.image);
+        stmts.push(env.DB.prepare('UPDATE exercise_images SET image_id=? WHERE exercise_id=? AND image_id=?').bind(id, x.id, had));
+        dropped.push(had);
       } else take.push(id);
-      x.has.set(k, { image: id, data: null });
+      x.has.set(k, id);
       pictured++;
     }
     // In the file's order, before the pictures already there.
@@ -220,8 +243,8 @@ async function morePictures(
     if (!keep.size) continue;
     for (const [k, had] of x.has)
       if (!keep.has(k)) {
-        stmts.push(env.DB.prepare('DELETE FROM exercise_images WHERE exercise_id=? AND image_id=?').bind(x.id, had.image));
-        dropped.push(had.image);
+        stmts.push(env.DB.prepare('DELETE FROM exercise_images WHERE exercise_id=? AND image_id=?').bind(x.id, had));
+        dropped.push(had);
       }
   }
   for (const id of dropped)
@@ -233,5 +256,5 @@ async function morePictures(
       ),
     );
   if (stmts.length) await env.DB.batch(stmts);
-  return { missing, pictured };
+  return { missing: {}, pictured };
 }
