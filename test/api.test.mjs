@@ -1021,6 +1021,26 @@ test('a whole set of pictures (every persona, step and side) survives a first im
     (await read()).map(x => x.images.length),
     [37, 36, 36],
   );
+  // One exercise at a time, as the page does: its other version is told by its hash, and the other exercises are left alone.
+  const hashOf = data =>
+    createHash('sha256')
+      .update(Buffer.from(data.split(',')[1], 'base64'))
+      .digest('hex');
+  const one = v => ({
+    ...file,
+    onlyIfImported: true,
+    exercises: [{ name: 'w:2', extKey: 'w:2', images: [], pictures: set(v).map(({ data, ...i }) => ({ ...i, hash: hashOf(data) })) }],
+  });
+  assert.deepEqual((await ok('POST', '/import', one('bw:2'), BEN)).missing, {}, 'the same version');
+  assert.deepEqual(Object.keys((await ok('POST', '/import', one('c'), BEN)).missing), ['w:2']);
+  const sent = { ...one('c'), addImages: { 'w:2': await up(set('c')) } };
+  assert.equal((await ok('POST', '/import', sent, BEN)).pictured, 36);
+  assert.equal((await ok('POST', '/import', sent, BEN)).pictured, 36, 'sent twice (a lost answer): no harm');
+  assert.deepEqual((await ok('POST', '/import', one('c'), BEN)).missing, {});
+  assert.deepEqual(
+    (await read()).map(x => x.images.length),
+    [37, 36, 36],
+  );
 });
 
 test('reminders: a device turns them on with its subscription, renews and turns them off; nobody else sees them', async () => {

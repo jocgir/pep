@@ -10,7 +10,7 @@ import { navLinks, isOffline } from './session.ts';
 import { go } from './nav.ts';
 import { patiently } from './retry.ts';
 import { h, tx } from './lang.ts';
-import { pictureKey } from '../../shared/rules.ts';
+import { reimport } from './reimport.ts';
 
 /** The SHA-256 of a data URL's bytes, in hex (as the server reckons it). */
 async function sha256(data: string): Promise<string> {
@@ -64,33 +64,15 @@ export function viewImport(s: SessionView): void {
         // its pictures drawn once per person (a woman, a man; maybe a step of a sequence, a side) its exercises lack or have
         // in another version (told by each picture's hash); those are sent, then put on them, and those the file no longer
         // has are taken away.
-        const pictures = async (
-          e: (typeof f.exercises)[number],
-        ): Promise<{ persona: string; step: number | null; side: number | null; hash: string }[]> =>
-          Promise.all(
-            (e.images ?? [])
-              .flatMap(i => (typeof i === 'object' && i.persona ? [i] : []))
-              .map(async i => ({ persona: i.persona!, step: i.step ?? null, side: i.side ?? null, hash: await sha256(i.data) })),
-          );
-        const asked = await Promise.all(f.exercises.map(async e => ({ ...e, images: [], pictures: await pictures(e) })));
-        const had = await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: asked });
+        const had = await reimport(f, {
+          ask: body => patiently(() => api<Imported>('POST', '/import', body)),
+          sendImage,
+          hash: sha256,
+          sent: () => bar.value++,
+        });
         if (had.bank) {
-          let pictured = 0;
-          if (asked.some(e => e.pictures.length)) {
-            const addImages: Record<string, string[]> = {};
-            for (const e of f.exercises) {
-              const lack = e.extKey ? had.missing?.[e.extKey] : undefined;
-              if (!lack || !e.extKey) continue;
-              for (const img of e.images ?? []) {
-                if (typeof img !== 'object' || !img.persona || !lack.includes(pictureKey(img))) continue;
-                (addImages[e.extKey] ??= []).push(await sendImage(img));
-                bar.value++;
-              }
-            }
-            pictured = (await api<Imported>('POST', '/import', { ...f, onlyIfImported: true, exercises: asked, addImages })).pictured ?? 0;
-          }
           toast(
-            [had.tagged ? tx('import.tagged', { n: had.tagged }) : '', pictured ? tx('import.pictured', { n: pictured }) : '']
+            [had.tagged ? tx('import.tagged', { n: had.tagged }) : '', had.pictured ? tx('import.pictured', { n: had.pictured }) : '']
               .filter(Boolean)
               .join(' ') || tx('import.existing'),
           );
