@@ -4,7 +4,7 @@
 // descaps.ca is valid here too.
 // Offline, the last session read on this device is used (kept in localStorage), so the day's exercises, the timer
 // and check-offs still work; the page says it is offline.
-import { accountMenu } from 'descaps-common/ui/account-menu';
+import type { HeaderEndOptions } from 'descaps-common/ui/header-end';
 import { signOut } from 'descaps-common/ui/signin';
 import type { SessionView } from '../../shared/api.ts';
 import { api } from './api.ts';
@@ -99,20 +99,19 @@ app.addEventListener('click', e => {
 });
 
 /** The account's menu, last in the top bar (descaps-common/ui/account-menu, the same in every app): My account,
- *  Reminders, Sign out. Nothing signed out or offline. */
-export function accountSlot(): string {
-  if (!session?.signedIn || offline) return '';
-  return accountMenu({
-    lang: lang(),
+ *  Reminders, Sign out. Null signed out or offline: the language menu takes its place. */
+export function accountOptions(): HeaderEndOptions['account'] {
+  if (!session?.signedIn || offline) return null;
+  return {
     image: session.image,
     email: session.email,
     account: { href: '#account', current: location.hash.startsWith('#account') },
     items: [{ label: tx('nav.reminders'), href: '#reminders', current: location.hash.startsWith('#reminders') }],
-  });
+  };
 }
 
 export type Here = 'today' | 'programs' | 'banks' | 'groups' | 'account' | '';
-/** The top bar's links: today, programs, banks and groups; or signing in. (The account menu: accountSlot().) */
+/** The top bar's links: today, programs, banks and groups; or signing in. (The account menu: accountOptions().) */
 export function navLinks(s: SessionView | null, here: Here = ''): string {
   const a = (href: string, key: Parameters<typeof h>[0], on: boolean) =>
     `<a class="l${on ? ' on' : ''}" href="${href}"${on ? ' aria-current="page"' : ''}>${h(key)}</a>`;
