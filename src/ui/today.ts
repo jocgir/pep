@@ -268,7 +268,7 @@ export async function viewToday(s: SessionView, id: string, trying = false): Pro
       next: after ? p.exercises[after.exerciseId]!.name : null,
       dosage: effective(ex.dosage, it.dosage),
       todo: isTodo(ex, it),
-      onChange: (f: DosageField, v: number) => {
+      onChange: (f: DosageField, v: number | null) => {
         // The timer's value becomes the program's own dosage for this exercise.
         const own = { ...it.dosage, [f]: v };
         p = { ...p, items: p.items.map(x => (x.id === it.id ? { ...x, dosage: own } : x)) };

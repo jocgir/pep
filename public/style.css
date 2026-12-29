@@ -1414,6 +1414,28 @@ progress {
   font-weight: 700;
   text-align: center;
 }
+/* The load is typed too: a field that reads like the other values. */
+#tm .set input {
+  width: 3.2em;
+  min-height: 46px;
+  padding: 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+}
+#tm .set input::-webkit-inner-spin-button,
+#tm .set input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+#tm .set input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
 #tm button {
   font-size: 17px;
   min-height: 46px;

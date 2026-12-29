@@ -86,6 +86,13 @@ export function fromUnit(raw: unknown, unit: LoadUnit): number | null {
   const n = typeof raw === 'number' ? raw : Number(String(raw).trim().replace(',', '.'));
   return Number.isFinite(n) && n > 0 ? Math.min(Math.round(n * GRAMS[unit]), DOSAGE_MAX.load) : null;
 }
+/** A load after + (1) or − (-1), by steps. Without a load, + starts at one step. Under one step there is none left, unless
+ *  the exercise gives one (`base`), which the program could then not take away: it stays as it was. */
+export function stepLoad(load: number | null, dir: number, step: number, base: number | null): number | null {
+  const v = (load ?? 0) + dir * step;
+  if (v >= 1) return Math.min(v, DOSAGE_MAX.load);
+  return base == null ? null : load;
+}
 /** A machine's ratio (percent): of the stack's weight, how much the person really moves (a pulley at 90 %). */
 export function readRatio(raw: unknown): number | null {
   const n = Number(raw);
