@@ -4,13 +4,15 @@
 //   each set, with a longer rest between sets;
 // - a duration (a plank, a stretch, a qi gong form): a countdown, for each set;
 // - counted repetitions (push-ups): the person taps « +1 », the ring fills; rest between sets is timed.
-// + and − change the dosage before starting; the change is saved as the program's own dosage (onChange).
+// + and − change the dosage before starting; the change is saved as the program's own dosage (onChange). The load is
+// also typed; it is offered even when none is given yet, on the exercises that can take one (takesLoad).
 // Before starting, it explains the exercise: its pictures, how it is done, the dosage and the loads used before. While
 // it runs, the picture follows the phase (frames.ts), and « How to » pauses and brings the explanation back; during the
 // rest between sets, both are shown with what comes next.
 // The screen stays on while it runs (Wake Lock), and it works offline: nothing here needs the network.
-import { timerPlan, type Dosage, type DosageField, DOSAGE_MAX } from '../../shared/rules.ts';
-import { loadStep, loadText } from './units.ts';
+import { stepLoad, timerPlan, type Dosage, type DosageField, DOSAGE_MAX } from '../../shared/rules.ts';
+import { takesLoad } from '../../shared/tags.ts';
+import { loadInput, loadStep, readLoad, unit } from './units.ts';
 import { PACE } from '../../shared/duration.ts';
 import type { ExerciseView } from '../../shared/api.ts';
 import { phaseFrames, type Phase } from './frames.ts';
@@ -32,8 +34,8 @@ export interface TimerOptions {
   dosage: Dosage;
   /** The dosage is still to be set with a professional. */
   todo: boolean;
-  /** A value changed with + or −. */
-  onChange: (field: DosageField, value: number) => void;
+  /** A value changed with + or −, or a load typed (null: no load any more). */
+  onChange: (field: DosageField, value: number | null) => void;
   /** The exercise is done: returns the note to show (« Morning box checked »). */
   onDone: () => string;
 }
@@ -129,20 +131,25 @@ export function openTimer(o: TimerOptions): void {
   const fields = (): DosageField[] => {
     const f: DosageField[] =
       plan.mode === 'hold' ? ['hold', 'rest', 'reps', 'sets'] : plan.mode === 'duration' ? ['duration', 'sets'] : ['reps', 'sets'];
-    return [...(plan.sets > 1 ? [...f, 'setRest' as const] : f), ...(d.load != null ? ['load' as const] : [])];
+    return [...(plan.sets > 1 ? [...f, 'setRest' as const] : f), ...(d.load != null || takesLoad(ex.tags) ? ['load' as const] : [])];
   };
-  const shown = (f: DosageField): string => {
-    if (f === 'load') return loadText(d.load!);
-    const v = f === 'setRest' ? plan.setRest : f === 'duration' ? plan.duration : plan[f as 'hold' | 'rest' | 'reps' | 'sets'];
+  const shown = (f: Exclude<DosageField, 'load'>): string => {
+    const v = f === 'setRest' ? plan.setRest : f === 'duration' ? plan.duration : plan[f];
     return f === 'reps' || f === 'sets' ? formatNumber(lang(), v) : f === 'duration' ? clock(v) : tx('timer.seconds', { n: v });
   };
   const drawSet = (): void => {
     $('#tmSet', el).innerHTML = fields()
       .map(
         f =>
-          `<div>${h(`timer.field.${f}`)} <button type="button" data-f="${f}" data-d="-1" aria-label="${h('timer.less', { what: tx(`timer.field.${f}`) })}">−</button><output>${esc(shown(f))}</output><button type="button" data-f="${f}" data-d="1" aria-label="${h('timer.more', { what: tx(`timer.field.${f}`) })}">+</button></div>`,
+          `<div>${f === 'load' ? h('config.field.load', { unit: unit() }) : h(`timer.field.${f}`)} <button type="button" data-f="${f}" data-d="-1" aria-label="${h('timer.less', { what: tx(`timer.field.${f}`) })}">−</button>${f === 'load' ? `<input type="number" inputmode="decimal" min="0" step="any" id="tmLoad" value="${loadInput(d.load)}" placeholder="–" aria-label="${h('config.field.load', { unit: unit() })}">` : `<output>${esc(shown(f))}</output>`}<button type="button" data-f="${f}" data-d="1" aria-label="${h('timer.more', { what: tx(`timer.field.${f}`) })}">+</button></div>`,
       )
       .join('');
+  };
+  /** The load, changed with + or − or typed: kept, and shown in its field. */
+  const setLoad = (v: number | null): void => {
+    d.load = v;
+    o.onChange('load', v);
+    $<HTMLInputElement>('#tmLoad', el).value = loadInput(v);
   };
   const drawCount = (): void => {
     const c = $('#tmCount', el);
@@ -318,7 +325,10 @@ export function openTimer(o: TimerOptions): void {
     back?.focus?.();
   };
   const onKey = (e: KeyboardEvent): void => {
-    if (e.key === 'Escape') close();
+    if (e.key !== 'Escape') return;
+    // A load being typed is kept.
+    (document.activeElement as HTMLElement | null)?.blur();
+    close();
   };
   const onVis = (): void => {
     if (document.visibilityState === 'visible' && tick && !lock) void getLock();
@@ -359,16 +369,13 @@ export function openTimer(o: TimerOptions): void {
   $('#tmSet', el).addEventListener('click', e => {
     const b = (e.target as Element).closest<HTMLButtonElement>('button[data-f]');
     if (!b) return;
-    const f = b.dataset.f as DosageField,
-      step = f === 'load' ? loadStep() : (STEP[f] ?? 1) * (f === 'duration' && plan.duration >= 120 ? 3 : 1);
-    const cur =
-      f === 'load'
-        ? d.load!
-        : f === 'setRest'
-          ? plan.setRest
-          : f === 'duration'
-            ? plan.duration
-            : plan[f as 'hold' | 'rest' | 'reps' | 'sets'];
+    const f = b.dataset.f as DosageField;
+    if (f === 'load') {
+      setLoad(stepLoad(d.load, Number(b.dataset.d), loadStep(), ex.dosage.load));
+      return;
+    }
+    const step = (STEP[f] ?? 1) * (f === 'duration' && plan.duration >= 120 ? 3 : 1);
+    const cur = f === 'setRest' ? plan.setRest : f === 'duration' ? plan.duration : plan[f];
     const v = Math.max(1, Math.min(DOSAGE_MAX[f], cur + Number(b.dataset.d) * step));
     d[f] = v;
     plan = timerPlan(d);
@@ -376,6 +383,11 @@ export function openTimer(o: TimerOptions): void {
     drawSet();
     draw();
     $<HTMLButtonElement>(`#tmSet button[data-f="${f}"][data-d="${b.dataset.d}"]`, el)?.focus();
+  });
+  // Not drawn again here: a click on another button is what ends the typing, and that button must still be there.
+  $('#tmSet', el).addEventListener('change', e => {
+    const i = e.target as HTMLInputElement;
+    if (i.id === 'tmLoad') setLoad(readLoad(i.value) ?? ex.dosage.load);
   });
   addEventListener('keydown', onKey);
   document.addEventListener('visibilitychange', onVis);

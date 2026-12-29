@@ -79,6 +79,9 @@ export const TAG_KEY = {
   equipment: 'equipment',
 } as const;
 
+/** A load can be asked for this exercise: strength work, or one without a type (written by hand); not a stretch. */
+export const takesLoad = (t: ExerciseTags | null | undefined): boolean => !t?.types.length || t.types.includes('strength');
+
 /** Tags from untrusted input: known values only, each once (a muscle primary wins over secondary). Null when empty. */
 export function readTags(raw: unknown): ExerciseTags | null {
   if (!raw || typeof raw !== 'object') return null;

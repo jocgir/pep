@@ -25,6 +25,7 @@ import {
   inUnit,
   readRatio,
   resistance,
+  stepLoad,
   goalDosage,
   isGoal,
   DOSAGE_MAX,
@@ -128,4 +129,13 @@ test('loads: grams shown in kilograms or pounds by region, to the half unit; a m
   const d = goalDosage({ ...emptyDosage(), hold: 5, duration: 30, load: 1000 }, 'strength');
   assert.deepEqual(d, { reps: 10, hold: null, rest: null, sets: 3, setRest: 90, duration: null, load: 1000 });
   assert.ok(isGoal('power') && !isGoal('toString'));
+});
+
+test('+ and − on a load: from none, down to none, and never past what the exercise gives', () => {
+  assert.equal(stepLoad(null, 1, 2500, null), 2500);
+  assert.equal(stepLoad(null, -1, 2500, null), null);
+  assert.equal(stepLoad(5000, -1, 2500, null), 2500);
+  assert.equal(stepLoad(2500, -1, 2500, null), null);
+  assert.equal(stepLoad(2500, -1, 2500, 10_000), 2500);
+  assert.equal(stepLoad(DOSAGE_MAX.load, 1, 2500, null), DOSAGE_MAX.load);
 });
