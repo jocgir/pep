@@ -7,7 +7,7 @@
 // (lighter). A drawing may show a start position too (a ghost, in orange), and props: a wall, a chair, a table or
 // counter, a mat.
 
-const LEN = { torso: 46, neck: 13, head: 10, upper: 25, fore: 23, thigh: 31, shin: 31, foot: 9 };
+export const LEN = { torso: 46, neck: 13, head: 10, upper: 25, fore: 23, thigh: 31, shin: 31, foot: 9 };
 const dir = a => [Math.sin((a * Math.PI) / 180), Math.cos((a * Math.PI) / 180)];
 const at = (p, a, l) => {
   const [dx, dy] = dir(a);
@@ -18,7 +18,8 @@ const at = (p, a, l) => {
 export const STAND = { torso: 180, head: null, armR: [6, 4], armL: [-6, -4], legR: [2, 0, 90], legL: [-2, 0, 90] };
 export const pose = (o = {}) => ({ ...STAND, ...o });
 
-/** The joints of a pose, the hip at (0, 0). */
+/** The joints of a pose, the hip at (0, 0). A pose may also give how high the shoulders are raised (shrug), and the drawn
+ *  length of the thighs (short when seated and seen from the front) and of the feet. */
 function joints(p) {
   const hip = [0, 0],
     neck = at(hip, p.torso, LEN.torso),
@@ -27,15 +28,15 @@ function joints(p) {
   const sh = p.front ? 11 : 0,
     hp = p.front ? 7 : 0;
   const arm = ([u, f], side) => {
-    const s = [neck[0] + side * sh, neck[1] + (p.front ? 4 : 0)],
+    const s = [neck[0] + side * sh, neck[1] + (p.front ? 4 : 0) - (p.shrug ?? 0)],
       e = at(s, u, LEN.upper);
     return [s, e, at(e, f, LEN.fore)];
   };
   const leg = ([t, s, ft = 90], side) => {
     const h = [hip[0] + side * hp, hip[1]],
-      k = at(h, t, LEN.thigh),
+      k = at(h, t, p.thigh ?? LEN.thigh),
       an = at(k, s, LEN.shin);
-    return [h, k, an, at(an, ft, LEN.foot)];
+    return [h, k, an, at(an, ft, p.foot ?? LEN.foot)];
   };
   return { hip, neck, head, armR: arm(p.armR, 1), armL: arm(p.armL, -1), legR: leg(p.legR, 1), legL: leg(p.legL, -1) };
 }
@@ -50,7 +51,7 @@ const points = j => [
   [j.head[0], j.head[1] - LEN.head],
 ];
 /** Moves a pose so its lowest point is on the ground (y = 0) and its anchor (a joint) is at x = 0. */
-function place(p, anchor) {
+export function place(p, anchor) {
   const j = joints(p),
     low = Math.max(...points(j).map(q => q[1]));
   const ax = anchor === 'hands' ? j.armR[2][0] : anchor === 'hip' ? 0 : anchor === 'head' ? j.head[0] : j.legR[2][0];
@@ -72,9 +73,9 @@ const NEAR = '#12355b',
   GHOST = '#ff7a3d',
   PROP = '#9aa7b4',
   BG = '#f4f7fa';
-const line = (pts, color, w, op = 1) =>
+export const line = (pts, color, w, op = 1) =>
   `<polyline points="${pts.map(q => q.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${op < 1 ? ` opacity="${op}"` : ''}/>`;
-function person(f, ghost) {
+export function person(f, ghost) {
   const near = ghost ? GHOST : NEAR,
     far = ghost ? GHOST : f.front ? NEAR : FAR,
     op = ghost ? 0.45 : 1;
@@ -91,7 +92,7 @@ function person(f, ghost) {
 }
 
 /** Props drawn from the main pose: where its hands or hips are. */
-function props(f, list) {
+function props(f, list, mat = null) {
   const out = [],
     box = [];
   for (const p of list) {
@@ -139,6 +140,28 @@ function props(f, list) {
       );
       box.push([x - 22, y - 50], [x + 18, 0]);
     }
+    // Seen from the front: the chair the person sits on, or the back of one beside them, held with the left hand.
+    if (p === 'chair-front') {
+      const x = f.hip[0],
+        y = f.hip[1] + 6;
+      const bar = (a, b, w) => out.push(line([a, b], PROP, w));
+      for (const s of [-19, 19]) {
+        bar([x + s, y - 50], [x + s, y], 5);
+        bar([x + s, y], [x + s, 0], 5);
+      }
+      bar([x - 19, y - 46], [x + 19, y - 46], 6);
+      bar([x - 21, y], [x + 21, y], 6);
+      box.push([x - 24, y - 53], [x + 24, 0]);
+    }
+    if (p === 'chair-side') {
+      const [x, y] = [f.armL[2][0] - 2, f.armL[2][1] + 5];
+      const bar = (a, b, w) => out.push(line([a, b], PROP, w));
+      bar([x, y], [x - 3, -34], 5);
+      bar([x - 3, -34], [x - 36, -34], 6);
+      bar([x - 3, -34], [x - 1, 0], 5);
+      bar([x - 33, -34], [x - 35, 0], 5);
+      box.push([x - 39, y], [x, 0]);
+    }
     if (p === 'table' || p === 'counter') {
       const hx = Math.max(f.armR[2][0], f.armL[2][0]),
         y = Math.min(f.armR[2][1], f.armL[2][1]) + 4;
@@ -171,7 +194,7 @@ function props(f, list) {
       box.push([hx - 8, y - 4], [hx + 50, 0]);
     }
     if (p === 'mat') {
-      const xs = points(f).map(q => q[0]);
+      const xs = mat ?? points(f).map(q => q[0]);
       out.push(
         `<rect x="${Math.min(...xs) - 12}" y="-2" width="${Math.max(...xs) - Math.min(...xs) + 24}" height="5" rx="2" fill="#ffd2bd"/>`,
       );
@@ -180,12 +203,67 @@ function props(f, list) {
   return { svg: out.join(''), box };
 }
 
-/** An exercise's drawing: its pose, maybe its start position (ghost) and props, as an SVG document. */
-export function figure({ pose: main, from = null, anchor = 'feet', props: list = [] }) {
-  const f = place(main, anchor),
+const JOINTS = ['armR', 'armL', 'legR', 'legL'];
+/** How far to move a step's figure sideways so that what stays put from the first step does: the hands, knees and feet
+ *  on the ground in both (only the hands when they are the figure's anchor), else the body as a whole. */
+function shiftTo(first, f, anchor) {
+  const by = (limbs, from) =>
+    limbs.flatMap(l => f[l].slice(from).map((q, i) => ({ dx: first[l][i + from][0] - q[0], y: Math.max(-first[l][i + from][1], -q[1]) })));
+  const low = xs => xs.filter(x => x.y < 5),
+    hands = by(['armR', 'armL'], 2),
+    all = [...hands, ...by(['legR', 'legL'], 1)],
+    still = anchor === 'hands' && low(hands).length ? low(hands) : low(all);
+  const dx = (still.length ? still : all).map(x => x.dx).sort((a, b) => a - b);
+  return (dx[(dx.length - 1) >> 1] + dx[dx.length >> 1]) / 2;
+}
+const shifted = (f, dx) => {
+  const mv = q => [q[0] + dx, q[1]];
+  return { ...f, hip: mv(f.hip), neck: mv(f.neck), head: mv(f.head), ...Object.fromEntries(JOINTS.map(l => [l, f[l].map(mv)])) };
+};
+/** An arm bent so that its hand is at a point (or as near as it reaches), its elbow on the side it was. */
+function reach([s, e, h], to) {
+  const d = Math.min(Math.hypot(to[0] - s[0], to[1] - s[1]), LEN.upper + LEN.fore - 0.01),
+    u = [(to[0] - s[0]) / d, (to[1] - s[1]) / d],
+    a = (LEN.upper ** 2 - LEN.fore ** 2 + d * d) / (2 * d),
+    b = Math.sqrt(Math.max(0, LEN.upper ** 2 - a * a)),
+    side = Math.sign((h[0] - s[0]) * (e[1] - s[1]) - (h[1] - s[1]) * (e[0] - s[0])) || 1;
+  return [s, [s[0] + u[0] * a - u[1] * b * side, s[1] + u[1] * a + u[0] * b * side], [s[0] + u[0] * d, s[1] + u[1] * d]];
+}
+const HOLDS = ['wall', 'table', 'counter'];
+/** A step's figure among the others: moved sideways, its hands where the first step has them on a wall or a table. */
+const stepOf = (f, at, list) => {
+  const g = shifted(f, at.dx);
+  return at.hands && list.some(p => HOLDS.includes(p)) ? { ...g, armR: reach(g.armR, at.hands[0]), armL: reach(g.armL, at.hands[1]) } : g;
+};
+/** The place of each step of an exercise, by name, for figure(): the same frame and the same mat for all, and what does
+ *  not move at the same place, so that only the movement changes from one picture to the next. `steps`: [name, fig], the
+ *  first one being what the others are set on. */
+export function sameFrame(steps) {
+  const first = place(steps[0][1].pose, steps[0][1].anchor ?? 'feet'),
+    dx = new Map(),
+    box = [];
+  for (const [name, { pose: main, anchor = 'feet', props: list = [] }] of steps) {
+    const f = place(main, anchor),
+      d = shiftTo(first, f, anchor);
+    dx.set(name, d);
+    box.push(...points(shifted(f, d)), ...props(shifted(f, d), list).box);
+  }
+  const xs = box.map(q => q[0]);
+  // What the person uses stays put too: a chair where they sit, a wall or a table where the first step has the hands.
+  const seated = steps.map(([name, f]) => shifted(place(f.pose, f.anchor ?? 'feet'), dx.get(name))).sort((a, b) => b.hip[1] - a.hip[1])[0];
+  const at = { box, mat: [Math.min(...xs), Math.max(...xs)], hands: [first.armR[2], first.armL[2]], first, seated };
+  return Object.fromEntries(steps.map(([name]) => [name, { ...at, dx: dx.get(name) }]));
+}
+
+/** An exercise's drawing: its pose, maybe its start position (ghost) and props, as an SVG document. `at`: its place among
+ *  the exercise's other steps (sameFrame); alone, it fills the drawing. */
+export function figure({ pose: main, from = null, anchor = 'feet', props: list = [] }, at = null) {
+  const f = at ? stepOf(place(main, anchor), at, list) : place(main, anchor),
     g = from ? place(from, anchor) : null;
-  const pr = props(f, list);
-  const all = [...points(f), ...(g ? points(g) : []), ...pr.box];
+  // Alone, a chair stays where the lower of the two positions sits.
+  const seat = g && list.includes('chair') && g.hip[1] > f.hip[1] ? g : f;
+  const pr = props(at ? (list.includes('chair') ? at.seated : at.first) : seat, list, at?.mat);
+  const all = [...points(f), ...(g ? points(g) : []), ...pr.box, ...(at?.box ?? [])];
   let x0 = Math.min(...all.map(q => q[0])) - 14,
     x1 = Math.max(...all.map(q => q[0])) + 14,
     y0 = Math.min(...all.map(q => q[1])) - 14,
