@@ -9,9 +9,8 @@
 import { app } from './dom.ts';
 import { setRouter, redraw } from './nav.ts';
 import { langOf } from 'descaps-common/i18n';
-import { bindLangPickers } from 'descaps-common/ui';
 import { bindAppSwitchers } from 'descaps-common/ui/apps';
-import { bindAccountMenus } from 'descaps-common/ui/account-menu';
+import { bindHeaderEnds } from 'descaps-common/ui/header-end';
 import { lang, setLang, useLang, tx } from './lang.ts';
 import { api } from './api.ts';
 import { getSession, known, loginUrl } from './session.ts';
@@ -41,8 +40,7 @@ async function route(): Promise<void> {
     return;
   }
   if (q.has('account')) {
-    void viewAccount();
-    return;
+    return viewAccount();
   }
   const s = await getSession();
   if (s === 'away') return;
@@ -75,9 +73,7 @@ async function route(): Promise<void> {
   if (q.has('reminders')) return viewReminders(s);
   return viewHome(s);
 }
-setRouter(() => {
-  void route();
-});
+setRouter(route);
 addEventListener('hashchange', () => {
   void route();
 });
@@ -87,15 +83,15 @@ const describe = (): void => {
 enableDrag();
 // The logo's menu of the other apps of descaps.ca.
 bindAppSwitchers();
-bindAccountMenus();
-// The language menu of the top bar: the page is drawn again in the chosen language (the API answers in it too).
+// The language menu, in the top bar or on « My account »: the page is drawn again in the chosen language (the API answers in it too).
 // Signed in, the choice is kept on the account too, so it follows the person to their other devices and apps.
-bindLangPickers(async l => {
+bindHeaderEnds(async l => {
   await setLang(l);
   // The account keeps the language (fr for fr-FR); the region stays this domain's cookie.
   if (known()?.signedIn) api('PUT', '/lang', { lang: langOf(l) }).catch(() => {});
   describe();
-  redraw();
+  // « My account » is drawn after a call: its language menu gets the focus back once it is there.
+  await redraw();
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 await useLang(lang());
