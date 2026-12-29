@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { figure, pose, skeleton } from './figures.mjs';
+import { figure, sameFrame, pose, skeleton } from './figures.mjs';
 import { LOOKS } from './pep-looks.mjs';
 import { PEOPLE } from './pep-people.mjs';
 
@@ -39,6 +39,7 @@ const P = {
 };
 const front = o => pose({ ...P.front, ...o });
 const sit = o => pose({ ...P.sit, ...o });
+const sitFront = o => front({ thigh: 9, legR: [25, 0, 90], legL: [-25, 0, -90], ...o });
 const SEAT = { anchor: 'hip', props: ['chair'] };
 
 // Figures used by several banks, and lying on the back (head on the left).
@@ -48,7 +49,7 @@ const lieBent = LIEP({ legR: [130, -15, 90], legL: [128, -15, 90] });
 const F = {
   lieBent,
   bridge: {
-    pose: pose({ torso: -62, head: -80, armR: [-20, -90], armL: [-22, -90], legR: [118, -2, 90], legL: [116, -2, 90] }),
+    pose: pose({ torso: -72, head: -86, armR: [88, 92], armL: [86, 90], legR: [98, -24, 90], legL: [96, -24, 90] }),
     from: lieBent,
     props: ['mat'],
   },
@@ -173,7 +174,7 @@ const BANKS = [
         'Pont fessier',
         'lying',
         {
-          pose: pose({ torso: -62, head: -80, armR: [-20, -90], armL: [-22, -90], legR: [118, -2, 90], legL: [116, -2, 90] }),
+          pose: pose({ torso: -72, head: -86, armR: [88, 92], armL: [86, 90], legR: [98, -24, 90], legL: [96, -24, 90] }),
           from: pose({ torso: -90, head: -90, armR: [-90, -90], armL: [-90, -90], legR: [130, -15, 90], legL: [128, -15, 90] }),
           props: ['mat'],
         },
@@ -384,7 +385,7 @@ const BANKS = [
         'assis-debout',
         'Assis-debout',
         'sitting',
-        { pose: P.sit, from: pose({ armR: [60, 90], armL: [58, 88] }), ...SEAT },
+        { pose: pose(), from: P.sit, props: ['chair'] },
         'Assis sur une chaise solide, les pieds à plat. Penchez-vous un peu vers l’avant et levez-vous sans vous aider des mains si possible, puis rasseyez-vous lentement.',
         { reps: 8, sets: 2, setRest: 60 },
       ),
@@ -401,7 +402,7 @@ const BANKS = [
         'tandem',
         'Pieds en tandem',
         'standing',
-        { pose: pose({ armR: [60, 90], armL: [58, 88], legR: [6, 0, 90], legL: [-6, 0, 90] }), props: ['counter'] },
+        { pose: pose({ armR: [60, 90], armL: [-4, 0], legR: [14, 2, 90], legL: [-14, -2, 90] }), props: ['counter'] },
         'Près du comptoir, placez un pied juste devant l’autre, le talon contre les orteils, comme sur une ligne. Tenez, puis inversez les pieds.',
         { hold: 20, reps: 3 },
       ),
@@ -422,7 +423,7 @@ const BANKS = [
         'Sur les talons',
         'standing',
         {
-          pose: pose({ torso: 176, armR: [60, 90], armL: [58, 88], legR: [2, 4, 150], legL: [-2, 4, 150] }),
+          pose: pose({ torso: 178, armR: [60, 90], armL: [58, 88], legR: [0, 0, 120], legL: [10, 4, 120], foot: 16 }),
           from: pose({ armR: [60, 90], armL: [58, 88] }),
           props: ['counter'],
         },
@@ -433,7 +434,7 @@ const BANKS = [
         'cote',
         'Jambe sur le côté',
         'standing',
-        { pose: front({ armR: [12, 6], armL: [-40, -10], legR: [4, 0, 90], legL: [-28, -28, -90] }), from: front({ armL: [-40, -10] }) },
+        { pose: front({ armL: [-50, -20], legR: [30, 30, 90] }), from: front({ armL: [-50, -20] }), anchor: 'hip', props: ['chair-side'] },
         'Debout, une main sur le dossier d’une chaise. Levez lentement une jambe sur le côté, le pied pointé vers l’avant et le tronc droit, puis redescendez.',
         { reps: 8 },
         { doseNote: 'par jambe' },
@@ -474,7 +475,7 @@ const BANKS = [
         'epaules',
         'Haussements d’épaules',
         'sitting',
-        { pose: front({ armR: [10, 4], armL: [-10, -4] }), from: front({}) },
+        { pose: sitFront({ shrug: 13 }), from: sitFront(), props: ['chair-front'] },
         'Montez les épaules vers les oreilles en inspirant, puis relâchez-les d’un coup en expirant.',
         { reps: 10 },
       ),
@@ -498,7 +499,7 @@ const BANKS = [
         'genoux',
         'Marche assise',
         'sitting',
-        { pose: sit({ legR: [110, 20, 90] }), ...SEAT },
+        { pose: sit({ armR: [-12, 8], armL: [-14, 6], legR: [126, 4, 90] }), ...SEAT },
         'Assis bien droit, levez un genou puis l’autre, comme pour marcher, à un rythme régulier.',
         { duration: 45 },
       ),
@@ -538,7 +539,7 @@ const BANKS = [
         'genoux-poitrine',
         'Genoux à la poitrine',
         'lying',
-        LIE({ armR: [150, 110], armL: [148, 108], legR: [-160, 75, 160], legL: [-158, 73, 158] }),
+        LIE({ armR: [166, 78], armL: [163, 75], legR: [-125, 100, 150], legL: [-121, 103, 150] }),
         'Couché sur le dos, ramenez les deux genoux vers la poitrine et tenez-les avec les mains. Respirez calmement et laissez le bas du dos s’allonger sur le sol.',
         { hold: 20, reps: 3 },
       ),
@@ -546,7 +547,7 @@ const BANKS = [
         'bascule-bassin',
         'Bascule du bassin',
         'lying',
-        LIE({ torso: -86, armR: [-60, -90], armL: [-62, -90], legR: [128, -12, 90], legL: [126, -12, 90] }, { from: F.lieBent }),
+        LIE({ torso: -86, armR: [86, 92], armL: [84, 90], legR: [128, -14, 90], legL: [126, -14, 90] }, { from: F.lieBent }),
         'Couché sur le dos, les genoux pliés. Rentrez doucement le ventre pour plaquer le bas du dos au sol, en basculant le bassin, puis relâchez. Le mouvement est petit.',
         { reps: 10, hold: 3 },
       ),
@@ -649,7 +650,7 @@ const BANKS = [
         'ange-mur',
         'Ange au mur',
         'standing',
-        { pose: front({ armR: [110, 175], armL: [-110, -175] }), from: front({ armR: [95, 10], armL: [-95, -10] }), anchor: 'hip' },
+        { pose: front({ armR: [148, 170], armL: [-148, -170] }), from: front({ armR: [65, 165], armL: [-65, -165] }), anchor: 'hip' },
         'Le dos, la tête et les fesses contre un mur. Les bras en forme de W contre le mur, glissez-les lentement vers le haut sans les décoller, puis redescendez.',
         { reps: 8, sets: 2, setRest: 30 },
       ),
@@ -691,7 +692,7 @@ const BANKS = [
         'dead-bug',
         'Insecte mort',
         'lying',
-        LIE({ armR: [-130, -130], armL: [178, 178], legR: [100, 100, 180], legL: [178, 90, 180] }),
+        LIE({ armR: [178, 178], armL: [-112, -106], legR: [97, 97, 180], legL: [178, 90, 180] }),
         'Couché sur le dos, les bras vers le plafond et les genoux pliés au-dessus des hanches. Allongez lentement un bras vers l’arrière et la jambe opposée vers l’avant, le bas du dos collé au sol, puis revenez et changez.',
         { reps: 6, sets: 2, setRest: 45 },
         { doseNote: 'de chaque côté' },
@@ -701,7 +702,7 @@ const BANKS = [
         'Planche sur les genoux',
         'floor',
         {
-          pose: pose({ torso: 108, head: 110, armR: [0, 90], armL: [0, 90], legR: [-50, -90, 180], legL: [-52, -90, 180] }),
+          pose: pose({ torso: 109, head: 109, armR: [0, 90], armL: [0, 90], legR: [-71, -135, -150], legL: [-71, -130, -145] }),
           anchor: 'hands',
           props: ['mat'],
         },
@@ -734,7 +735,7 @@ const BANKS = [
         'Pont en marche',
         'lying',
         {
-          pose: pose({ torso: -62, head: -80, armR: [-20, -90], armL: [-22, -90], legR: [118, 118, 180], legL: [116, -2, 90] }),
+          pose: pose({ torso: -72, head: -86, armR: [88, 92], armL: [86, 90], legR: [106, 106, 180], legL: [96, -24, 90] }),
           from: F.bridge.pose,
           props: ['mat'],
         },
@@ -747,7 +748,7 @@ const BANKS = [
         'Nageur',
         'lying',
         {
-          pose: pose({ torso: 100, head: 104, armR: [112, 110], armL: [110, 108], legR: [-102, -102, -12], legL: [-100, -100, -12] }),
+          pose: pose({ torso: 100, head: 98, armR: [104, 102], armL: [101, 99], legR: [-100, -100, -97], legL: [-98, -98, -95] }),
           anchor: 'hip',
           props: ['mat'],
         },
@@ -787,7 +788,7 @@ const BANKS = [
         'ischios',
         'Arrière de la cuisse',
         'lying',
-        LIE({ armR: [140, 140], armL: [138, 138], legR: [172, 172, 90], legL: [90, 90, 180] }),
+        LIE({ armR: [103, 131], armL: [101, 129], legR: [192, 192, -78], legL: [90, 90, 180] }),
         'Couché sur le dos, levez une jambe tendue et tenez-la derrière la cuisse (ou avec une serviette autour du pied). L’autre jambe reste au sol. Tenez, puis changez.',
         { hold: 30, reps: 2 },
         { doseNote: 'de chaque côté' },
@@ -796,7 +797,7 @@ const BANKS = [
         'fessier',
         'Étirement du fessier',
         'lying',
-        LIE({ armR: [150, 120], armL: [148, 118], legR: [150, 60, 160], legL: [125, 30, 120] }),
+        LIE({ armR: [103, 131], armL: [101, 129], legR: [195, 90, 180], legL: [134, -114, -160] }),
         'Couché sur le dos, les genoux pliés. Posez une cheville sur le genou opposé, puis ramenez les deux jambes vers vous en tenant la cuisse. Tenez, puis changez.',
         { hold: 30, reps: 2 },
         { doseNote: 'de chaque côté' },
@@ -815,7 +816,7 @@ const BANKS = [
         'Papillon',
         'floor',
         {
-          pose: pose({ torso: 168, head: 160, armR: [30, 60], armL: [28, 58], legR: [125, -50, 90], legL: [123, -52, 90] }),
+          pose: front({ armR: [18, -28], armL: [-18, 28], legR: [78, -88, -90], legL: [-78, 88, 90] }),
           anchor: 'hip',
           props: ['mat'],
         },
@@ -893,8 +894,9 @@ const BANKS = [
         'Redressements assis',
         'lying',
         {
-          pose: pose({ torso: -140, head: -150, armR: [40, -130], armL: [38, -132], legR: [128, -15, 90], legL: [126, -15, 90] }),
-          from: F.lieBent,
+          pose: pose({ torso: -140, head: -150, armR: [55, -168], armL: [52, -171], legR: [150, 28, 90], legL: [148, 28, 90] }),
+          from: LIEP({ armR: [105, -118], armL: [102, -121], legR: [150, 28, 90], legL: [148, 28, 90] }),
+          anchor: 'hip',
           props: ['mat'],
         },
         'Couché sur le dos, les genoux pliés, les pieds au sol, les bras croisés sur la poitrine. Montez le haut du corps vers les genoux en expirant, puis redescendez lentement.',
@@ -922,7 +924,7 @@ const BANKS = [
         'floor',
         {
           pose: F.pushUp.from,
-          from: pose({ torso: 130, head: 120, armR: [30, 5], armL: [28, 3], legR: [75, -40, 90], legL: [73, -42, 90] }),
+          from: pose({ torso: 125, head: 115, armR: [5, 5], armL: [3, 3], legR: [105, -35, 90], legL: [103, -37, 90] }),
           anchor: 'hands',
           props: ['mat'],
         },
@@ -1132,6 +1134,7 @@ const STEPS = {
   'chat-vache': { steps: ['quatre-pattes', 'chat', 'vache'] },
   'bird-dog': { steps: ['quatre-pattes', 'bird-dog'] },
   enfant: { steps: ['a-genoux', 'enfant'] },
+  talons: { steps: ['pointes-depart', 'talons'] },
   sphinx: { steps: ['ventre', 'sphinx'] },
   // From one leg to the other.
   transfert: { steps: ['transfert'], sides: true },
@@ -1226,14 +1229,17 @@ for (const b of BANKS) {
 // Each exercise's drawing, given to a model that edits from a reference image (FLUX.3 [klein] in Draw Things), with one
 // prompt: redraw this stick figure in the same pose, the same person and style for every picture, then what the exercise
 // shows. Also its pose as an OpenPose skeleton, for a model with a pose control. In English: image models follow it best.
-const prompt = (look, p, front) =>
+// The exercises whose hands or feet are off the mat: told that nothing floats, the model puts them down.
+const LIFTED = new Set(['genoux-poitrine', 'talons', 'dead-bug', 'ischios', 'fessier', 'planche-genoux', 'nageur']);
+const prompt = (look, p, front, lifted) =>
   'Redraw the stick figure from the reference image as a polished flat vector illustration in the style of a health app, ' +
   `keeping exactly the same pose, the same ${front ? 'front' : 'side'} view and the same position. The person is ` +
   p.who +
   ', ' +
   look.replace(/\{her\}/g, p.her) +
   '. ' +
-  'Natural human proportions: arms of normal length, exactly two arms and two legs, hands and feet resting flat on the mat wherever they touch it, nothing floating. ' +
+  'Natural human proportions: arms of normal length, exactly two arms and two legs' +
+  (lifted ? '. ' : ', hands and feet resting flat on the mat wherever they touch it, nothing floating. ') +
   'Plain very light grey background, soft shadow, clean lines, gentle colours. No text.';
 // The steps that are no exercise's own position: their drawing (what the person does is in LOOKS, scripts/pep-looks.mjs).
 const SHOTS = {
@@ -1285,22 +1291,39 @@ function toDraw() {
   }
   return out;
 }
+/** The frame of each picture (sameFrame): shared by an exercise's steps, and by every exercise that has one of them. */
+function frames(pics) {
+  const groups = [];
+  for (const b of BANKS)
+    for (const e of b.exercises) {
+      const steps = planOf(b.file, e).steps.filter(name => pics.get(name)?.fig);
+      const same = groups.filter(g => steps.some(name => g.includes(name)));
+      for (const g of same) groups.splice(groups.indexOf(g), 1);
+      groups.push([...new Set([...same.flat(), ...steps])]);
+    }
+  return Object.assign({}, ...groups.filter(g => g.length > 1).map(g => sameFrame(g.map(name => [name, pics.get(name).fig]))));
+}
 const ki = process.argv.indexOf('--kit');
 if (ki > 0) {
   // --kit DIR [NAME…]: in DIR, each picture's drawing (-dessin.svg, to make a 1024 px PNG of) and OpenPose skeleton,
   // PROMPTS.md, and jobs.json (one job for each picture and persona) for scripts/kit-draw.mjs; all pictures, or those named.
   const dir = process.argv[ki + 1],
     only = process.argv.slice(ki + 2).filter(a => !a.startsWith('--'));
-  const pics = [...toDraw()].filter(([name, p]) => p.fig && p.look && (!only.length || only.includes(name)));
+  const every = toDraw(),
+    place = frames(every);
+  const pics = [...every].filter(([name, p]) => p.fig && p.look && (!only.length || only.includes(name)));
   mkdirSync(dir, { recursive: true });
   const md = ['# Pictures of the Banques Pep', '', 'Put the drawing (`-dessin.png`) on the canvas, then paste its prompt.', ''];
   const jobs = [];
   for (const [name, p] of pics) {
     writeFileSync(join(dir, name + '-pose.svg'), skeleton(p.fig));
-    writeFileSync(join(dir, name + '-dessin.svg'), figure(p.fig).replace(/ width="\d+" height="\d+">/, ' width="1024" height="1024">'));
+    writeFileSync(
+      join(dir, name + '-dessin.svg'),
+      figure(p.fig, place[name]).replace(/ width="\d+" height="\d+">/, ' width="1024" height="1024">'),
+    );
     md.push(`## ${name} (${p.uses.join(', ')})`, '');
     for (const [who, person] of Object.entries(PEOPLE)) {
-      const text = prompt(p.look, person, p.fig.pose.front);
+      const text = prompt(p.look, person, p.fig.pose.front, LIFTED.has(name));
       md.push(`**${who}**`, '', '```', text, '```', '');
       jobs.push({ exercise: name, person: who, image: name + '-dessin.png', prompt: text });
     }
@@ -1308,6 +1331,16 @@ if (ki > 0) {
   writeFileSync(join(dir, 'PROMPTS.md'), md.join('\n'));
   writeFileSync(join(dir, 'jobs.json'), JSON.stringify(jobs, null, 1) + '\n');
   console.log(`kit: ${pics.length} pictures × ${Object.keys(PEOPLE).length} personas = ${jobs.length} jobs`);
+}
+// --pictures: the name of every persona picture the banks use, and whether it is also needed mirrored.
+if (process.argv.includes('--pictures')) {
+  const all = new Map();
+  for (const b of BANKS)
+    for (const e of b.exercises) {
+      const { steps, sides } = planOf(b.file, e);
+      for (const name of steps) all.set(name, all.get(name) || sides);
+    }
+  for (const [name, sides] of all) console.log('picture', name, sides ? 'mirrored' : '-');
 }
 // --list: each exercise, to write its pictures' prompts from (bank, key, name, position, start pose, per-side note, text).
 if (process.argv.includes('--list'))

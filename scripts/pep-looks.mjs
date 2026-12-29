@@ -7,7 +7,7 @@ const MAT = 'on a pink yoga mat';
 
 export const LOOKS = {
   // ---------- Lower back (and the same exercises elsewhere) ----------
-  'genoux-poitrine': `lying on {her} back ${MAT}, both knees pulled in tight against {her} chest, thighs touching the belly, shins close to the thighs, both arms wrapped around the shins just below the knees, head resting on the mat, relaxed`,
+  'genoux-poitrine': `lying on {her} back ${MAT}, hugging both knees to {her} chest: both legs folded together side by side, both knees above {her} chest, both feet in the air, both arms wrapped around the front of both shins just below the knees, head resting on the mat, relaxed; no foot touches the mat`,
   'bascule-bassin': `lying on {her} back ${MAT}, knees bent, feet flat, arms along {her} body, lower back pressed to the mat`,
   pont: `doing a glute bridge ${MAT}: shoulders and head on the mat, knees bent, feet flat, hips lifted high so {her} shoulders, hips and knees form one straight line, arms resting on the mat beside {her} body`,
   'bird-dog': `on hands and knees ${MAT}, with only one hand on the mat under {her} shoulder while {her} other arm reaches straight forward at shoulder height, and the opposite leg straight back at hip height, flat back; exactly two arms and two legs`,
@@ -80,32 +80,34 @@ export const LOOKS = {
 
   // ---------- Balance ----------
   'assis-debout':
-    'standing up from a simple wooden chair, halfway: leaning forward, hips just lifted off the seat, feet flat, arms reaching forward for balance',
-  'assis-debout-depart': 'sitting upright on a simple wooden chair, feet flat on the floor, hands on {her} thighs',
+    'standing tall just in front of a simple wooden chair, having just stood up from it, the chair right behind {her} legs, both legs straight, feet flat, arms relaxed along {her} body',
+  'assis-debout-depart': 'sitting upright on a simple wooden chair, back straight, feet flat on the floor, hands on {her} thighs',
   'une-jambe':
     'standing on one leg facing a kitchen counter, one hand resting on the counter for support, the other foot lifted off the floor with the knee bent',
   tandem:
-    'standing next to a kitchen counter with one foot placed directly in front of the other, heel touching toes as if on a line, one hand lightly on the counter',
+    'standing in a tandem stance near a kitchen counter, as on a tightrope: the front foot placed directly ahead of the back foot on one line, the heel of the front foot touching the toes of the back foot, both feet flat on the floor, one hand lightly on the counter, the other arm relaxed at {her} side',
   pointes: 'standing up on tiptoes facing a kitchen counter, heels lifted high, hands resting on the counter',
   'pointes-depart': 'standing tall facing a kitchen counter, feet flat, hands resting on the counter',
-  talons: 'standing on {her} heels facing a kitchen counter, toes lifted off the floor, hands resting on the counter',
-  'talons-depart': 'standing tall facing a kitchen counter, feet flat, hands resting on the counter',
-  cote: 'standing tall, seen from the front, one hand on the back of a simple wooden chair, lifting one straight leg out to the side, foot pointing forward, torso upright',
-  'cote-depart': 'standing tall, seen from the front, one hand on the back of a simple wooden chair, feet together',
+  talons:
+    'heel stand, facing a kitchen counter: both heels planted on the floor side by side, both soles tilted up like two ramps, all toes pointing up toward the ceiling, the balls of both feet well off the floor, both legs straight, hands resting on the counter; not on tiptoe, no heel is raised',
+  cote: 'standing tall, seen from the front, one hand on the back of a simple wooden chair at the left of the picture, the leg next to the chair straight on the floor, the other leg, the one far from the chair, lifted straight out to the right side of the picture, away from the chair, its foot in the air, torso upright, the free arm relaxed',
+  'cote-depart':
+    'standing tall, seen from the front, one hand on the back of a simple wooden chair at the left of the picture, both feet together on the floor, the other arm relaxed along {her} body',
   'marche-sur-place': 'marching in place next to a kitchen counter, one knee lifted high, arms swinging naturally',
 
   // ---------- Desk breaks ----------
   cou: 'sitting upright on a simple wooden chair, seen from the front, head tilted gently so one ear moves toward the shoulder, shoulders relaxed and level, hands on {her} thighs',
   epaules:
-    'sitting upright on a simple wooden chair, seen from the front, both shoulders raised high toward the ears, arms along {her} body',
-  'epaules-depart': 'sitting upright on a simple wooden chair, seen from the front, shoulders relaxed and low, arms along {her} body',
+    'sitting upright on a simple wooden chair, seen from the front, facing the viewer, shrugging: both shoulders pulled up as high as possible right under the ears so the neck disappears, both arms hanging straight down beside the chair, hands down, never behind the head',
+  'epaules-depart':
+    'sitting upright on a simple wooden chair, seen from the front, facing the viewer, shoulders relaxed and low, long neck, both arms hanging straight down beside the chair',
   'dos-assis':
     'sitting tall on the edge of a simple wooden chair, fingers interlaced and arms stretched overhead with palms facing the ceiling',
   'dos-assis-depart': 'sitting tall on the edge of a simple wooden chair, fingers interlaced in {her} lap',
   'bras-avant':
     'sitting on a simple wooden chair, fingers interlaced and arms pushed far forward at chest height, upper back rounded, chin tucked',
   genoux:
-    'sitting upright on a simple wooden chair, one knee lifted as if marching, the other foot flat on the floor, hands resting on the seat',
+    'marching while seated upright on a simple wooden chair: one knee lifted high, well above the hip, its foot hanging in the air far above the floor, the other foot flat on the floor, hands holding the sides of the seat',
   poitrine:
     'standing tall, hands clasped behind {her} back, arms drawn slightly away from the back, chest open, shoulder blades squeezed together',
   'poitrine-depart': 'standing tall, hands clasped loosely behind {her} back, arms relaxed',
@@ -125,28 +127,28 @@ export const LOOKS = {
   omoplates: 'standing tall, elbows bent at 90 degrees and drawn back behind the body, shoulder blades squeezed together, shoulders low',
   'omoplates-depart': 'standing tall, elbows bent at 90 degrees in front of {her}, forearms pointing forward',
   'ange-mur':
-    'standing with back, head and buttocks against a plain light wall, arms slid up the wall overhead in a wide V shape, elbows slightly bent',
+    'standing with back, head and buttocks against a plain light wall, seen from the front, both arms slid up the wall overhead in a narrow V shape, almost straight, both hands high above {her} head',
   'ange-mur-depart':
-    'standing with back, head and buttocks against a plain light wall, arms against the wall in a W shape, elbows bent at shoulder height',
+    'standing with back, head and buttocks against a plain light wall, seen from the front, both arms bent in a W shape against the wall: elbows low and out at the sides near the ribs, forearms pointing up, both hands open at the height of {her} head, palms to the viewer',
   porte:
     'standing in a doorway, forearms resting on both sides of the door frame with elbows at shoulder height, one small step forward, chest stretched open',
   'bras-croise': 'standing, one straight arm brought across the chest and held above the elbow by the other hand, shoulder kept low',
   'bras-croise-depart': 'standing tall, arms relaxed along {her} body',
 
   // ---------- Core ----------
-  'dead-bug': `doing the dead bug exercise lying on {her} back ${MAT}: one arm reaching back overhead near the floor and the opposite leg stretched out straight just above the mat, the other arm pointing to the ceiling and the other knee bent above the hip, lower back pressed to the mat`,
-  'planche-genoux': `holding a plank on forearms and knees ${MAT}, elbows under shoulders, body straight from knees to head`,
+  'dead-bug': `doing the dead bug exercise lying on {her} back ${MAT}: the near arm points straight up to the ceiling, the far arm reaches back past {her} head, the near leg is stretched out straight just above the mat, the far knee is bent at a right angle above the hip; both arms are in the air and no arm lies on the mat beside the body`,
+  'planche-genoux': `holding a kneeling plank ${MAT}: forearms flat on the mat with elbows under the shoulders, both knees pressed on the mat carrying {her} weight, lower legs bent up behind with the feet in the air, body in one straight sloping line from the knees to the head`,
   'planche-cote': `holding a side plank ${MAT}: lying on one side, propped on one forearm with the elbow under the shoulder, hips lifted so the body forms a straight line, the other hand on {her} hip`,
   'pont-marche': `doing a marching glute bridge ${MAT}: shoulders on the mat, hips lifted high, one foot flat with the knee bent, the other leg stretched out straight in line with the thigh`,
   'pont-marche-depart': `doing a glute bridge ${MAT}: shoulders and head on the mat, knees bent, both feet flat, hips lifted high, arms on the mat beside {her} body`,
-  nageur: `lying face down ${MAT}, arms stretched forward, arms, chest and legs lifted slightly off the mat, looking down at the mat`,
+  nageur: `doing the superman exercise face down ${MAT}: only the belly and hips touch the mat; both straight arms reach forward and are held up in the air, both straight legs and feet are held up in the air behind, chest and head lifted, with a clear empty gap visible between the mat and the arms and between the mat and the feet, looking down at the mat`,
   grimpeur: `in a high plank ${MAT} on straight arms and toes, one knee drawn toward the chest, hips level`,
 
   // ---------- Evening stretches ----------
-  ischios: `lying on {her} back ${MAT}, one leg raised straight up toward the ceiling and held behind the thigh with both hands, the other leg resting straight on the mat`,
-  fessier: `lying on {her} back ${MAT}, one ankle crossed over the opposite knee, both hands holding behind that thigh to draw the legs toward the chest, head on the mat`,
+  ischios: `lying on {her} back ${MAT}, one straight leg raised toward the ceiling, both hands clasped around the back of that raised thigh, fingers touching the leg just below the knee, the other leg resting straight on the mat`,
+  fessier: `lying on {her} back ${MAT}, stretching the glutes: legs lifted off the mat, one shin laid sideways across the other thigh with its ankle resting on the opposite knee and its knee opened out to the side, both hands gripping the back of the thigh of the lower leg, fingers interlaced behind that thigh, pulling both legs toward the chest, both feet high in the air at knee height, head on the mat`,
   psoas: `in a low kneeling lunge ${MAT}: one knee on the mat, the other foot forward with the knee above the ankle, hips pushed gently forward, torso upright, hands on the front knee`,
-  papillon: `sitting ${MAT} with the soles of the feet together and the knees falling out to the sides, hands holding the feet, back straight`,
+  papillon: `doing the seated butterfly stretch ${MAT}, seen from the front, facing the viewer: the soles of the feet pressed together in front of {her}, both knees opened wide out to the left and right sides close to the mat, hands holding the feet, back straight`,
   'flexion-assise': `sitting ${MAT} with legs straight out in front, leaning forward from the hips with a long back, hands reaching toward the feet`,
   'flexion-assise-depart': `sitting upright ${MAT} with legs straight out in front, hands resting on {her} thighs`,
   respiration: `lying on {her} back ${MAT}, knees bent, feet flat, both hands resting on {her} belly, eyes closed, calm`,
@@ -156,8 +158,8 @@ export const LOOKS = {
   'sauts-etoile-depart': 'standing, seen from the front, feet together, arms along {her} body, ready to jump',
   pompes: `at the bottom of a push-up ${MAT}: on hands and toes, body straight, elbows bent, chest close to the mat`,
   'pompes-depart': `in a high plank ${MAT}: on straight arms and toes, hands under shoulders, body straight from heels to head`,
-  redressements: `doing a sit-up ${MAT}: knees bent, feet flat, arms crossed over the chest, upper body curled up toward the knees`,
-  'redressements-depart': `lying on {her} back ${MAT}, knees bent, feet flat, arms crossed over the chest`,
+  redressements: `at the top of a sit-up ${MAT}: buttocks and both feet flat on the mat, knees bent, arms crossed over the chest, upper body curled up toward the knees, back off the mat`,
+  'redressements-depart': `lying on {her} back ${MAT}, back, buttocks and head on the mat, knees bent, both feet flat on the mat, arms crossed over the chest`,
   squats:
     'doing a bodyweight squat, feet shoulder-width apart, hips pushed back and down, knees over the toes, back straight, arms reaching forward for balance',
   'squats-depart': 'standing tall with feet shoulder-width apart, arms stretched straight forward at shoulder height',
