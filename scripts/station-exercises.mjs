@@ -205,51 +205,97 @@ export const STATION_EXERCISES = [
 ];
 
 // ---------- Pictures ----------
-/** The machine every picture shows: the same generic one, no brand, no text. */
+/** The machine every picture shows, as scripts/station-figures.mjs draws it: the same generic one, no brand, no text. */
 export const MACHINE =
-  'a generic unbranded black home gym multi-station with a tall frame, a weight stack behind a guard, padded seat and back pad, press arms, a high pulley with a long bar, a mid pulley and a low pulley with cables, and a leg station with foam rollers; no barbell, no loose weight plates';
-/** What the person does in each exercise's picture (for the local image model, in English: it follows it best). */
+  'a home gym multi-station seen exactly from the side: black steel frame with two uprights and a top beam, a grey weight stack on guide rods at the back with its top plates lifted, a vertical black back pad, a seat pad, a hanging press arm with a grip, a foam roller leg lever under the seat front, round cable pulleys at the top, behind the back pad and at the end of the base, thin black cables';
+/** What the person does in each exercise's picture and where the cable goes, as its drawing shows it (for the local image
+ *  model, in English: it follows it best). « Left » is toward the machine's frame. {her}: the person's possessive. */
 export const STATION_LOOKS = {
   'developpe-couche':
-    'sitting upright on the seat of the machine, back against the back pad, pushing the two horizontal press handles forward at chest height, arms almost straight',
+    'sitting on the seat facing right, back against the back pad, pushing the press arm grips forward at chest height with both hands, feet flat on the floor',
   'developpe-incline':
-    'sitting on the seat of the machine with the back pad reclined, pushing the press handles forward and slightly upward from the upper chest, arms almost straight',
-  'ecarte-poulie':
-    'standing sideways next to the machine, holding a single handle attached to the mid pulley cable, the arm almost straight and swept across the chest toward the opposite shoulder',
+    'sitting on the seat facing right, leaning back against the slightly reclined back pad, pushing the press arm grips forward and upward with both hands, arms almost straight, feet flat on the floor',
   'developpe-epaules':
-    'sitting upright on the seat of the machine, back against the back pad, pushing the press handles overhead from shoulder height, arms almost straight',
-  'tirage-menton':
-    'standing facing the machine, holding a short straight bar attached to the low pulley cable with both hands close together, pulling it up to the lower chest with the elbows high',
-  'elevation-laterale':
-    'standing sideways next to the machine, holding a single handle attached to the low pulley cable in the far hand, raising the straight arm out to the side to shoulder height',
-  'tirage-poitrine':
-    'sitting on the seat of the machine facing it, thighs under the foam rollers, pulling the long lat bar from the high pulley down in front to the upper chest, hands wider than shoulders, chest up',
-  'extension-dos':
-    'sitting on the high seat of the machine facing it, holding the row handles with straight arms, leaning the straight back backward from the hips at about 45 degrees',
+    'sitting on the seat facing right, back against the back pad, pushing the press arm grips up above {her} head with both hands, arms almost straight, feet flat on the floor',
   'rowing-assis':
-    'sitting on the seat of the machine facing it, chest against the chest pad, pulling the row handles toward the waist, elbows back, shoulder blades squeezed',
-  'flexion-biceps':
-    'standing facing the machine, holding a short straight bar attached to the low pulley cable with palms up, elbows at the sides, curling the bar up toward the shoulders',
+    'sitting on the seat facing left, chest against the back pad, pulling the press arm grips toward {her} waist with both hands, elbows bent far behind {her} back',
+  'extension-dos':
+    'sitting on the seat facing left, holding the press arm grips with both hands, arms straight, leaning {her} straight back far backward to the right from the hips',
+  'tirage-poitrine':
+    'sitting on the seat facing left toward the machine, pulling a wide bar down to the upper chest with both hands; the only cable in use goes straight up from the bar to the top pulley',
+  'ecarte-poulie':
+    'standing facing the viewer beside the machine, {her} arm nearest the machine almost straight and swept across the front of {her} chest, that hand holding a single handle, the other arm hanging down; the only cable in use goes horizontally from the handle to the pulley behind the back pad',
   'extension-triceps':
-    'sitting on the seat facing away from the machine, leaning forward, holding a rope attached to the mid pulley cable behind the head, extending the arms forward overhead',
-  'flexion-concentree':
-    'standing facing the machine, leaning slightly forward, holding a single handle attached to the low pulley cable in one hand, curling it toward the chest with the upper arm still',
+    'sitting on the seat facing right, leaning forward, both arms stretched forward above {her} head, both hands holding a rope; the only cable in use goes from the rope over {her} head to the pulley behind the back pad',
   'crunch-poulie':
-    'sitting on the seat facing away from the machine, holding a strap from the mid pulley over the shoulders against the upper chest, curling the upper body forward',
+    'sitting on the seat facing right, upper body curled forward with a rounded back, both hands holding a strap against {her} upper chest; the strap goes over the shoulder and the only cable in use goes from it back to the pulley behind the back pad',
   'crunch-oblique':
-    'sitting on the seat facing away from the machine, holding a strap from the mid pulley over the shoulders, curling forward while rotating the upper body to one side',
+    'sitting on the seat, hips and legs facing right, upper body curled forward and clearly rotated toward the viewer: the chest, both shoulders and the face are seen from the front, both hands holding a strap against {her} upper chest; the strap goes over the shoulder and the only cable in use goes from it back to the pulley behind the back pad',
+  'flexion-biceps':
+    'standing facing left toward the machine, elbows at the sides, curling a short bar with both hands; the only cable in use goes from the bar down to the low pulley at the end of the base',
+  'tirage-menton':
+    'standing facing the viewer beside the machine, doing an upright row: both elbows raised wide out to the sides at shoulder height, the forearms sloping down and inward from the elbows, both hands close together in front of the chest holding a short horizontal bar with an overhand grip, the backs of the hands toward the viewer; the only cable in use goes from the middle of the bar down to the low pulley at the end of the base',
+  'flexion-concentree':
+    'standing facing left toward the machine, leaning slightly forward, one arm curling a single handle toward {her} chest with the elbow bent, the other arm hanging down; the only cable in use goes from the handle down to the low pulley at the end of the base',
+  'elevation-laterale':
+    'standing facing the viewer beside the machine, {her} arm farthest from the machine raised straight out to the side at shoulder height, that hand holding a single handle, the other arm hanging down; the only cable in use goes from the handle down across the front of {her} legs to the low pulley at the end of the base',
   'flexion-laterale-poulie':
-    'standing sideways next to the machine, holding a single handle attached to the low pulley cable in the near hand with a straight arm, bending the torso sideways away from the machine',
+    'standing facing the viewer beside the machine, bending {her} upper body sideways away from the machine, the arm nearest the machine straight down holding a single handle, the other arm hanging down; the only cable in use goes from the handle down to the low pulley at the end of the base',
   'abduction-hanche':
-    'standing sideways next to the machine, one hand on the frame, an ankle strap attached to the low pulley cable on the far ankle, lifting the straight leg out to the side away from the machine',
+    'standing facing the viewer, one hand resting on the press arm grip, lifting one straight leg out to the side away from the machine, an ankle strap on the lifted leg; the only cable in use goes from the ankle strap along the floor to the low pulley at the end of the base, and no cable touches {her} hands',
   'extension-hanche':
-    'standing facing the machine, both hands on the back pad, an ankle strap attached to the low pulley cable on one ankle, pushing the straight leg backward',
-  'presse-jambes':
-    'sitting on the leg press station attached to the machine, back flat against the pad, both feet on the foot plate, pushing it away with the legs almost straight',
-  'flexion-jambe':
-    'standing facing the machine, one hand on the back pad, one heel hooked under the low foam roller of the leg station, bending that knee to lift the heel toward the buttock',
+    'standing facing left toward the machine, both hands resting halfway up the press arm, pushing one straight leg backward to the right, an ankle strap on that leg; the only cable in use goes from the ankle strap along the floor to the low pulley at the end of the base; no cable near {her} hands or hanging from the press arm',
   'extension-jambes':
-    'sitting on the seat of the machine, knees at the edge, feet hooked under the foam rollers of the leg station, both legs extended straight forward horizontally',
+    'sitting on the seat facing right, back against the back pad, hands holding the sides of the seat, both legs stretched straight forward horizontally, the foam roller of the raised leg lever resting on top of {her} ankles',
+  'flexion-jambe':
+    'standing facing left toward the machine, one hand on top of the back pad, one leg straight, the other knee bent with the heel lifted behind {her} body, the foam roller of the raised leg lever against the back of that ankle',
+  'presse-jambes':
+    'sitting on the seat facing right, back against the back pad, hands holding the sides of the seat, both legs stretched forward almost straight, the soles of both feet flat against the upright black foot plate of the leg press lever',
   'mollets-presse':
-    'sitting on the leg press station attached to the machine, legs almost straight, the balls of the feet on the bottom of the foot plate, pushing with the toes to point the ankles',
+    'sitting on the seat facing right, back against the back pad, hands holding the sides of the seat, both legs stretched forward horizontally with completely straight knees, doing a calf raise: the feet pointed forward like a ballet dancer, in line with the straight legs, only the toes touching the upright black foot plate of the leg press lever, a clear gap between the heels and the plate',
+};
+/** The same, where each exercise starts: only what the exercise moves is elsewhere. */
+export const STATION_STARTS = {
+  'developpe-couche':
+    'sitting on the seat facing right, back against the back pad, holding the press arm grips close to {her} chest with both hands, elbows bent and pointing down behind the hands, feet flat on the floor',
+  'developpe-incline':
+    'sitting on the seat facing right, leaning back against the slightly reclined back pad, holding the press arm grips close to {her} upper chest with both hands, elbows clearly bent, feet flat on the floor',
+  'developpe-epaules':
+    'sitting on the seat facing right, back against the back pad, holding the press arm grips just in front of {her} shoulders with both hands, elbows fully bent and pointing down, feet flat on the floor',
+  'rowing-assis':
+    'sitting on the seat facing left toward the weight stack, which is at the left edge of the picture, chest close to the back pad, which is in front of {her}, nothing behind {her} back, both arms stretched forward to the left almost straight, holding the grips of the press arm, which is swung to the left in front of {her}',
+  'extension-dos':
+    'sitting on the seat facing left toward the weight stack, which is at the left edge of the picture, back straight and upright, both arms stretched forward to the left and straight, holding the grips of the press arm, which is swung to the left in front of {her}',
+  'tirage-poitrine':
+    'sitting on the seat facing left toward the machine, both arms stretched up overhead, almost straight, both hands holding a wide bar just under the top pulley; the only cable in use goes straight up from the bar to the top pulley',
+  'ecarte-poulie':
+    'standing facing the viewer beside the machine, {her} arm nearest the machine straight and stretched out to the side toward the machine at shoulder height, that hand holding a single handle, the other arm hanging down; the only cable in use goes horizontally from the handle to the pulley behind the back pad',
+  'extension-triceps':
+    'sitting on the seat facing right, leaning forward, both upper arms raised beside {her} head with the elbows pointing forward and up, forearms folded back, both hands holding a rope just behind {her} head; the only cable in use goes from the rope back to the pulley behind the back pad',
+  'crunch-poulie':
+    'sitting on the seat facing right, sitting tall with a straight upright back near the back pad, both hands holding a strap against {her} upper chest; the strap goes over the shoulder and the only cable in use goes from it back to the pulley behind the back pad',
+  'crunch-oblique':
+    'sitting on the seat facing right, sitting tall with a straight upright back near the back pad, both hands holding a strap against {her} upper chest; the strap goes over the shoulder and the only cable in use goes from it back to the pulley behind the back pad',
+  'flexion-biceps':
+    'standing facing left toward the machine, both arms hanging straight down, both hands holding a short bar in front of {her} thighs; the only cable in use goes from the bar down to the low pulley at the end of the base',
+  'tirage-menton':
+    'standing facing the viewer beside the machine, both arms hanging straight down, both hands close together in front of {her} thighs holding a short horizontal bar with an overhand grip, the backs of the hands toward the viewer; the only cable in use goes from the middle of the bar down to the low pulley at the end of the base',
+  'flexion-concentree':
+    'standing facing left toward the machine, leaning slightly forward, both arms hanging straight down, one hand holding a single handle; the only cable in use goes from the handle down to the low pulley at the end of the base',
+  'elevation-laterale':
+    'standing facing the viewer beside the machine, both arms hanging down, {her} hand farthest from the machine in front of the thigh holding a single handle; the only cable in use goes from the handle down across the front of {her} legs to the low pulley at the end of the base',
+  'flexion-laterale-poulie':
+    'standing perfectly upright facing the viewer beside the machine, both arms hanging straight down, the hand nearest the machine holding a single handle; the only cable in use goes from the handle down to the low pulley at the end of the base',
+  'abduction-hanche':
+    'standing upright facing the viewer, one hand resting on the press arm grip, both legs straight and close together, both feet on the floor, the pulley near {her} feet, an ankle strap on the leg farthest from the machine; the only cable in use goes from the ankle strap along the floor to the low pulley at the end of the base, and no cable touches {her} hands',
+  'extension-hanche':
+    'standing facing left toward the machine, both hands resting halfway up the press arm, both legs straight, one foot flat on the floor and the other leg just slightly behind it with the toes on the floor, an ankle strap on that back ankle; one short cable goes from the ankle strap along the floor to the low pulley at the end of the base',
+  'extension-jambes':
+    'sitting on the seat facing right, back against the back pad, hands holding the sides of the seat, knees bent at a right angle, lower legs hanging straight down, the foam roller of the lowered leg lever just in front of {her} ankles',
+  'flexion-jambe':
+    'standing facing left toward the machine, one hand on top of the back pad, both legs straight, both feet on the floor, the foam roller of the lowered leg lever against the back of one ankle',
+  'presse-jambes':
+    'sitting on the seat facing right, back against the back pad, hands holding the sides of the seat, both knees bent at a right angle and raised, the soles of both feet flat against the upright black foot plate of the leg press lever, which is close to the seat',
+  'mollets-presse':
+    'sitting on the seat facing right, back against the back pad, hands holding the sides of the seat, both legs stretched forward horizontally with straight knees, the feet upright with the toes pointing up, the front of the soles flat against the upright black foot plate of the leg press lever',
 };
